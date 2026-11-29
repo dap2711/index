@@ -1,5 +1,13 @@
 [
   {
+    "title": "Short title < 75 chars",
+    "summary": "Point 1: main fact.\nPoint 2: details/numbers.\nPoint 3: practical conclusion.",
+    "url": "https://www.youtube.com/watch?v=Ie6oMgF_ae8",
+    "source": "Tripo AI (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-11-28 15:00"
+  },
+  {
     "title": "Эволюция Copilot: от помощника к автономному агенту",
     "summary": "Microsoft пересмотрела концепцию Copilot, перейдя от модели «второго пилота» к полноценной автономной работе. Новые функции позволяют ИИ самостоятельно управлять файлами, создавать приложения и выполнять задачи в фоновом режиме без участия пользователя. Стратегия Сатьи Наделлы сместилась от усиления человеческих способностей к созданию систем, способных действовать независимо.",
     "url": "https://www.windowslatest.com/2026/11/29/satya-nadellas-slop-essay-sent-microslop-trending-and-now-the-copilot-he-designed-as-a-copilot-not-as-an-autopilot-has-an-autopilot-that-works-while-you-sleep/",
