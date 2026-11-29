@@ -339,6 +339,10 @@ html:not(.touch) .cr>.advl{justify-self:center}
 .dwk.on{background:var(--ac);color:#fff;border-color:transparent}
 .tog{padding:8px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}
 .tog.on{background:var(--ac);color:#fff;border-color:transparent}
+.sdiv{height:2px;background:var(--bd);margin:12px 0;border-radius:2px}
+.nbar{display:flex;gap:8px;margin:6px 0 10px}
+.nbar button{flex:1;padding:10px 8px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font:inherit;font-size:14px}
+.ptr{border:0;background:transparent;font-size:16px;padding:0 4px;cursor:pointer}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"></head>
 <body>
@@ -449,7 +453,7 @@ tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#rt').textCont
 async function shrinkImg_(f){try{const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.85))}catch(e){return f}}
 /* фото: картинки сжимаются, файлы больше 8 МБ не добавляются (иначе они не уходят на Диск) */
 $('#fl').onchange=async e=>{const L=[...e.target.files];for(let i=0;i<L.length;i++){const f=L[i];let b=f;if(f.type.startsWith('image/')&&f.type!=='image/gif')b=await shrinkImg_(f);if(b.size>8*1048576){toast('«'+f.name+'» больше 8 МБ — не добавлен');continue}pend.push({id:'f'+Date.now()+i,name:f.name,type:b.type||f.type,blob:b})}e.target.value='';showPend()};
-function showPend(){$('#pend').innerHTML=pend.map((p,i)=>`<span class="fi"><span class="fit">${p.lk?(isMap(p.lk)?'📍 ':'🔗 '):(p.type||'').startsWith('audio')?'🎙 ':'📎 '}${esc(p.lk?p.lk.replace(/^https?:\/\//,''):p.name)}</span><button data-i="${i}" aria-label="Убрать">✕</button></span>`).join('');
+function showPend(){$('#pend').innerHTML=pend.map((p,i)=>`<span class="fi"><span class="fit">${p.lk?(isMap(p.lk)?'📍 ':'🔗 '):(p.type||'').startsWith('audio')?'🎙 ':'📎 '}${esc(p.lk?p.lk.replace(/^https?:\/\//,''):p.name)}</span>${(!p.lk&&/^(image|audio)/.test(p.type||''))?'<button type="button" class="ptr" data-tr="'+i+'" title="Текст из файла" aria-label="Текст из файла">🔤</button>':''}<button data-i="${i}" aria-label="Убрать">✕</button></span>`).join('');
 $('#pend').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=pend.splice(+b.dataset.i,1)[0];if(p&&p.old)drop.push(p);showPend();icons()})}
 /* форма */
 const pad=n=>String(n).padStart(2,'0');
@@ -716,7 +720,7 @@ sr.onend=()=>{if(srOn){try{sr.start()}catch(x){}}else dictUI()};
 srOn=true;try{sr.start()}catch(x){}dictUI()}
 function dictStop(){srOn=false;if(sr){try{sr.stop()}catch(x){}}sr=null;if(srT)srT.value=srT.value.trim();dictUI()}
 function renderNotes(el,notes,nd,nr){if(!notes.length)notes=[''];nd=nd||[];nr=nr||[];
-el.innerHTML=notes.map((t,i)=>`<div class="nrow" data-d="${nd[i]?1:0}"><span class="nn">${i+1}</span><textarea class="nt" placeholder="${i?'Ещё заметка':'Заметка'}">${esc(t)}</textarea><span class="nmv"><button type="button" class="nup" aria-label="Выше" title="Выше">▲</button><button type="button" class="ndn" aria-label="Ниже" title="Ниже">▼</button></span><button type="button" class="ndict" title="Диктовать" aria-label="Диктовать">🗣</button>${i===notes.length-1?'<button type="button" class="nadd" title="Добавить ещё заметку" aria-label="Добавить ещё заметку">＋</button>':''}</div>`).join('');
+el.innerHTML=notes.map((t,i)=>`<div class="nrow" data-d="${nd[i]?1:0}"><span class="nn">${i+1}</span><textarea class="nt" placeholder="${i?'Ещё заметка':'Заметка'}">${esc(t)}</textarea><span class="nmv"><button type="button" class="nup" aria-label="Выше" title="Выше">▲</button><button type="button" class="ndn" aria-label="Ниже" title="Ниже">▼</button></span><button type="button" class="ndict" title="Диктовать" aria-label="Диктовать">🗣</button></div>`).join('')+'<div class="nbar"><button type="button" class="nadd" title="Добавить заметку" aria-label="Добавить заметку">＋ Ещё заметка</button><button type="button" class="nline" title="Линия между подзадачами" aria-label="Линия">➖ Линия</button></div>';
 const cur=()=>[...el.querySelectorAll('.nrow')].map(r=>({t:r.querySelector('.nt').value,d:r.dataset.d==='1'?1:0,p:(r.querySelector('.nrp')||{value:'d'}).value})),redo=a=>renderNotes(el,a.map(x=>x.t),a.map(x=>x.d),a.map(x=>x.p));
 el.querySelectorAll('.nrow').forEach((r,i)=>{const b=r.querySelector('.ndict'),t=r.querySelector('.nt');b._t=t;if(!SR)b.style.display='none';b.onclick=()=>{if(srOn&&srT===t)dictStop();else dictStart(t)};
 const mv=d=>{dictStop();const a=cur(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];redo(a)};r.querySelector('.nup').onclick=()=>mv(-1);r.querySelector('.ndn').onclick=()=>mv(1)});
@@ -728,7 +732,7 @@ function closeD(){$('#dm').classList.remove('open');$('#dmb').innerHTML=''}
 function openDetail(id){const r=items.find(x=>x.id===id);if(!r)return;dId=id;
 const meta=[r.when?dlbl(r.when.slice(0,10)):'Без даты',r.mt?'✉ '+r.mt+(r.me?' → '+r.me:''):'',r.cat?catTxt(r.cat)+' '+catLabel(r.cat):'',r.repeat?repTxt(r):''].filter(Boolean).join(' · ');
 const notes=r.notes&&r.notes.length?r.notes:(r.text?[r.text]:[]);
-$('#dmb').innerHTML=`<div class="dtt">${r.imp?IM[r.imp][0]+' ':''}${esc(r.title)}</div>${meta?`<div class="mu" style="margin:6px 0 10px">${esc(meta)}</div>`:''}${notes.map((t,i)=>`<div class="dnr"${(r.det||[])[i]?` data-det="${i}"`:''}><span class="fnn">${i+1}</span><div class="dnote ${(r.nd||[])[i]?'nd':''}">${fntHtml_(t)}</div><span class="row" style="flex-wrap:nowrap;gap:0"><button type="button" class="nb" data-na="up" data-ni="${i}" title="Выше" aria-label="Выше">▲</button><button type="button" class="nb" data-na="dn" data-ni="${i}" title="Ниже" aria-label="Ниже">▼</button><button type="button" class="nb" data-na="done" data-ni="${i}" title="Выполнено" aria-label="Выполнено">${(r.nd||[])[i]?'↩':'✓'}</button><button type="button" class="nb" data-na="del" data-ni="${i}" title="Удалить" aria-label="Удалить">🗑</button></span></div>`).join('')}${attList(r).map(a=>a.t==='l'?linkHtml(a.u):fileHtml(a.f)).join('')}`;
+$('#dmb').innerHTML=`<div class="dtt">${r.imp?IM[r.imp][0]+' ':''}${esc(r.title)}</div>${meta?`<div class="mu" style="margin:6px 0 10px">${esc(meta)}</div>`:''}${notes.map((t,i)=>String(t).trim()==='---'?'<div class="sdiv"></div>':`<div class="dnr"${(r.det||[])[i]?` data-det="${i}"`:''}><span class="fnn">${i+1}</span><div class="dnote ${(r.nd||[])[i]?'nd':''}">${fntHtml_(t)}</div><span class="row" style="flex-wrap:nowrap;gap:0"><button type="button" class="nb" data-na="up" data-ni="${i}" title="Выше" aria-label="Выше">▲</button><button type="button" class="nb" data-na="dn" data-ni="${i}" title="Ниже" aria-label="Ниже">▼</button><button type="button" class="nb" data-na="done" data-ni="${i}" title="Выполнено" aria-label="Выполнено">${(r.nd||[])[i]?'↩':'✓'}</button><button type="button" class="nb" data-na="del" data-ni="${i}" title="Удалить" aria-label="Удалить">🗑</button></span></div>`).join('')}${attList(r).map(a=>a.t==='l'?linkHtml(a.u):fileHtml(a.f)).join('')}`;
 hooks($('#dmb'));$('#dmb').querySelectorAll('[data-na]').forEach(b=>b.onclick=()=>noteOp(id,+b.dataset.ni,b.dataset.na));initMaps($('#dmb'));$('#dm').classList.add('open')}
 $('#dpar').onclick=()=>{const r=items.find(x=>x.id===dId);if(r){closeD();edit(r)}};
 function copyText(t,msg){const show=()=>{winModal('Скопируйте текст',`<textarea id="cpt" readonly style="min-height:150px">${esc(t)}</textarea>`);$('#cpt').focus();$('#cpt').select()};
@@ -807,7 +811,7 @@ const missed=r=>!r.done&&r.when&&r.when.slice(0,10)<loc(new Date()).slice(0,10);
 const SI={0:'📝',1:'🌅',2:'💼',3:'☀️',4:'🧸',5:'🌙'};
 const ch=r=>`<div class="card ${r.done?'done':''} ${missed(r)?'miss':''}" data-id="${r.id}"><div class="sa-l" aria-hidden="true">✓</div><div class="sa-r"><button type="button" data-a="move" aria-label="Перенести на следующий день">➡️</button><button type="button" data-a="advice" aria-label="Совет">💡</button></div><div class="cin"><div class="cr"><button type="button" class="advl" data-a="advice" title="Совет" aria-label="Совет">💡</button><div class="tile" title="${esc(r.cat?catLabel(r.cat):'Без категории')}">${iconOf(r)}</div>
 <div><div class="ct1">${linkify(r.title)}</div>${(m=>m?`<div class="ct2">${esc(m)}</div>`:'')([showDate&&r.when?dlbl(r.when.slice(0,10)):'',r.mt?'✉ '+r.mt:'',(n=>n?'🔗'+n:'')(r.links.filter(u=>!isMap(u)).length),(n=>n?'📍'+n:'')(r.links.filter(isMap).length),r.files.length?'📎'+r.files.length:''].filter(Boolean).join(' · '))}</div>
-<div class="ca">${r.done?'':'<span class="mvs"><button type="button" data-mv="-1" title="Выше" aria-label="Выше">▲</button><button type="button" data-mv="1" title="Ниже" aria-label="Ниже">▼</button></span>'}<button type="button" data-a="done" title="${r.done?'Вернуть':'Готово'}" aria-label="${r.done?'Вернуть':'Готово'}">${r.done?'↩':'✓'}</button><button type="button" data-a="edit" title="Редактировать" aria-label="Редактировать">✏️</button><button type="button" data-a="del" title="Удалить" aria-label="Удалить">🗑</button></div></div><div class="cnotes">${nlist(r).map((t,i)=>`<div class="ct2 fn ${pdone(r,i)?'nd':''}${isPr(r)&&!dueToday(r,i)?' nnd':''}${i>=3?' xhid':''}"${(r.det||[])[i]?` data-det="${i}"`:''}>${isPr(r)&&!r.done?`<button type="button" class="pchk${pdone(r,i)?' on':''}" data-na="done" data-ni="${i}" title="Отметить выполненным" aria-label="Отметить выполненным">${pdone(r,i)?'✓':''}</button>`:`<span class="fnn">${i+1}</span>`}<span class="fnt fnt2">${linkify(String(t).split('\n').slice(0,2).join('\n')).replace(/\n/g,'<br>')}</span></div>`).join('')}</div>${nlist(r).length>3?`<button type="button" class="nmore" aria-label="Показать все подзадачи, всего ${nlist(r).length}">⋯<span class="nbd">${nlist(r).length}</span></button>`:''}${(x=>x?`<div class="md">${x}</div>`:'')(feedAudio(r))}${feedMedia(r)}</div></div>`;
+<div class="ca">${r.done?'':'<span class="mvs"><button type="button" data-mv="-1" title="Выше" aria-label="Выше">▲</button><button type="button" data-mv="1" title="Ниже" aria-label="Ниже">▼</button></span>'}<button type="button" data-a="done" title="${r.done?'Вернуть':'Готово'}" aria-label="${r.done?'Вернуть':'Готово'}">${r.done?'↩':'✓'}</button><button type="button" data-a="edit" title="Редактировать" aria-label="Редактировать">✏️</button><button type="button" data-a="del" title="Удалить" aria-label="Удалить">🗑</button></div></div><div class="cnotes">${nlist(r).map((t,i)=>String(t).trim()==='---'?'<div class="sdiv"></div>':`<div class="ct2 fn ${pdone(r,i)?'nd':''}${isPr(r)&&!dueToday(r,i)?' nnd':''}${i>=3?' xhid':''}"${(r.det||[])[i]?` data-det="${i}"`:''}>${isPr(r)&&!r.done?`<button type="button" class="pchk${pdone(r,i)?' on':''}" data-na="done" data-ni="${i}" title="Отметить выполненным" aria-label="Отметить выполненным">${pdone(r,i)?'✓':''}</button>`:`<span class="fnn">${i+1}</span>`}<span class="fnt fnt2">${linkify(String(t).split('\n').slice(0,2).join('\n')).replace(/\n/g,'<br>')}</span></div>`).join('')}</div>${nlist(r).length>3?`<button type="button" class="nmore" aria-label="Показать все подзадачи, всего ${nlist(r).length}">⋯<span class="nbd">${nlist(r).length}</span></button>`:''}${(x=>x?`<div class="md">${x}</div>`:'')(feedAudio(r))}${feedMedia(r)}</div></div>`;
 /* скрытая заметка: строка «. секрет» видна только по слову; текст синхронизируется между устройствами */
 function secretLine_(){return '<div class="secretline"><span class="sdot">. </span><button type="button" id="secretBtn" class="sword">секрет</button></div>'}
 function openSecret_(){winModal('Заметка','<textarea id="secTa" style="width:100%;min-height:200px;box-sizing:border-box;padding:10px;font:inherit;font-size:15px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx)">'+esc(ls.get('secretNote',''))+'</textarea><button type="button" class="p" id="secSave" style="margin-top:8px">Сохранить</button>')}
@@ -887,6 +891,53 @@ function queueAuto(){
  });
  if(ch)ls.set('autoSent',sent);
 }
+/* удаление напоминания удаляет и его совет */
+function advU8_(s){const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b)}
+function advStr_(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function adviceDrop(id){
+ const sc=ls.get('nap_sync',null);if(!sc||!sc.u||!sc.p)return;
+ fetch(sc.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pass:sc.p,act:'get',id:'advice-data'})})
+  .then(r=>r.json()).then(j=>{
+   if(!j||!j.b64)return;
+   const m=JSON.parse(advStr_(j.b64));
+   if(!m[id])return;
+   delete m[id];
+   return fetch(sc.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pass:sc.p,act:'put',id:'advice-data',type:'application/json',b64:advU8_(JSON.stringify(m))})});
+  }).catch(()=>{});
+}
+/* линия-разделитель между подзадачами: строка «---» */
+document.addEventListener('click',e=>{
+ if(!(e.target.closest&&e.target.closest('.nline')))return;
+ e.preventDefault();
+ let n=[...$('#nts').querySelectorAll('.nt')];
+ let last=n[n.length-1];
+ if(!last||last.value.trim()){$('#nts .nadd').click();n=[...$('#nts').querySelectorAll('.nt')];last=n[n.length-1]}
+ last.value='---';last.focus();
+},true);
+/* текст из фото и записи диктофона через Gemini (скрипт писем) */
+function fileB64_(blob){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=()=>rej(new Error('не прочитан файл'));fr.readAsDataURL(blob)})}
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest&&e.target.closest('.ptr');if(!btn)return;
+ e.preventDefault();
+ const c=ls.get('nap_mailcfg',null);
+ if(!c||!c.url||!c.secret){toast('Сначала укажите адрес писем в настройках');return}
+ const p=pend[+btn.dataset.tr];if(!p)return;
+ const old=btn.textContent;btn.disabled=true;btn.textContent='⏳';
+ try{
+  const blob=p.blob||await get(p.id);
+  if(!blob)throw new Error('файл не найден на устройстве');
+  const data=await fileB64_(blob);
+  const kind=(p.type||'').startsWith('audio')?'audio':'image';
+  const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'transcribe',secret:c.secret,kind:kind,mime:p.type||blob.type,data:data})});
+  const tx=(await r.text()).trim();
+  if(!r.ok||tx.indexOf('error')===0)throw new Error(tx||'нет ответа');
+  $('#nts .nadd').click();
+  const ta=[...$('#nts').querySelectorAll('.nt')];const last=ta[ta.length-1];
+  last.value=(last.value.trim()?last.value.replace(/\s+$/,'')+'\n':'')+tx;
+  last.focus();toast('Текст добавлен в заметку');
+ }catch(err){toast('Не получилось: '+err.message)}
+ finally{btn.disabled=false;btn.textContent=old}
+},true);
 function catUI(){const live=items.filter(r=>!r.done),c=n=>live.filter(r=>r.cat===n).length;
 const nv=(on,attr,ic,lab,n,x)=>`<div class="row" style="flex-wrap:nowrap"><button type="button" class="nv ${on?'on':''}" ${attr}><span>${ic} ${esc(lab)}</span><span>${n}</span></button>${x||''}</div>`,sep='<div class="cl-sep"></div>';
 const others=cats.filter(n=>n!=='Входящие').filter(c=>String(c).indexOf('Практикум')<0);
@@ -1002,7 +1053,7 @@ toastA('Выполнено: дело в разделе «Выполненные�
 else if(was)toast('Возвращено в ленту (видео, звук и файлы не восстанавливаются)')}
 if(a==='move'&&r.when){const t0=loc(new Date()).slice(0,10),nx=addD(r.when.slice(0,10),1),k0=(missed(r)&&nx<t0)?t0:nx,k=skipWE(k0,r.num);r.when=k+r.when.slice(10);r.u=Date.now();toast('Перенесено: '+dlbl(k)+(k!==k0?' (в выходные такого раздела нет)':''))}
 if(a==='edit'){edit(r);return}
-if(a==='del'){const go=()=>{const idx=items.indexOf(r);items=items.filter(x=>x!==r);gone[id]=Date.now();trash=[Object.assign({},r,{delAt:Date.now()})].concat(trash.filter(x=>x.id!==id));ls.set('trash',trash);const tm=0;
+if(a==='del'){const go=()=>{const idx=items.indexOf(r);items=items.filter(x=>x!==r);adviceDrop(id);gone[id]=Date.now();trash=[Object.assign({},r,{delAt:Date.now()})].concat(trash.filter(x=>x.id!==id));ls.set('trash',trash);const tm=0;
 toastA('Напоминание удалено','Отменить',()=>{clearTimeout(tm);items.splice(Math.min(idx,items.length),0,r);delete gone[id];trash=trash.filter(x=>x.id!==id);ls.set('trash',trash);r.u=Date.now();save();render()},9000);save();render()};
 if(r.imp){winModal('Удалить важное напоминание?',`<div class="dtt">${esc(r.title)}</div><div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="dcx">Отмена</button><button type="button" class="p" id="dok" style="background:var(--rd);border-color:var(--rd)">Удалить</button></div>`);
 $('#dcx').onclick=()=>$('#om').classList.remove('open');$('#dok').onclick=()=>{$('#om').classList.remove('open');go()};return}
