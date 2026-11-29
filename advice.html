@@ -96,7 +96,8 @@ h1{font-size:21px;margin:0 0 12px;font-weight:600}
   var dialog=document.createElement('div');out.appendChild(dialog);
   var inpWrap=document.createElement('div');inpWrap.className='inp';inpWrap.style.display='none';
   var ta=document.createElement('textarea');ta.placeholder='Уточнить…';
-  inpWrap.appendChild(ta);out.appendChild(inpWrap);
+  var bSend=document.createElement('button');bSend.textContent='➤';
+  inpWrap.appendChild(ta);inpWrap.appendChild(bSend);out.appendChild(inpWrap);
   var box=document.createElement('div');box.className='subs';
   var b=document.createElement('button');b.className='btn';b.textContent='Помочь с подзадачей';
   var st={map:{},sc:null,history:[],busy:false,stored:false};
@@ -114,7 +115,7 @@ h1{font-size:21px;margin:0 0 12px;font-weight:600}
      yt.innerHTML='<div class="mh">Видео на YouTube</div>'+list.slice(0,5).map(function(v){
       return '<a href="'+v.url+'" target="_blank" rel="noopener">▶ '+String(v.title).replace(/</g,'&lt;')+'</a>'}).join('');
     })
-    .catch(function(){yt.innerHTML='<div class="mh">Видео на YouTube</div>'+fb});
+    .catch(function(e){yt.innerHTML='<div class="mh">Видео на YouTube</div><div class="mu" style="margin-bottom:6px">Видео не загрузились: '+String(e.message||e).replace(/</g,'&lt;').slice(0,300)+'</div>'+fb});
   }
   function renderDialog(){
    dialog.innerHTML='';
@@ -165,6 +166,7 @@ h1{font-size:21px;margin:0 0 12px;font-weight:600}
     st.history.push({role:'assistant',content:'Не получилось: '+err.message});renderDialog();
    }).then(function(){st.busy=false});
   }
+  bSend.onclick=sendQ;
   ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQ()}});
 
   out.appendChild(b);out.appendChild(box);
