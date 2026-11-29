@@ -32,6 +32,11 @@ h1{font-size:21px;margin:0 0 12px;font-weight:600}
 .sub{padding:12px 14px;border-radius:12px;border:1px solid #cfd8d3;background:#f6f9f7;text-align:left;font:inherit;font-size:16px;color:#1b1f1c}
 .block{margin-top:22px;padding-top:16px;border-top:1px solid #e3e9e5}
 @media (prefers-color-scheme:dark){body{background:#121a16;color:#e6efe9}.back{color:#4cc79a}.mu{color:#9baba1}.acts button,.sub,.inp textarea,.cp{background:#1b2620;border-color:#2c3a33;color:#e6efe9}.msg.a{background:#1b2620;color:#e6efe9}.block,.yt{border-color:#2c3a33}.yt a{color:#4cc79a}}
+.vid{margin:14px 0 18px}
+.vt{font-size:15px;font-weight:600;margin-bottom:6px;line-height:1.35}
+.vw{position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.vw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid>a{font-size:14px;padding:4px 0}
 </style>
 </head>
 <body>
@@ -113,7 +118,11 @@ h1{font-size:21px;margin:0 0 12px;font-weight:600}
      var list=JSON.parse(tx);
      if(!Array.isArray(list)||!list.length)throw new Error('нет результатов');
      yt.innerHTML='<div class="mh">Видео на YouTube</div>'+list.slice(0,5).map(function(v){
-      return '<a href="'+v.url+'" target="_blank" rel="noopener">▶ '+String(v.title).replace(/</g,'&lt;')+'</a>'}).join('');
+      var m=String(v.url).match(/[?&]v=([\w-]+)/);var id=m?m[1]:'';
+      var t=String(v.title).replace(/</g,'&lt;');
+      if(!id)return '<a href="'+v.url+'" target="_blank" rel="noopener">▶ '+t+'</a>';
+      return '<div class="vid"><div class="vt">'+t+'</div><div class="vw"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" loading="lazy" allowfullscreen title="'+t+'"></iframe></div>'
+       +'<a href="'+v.url+'" target="_blank" rel="noopener">Открыть на YouTube</a></div>'}).join('');
     })
     .catch(function(e){yt.innerHTML='<div class="mh">Видео на YouTube</div><div class="mu" style="margin-bottom:6px">Видео не загрузились: '+String(e.message||e).replace(/</g,'&lt;').slice(0,300)+'</div>'+fb});
   }
