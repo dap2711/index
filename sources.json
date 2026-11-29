@@ -1,34 +1,754 @@
 {
   "feeds": [
     {
-      "name": "YouTube Канал 1",
-      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRP4EhX1Op-jL7D87PB3qhQ",
+      "name": "OpenAI / ChatGPT",
+      "url": "https://openai.com/news/rss.xml",
+      "category": "ИИ-лаборатории и модели",
+      "type": "rss"
+    },
+    {
+      "name": "Anthropic / Claude",
+      "url": "https://feeder.co/discover/df052969a2/anthropic-com-news.rss",
+      "category": "ИИ-лаборатории и модели",
+      "type": "rss"
+    },
+    {
+      "name": "Google AI / Gemini",
+      "url": "https://blog.google/technology/ai/rss/",
+      "category": "ИИ-лаборатории и модели",
+      "type": "rss"
+    },
+    {
+      "name": "DeepSeek (GitHub Releases)",
+      "url": "https://github.com/deepseek-ai/DeepSeek-R1/releases.atom",
+      "category": "ИИ-лаборатории и модели",
+      "type": "atom"
+    },
+    {
+      "name": "Meta AI (Llama GitHub Releases)",
+      "url": "https://github.com/meta-llama/llama-models/releases.atom",
+      "category": "ИИ-лаборатории и модели",
+      "type": "atom"
+    },
+    {
+      "name": "Qwen / Tongyi Lab (Alibaba)",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "category": "ИИ-лаборатории и модели",
+      "type": "rss"
+    },
+    {
+      "name": "NVIDIA AI",
+      "url": "https://blogs.nvidia.com/feed/",
+      "category": "ИИ-лаборатории и модели",
+      "type": "rss"
+    },
+    {
+      "name": "ComfyUI (Блог)",
+      "url": "https://blog.comfy.org/rss/",
+      "category": "Инструменты, 3D и разработка",
+      "type": "rss"
+    },
+    {
+      "name": "ComfyUI (GitHub Releases)",
+      "url": "https://github.com/comfyanonymous/ComfyUI/releases.atom",
+      "category": "Инструменты, 3D и разработка",
+      "type": "atom"
+    },
+    {
+      "name": "Unsloth AI (GitHub Releases)",
+      "url": "https://github.com/unslothai/unsloth/releases.atom",
+      "category": "Инструменты, 3D и разработка",
+      "type": "atom"
+    },
+    {
+      "name": "GitHub Blog",
+      "url": "https://github.blog/feed/",
+      "category": "Инструменты, 3D и разработка",
+      "type": "rss"
+    },
+    {
+      "name": "GitHub Changelog",
+      "url": "https://github.blog/changelog/feed/",
+      "category": "Инструменты, 3D и разработка",
+      "type": "rss"
+    },
+    {
+      "name": "Unreal Engine",
+      "url": "https://www.unrealengine.com/en-US/rss",
+      "category": "Инструменты, 3D и разработка",
+      "type": "rss"
+    },
+    {
+      "name": "Яндекс (Хабр)",
+      "url": "https://habr.com/ru/rss/company/yandex/articles/?fl=ru",
+      "category": "ИТ-гиганты и медиа",
+      "type": "rss"
+    },
+    {
+      "name": "Сбер (Хабр)",
+      "url": "https://habr.com/ru/rss/company/sberbank/articles/?fl=ru",
+      "category": "ИТ-гиганты и медиа",
+      "type": "rss"
+    },
+    {
+      "name": "Microsoft Blog",
+      "url": "https://blogs.microsoft.com/feed/",
+      "category": "ИТ-гиганты и медиа",
+      "type": "rss"
+    },
+    {
+      "name": "Windows Blog",
+      "url": "https://blogs.windows.com/feed/",
+      "category": "ИТ-гиганты и медиа",
+      "type": "rss"
+    },
+    {
+      "name": "Apple Newsroom",
+      "url": "https://www.apple.com/newsroom/rss-feed.rss",
+      "category": "ИТ-гиганты и медиа",
+      "type": "rss"
+    },
+    {
+      "name": "Android Blog",
+      "url": "https://blog.google/products-and-platforms/platforms/android/rss/",
+      "category": "ИТ-гиганты и медиа",
+      "type": "rss"
+    },
+    {
+      "name": "Google Chrome Blog",
+      "url": "https://blog.google/products-and-platforms/products/chrome/rss/",
+      "category": "ИТ-гиганты и медиа",
+      "type": "rss"
+    },
+    {
+      "name": "Windows Latest",
+      "url": "https://www.windowslatest.com/feed/",
+      "category": "ИТ-гиганты и медиа",
+      "type": "rss"
+    },
+    {
+      "name": "Код.ру",
+      "url": "https://kod.ru/rss/",
+      "category": "Российские медиа и финансы",
+      "type": "rss"
+    },
+    {
+      "name": "SecurityLab.ru",
+      "url": "https://www.securitylab.ru/_Services/Export/RSS/",
+      "category": "Российские медиа и финансы",
+      "type": "rss"
+    },
+    {
+      "name": "БанкИнформСервис",
+      "url": "https://bankinform.ru/rss",
+      "category": "Российские медиа и финансы",
+      "type": "rss"
+    },
+    {
+      "name": "OpenAI (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
+      "category": "Официальные YouTube-каналы",
       "type": "youtube"
     },
     {
-      "name": "YouTube Канал 2",
-      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCb3wmSL2LvANH_4O-C_G_YQ",
+      "name": "Anthropic (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA",
+      "category": "Официальные YouTube-каналы",
       "type": "youtube"
     },
     {
-      "name": "YouTube Канал 3",
-      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJCR3IMdS5zHNh1OAQd7vMg",
+      "name": "Google (YouTube)",
+      "url": "https://www.youtube.com/@Google",
+      "category": "Официальные YouTube-каналы",
       "type": "youtube"
     },
     {
-      "name": "YouTube Канал 4",
-      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCT_AKsYn-zjTC12CjCyp3dw",
+      "name": "Google DeepMind (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A",
+      "category": "Официальные YouTube-каналы",
       "type": "youtube"
     },
     {
-      "name": "YouTube Канал 5",
-      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCENpHj4RqKfxaAGbiDp0QAA",
+      "name": "AI at Meta (YouTube)",
+      "url": "https://www.youtube.com/@AIatMeta",
+      "category": "Официальные YouTube-каналы",
       "type": "youtube"
     },
     {
-      "name": "Google Alerts",
-      "url": "https://www.google.ru/alerts/feeds/08456254248112104362/4776587085158093073",
-      "type": "google_alert"
+      "name": "Qwen (YouTube)",
+      "url": "https://www.youtube.com/@QwenLM",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "NVIDIA (YouTube)",
+      "url": "https://www.youtube.com/@NVIDIA",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "ComfyUI (YouTube)",
+      "url": "https://www.youtube.com/@comfyorg",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Unsloth AI (YouTube)",
+      "url": "https://www.youtube.com/@UnslothAI",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Tripo AI (YouTube)",
+      "url": "https://www.youtube.com/@TripoAI",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Higgsfield AI (YouTube)",
+      "url": "https://www.youtube.com/@HiggsfieldAI",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "GitHub (YouTube)",
+      "url": "https://www.youtube.com/@GitHub",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Unreal Engine (YouTube)",
+      "url": "https://www.youtube.com/@UnrealEngine",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Яндекс (YouTube)",
+      "url": "https://www.youtube.com/@yandex",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Microsoft (YouTube)",
+      "url": "https://www.youtube.com/@Microsoft",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Windows (YouTube)",
+      "url": "https://www.youtube.com/@Windows",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Apple (YouTube)",
+      "url": "https://www.youtube.com/@Apple",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Android (YouTube)",
+      "url": "https://www.youtube.com/@Android",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Google Chrome (YouTube)",
+      "url": "https://www.youtube.com/@GoogleChrome",
+      "category": "Официальные YouTube-каналы",
+      "type": "youtube"
+    },
+    {
+      "name": "Яндекс Карты (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/yandexmaps",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "SYNTX FAMILY (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/syntx_family",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "НеФормат | Сергей (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/neformat_sergey",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "Метаверсище и ИИще (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/metaversishche",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "Falcon Finance (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/falcon_finance",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "2ГИС (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/twogis",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "Алексей Бегин (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/alexeybegin",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "Яндекс Пэй (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/yandexpay",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "Джимми Нейрон (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/jimmy_neuron",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "Эндшпиль (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/endshpil_tg",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "ЛАМПА: подсвечиваем ИИ (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/lampa_ai",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "Креативный совет (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/kreativny_sovet",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "Нейрохудожник (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/neuroartist",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "TurboText AI (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/turbotext_ai",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "Sigma Dev (Telegram)",
+      "url": "https://rsshub.app/telegram/channel/sigma_dev",
+      "category": "Telegram-каналы",
+      "type": "telegram"
+    },
+    {
+      "name": "808",
+      "url": "https://www.youtube.com/@808media",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "ALI",
+      "url": "https://www.youtube.com/@ALI_channel",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Anastacia Kay",
+      "url": "https://www.youtube.com/@AnastaciaKay",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Arkadiy Gershman",
+      "url": "https://www.youtube.com/@ArkadiyGershman",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Borodat",
+      "url": "https://www.youtube.com/@Borodat",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "ComfyUI Workflow Blog",
+      "url": "https://www.youtube.com/@ComfyUIWorkflow",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Droider",
+      "url": "https://www.youtube.com/@DroiderRu",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Falcon Finance",
+      "url": "https://www.youtube.com/@FalconFinance",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "FreshLife28",
+      "url": "https://www.youtube.com/@FreshLife28",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "InvestFuture",
+      "url": "https://www.youtube.com/@InvestFuture",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Karolina Protsenko",
+      "url": "https://www.youtube.com/@KarolinaProtsenkoViolin",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "KirA-ComfyUI",
+      "url": "https://www.youtube.com/@KirA-ComfyUI",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Ksenia M",
+      "url": "https://www.youtube.com/@KseniaM",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "MyGap",
+      "url": "https://www.youtube.com/@MyGap",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "QWERTY",
+      "url": "https://www.youtube.com/@QWERTY_ru",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "SeTka Project | AI и нейросети",
+      "url": "https://www.youtube.com/@SeTkaProject",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Smart Poly",
+      "url": "https://www.youtube.com/@SmartPoly",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Smart Vision",
+      "url": "https://www.youtube.com/@SmartVision",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "StableDif",
+      "url": "https://www.youtube.com/@StableDif",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "SYNTX AI — все об ИИ",
+      "url": "https://www.youtube.com/@SYNTXAI",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Vert Dider",
+      "url": "https://www.youtube.com/@VertDider",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Virginia Bēowulf",
+      "url": "https://www.youtube.com/@VirginiaBeowulf",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Wylsacom",
+      "url": "https://www.youtube.com/@Wylsacom",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "АИшник",
+      "url": "https://www.youtube.com/@AIshnik",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Анастасия Тарасова",
+      "url": "https://www.youtube.com/@AnastasiaTarasova",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Андрей Курпатов",
+      "url": "https://www.youtube.com/@AndreyKurpatov",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Андрей Школьников",
+      "url": "https://www.youtube.com/@AndreyShkolnikov",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Аносов Роман",
+      "url": "https://www.youtube.com/@AnosovRoman",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "ВПРОЛЁТЕ",
+      "url": "https://www.youtube.com/@VPROLETE",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Валентина Вердт",
+      "url": "https://www.youtube.com/@ValentinaVerdt",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Волк Текнолоджи",
+      "url": "https://www.youtube.com/@VolkTechnology",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Время-вперёд!",
+      "url": "https://www.youtube.com/@VremyaVpered",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "ВымершийЗоопарк",
+      "url": "https://www.youtube.com/@VymershiyZoopark",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Гилевич Сергей",
+      "url": "https://www.youtube.com/@GilevichSergey",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "ГолосФейнмана",
+      "url": "https://www.youtube.com/@GolosFeynmana",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Дмитрий Кокорев",
+      "url": "https://www.youtube.com/@DmitryKokorev",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Дмитрий Компаниец",
+      "url": "https://www.youtube.com/@DmitryKompaniets",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Дмитрий Толстяков",
+      "url": "https://www.youtube.com/@DmitryTolstyakov",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Игорь Краснов",
+      "url": "https://www.youtube.com/@IgorKrasnov",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Истоки",
+      "url": "https://www.youtube.com/@Istoki",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "История и искусство",
+      "url": "https://www.youtube.com/@IstoriyaIIskusstvo",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "КАКОГО",
+      "url": "https://www.youtube.com/@KAKOGO",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "КиноИндустрия",
+      "url": "https://www.youtube.com/@KinoIndustriya",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Космос Просто",
+      "url": "https://www.youtube.com/@KosmosProsto",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Крупнокалиберный Переполох",
+      "url": "https://www.youtube.com/@KrupnokalibernyPerepoloh",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Купибилет | Школа путешествий",
+      "url": "https://www.youtube.com/@Kupibilet",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "МЕБЕЛЬНЫЙ ТУР В КИТАЙ",
+      "url": "https://www.youtube.com/@MebelnyTur",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Максим Спиридонов",
+      "url": "https://www.youtube.com/@MaximSpiridonov",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Миша Токовинин",
+      "url": "https://www.youtube.com/@MishaTokovinin",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "НЕЙРОСЕТИ: Midjourney и другие",
+      "url": "https://www.youtube.com/@Neuroseti",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Нейропросвещение",
+      "url": "https://www.youtube.com/@Neuroprosveschenie",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "ОСНОВА",
+      "url": "https://www.youtube.com/@OSNOVA",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Олег Ким",
+      "url": "https://www.youtube.com/@OlegKim",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "ПАРАДОКС",
+      "url": "https://www.youtube.com/@PARADOX",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Павел Зыгмантович",
+      "url": "https://www.youtube.com/@PavelZygmantovich",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Компьютерная Графика",
+      "url": "https://www.youtube.com/@KompyuternayaGrafika",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Продуктивный Совет",
+      "url": "https://www.youtube.com/@ProduktivnySovet",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Седа Каспарова",
+      "url": "https://www.youtube.com/@SedaKasparova",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Сергей Овчаров",
+      "url": "https://www.youtube.com/@SergeyOvcharov",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Сергей Смирнов",
+      "url": "https://www.youtube.com/@SergeySmirnov",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Сонные Архивы",
+      "url": "https://www.youtube.com/@SonnyeArhivy",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Стихи под лампой",
+      "url": "https://www.youtube.com/@StihiPodLampoy",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Удивительный Мир",
+      "url": "https://www.youtube.com/@UdivitelnyMir",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Филолог всея Руси",
+      "url": "https://www.youtube.com/@FilologVseyaRusi",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "ЭйАй Генератьон",
+      "url": "https://www.youtube.com/@AIGeneration",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "Эндшпиль",
+      "url": "https://www.youtube.com/@Endshpil",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
+    },
+    {
+      "name": "тимурка и крипта",
+      "url": "https://www.youtube.com/@timurkaikripta",
+      "category": "Мои подписки YouTube",
+      "type": "youtube"
     }
   ],
   "blocked_domains": [
@@ -46,8 +766,17 @@
     "купить курс",
     "erid:"
   ],
+  "topics": [
+    "Искусственный интеллект, нейросети, LLM, генерация изображений и видео",
+    "ComfyUI, 3D-графика, Unreal Engine, разработка и софт",
+    "Технологии, гаджеты, ОС, браузеры, сервисы Яндекса, Google, Apple, Microsoft",
+    "Наука, космос, аналитика, финансы и полезные разборы"
+  ],
   "settings": {
-    "max_items": 50,
+    "max_items": 80,
+    "max_age_hours": 36,
+    "max_entries_per_feed": 2,
+    "max_ai_calls_per_run": 45,
     "similarity_threshold": 0.6,
     "ai_spam_filter": true
   }
