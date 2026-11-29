@@ -45,6 +45,7 @@ h1{font-size:21px;margin:0 0 12px;font-weight:600}
 <script>
 (function(){
  var out=document.getElementById('out');
+ if(window.top!==window.self){var bk=document.querySelector('.back');if(bk)bk.style.display='none'}
  function cfg(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}
  function post(url,body){
   return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.text()}).then(function(tx){tx=(tx||'').trim();if(tx.indexOf('error')===0)throw new Error(tx);return tx});
