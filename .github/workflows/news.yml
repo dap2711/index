@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - 'sources.json'
+      - 'fetch_news.py'
       - '.github/workflows/news.yml'
 
 permissions:
@@ -26,20 +27,20 @@ jobs:
           python-version: '3.11'
 
       - name: Установка библиотек
-        run: pip install feedparser openai requests
+        run: pip install feedparser requests
 
       - name: Запуск скрипта сбора новостей
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python fetch_news.py
 
-      - name: Сохранение обновленного news.json
+      - name: Сохранение обновленного news.json и кэша YouTube
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add news.json
-          if ! git diff --quiet || ! git diff --staged --quiet; then
+          git pull --rebase origin main || true
+          git add news.json yt_cache.json 2>/dev/null || git add news.json
+          if ! git diff --staged --quiet; then
             git commit -m "Обновление новостей"
-            git pull --rebase origin main
-            git push
+            git push origin main
           fi
