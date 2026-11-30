@@ -1,6 +1,30 @@
 [
   {
     "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://habr.com/ru/companies/sberbank/articles/1112574/",
+    "source": "Сбер (Хабр)",
+    "category": "ИТ-гиганты и медиа",
+    "published": "2026-11-30 10:54"
+  },
+  {
+    "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://kod.ru/t-bank-kriptokoshelek",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-11-30 10:53"
+  },
+  {
+    "title": "ИИ ускорил разработку эксплойта для критической уязвимости Java",
+    "summary": "Инженер стартапа Calif с помощью нейросетей OpenAI и Anthropic создал рабочий эксплойт для уязвимости Java4Shell всего за несколько дней. Использование ИИ позволило специалисту компенсировать нехватку глубоких знаний архитектуры JVM и сократить время разработки с недель до нескольких суток. Концепция «хакера-кентавра» демонстрирует, что ИИ значительно повышает эффективность экспертов при поиске и эксплуатации сложных программных уязвимостей.",
+    "url": "https://www.securitylab.ru/news/584893.php",
+    "source": "SecurityLab.ru",
+    "category": "Российские медиа и финансы",
+    "published": "2026-11-30 10:37"
+  },
+  {
+    "title": "...",
     "summary": "...",
     "url": "https://habr.com/ru/companies/yandex/articles/1113172/",
     "source": "Яндекс (Хабр)",
