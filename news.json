@@ -1,5 +1,53 @@
 [
   {
+    "title": "...",
+    "summary": "First thesis: ...\nSecond thesis: ...\nThird thesis: ...",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+    "source": "Google AI / Gemini",
+    "category": "ИИ-лаборатории и модели",
+    "published": "2026-11-30 17:00"
+  },
+  {
+    "title": "Обновление GitHub Copilot для JetBrains",
+    "summary": "В плагин добавлена автоматизация процессов и расширенные возможности выбора языковых моделей. Улучшена навигация в настройках и повышена стабильность работы чат-сессий. Разработчики получили более эффективный инструмент для ревью изменений в коде.",
+    "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+    "source": "GitHub Changelog",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-11-30 19:59"
+  },
+  {
+    "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://www.windowslatest.com/2026/11/30/google-admits-its-viral-account-ban-was-a-mistake-and-promises-an-sms-fix-but-losing-your-google-account-is-scarier-than-any-microsoft-365-outage/",
+    "source": "Windows Latest",
+    "category": "ИТ-гиганты и медиа",
+    "published": "2026-11-30 18:00"
+  },
+  {
+    "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://www.windowslatest.com/2026/11/30/microsoft-explains-why-the-file-copy-time-remaining-on-windows-is-so-often-wrong-and-our-windows-11-test-shows-its-still-just-guessing/",
+    "source": "Windows Latest",
+    "category": "ИТ-гиганты и медиа",
+    "published": "2026-11-30 16:12"
+  },
+  {
+    "title": "Short title < 75 chars",
+    "summary": "Point 1: fact.\nPoint 2: details.\nPoint 3: conclusion/practical takeaway.",
+    "url": "https://kod.ru/star-wars-starfighter-tizer",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-11-30 21:26"
+  },
+  {
+    "title": "Китай ограничит экспорт шагающих роботов",
+    "summary": "С 29 декабря власти КНР вводят строгий экспортный контроль в отношении технологий шагающей робототехники. Решение направлено на регулирование поставок высокотехнологичного оборудования за рубеж. Производителям и экспортерам потребуется получать специальные разрешения для вывоза таких устройств.",
+    "url": "https://kod.ru/kitai-eksport-shagayushchie-roboty",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-11-30 20:59"
+  },
+  {
     "title": "Netomi внедрила ИИ-агентов для персонализации веб-интерфейсов",
     "summary": "Компания Netomi представила платформу ADX Studio, использующую модели OpenAI для создания адаптивных цифровых сред. Система в реальном времени анализирует поведение пользователей и данные компании, динамически меняя контент сайта под каждого клиента. Технология позволяет бизнесу автоматизировать принятие решений в масштабах миллионов посещений, заменяя статичные сценарии на интеллектуальное взаимодействие.",
     "url": "https://openai.com/business/customer-stories/netomi-2026",
