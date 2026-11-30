@@ -348,6 +348,8 @@ html:not(.touch) .advl{display:inline-flex}
 .nbar-r3{flex:none;margin:0;display:flex;gap:6px;align-items:center}
 .nbar-r3 button{flex:none;padding:6px 10px;font-size:13px;border-radius:10px}
 .nsep{margin:0 4px}
+#findBox{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.findL{padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);color:var(--ac);text-decoration:none;font-size:15px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"></head>
 <body>
@@ -385,7 +387,7 @@ html:not(.touch) .advl{display:inline-flex}
 <div id="om"><div class="cbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="omt"></b><button type="button" class="cl" id="omx" aria-label="Закрыть">✕</button></div><div id="omb"></div></div></div>
 <div id="am"><div class="cbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Запись аудио</b><button type="button" class="cl" id="amx" aria-label="Закрыть">✕</button></div><div class="mu">Нажмите кнопку, чтобы начать запись, и ещё раз, чтобы остановить. Запись добавится к напоминанию.</div><div class="row" style="margin-top:12px"><button type="button" id="rb">🎙 Записать аудио</button><span id="rt" class="rec"></span></div>
 <label class="row" style="margin-top:12px;gap:8px;flex-wrap:nowrap"><input type="checkbox" id="dsw" checked style="width:auto"><span>Записывать текст речи в заметку</span></label><div id="dst" class="mu" style="margin-top:6px"></div></div></div>
-<div id="dm"><div class="cbox dbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Напоминание</b><span class="row" style="gap:4px"><button type="button" id="ddl" title="Удалить" aria-label="Удалить">🗑</button><button type="button" id="dpar" title="Редактировать" aria-label="Редактировать">✏️</button><button type="button" class="cl" id="dmx" aria-label="Закрыть">✕</button></span></div><div id="dmb"></div></div></div>
+<div id="dm"><div class="cbox dbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Напоминание</b><span class="row" style="gap:4px"><button type="button" id="dfind" title="Найти: Ozon для покупок, карта для мест" aria-label="Найти">🔎</button><button type="button" id="ddl" title="Удалить" aria-label="Удалить">🗑</button><button type="button" id="dpar" title="Редактировать" aria-label="Редактировать">✏️</button><button type="button" class="cl" id="dmx" aria-label="Закрыть">✕</button></span></div><div id="dmb"></div></div></div>
 <div id="cm"><div class="cbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><button type="button" id="cpv" aria-label="Предыдущий месяц">‹</button><b id="cmt"></b><button type="button" id="cnx" aria-label="Следующий месяц">›</button></div><div class="cg mu" style="margin-bottom:4px"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="cg" id="cgd"></div><div class="row" style="justify-content:space-between;margin-top:10px"><button type="button" id="cnd">Без даты</button><button type="button" id="cx">Закрыть</button></div></div></div>
 <div id="bar"><button type="button" class="p" id="nb">＋ Новое</button></div>
 <div id="dmp" class="dmp" hidden><button type="button" data-dm="all">🗓 Дела на год</button><button type="button" data-dm="cat">🗂 Категории</button><a class="dmlink" href="news.html" target="_blank" rel="noopener">📰 Новости</a><button type="button" data-dm="mny">💰 Деньги</button><button type="button" data-dm="prb">📋 Таблица</button><button type="button" data-dm="mnb">🍽 Меню</button><button type="button" id="bset" data-dm="set" style="width:100%;text-align:left">⚙ Настройка</button></div>
@@ -400,7 +402,7 @@ applyNoIdx();
 let items=ls.get('items',[]),cats=ls.get('cats',['Работа','Дом','Здоровье','Учёба','Покупки']),gone=ls.get('gone',{});
 let catGone=ls.get('catgone',{}),catLive=ls.get('catlive',{});
 let trash=ls.get('trash',[]);
-items.forEach(r=>{if(r.cat&&String(r.cat).indexOf('Практикум')>=0)r.cat='Текучка'});cats=cats.filter(c=>String(c).indexOf('Практикум')<0);if(!cats.includes('Текучка'))cats.push('Текучка');
+items.forEach(r=>{if(r.cat&&String(r.cat).indexOf('Практикум')>=0)r.cat='Текучка'});cats=cats.filter(c=>String(c).indexOf('Практикум')<0);if(!cats.includes('Текучка'))cats.push('Текучка');if(!cats.includes('Без даты'))cats.push('Без даты');
 const MD={exp:['Еда','Транспорт','Жильё','Здоровье','Развлечения','Прочее'],inc:['Зарплата','Подработка','Прочее']};
 let money=ls.get('money',null)||{};
 let catImg=ls.get('catimg',{});
@@ -955,6 +957,38 @@ function openAdvice_(){
  if(nts)new MutationObserver(mv).observe(nts,{childList:true,subtree:true});
  mv();
 })();
+/* 🔎 «Найти»: покупка — поиск на Ozon, место или организация — карта, остальное — поиск */
+document.addEventListener('click',async e=>{
+ if(!(e.target.closest&&e.target.closest('#dfind')))return;
+ e.preventDefault();
+ const r=items.find(x=>x.id===dId);if(!r)return;
+ const btn=document.getElementById('dfind');
+ let k=r.kind?{type:r.kind,query:r.kq}:null;
+ if(!k){
+  const c=ls.get('nap_mailcfg',null);
+  if(!c||!c.url||!c.secret){toast('Сначала укажите адрес писем в настройках');return}
+  const old=btn.textContent;btn.disabled=true;btn.textContent='⏳';
+  try{
+   const text=r.title+(nlist(r).length?'\n'+nlist(r).join('\n'):'');
+   const res=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'classify',secret:c.secret,text})});
+   const tx=(await res.text()).trim();
+   if(!res.ok||tx.indexOf('error')===0)throw new Error(tx||'нет ответа');
+   k=JSON.parse(tx);
+   r.kind=k.type;r.kq=k.query;save();
+  }catch(err){toast('Не получилось: '+err.message);return}
+  finally{btn.disabled=false;btn.textContent=old}
+ }
+ const q=encodeURIComponent(k.query||r.title);
+ const qq=esc(k.query||r.title);
+ const link=k.type==='buy'?['https://www.ozon.ru/search/?text='+q,'🛒 Ozon: '+qq]:k.type==='place'?['https://yandex.ru/maps/?text='+q,'📍 Яндекс Карты: '+qq]:['https://yandex.ru/search/?text='+q,'🔍 Яндекс: '+qq];
+ let fb=document.getElementById('findBox');
+ if(!fb){
+  fb=document.createElement('div');fb.id='findBox';
+  const box=document.querySelector('#dm .cbox');
+  if(box)box.insertBefore(fb,box.children[1]||null);
+ }
+ if(fb)fb.innerHTML='<a class="findL" href="'+link[0]+'" target="_blank" rel="noopener">'+link[1]+'</a>';
+},true);
 function catUI(){const live=items.filter(r=>!r.done),c=n=>live.filter(r=>r.cat===n).length;
 const nv=(on,attr,ic,lab,n,x)=>`<div class="row" style="flex-wrap:nowrap"><button type="button" class="nv ${on?'on':''}" ${attr}><span>${ic} ${esc(lab)}</span><span>${n}</span></button>${x||''}</div>`,sep='<div class="cl-sep"></div>';
 const others=cats.filter(n=>n!=='Входящие').filter(c=>String(c).indexOf('Практикум')<0);
