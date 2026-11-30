@@ -1,5 +1,37 @@
 [
   {
+    "title": "Netomi внедрила ИИ-агентов для персонализации веб-интерфейсов",
+    "summary": "Компания Netomi представила платформу ADX Studio, использующую модели OpenAI для создания адаптивных цифровых сред. Система в реальном времени анализирует поведение пользователей и данные компании, динамически меняя контент сайта под каждого клиента. Технология позволяет бизнесу автоматизировать принятие решений в масштабах миллионов посещений, заменяя статичные сценарии на интеллектуальное взаимодействие.",
+    "url": "https://openai.com/business/customer-stories/netomi-2026",
+    "source": "OpenAI / ChatGPT",
+    "category": "ИИ-лаборатории и модели",
+    "published": "2026-11-30 08:00"
+  },
+  {
+    "title": "GitHub устранил баги в настройках Code Quality",
+    "summary": "Разработчики исправили ошибку, из-за которой настройки качества кода на уровне организации не применялись ко всем репозиториям. Дефект приводил к тому, что функция продолжала работать и списывать средства даже после её отключения. Пользователям рекомендуется проверить счета и настройки автоматизации после обновления.",
+    "url": "https://github.blog/changelog/2026-11-30-github-code-quality-enablement-and-disablement-fixes",
+    "source": "GitHub Changelog",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-11-30 19:41"
+  },
+  {
+    "title": "Short accurate title < 75 chars",
+    "summary": "Thesis 1: main fact.\nThesis 2: details/numbers.\nThesis 3: practical conclusion.",
+    "url": "https://kod.ru/apple-music-replay-2026",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-11-30 20:32"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://www.securitylab.ru/news/584872.php",
+    "source": "SecurityLab.ru",
+    "category": "Российские медиа и финансы",
+    "published": "2026-11-30 11:38"
+  },
+  {
     "title": "Short title < 75 chars",
     "summary": "Thesis 1\nThesis 2\nThesis 3",
     "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
