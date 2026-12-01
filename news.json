@@ -1,6 +1,54 @@
 [
   {
     "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://openai.com/index/openai-aws-reinvent-2026",
+    "source": "OpenAI / ChatGPT",
+    "category": "ИИ-лаборатории и модели",
+    "published": "2026-12-01 16:30"
+  },
+  {
+    "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/",
+    "source": "NVIDIA AI",
+    "category": "ИИ-лаборатории и модели",
+    "published": "2026-12-01 23:13"
+  },
+  {
+    "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/",
+    "source": "NVIDIA AI",
+    "category": "ИИ-лаборатории и модели",
+    "published": "2026-12-01 22:23"
+  },
+  {
+    "title": "GitHub обновил систему AI-ревью кода через мультиагентный подход",
+    "summary": "GitHub пересмотрел архитектуру Copilot Code Review, перейдя от одной мощной модели к системе из нескольких независимых AI-агентов. Использование комбинации разных моделей позволяет эффективнее находить критические ошибки и снижать количество ложных срабатываний. Новая стратегия легла в основу обновленных тарифных планов Lite, Balanced и Max для проверки pull-реквестов.",
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+    "source": "GitHub Blog",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-11-30 17:30"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://www.youtube.com/watch?v=rpBDJkxxut8",
+    "source": "OpenAI (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-01 20:14"
+  },
+  {
+    "title": "Gears of War: E-Day получила поддержку DLSS 4.5 и RTX-технологий",
+    "summary": "Игра Gears of War: E-Day обновилась до второго сезона, добавив поддержку DLSS 4.5, RTX Mega Geometry и трассировки лучей. В игру внедрены новые персонажи, карты и классические режимы в честь 20-летия серии. Игроки могут использовать современные графические технологии NVIDIA для улучшения визуальной составляющей и производительности.",
+    "url": "https://www.youtube.com/watch?v=0u7DpwDz-Kk",
+    "source": "NVIDIA (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-01 16:55"
+  },
+  {
+    "title": "...",
     "summary": "...",
     "url": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
     "source": "GitHub Blog",
