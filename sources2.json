@@ -72,5 +72,82 @@
     "ЭйАй Генератьон",
     "Яндекс"
   ],
-  "youtube_channel_ids": []
+  "youtube_channel_ids": [
+    {
+      "name": "808",
+      "id": "UCRP4EhX1Op-jL7D87PB3qhQ"
+    },
+    {
+      "name": "ComfyUI Workflow Blog",
+      "id": "UCENpHj4RqKfxaAGbiDp0QAA"
+    },
+    {
+      "name": "Droider",
+      "id": "UCY03gpyR__MuJtBpoSyIGnw"
+    },
+    {
+      "name": "KirA-ComfyUI",
+      "id": "UC4N4q2afYPayTthoQdYPQtA"
+    },
+    {
+      "name": "QWERTY",
+      "id": "UCMR8RxR6J8U5QIJmUTADLAA"
+    },
+    {
+      "name": "SeTka Project",
+      "id": "UC0GJ7Hs4YqH4wk8PPahMdRw"
+    },
+    {
+      "name": "Smart Poly",
+      "id": "UCp1e34nrTQqVXkNU5ekH9CQ"
+    },
+    {
+      "name": "Smart Vision",
+      "id": "UC2oQR9C5Dsa0kUOvQOZ-HfQ"
+    },
+    {
+      "name": "StableDif",
+      "id": "UCZ27fIfsyzgBtaH0SVFvpEA"
+    },
+    {
+      "name": "SYNTX AI",
+      "id": "UCmxeYVU2qMS-w5G3QQpQ1tA"
+    },
+    {
+      "name": "Wylsacom",
+      "id": "UCt7sv-NKh44rHAEb-qCCxvA"
+    },
+    {
+      "name": "АИшник",
+      "id": "UCFOXt5OtaQkuk0BAF3_JMWA"
+    },
+    {
+      "name": "Волк Текнолоджи",
+      "id": "UCgnTYQ43RTATIM3EJ6Xnwhw"
+    },
+    {
+      "name": "НЕЙРОСЕТИ Midjourney",
+      "id": "UCL9qmgOJwczxpMmtgKwDDeA"
+    },
+    {
+      "name": "Нейропросвещение",
+      "id": "UCRdFU98_6_SVmtSfhPaKDKw"
+    },
+    {
+      "name": "ОСНОВА",
+      "id": "UC1a2rnuwCw6rEbAxclIHkng"
+    },
+    {
+      "name": "Компьютерная Графика",
+      "id": "UC0vRB08PPFjJj5eDiCp3DrQ"
+    },
+    {
+      "name": "ЭйАй Генератьон",
+      "id": "UCo2q87E0HlAweBEnhkAKjRw"
+    },
+    {
+      "name": "Яндекс",
+      "id": "UCixlrqz8w-oa4UzdKyHLMaA"
+    }
+  ]
 }
