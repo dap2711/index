@@ -52,25 +52,82 @@
     }
   ],
   "youtube_channels": [
-    "808",
-    "ComfyUI Workflow Blog",
-    "Droider",
-    "KirA-ComfyUI",
-    "QWERTY",
-    "SeTka Project",
-    "Smart Poly",
-    "Smart Vision",
-    "StableDif",
-    "SYNTX AI",
-    "Wylsacom",
-    "АИшник",
-    "Волк Текнолоджи",
-    "НЕЙРОСЕТИ Midjourney",
-    "Нейропросвещение",
-    "ОСНОВА",
-    "Компьютерная Графика",
-    "ЭйАй Генератьон",
-    "Яндекс"
+    {
+      "name": "808",
+      "channel_id": "UCRP4EhX1Op-jL7D87PB3qhQ"
+    },
+    {
+      "name": "ComfyUI Workflow Blog",
+      "channel_id": "UCENpHj4RqKfxaAGbiDp0QAA"
+    },
+    {
+      "name": "Droider",
+      "channel_id": "UCY03gpyR__MuJtBpoSyIGnw"
+    },
+    {
+      "name": "KirA-ComfyUI",
+      "channel_id": "UC4N4q2afYPayTthoQdYPQtA"
+    },
+    {
+      "name": "QWERTY",
+      "channel_id": "UCMR8RxR6J8U5QIJmUTADLAA"
+    },
+    {
+      "name": "SeTka Project | AI и Технологии",
+      "channel_id": "UC0GJ7Hs4YqH4wk8PPahMdRw"
+    },
+    {
+      "name": "Smart Poly",
+      "channel_id": "UCp1e34nrTQqVXkNU5ekH9CQ"
+    },
+    {
+      "name": "Smart Vision",
+      "channel_id": "UC2oQR9C5Dsa0kUOvQOZ-HfQ"
+    },
+    {
+      "name": "StableDif",
+      "channel_id": "UCZ27fIfsyzgBtaH0SVFvpEA"
+    },
+    {
+      "name": "SYNTX AI — все об ИИ",
+      "channel_id": "UCmxeYVU2qMS-w5G3QQpQ1tA"
+    },
+    {
+      "name": "Wylsacom",
+      "channel_id": "UCt7sv-NKh44rHAEb-qCCxvA"
+    },
+    {
+      "name": "АИшник",
+      "channel_id": "UCFOXt5OtaQkuk0BAF3_JMWA"
+    },
+    {
+      "name": "Волк Текнолоджи",
+      "channel_id": "UCgnTYQ43RTATIM3EJ6Xnwhw"
+    },
+    {
+      "name": "НЕЙРОСЕТИ: Midjourney, Kling Ai, Photoshop ",
+      "channel_id": "UCL9qmgOJwczxpMmtgKwDDeA"
+    },
+    {
+      "name": "Нейропросвещение",
+      "channel_id": "UCRdFU98_6_SVmtSfhPaKDKw"
+    },
+    {
+      "name": "ОСНОВА",
+      "channel_id": "UC1a2rnuwCw6rEbAxclIHkng"
+    },
+    {
+      "name": "Инженерная и компьютерная графика AutoCAD",
+      "channel_id": "UC0vRB08PPFjJj5eDiCp3DrQ"
+    },
+    {
+      "name": "ЭйАй Генератьон",
+      "channel_id": "UCo2q87E0HlAweBEnhkAKjRw"
+    },
+    {
+      "name": "Яндекс",
+      "channel_id": "UCixlrqz8w-oa4UzdKyHLMaA"
+    }
   ],
   "youtube_channel_ids": [
     {
