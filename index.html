@@ -431,7 +431,7 @@ applyNoIdx();
 let items=ls.get('items',[]),cats=ls.get('cats',['Работа','Дом','Здоровье','Учёба','Покупки']),gone=ls.get('gone',{});
 let catGone=ls.get('catgone',{}),catLive=ls.get('catlive',{});
 let trash=ls.get('trash',[]);
-items.forEach(r=>{if(r.cat&&String(r.cat).indexOf('Практикум')>=0)r.cat='Текучка'});cats=cats.filter(c=>String(c).indexOf('Практикум')<0);if(!cats.includes('Текучка'))cats.push('Текучка');if(!cats.includes('Без даты'))cats.push('Без даты');if(!ls.get('mig_nodate',false)){setTimeout(()=>{items.forEach(r=>{if(!r.when&&!r.done&&r.cat!=='Без даты'){r.cat='Без даты';r.u=Date.now()}});ls.set('mig_nodate',true);save();render()},0)}
+items.forEach(r=>{if(r.cat&&String(r.cat).indexOf('Практикум')>=0)r.cat='Текучка'});cats=cats.filter(c=>String(c).indexOf('Практикум')<0);if(!cats.includes('Текучка'))cats.push('Текучка');if(!cats.includes('Без даты'))cats.push('Без даты');items.forEach(r=>{if(r.cat&&!cats.includes(r.cat))cats.push(r.cat)});if(!ls.get('mig_nodate',false)){setTimeout(()=>{items.forEach(r=>{if(!r.when&&!r.done&&r.cat!=='Без даты'){r.cat='Без даты';r.u=Date.now()}});ls.set('mig_nodate',true);save();render()},0)}
 const MD={exp:['Еда','Транспорт','Жильё','Здоровье','Развлечения','Прочее'],inc:['Зарплата','Подработка','Прочее']};
 let money=ls.get('money',null)||{};
 let catImg=ls.get('catimg',{});
@@ -493,7 +493,7 @@ $('#pend').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=pend.spl
 /* форма */
 const pad=n=>String(n).padStart(2,'0');
 const loc=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-function fillCats(sel){$('#ct').innerHTML='<option value="">Без категории</option>'+cats.map(c=>`<option ${c===sel?'selected':''}>${esc(c)}</option>`).join('')+'<option value="__new">＋ Новая категория…</option>'}
+function fillCats(sel){const L=cats.slice();if(sel&&L.indexOf(sel)<0)L.push(sel);$('#ct').innerHTML='<option value="">Без категории</option>'+L.map(c=>`<option ${c===sel?'selected':''}>${esc(c)}</option>`).join('')+'<option value="__new">＋ Новая категория…</option>'}
 $('#ct').onchange=()=>{if($('#ct').value==='__new'){const n=(prompt('Название категории:')||'').trim();if(n&&!cats.includes(n)){cats.push(n);catLive[n]=Date.now();save()}fillCats(n);render()}};
 
 const MN=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'],WD=['вс','пн','вт','ср','чт','пт','сб'];
@@ -986,16 +986,6 @@ function openAdvice_(){
  if(nts)new MutationObserver(mv).observe(nts,{childList:true,subtree:true});
  mv();
 })();
-/* 🧭 Разбор дня: незавершённые дела на сегодня — в окне совета, два варианта (коротко и подробно) */
-document.addEventListener('click',e=>{
- if(!(e.target.closest&&e.target.closest('#dayAn')))return;
- const today=loc(new Date()).slice(0,10);
- const L=items.filter(r=>!r.done&&r.when&&r.when.slice(0,10)===today).sort((x,y)=>String(x.when).localeCompare(String(y.when)));
- if(!L.length){toast('На сегодня незавершённых дел нет');return}
- const lines=L.map(r=>'- '+(r.when.slice(11,16)||'без времени')+' '+r.title+' ('+(r.cat||'без категории')+')'+nlist(r).map(x=>'\n   · '+String(x).split('\n')[0]).join('')).join('\n');
- localStorage.setItem('advice_req',JSON.stringify({day:true,title:'Разбор дня: '+today.slice(8)+'.'+today.slice(5,7),text:lines,fresh:true,subs:[]}));
- openAdvice_();
-},true);
 /* меню: рецепты и заметки (заметки синхронизируются между устройствами) */
 const MENU_RECIPES=`
 <h2>Борщ</h2>
@@ -1122,6 +1112,17 @@ document.addEventListener('click',e=>{
   return;
  }
 });
+/* удалённые категории можно вернуть (напоминания из них уже в «Без категорий» — их нужно перенести вручную) */
+function restCatsHtml_(){
+ const del=Object.keys(catGone).filter(c=>(catGone[c]||0)>(catLive[c]||0)&&!cats.includes(c));
+ if(!del.length)return '';
+ return '<div class="cl-sep"></div><div class="dh">Удалённые категории</div>'+del.map(c=>'<div class="row" style="flex-wrap:nowrap"><button type="button" class="nv" data-restcat="'+esc(c)+'"><span>↩ '+esc(c)+'</span><span>вернуть</span></button></div>').join('');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('[data-restcat]');if(!b)return;
+ const c=b.dataset.restcat;
+ cats.push(c);catLive[c]=Date.now();save();catUI();render();toast('Категория «'+c+'» возвращена');
+},true);
 function catUI(){const live=items.filter(r=>!r.done),c=n=>live.filter(r=>r.cat===n).length;
 const nv=(on,attr,ic,lab,n,x)=>`<div class="row" style="flex-wrap:nowrap"><button type="button" class="nv ${on?'on':''}" ${attr}><span>${ic} ${esc(lab)}</span><span>${n}</span></button>${x||''}</div>`,sep='<div class="cl-sep"></div>';
 const others=cats.filter(n=>n!=='Входящие').filter(c=>String(c).indexOf('Практикум')<0);
@@ -1130,7 +1131,7 @@ $('#cl').innerHTML=nv(!catF&&!impF&&!secF&&!arcF,'data-c=""','🗂','Все ка
 +nv(catF==='Входящие','data-c="Входящие"','📥','Входящие',c('Входящие'))
 +sep+others.map(n=>nv(catF===n,'data-c="'+esc(n)+'"',catIcon(n),catLabel(n),c(n),(catLabel(n)==='Практикум'?'':`<button type="button" class="x" data-dc="${esc(n)}" aria-label="Удалить категорию">✕</button>`))).join('')
 +sep+'<div class="hd"><span>Разделы дня</span></div>'+[1,2,3,4,5].map(n=>`<button type="button" class="nv ${secF===n?'on':''}" data-s="${n}"><span>${SI[n]} ${SL[n]}</span><span>${live.filter(r=>!r.imp&&r.num===n).length}</span></button>`).join('')
-+sep+nv(catF==='__none','data-c="__none"','🚫','Без категорий',items.filter(r=>!r.done&&!r.cat).length)+archRow_()+secretLine_();
++sep+nv(catF==='__none','data-c="__none"','🚫','Без категорий',items.filter(r=>!r.done&&!r.cat).length)+restCatsHtml_()+archRow_()+secretLine_();
 $('#cl').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{impF=b.dataset.c==='__imp';secF=0;arcF=false;catF=impF?'':b.dataset.c;tg('c',false);render()});
 $('#cl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{secF=+b.dataset.s;catF='';impF=false;arcF=false;tg('c',false);render()});
 $('#cl').querySelectorAll('[data-arc]').forEach(b=>b.onclick=()=>{arcF=true;catF='';impF=false;secF=0;tg('c',false);render()});
@@ -1153,7 +1154,7 @@ const [a,z]=range(mode),q=mode==='all'?$('#q').value.trim().toLowerCase():'';
 const base=items.filter(r=>!r.done&&!isPr(r)&&(!catF||(catF==='__none'?!r.cat:r.cat===catF))&&(!impF||r.imp)&&(!secF||r.num===secF)&&(r.when||catF)&&(!q||hay(r).includes(q))&&(mode==='all'||!!catF||(r.when&&r.when.slice(0,10)>=a&&r.when.slice(0,10)<=z)));
 const multi=!isDay(mode)||!!catF;showDate=false;
 const srt=(x,y)=>{const a=(x.when||'').slice(0,10),b=(y.when||'').slice(0,10);if(a!==b)return a<b?-1:1;const ox=x.o==null?1e9:x.o,oy=y.o==null?1e9:y.o;return ox!==oy?ox-oy:(x.id<y.id?-1:1)};
-h+=`<div class="dcap">${multi?(mode==='month'?'Дела на месяц':'Все дела'):dlbl(selD)}${(!multi&&selD===loc(new Date()).slice(0,10))?' <button type="button" id="dayAn" class="dayan">🧭 Разбор дня</button>':''}</div>`;
+h+=`<div class="dcap">${multi?(mode==='month'?'Дела на месяц':'Все дела'):dlbl(selD)}</div>`;
 const MSD=loc(new Date()).slice(0,10);
 if(!multi&&selD===MSD){const MS=items.filter(r=>missed(r)).sort(srt);if(MS.length)h+='<div class="missbox"><div class="t">Не сделано ('+MS.length+')</div>'+MS.map(ch).join('')+'</div>';}
 [...new Set(base.map(r=>r.when?r.when.slice(0,10):'~'))].sort().forEach(k=>{
