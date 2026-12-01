@@ -1,134 +1,443 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Новости технологий и ИИ — Версия 2</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Технологии и ИИ — Лента v2</title>
   <style>
-    :root { --bg: #0f1115; --card: #181b22; --text: #e6e8ec; --muted: #9aa0ac; --accent: #4f8cff; --border: #262b36; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding: 16px; }
-    .container { max-width: 780px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
-    h1 { font-size: 1.35rem; }
-    .filters { display: flex; gap: 8px; }
-    .btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
-    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .feed { display: flex; flex-direction: column; gap: 18px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: opacity 0.2s; }
-    .card.read { opacity: 0.5; }
-    .card-media img { width: 100%; max-height: 360px; object-fit: cover; display: block; background: #111; }
-    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
-    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-    .card-body { padding: 16px; }
-    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
-    .badge { background: rgba(79, 140, 255, 0.15); color: var(--accent); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
-    .badge.yt { background: rgba(255, 79, 79, 0.15); color: #ff6b6b; }
-    .card-title { font-size: 1.12rem; font-weight: 600; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; }
-    .actions { display: flex; gap: 6px; flex-shrink: 0; }
-    .icon-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; width: 30px; height: 30px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
-    .icon-btn.active-read { color: #4ade80; border-color: #4ade80; }
-    .icon-btn.active-fav { color: #facc15; border-color: #facc15; }
-    .summary { color: #cfd4de; font-size: 0.96rem; margin-bottom: 12px; }
-    .source-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-    .source-link:hover { text-decoration: underline; }
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-read: #13151a;
+      --border: #272c38;
+      --text: #e6e9ef;
+      --muted: #9aa3b2;
+      --accent: #4f8cff;
+      --accent-soft: rgba(79, 140, 255, 0.14);
+      --star: #f5b942;
+      --check: #3ecf8e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px 60px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0;
+      font-weight: 700;
+    }
+    .updated {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: opacity 0.2s, background 0.2s;
+    }
+    .card.read {
+      background: var(--card-read);
+      opacity: 0.62;
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      padding: 0;
+    }
+    .icon-btn.active-read {
+      color: var(--check);
+      border-color: var(--check);
+      background: rgba(62, 207, 142, 0.12);
+    }
+    .icon-btn.active-star {
+      color: var(--star);
+      border-color: var(--star);
+      background: rgba(245, 185, 66, 0.12);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .card-date {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+    .report-body {
+      display: block;
+    }
+    /* Компактная картинка (в 3 раза меньше баннера) */
+    .thumb-wrap {
+      float: right;
+      width: 115px;
+      height: 82px;
+      margin: 2px 0 8px 14px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #101318;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+    .intro-text {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: #dce1eb;
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      clear: none;
+    }
+    .bullet-list li {
+      margin-bottom: 8px;
+      font-size: 0.93rem;
+      color: #cfd6e3;
+    }
+    .bullet-list li:last-child {
+      margin-bottom: 0;
+    }
+    .bullet-heading {
+      font-weight: 700;
+      color: #fff;
+    }
+    .src-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-style: italic;
+      font-size: 0.88rem;
+    }
+    .src-link:hover {
+      text-decoration: underline;
+    }
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+    /* YouTube карточка */
+    .yt-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .yt-player {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+    .yt-player iframe, .yt-cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .yt-cover {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+    }
+    .yt-play-badge {
+      width: 56px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(230, 33, 23, 0.92);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    /* Модальное окно для увеличения миниатюры */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 520px) {
+      .thumb-wrap {
+        width: 96px;
+        height: 70px;
+        margin-left: 10px;
+      }
+      .card { padding: 14px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Техно-лента и YouTube (v2)</h1>
-      <div class="filters">
-        <button class="btn active" data-filter="all">Все</button>
-        <button class="btn" data-filter="article">Новости ИИ</button>
-        <button class="btn" data-filter="youtube">YouTube</button>
-        <button class="btn" data-filter="fav">Избранное</button>
-      </div>
+      <h1>Технологии и ИИ</h1>
+      <div class="updated" id="updatedAt">Загрузка...</div>
     </header>
-    <div id="feed" class="feed">Загрузка...</div>
+
+    <div class="tabs">
+      <button class="tab active" data-filter="all">Все</button>
+      <button class="tab" data-filter="ai_report">Отчёты ИИ</button>
+      <button class="tab" data-filter="youtube">YouTube</button>
+      <button class="tab" data-filter="starred">Избранное ★</button>
+    </div>
+
+    <div class="feed" id="feed"></div>
+  </div>
+
+  <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="" />
   </div>
 
   <script>
-    const READ_KEY = 'news2_read';
-    const FAV_KEY = 'news2_fav';
+    const READ_KEY = "news2_read_ids";
+    const STAR_KEY = "news2_star_ids";
+
     let allItems = [];
-    let currentFilter = 'all';
+    let currentFilter = "all";
+    let readIds = new Set(JSON.parse(localStorage.getItem(READ_KEY) || "[]"));
+    let starIds = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || "[]"));
 
-    const getSet = (key) => new Set(JSON.parse(localStorage.getItem(key) || '[]'));
-    const saveSet = (key, set) => localStorage.setItem(key, JSON.stringify([...set]));
+    function saveState() {
+      localStorage.setItem(READ_KEY, JSON.stringify([...readIds]));
+      localStorage.setItem(STAR_KEY, JSON.stringify([...starIds]));
+    }
 
-    function toggleState(key, url) {
-      const s = getSet(key);
-      s.has(url) ? s.delete(url) : s.add(url);
-      saveSet(key, s);
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openImage(url) {
+      const modal = document.getElementById("imgModal");
+      document.getElementById("modalImg").src = url;
+      modal.classList.add("open");
+    }
+
+    function playVideo(el, videoId) {
+      el.outerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    function toggleRead(id) {
+      if (readIds.has(id)) readIds.delete(id);
+      else readIds.add(id);
+      saveState();
+      render();
+    }
+
+    function toggleStar(id) {
+      if (starIds.has(id)) starIds.delete(id);
+      else starIds.add(id);
+      saveState();
       render();
     }
 
     function render() {
-      const feed = document.getElementById('feed');
-      const readSet = getSet(READ_KEY);
-      const favSet = getSet(FAV_KEY);
-
+      const feed = document.getElementById("feed");
       const filtered = allItems.filter(item => {
-        if (currentFilter === 'fav') return favSet.has(item.url);
-        if (currentFilter === 'article') return item.type === 'article';
-        if (currentFilter === 'youtube') return item.type === 'youtube';
+        if (currentFilter === "starred") return starIds.has(item.id);
+        if (currentFilter === "ai_report") return item.type === "ai_report";
+        if (currentFilter === "youtube") return item.type === "youtube";
         return true;
       });
 
       if (!filtered.length) {
-        feed.innerHTML = '<p style="color: var(--muted)">Нет записей в выбранной категории.</p>';
+        feed.innerHTML = `<div class="empty">Пока нет записей в этом разделе.</div>`;
         return;
       }
 
       feed.innerHTML = filtered.map(item => {
-        const isRead = readSet.has(item.url);
-        const isFav = favSet.has(item.url);
-        const isYt = item.type === 'youtube';
+        const isRead = readIds.has(item.id);
+        const isStar = starIds.has(item.id);
+        const dateLabel = item.date ? ` <span class="card-date">(${escapeHtml(item.date)})</span>` : "";
 
-        let mediaHtml = '';
-        if (isYt && item.videoId) {
-          mediaHtml = `<div class="video-wrap"><iframe src="https://www.youtube.com/embed/${item.videoId}" loading="lazy" allowfullscreen></iframe></div>`;
-        } else if (item.image) {
-          mediaHtml = `<div class="card-media"><img src="${item.image}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`;
+        const topBar = `
+          <div class="card-top">
+            <div class="actions">
+              <button class="icon-btn ${isRead ? "active-read" : ""}" title="Прочитано" onclick="toggleRead('${escapeHtml(item.id)}')">✓</button>
+              <button class="icon-btn ${isStar ? "active-star" : ""}" title="В избранное" onclick="toggleStar('${escapeHtml(item.id)}')">★</button>
+            </div>
+            <h2 class="card-title">${escapeHtml(item.title)}${dateLabel}</h2>
+          </div>
+        `;
+
+        if (item.type === "youtube") {
+          const thumb = escapeHtml(item.thumbnail || `https://i.ytimg.com/vi/${item.video_id}/mqdefault.jpg`);
+          return `
+            <article class="card ${isRead ? "read" : ""}">
+              ${topBar}
+              <div class="yt-meta">Канал: ${escapeHtml(item.channel || "YouTube")}</div>
+              <div class="yt-player">
+                <div class="yt-cover" style="background-image:url('${thumb}')" onclick="playVideo(this, '${escapeHtml(item.video_id)}')">
+                  <div class="yt-play-badge">▶</div>
+                </div>
+              </div>
+            </article>
+          `;
         }
 
+        const hasImg = item.image && item.image.startsWith("http");
+        const imgBlock = hasImg
+          ? `<div class="thumb-wrap"><img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.parentElement.remove()" onclick="openImage('${escapeHtml(item.image)}')" /></div>`
+          : "";
+
+        let introClean = escapeHtml(item.intro || "");
+        introClean = introClean.replace(/\s*\(источник:[^)]+\)\.?$/i, "");
+        const introSrcHtml = item.intro_source_url
+          ? ` <a class="src-link" href="${escapeHtml(item.intro_source_url)}" target="_blank" rel="noopener">(источник: ${escapeHtml(item.intro_source_name || "ссылка")})</a>.`
+          : "";
+
+        const bulletsHtml = Array.isArray(item.bullets) && item.bullets.length
+          ? `<ul class="bullet-list">${item.bullets.map(b => {
+              const srcPart = b.source_url
+                ? ` <a class="src-link" href="${escapeHtml(b.source_url)}" target="_blank" rel="noopener">(источник: ${escapeHtml(b.source_name || "ссылка")})</a>.`
+                : (b.source_name ? ` <span class="src-link">(источник: ${escapeHtml(b.source_name)})</span>.` : "");
+              const cleanTxt = escapeHtml(b.text || "").replace(/\s*\(источник:[^)]+\)\.?$/i, "").replace(/\.$/, "");
+              return `<li><span class="bullet-heading">${escapeHtml(b.heading || "")}:</span> ${cleanTxt}${srcPart}</li>`;
+            }).join("")}</ul>`
+          : "";
+
         return `
-          <article class="card ${isRead ? 'read' : ''}">
-            ${mediaHtml}
-            <div class="card-body">
-              <div class="meta">
-                <span class="badge ${isYt ? 'yt' : ''}">${isYt ? 'YouTube' : 'ИИ-отчёт'} • ${item.source}</span>
-                <span>${(item.timestamp || '').slice(0, 10)}</span>
-              </div>
-              <div class="card-title">
-                <div class="actions">
-                  <button class="icon-btn ${isRead ? 'active-read' : ''}" title="Прочитано" onclick="toggleState('${READ_KEY}', '${item.url}')">✓</button>
-                  <button class="icon-btn ${isFav ? 'active-fav' : ''}" title="В избранное" onclick="toggleState('${FAV_KEY}', '${item.url}')">★</button>
-                </div>
-                <span>${item.title}</span>
-              </div>
-              ${item.summary ? `<p class="summary">${item.summary}</p>` : ''}
-              <a class="source-link" href="${item.url}" target="_blank" rel="noopener">Открыть источник →</a>
+          <article class="card ${isRead ? "read" : ""}">
+            ${topBar}
+            <div class="report-body clearfix">
+              ${imgBlock}
+              <p class="intro-text">${introClean}${introSrcHtml}</p>
+              ${bulletsHtml}
             </div>
           </article>
         `;
-      }).join('');
+      }).join("");
     }
 
-    document.querySelectorAll('.btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
         currentFilter = btn.dataset.filter;
         render();
       });
     });
 
-    fetch('news2.json?t=' + Date.now())
-      .then(r => r.json())
-      .then(data => { allItems = data; render(); })
-      .catch(() => { document.getElementById('feed').innerHTML = 'Ошибка загрузки news2.json'; });
+    async function loadNews() {
+      try {
+        const res = await fetch("news2.json?t=" + Date.now());
+        const data = await res.json();
+        allItems = Array.isArray(data) ? data : (data.items || []);
+        document.getElementById("updatedAt").textContent = data.updated_at ? `Обновлено: ${data.updated_at}` : "";
+        render();
+      } catch (e) {
+        document.getElementById("feed").innerHTML = `<div class="empty">Не удалось загрузить news2.json</div>`;
+      }
+    }
+
+    loadNews();
   </script>
 </body>
 </html>
