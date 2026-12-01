@@ -1,5 +1,5 @@
 {
-  "updated_at": "01.12.2026 20:43 UTC",
+  "updated_at": "01.12.2026 20:44 UTC",
   "items": [
     {
       "id": "yt_lwoRn6Cy9c8",
@@ -128,20 +128,20 @@
       "title": "NVIDIA представила семейство открытых ИИ-моделей Nemotron 4",
       "date": "01.12.2026",
       "timestamp": 1796083200,
-      "intro": "NVIDIA анонсировала новую серию открытых моделей Nemotron 4, предназначенных для корпоративных ИИ-агентов, автоматизации программирования и рабочих процессов.",
+      "intro": "NVIDIA анонсировала новую серию открытых моделей Nemotron 4, предназначенных для корпоративных ИИ-агентов, программирования и автоматизации рабочих процессов.",
       "source": "3DNews",
       "url": "https://3dnews.ru/1152039",
       "image": "https://3dnews.ru/assets/external/illustrations/2026/12/01/1152039/NVIDIA_Open_Models_800x600.jpg",
       "bullets": [
         {
           "label": "Производительность",
-          "text": "Модели серии Nemotron 4 обеспечивают до пятикратного прироста пропускной способности в специализированных тестах.",
+          "text": "Первая модель серии, Nemotron 4 Super, обещает пропускную способность в отдельных тестах до пяти раз выше существующих аналогов.",
           "source": "3DNews",
           "url": "https://3dnews.ru/1152039"
         },
         {
-          "label": "Сроки выпуска",
-          "text": "Релиз флагманской модели Nemotron 4 Super запланирован на начало 2027 года.",
+          "label": "Доступность",
+          "text": "Выход модели Nemotron 4 Super запланирован на начало 2027 года.",
           "source": "3DNews",
           "url": "https://3dnews.ru/1152039"
         }
@@ -150,17 +150,36 @@
     {
       "id": "ai_1796083200_1",
       "type": "ai",
+      "title": "Google выпустила модель CellGemma для скрининга лекарств",
+      "date": "01.12.2026",
+      "timestamp": 1796083200,
+      "intro": "Google DeepMind представила специализированную ИИ-модель CellGemma, предназначенную для ускорения процессов разработки и тестирования новых лекарственных препаратов.",
+      "source": "The Defiant",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "label": "Назначение",
+          "text": "Модель оптимизирована для задач биологического скрининга и анализа эффективности химических соединений.",
+          "source": "The Defiant",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "ai_1796083200_2",
+      "type": "ai",
       "title": "Xiaomi представила мультимодальную модель Lens-0",
       "date": "01.12.2026",
       "timestamp": 1796083200,
-      "intro": "Компания Xiaomi выпустила компактную мультимодальную модель Lens-0 с открытыми весами, способную распознавать объекты и определять их точные координаты на изображениях.",
+      "intro": "Компания Xiaomi выпустила компактную мультимодальную модель Lens-0 с открытыми весами, способную распознавать объекты на изображениях с пиксельной точностью.",
       "source": "Habr",
       "url": "https://habr.com/ru/companies/selectel/articles/1114572/",
       "image": "https://habr.com/share/publication/1114572/6193be4fe1c7b49a04d86b84e9765046/",
       "bullets": [
         {
           "label": "Технические характеристики",
-          "text": "Модель содержит 4 миллиарда параметров и распространяется с открытым исходным кодом для дообучения.",
+          "text": "Модель содержит 4 млрд параметров и распространяется с открытым исходным кодом для возможности дообучения.",
           "source": "Habr",
           "url": "https://habr.com/ru/companies/selectel/articles/1114572/"
         },
@@ -173,46 +192,40 @@
       ]
     },
     {
-      "id": "ai_1796083200_2",
+      "id": "ai_1796083200_3",
       "type": "ai",
-      "title": "Mistral AI выпустила мультимодальный энкодер Clipstral",
+      "title": "Mistral AI выпустила мультимодальную модель Clipstral",
       "date": "01.12.2026",
       "timestamp": 1796083200,
-      "intro": "Французская лаборатория Mistral AI представила компактную модель Mistral Multimodal Embed (Clipstral) для эффективного мультимодального поиска.",
+      "intro": "Французская лаборатория Mistral AI представила компактный энкодер Clipstral (Mistral Multimodal Embed) для поиска по изображениям и видео.",
       "source": "Habr",
       "url": "https://habr.com/ru/companies/selectel/articles/1114566/",
       "image": "https://habr.com/share/publication/1114566/aa92fb4af076bad2c99d033a6c7e8ac4/",
       "bullets": [
         {
           "label": "Технические характеристики",
-          "text": "Модель содержит 1,24 млрд параметров и использует векторное пространство размером 1024 пикселя для обработки текста, изображений и видео.",
-          "source": "Habr",
-          "url": "https://habr.com/ru/companies/selectel/articles/1114566/"
-        },
-        {
-          "label": "Лицензирование",
-          "text": "Модель распространяется под свободной лицензией Apache 2.0.",
+          "text": "Модель содержит 1,24 млрд параметров и работает под лицензией Apache 2.0, поддерживая векторное пространство размером 1024 пикселя.",
           "source": "Habr",
           "url": "https://habr.com/ru/companies/selectel/articles/1114566/"
         }
       ]
     },
     {
-      "id": "ai_1796083200_3",
+      "id": "ai_1796083200_4",
       "type": "ai",
-      "title": "Google DeepMind выпустила модель CellGemma для скрининга лекарств",
+      "title": "Google выпустила приложение-компаньон «Glasses app from Google»",
       "date": "01.12.2026",
       "timestamp": 1796083200,
-      "intro": "Google DeepMind представила специализированную ИИ-модель CellGemma, предназначенную для ускорения процессов поиска и анализа новых лекарственных препаратов.",
-      "source": "The Defiant",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5",
+      "intro": "Google выпустила официальное приложение-компаньон для своих умных очков, доступное для платформ Android и iOS.",
+      "source": "9to5Google",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBRT2xOMnplSGZRejRhc1IybDlLdzYwTE5KRE5XcmhnYXVlMTBMY0tDcEZ6YkJBNHRzTjZWTjc2aU9BNXo3RXQ1d2hfMTdSZklrSGl3MHlPU3AwN2pOX3drWXJtb0JiUVdwa2c?oc=5",
       "image": "",
       "bullets": [
         {
-          "label": "Назначение",
-          "text": "Модель оптимизирована для задач биологического скрининга и анализа клеточных реакций.",
-          "source": "The Defiant",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5"
+          "label": "Совместимость",
+          "text": "Приложение поддерживает работу на мобильных устройствах под управлением Android и iOS.",
+          "source": "9to5Google",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBRT2xOMnplSGZRejRhc1IybDlLdzYwTE5KRE5XcmhnYXVlMTBMY0tDcEZ6YkJBNHRzTjZWTjc2aU9BNXo3RXQ1d2hfMTdSZklrSGl3MHlPU3AwN2pOX3drWXJtb0JiUVdwa2c?oc=5"
         }
       ]
     },
