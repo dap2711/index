@@ -1,355 +1,496 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Техно-лента и YouTube</title>
-<style>
-  :root {
-    --bg: #0f1117;
-    --card: #181c26;
-    --border: #272d3d;
-    --text: #e6e9f0;
-    --muted: #949db5;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --read-bg: #13161f;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    padding: 20px 16px 60px;
-  }
-  .container { max-width: 860px; margin: 0 auto; }
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
-  }
-  .title-wrap h1 { font-size: 1.25rem; font-weight: 700; }
-  .updated { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tab {
-    background: var(--card);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: 0.15s;
-  }
-  .tab:hover { color: var(--text); border-color: #3c455c; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .status {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px 20px;
-    text-align: center;
-    color: var(--muted);
-  }
-  .feed { display: flex; flex-direction: column; gap: 16px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    transition: opacity 0.2s;
-  }
-  .card.is-read { background: var(--read-bg); opacity: 0.65; }
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 14px;
-  }
-  .card-main { flex: 1; min-width: 0; }
-  .card-title {
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 8px;
-  }
-  .card-title a { color: inherit; text-decoration: none; }
-  .card-title a:hover { color: #60a5fa; text-decoration: underline; }
-  .thumb {
-    width: 115px;
-    height: 82px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    flex-shrink: 0;
-    cursor: zoom-in;
-  }
-  .intro { font-size: 0.94rem; color: var(--text); margin-bottom: 10px; }
-  .bullets { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
-  .bullets li { font-size: 0.92rem; color: #d5dae6; }
-  .bullets strong { color: #fff; }
-  .src-link { color: #60a5fa; text-decoration: none; }
-  .src-link:hover { text-decoration: underline; }
-  .yt-meta { font-size: 0.83rem; color: var(--muted); margin-bottom: 10px; }
-  .yt-player-wrap {
-    position: relative;
-    width: 100%;
-    padding-top: 56.25%;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #000;
-    margin-top: 8px;
-  }
-  .yt-player-wrap iframe, .yt-cover {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    object-fit: cover;
-  }
-  .yt-play-btn {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,0.35);
-    cursor: pointer;
-  }
-  .yt-play-circle {
-    width: 58px;
-    height: 40px;
-    background: rgba(230, 0, 0, 0.92);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 18px;
-  }
-  .card-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255,255,255,0.06);
-  }
-  .btn-icon {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: 8px;
-    padding: 4px 10px;
-    font-size: 0.82rem;
-    cursor: pointer;
-  }
-  .btn-icon:hover { color: #fff; border-color: #4b556e; }
-  .btn-icon.active-fav { color: #fbbf24; border-color: #fbbf24; }
-  .btn-icon.active-read { color: #34d399; border-color: #34d399; }
-  .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.85);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .modal.open { display: flex; }
-  .modal img { max-width: 95%; max-height: 90vh; border-radius: 10px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Техно-лента и YouTube</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1a1d24;
+      --text-secondary: #4b5563;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --read-bg: #f9fafb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 60px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title-block h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .updated {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+    .card.is-read {
+      opacity: 0.62;
+      background: var(--read-bg);
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .icon-btn.active-read {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+    }
+    .icon-btn.active-fav {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #a16207;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.35;
+    }
+    .card-date {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 15px;
+      margin-left: 4px;
+    }
+    .news-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .news-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .intro {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      color: #1f2937;
+    }
+    .source-inline {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .source-inline a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .source-inline a:hover {
+      text-decoration: underline;
+    }
+    .bullets {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bullets li {
+      font-size: 14.5px;
+      color: #1f2937;
+    }
+    .bullets li strong {
+      color: #111827;
+      font-weight: 700;
+    }
+    .thumb-wrap {
+      width: 115px;
+      height: 82px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      cursor: zoom-in;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* YouTube large layout */
+    .yt-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding-left: 74px;
+    }
+    .yt-meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .yt-player-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      cursor: pointer;
+    }
+    .yt-player-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .yt-player-box:hover img {
+      transform: scale(1.02);
+    }
+    .yt-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 48px;
+      background: rgba(220, 38, 38, 0.92);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+    .yt-play-btn::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 10px 0 10px 18px;
+      border-color: transparent transparent transparent #ffffff;
+      margin-left: 3px;
+    }
+    .yt-player-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .empty {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    /* Modal for image zoom */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open {
+      display: flex;
+    }
+    .modal img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    @media (max-width: 640px) {
+      .news-body {
+        flex-direction: column;
+      }
+      .thumb-wrap {
+        width: 120px;
+        height: 85px;
+      }
+      .yt-meta {
+        padding-left: 0;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="title-wrap">
-      <h1>Техно-лента и YouTube</h1>
-      <div class="updated" id="updatedInfo">Загрузка...</div>
+  <div class="container">
+    <div class="topbar">
+      <div class="title-block">
+        <h1>Техно-лента и YouTube</h1>
+        <div class="updated" id="updatedAt">Загрузка...</div>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-filter="all">Все</button>
+        <button class="tab" data-filter="news">Отчёты ИИ</button>
+        <button class="tab" data-filter="youtube">YouTube</button>
+        <button class="tab" data-filter="fav">Избранное ★</button>
+      </div>
     </div>
-    <div class="tabs">
-      <button class="tab active" data-filter="all">Все</button>
-      <button class="tab" data-filter="news">Отчёты ИИ</button>
-      <button class="tab" data-filter="youtube">YouTube</button>
-      <button class="tab" data-filter="fav">Избранное ★</button>
-    </div>
-  </header>
-  <div id="feed" class="feed">
-    <div class="status">Загрузка ленты из news2.json...</div>
+    <div class="feed" id="feed"></div>
   </div>
-</div>
 
-<div class="modal" id="imgModal" onclick="this.classList.remove('open')">
-  <img id="modalImg" src="" alt="">
-</div>
+  <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="">
+  </div>
 
-<script>
-  let allItems = [];
-  let currentFilter = 'all';
-  const readSet = new Set(JSON.parse(localStorage.getItem('news2_read') || '[]'));
-  const favSet = new Set(JSON.parse(localStorage.getItem('news2_fav') || '[]'));
+  <script>
+    let allItems = [];
+    let currentFilter = "all";
+    const readSet = new Set(JSON.parse(localStorage.getItem("news2_read") || "[]"));
+    const favSet = new Set(JSON.parse(localStorage.getItem("news2_fav") || "[]"));
 
-  function saveState() {
-    localStorage.setItem('news2_read', JSON.stringify([...readSet]));
-    localStorage.setItem('news2_fav', JSON.stringify([...favSet]));
-  }
-
-  function esc(str) {
-    if (!str) return '';
-    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  }
-
-  function validImg(url) {
-    if (!url || typeof url !== 'string') return false;
-    const u = url.toLowerCase();
-    if (!u.startsWith('http')) return false;
-    if (u.includes('lh3.googleusercontent.com') || u.includes('news.google.com') || u.includes('favicon')) return false;
-    return true;
-  }
-
-  function render() {
-    const feed = document.getElementById('feed');
-    let list = allItems.filter(item => {
-      if (currentFilter === 'news') return item.type !== 'youtube';
-      if (currentFilter === 'youtube') return item.type === 'youtube';
-      if (currentFilter === 'fav') return favSet.has(item.id);
-      return true;
-    });
-
-    if (!list.length) {
-      feed.innerHTML = '<div class="status">Пока нет записей в этом разделе.</div>';
-      return;
+    function saveState() {
+      localStorage.setItem("news2_read", JSON.stringify([...readSet]));
+      localStorage.setItem("news2_fav", JSON.stringify([...favSet]));
     }
 
-    feed.innerHTML = list.map(item => {
-      const isRead = readSet.has(item.id);
-      const isFav = favSet.has(item.id);
-      const dateStr = item.date ? ` (${esc(item.date)})` : '';
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      if (item.type === 'youtube') {
-        const vid = esc(item.videoId || '');
-        const cover = esc(item.image || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`);
-        return `
-          <article class="card ${isRead ? 'is-read' : ''}" data-id="${esc(item.id)}">
-            <div class="card-title"><a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.title)}</a></div>
-            <div class="yt-meta">${esc(item.source || 'YouTube')} • ${esc(item.date || '')}</div>
-            <div class="yt-player-wrap" id="yt-${vid}">
-              <img class="yt-cover" src="${cover}" alt="" loading="lazy">
-              <div class="yt-play-btn" onclick="playYT('${vid}')">
-                <div class="yt-play-circle">▶</div>
+    function stripInlineSource(text) {
+      return String(text || "").replace(/\s*\(источник:[^)]+\)\.?/gi, "").replace(/\.$/, "").trim();
+    }
+
+    function openZoom(src) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("imgModal").classList.add("open");
+    }
+
+    function playVideo(box, videoId) {
+      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    function toggleRead(id) {
+      if (readSet.has(id)) readSet.delete(id);
+      else readSet.add(id);
+      saveState();
+      render();
+    }
+
+    function toggleFav(id) {
+      if (favSet.has(id)) favSet.delete(id);
+      else favSet.add(id);
+      saveState();
+      render();
+    }
+
+    function render() {
+      const feed = document.getElementById("feed");
+      const filtered = allItems.filter(item => {
+        if (currentFilter === "news") return item.type === "news";
+        if (currentFilter === "youtube") return item.type === "youtube";
+        if (currentFilter === "fav") return favSet.has(item.id);
+        return true;
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = `<div class="empty">Пока нет записей в этом разделе.</div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(item => {
+        const isRead = readSet.has(item.id);
+        const isFav = favSet.has(item.id);
+        const actionsHtml = `
+          <div class="actions">
+            <button class="icon-btn ${isRead ? 'active-read' : ''}" title="Прочитано" onclick="toggleRead('${escapeHtml(item.id)}')">✓</button>
+            <button class="icon-btn ${isFav ? 'active-fav' : ''}" title="В избранное" onclick="toggleFav('${escapeHtml(item.id)}')">★</button>
+          </div>
+        `;
+
+        if (item.type === "youtube") {
+          const vid = escapeHtml(item.videoId || "");
+          const thumb = escapeHtml(item.image || `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg`);
+          return `
+            <article class="card ${isRead ? 'is-read' : ''}">
+              <div class="card-header">
+                ${actionsHtml}
+                <h2 class="card-title">${escapeHtml(item.title)} <span class="card-date">(${escapeHtml(item.date)})</span></h2>
               </div>
+              <div class="yt-meta">
+                Канал: <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.source)}</a>
+              </div>
+              <div class="yt-player-box" onclick="playVideo(this, '${vid}')">
+                <img src="${thumb}" alt="" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/${vid}/hqdefault.jpg'">
+                <div class="yt-play-btn"></div>
+              </div>
+            </article>
+          `;
+        }
+
+        const cleanIntro = stripInlineSource(item.intro);
+        const srcName = escapeHtml(item.source_name || item.source || "источник");
+        const srcUrl = escapeHtml(item.source_url || item.url || "#");
+        const introHtml = cleanIntro
+          ? `<p class="intro">${escapeHtml(cleanIntro)} <span class="source-inline">(источник: <a href="${srcUrl}" target="_blank" rel="noopener">${srcName}</a>).</span></p>`
+          : "";
+
+        const bullets = Array.isArray(item.bullets) ? item.bullets : [];
+        const bulletsHtml = bullets.length
+          ? `<ul class="bullets">` + bullets.map(b => {
+              const bHead = escapeHtml(b.heading || "Подробности");
+              const bText = escapeHtml(stripInlineSource(b.text));
+              const bSrcName = escapeHtml(b.source_name || srcName);
+              const bSrcUrl = escapeHtml(b.source_url || srcUrl);
+              return `<li><strong>${bHead}:</strong> ${bText} <span class="source-inline">(источник: <a href="${bSrcUrl}" target="_blank" rel="noopener">${bSrcName}</a>).</span></li>`;
+            }).join("") + `</ul>`
+          : "";
+
+        const hasImg = item.image && item.image.startsWith("http");
+        const thumbHtml = hasImg
+          ? `<div class="thumb-wrap" onclick="openZoom('${escapeHtml(item.image)}')"><img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`
+          : "";
+
+        return `
+          <article class="card ${isRead ? 'is-read' : ''}">
+            <div class="card-header">
+              ${actionsHtml}
+              <h2 class="card-title">${escapeHtml(item.title)} <span class="card-date">(${escapeHtml(item.date)})</span></h2>
             </div>
-            <div class="card-actions">
-              <button class="btn-icon ${isRead ? 'active-read' : ''}" onclick="toggleRead('${esc(item.id)}')">${isRead ? '✓ Прочитано' : '✓ Отметить'}</button>
-              <button class="btn-icon ${isFav ? 'active-fav' : ''}" onclick="toggleFav('${esc(item.id)}')">${isFav ? '★ В избранном' : '☆ В избранное'}</button>
+            <div class="news-body">
+              <div class="news-text">
+                ${introHtml}
+                ${bulletsHtml}
+              </div>
+              ${thumbHtml}
             </div>
           </article>
         `;
-      }
-
-      const hasImg = validImg(item.image);
-      const imgHtml = hasImg ? `<img class="thumb" src="${esc(item.image)}" alt="" loading="lazy" onerror="this.style.display='none'" onclick="openModal('${esc(item.image)}')">` : '';
-
-      let introHtml = '';
-      if (item.intro) {
-        const srcPart = item.url ? ` (<a class="src-link" href="${esc(item.url)}" target="_blank" rel="noopener">источник: ${esc(item.source || 'ссылка')}</a>)` : '';
-        introHtml = `<p class="intro">${esc(item.intro)}${srcPart}</p>`;
-      } else if (item.summary) {
-        const srcPart = item.url ? ` (<a class="src-link" href="${esc(item.url)}" target="_blank" rel="noopener">источник: ${esc(item.source || 'ссылка')}</a>)` : '';
-        introHtml = `<p class="intro">${esc(item.summary)}${srcPart}</p>`;
-      }
-
-      let bulletsHtml = '';
-      if (Array.isArray(item.bullets) && item.bullets.length) {
-        bulletsHtml = '<ul class="bullets">' + item.bullets.map(b => {
-          const bTitle = b.title ? `<strong>${esc(b.title)}:</strong> ` : '';
-          const bText = esc(b.text || '');
-          const bSrc = b.url ? ` (<a class="src-link" href="${esc(b.url)}" target="_blank" rel="noopener">источник: ${esc(b.source || 'ссылка')}</a>)` : (b.source ? ` (источник: ${esc(b.source)})` : '');
-          return `<li>${bTitle}${bText}${bSrc}</li>`;
-        }).join('') + '</ul>';
-      }
-
-      return `
-        <article class="card ${isRead ? 'is-read' : ''}" data-id="${esc(item.id)}">
-          <div class="card-top">
-            <div class="card-main">
-              <div class="card-title">${esc(item.title)}${dateStr}</div>
-              ${introHtml}
-              ${bulletsHtml}
-            </div>
-            ${imgHtml}
-          </div>
-          <div class="card-actions">
-            <button class="btn-icon ${isRead ? 'active-read' : ''}" onclick="toggleRead('${esc(item.id)}')">${isRead ? '✓ Прочитано' : '✓ Отметить'}</button>
-            <button class="btn-icon ${isFav ? 'active-fav' : ''}" onclick="toggleFav('${esc(item.id)}')">${isFav ? '★ В избранном' : '☆ В избранное'}</button>
-          </div>
-        </article>
-      `;
-    }).join('');
-  }
-
-  function playYT(vid) {
-    const wrap = document.getElementById('yt-' + vid);
-    if (wrap) {
-      wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      }).join("");
     }
-  }
 
-  function openModal(src) {
-    document.getElementById('modalImg').src = src;
-    document.getElementById('imgModal').classList.add('open');
-  }
-
-  function toggleRead(id) {
-    if (readSet.has(id)) readSet.delete(id); else readSet.add(id);
-    saveState();
-    render();
-  }
-
-  function toggleFav(id) {
-    if (favSet.has(id)) favSet.delete(id); else favSet.add(id);
-    saveState();
-    render();
-  }
-
-  document.querySelectorAll('.tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    document.getElementById("tabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
       currentFilter = btn.dataset.filter;
       render();
     });
-  });
 
-  fetch('news2.json?t=' + Date.now())
-    .then(r => {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(data => {
-      if (Array.isArray(data)) {
-        allItems = data;
-        document.getElementById('updatedInfo').textContent = `Записей: ${allItems.length}`;
-      } else if (data && Array.isArray(data.items)) {
-        allItems = data.items;
-        document.getElementById('updatedInfo').textContent = `Обновлено: ${data.updated_at || ''} • Записей: ${allItems.length}`;
-      } else {
-        throw new Error('Неверный формат news2.json');
+    async function init() {
+      try {
+        const res = await fetch("news2.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          allItems = data;
+          document.getElementById("updatedAt").textContent = "Загружено записей: " + allItems.length;
+        } else {
+          allItems = Array.isArray(data.items) ? data.items : [];
+          document.getElementById("updatedAt").textContent = data.updated_at ? ("Обновлено: " + data.updated_at) : "";
+        }
+        render();
+      } catch (err) {
+        document.getElementById("updatedAt").textContent = "Ошибка загрузки news2.json";
+        document.getElementById("feed").innerHTML = `<div class="empty">Не удалось загрузить news2.json (${escapeHtml(err.message)})</div>`;
       }
-      render();
-    })
-    .catch(err => {
-      document.getElementById('feed').innerHTML = `<div class="status">Ошибка загрузки news2.json: ${esc(err.message)}</div>`;
-    });
-</script>
+    }
+
+    init();
+  </script>
 </body>
 </html>
