@@ -1,179 +1,156 @@
 [
   {
-    "title": "Nvidia представила Nemotron 4 — открытые LLM для корпоративных агентов и программирования",
-    "summary": "Nvidia анонсировала новое семейство открытых ИИ-моделей Nemotron 4, предназначенных для корпоративных ИИ-агентов, автоматизации рабочих процессов и написания кода. Первая модель серии, Nemotron 4 Super, ожидается в начале 2027 года. По заявлениям разработчиков, пропускная способность новой архитектуры в отдельных тестах будет до пяти раз выше текущих аналогов.",
-    "source": "3DNews: Новости",
-    "url": "https://3dnews.ru/1152039",
-    "image": "https://3dnews.ru/assets/external/illustrations/2026/12/01/1152039/NVIDIA_Open_Models_800x600.jpg",
-    "date": "2026-12-01",
-    "type": "article",
-    "timestamp": "2026-12-01T20:07:29.956069+00:00"
-  },
-  {
-    "title": "Google DeepMind выпустила модель CellGemma для скрининга лекарственных препаратов",
-    "summary": "Подразделение Google DeepMind представило специализированную ИИ-модель CellGemma, предназначенную для ускорения процесса поиска и тестирования новых лекарственных средств. Модель помогает анализировать биологические данные и предсказывать эффективность соединений, что значительно сокращает время на ранних этапах фармацевтических исследований. Этот релиз является частью стратегии Google по внедрению ИИ в наукоемкие отрасли.",
-    "source": "Google News: AI Tech Global",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5",
-    "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-    "date": "2026-12-01",
-    "type": "article",
-    "timestamp": "2026-12-01T20:07:30.214662+00:00"
-  },
-  {
-    "title": "Xiaomi представила компактную мультимодальную модель Lens-0",
-    "summary": "Компания Xiaomi выпустила Lens-0 — мультимодальную ИИ-модель, способную распознавать объекты на изображениях и определять их точное местоположение до пикселя. Модель обладает высокой эффективностью, имея всего 4 млрд параметров, и распространяется с открытыми весами. Разработчики могут запускать и дообучать систему для собственных задач.",
-    "source": "Habr: Искусственный интеллект",
-    "url": "https://habr.com/ru/companies/selectel/articles/1114572/?utm_campaign=1114572&utm_source=habrahabr&utm_medium=rss",
-    "image": "https://habr.com/share/publication/1114572/6193be4fe1c7b49a04d86b84e9765046/",
-    "date": "2026-12-01",
-    "type": "article",
-    "timestamp": "2026-12-01T20:07:31.450392+00:00"
-  },
-  {
-    "title": "Mistral AI выпустила мультимодальную модель Clipstral",
-    "summary": "Французская лаборатория Mistral AI представила Clipstral — компактный энкодер на 1,24 млрд параметров, предназначенный для мультимодального поиска. Модель позволяет индексировать текст, изображения и короткие видео в едином векторном пространстве. Решение распространяется по лицензии Apache 2.0 и оптимизировано для работы на одной видеокарте.",
-    "source": "Habr: Искусственный интеллект",
-    "url": "https://habr.com/ru/companies/selectel/articles/1114566/?utm_campaign=1114566&utm_source=habrahabr&utm_medium=rss",
-    "image": "https://habr.com/share/publication/1114566/aa92fb4af076bad2c99d033a6c7e8ac4/",
-    "date": "2026-12-01",
-    "type": "article",
-    "timestamp": "2026-12-01T20:07:32.876560+00:00"
-  },
-  {
-    "title": "Amazon анонсировала офисный пакет приложений со встроенными ИИ-агентами",
-    "summary": "Облачное подразделение Amazon (AWS) представило набор офисных инструментов, которые призваны составить конкуренцию Microsoft Office. Приложения включают встроенных ИИ-агентов для автоматизации работы с документами и таблицами. Это стратегический шаг Amazon по расширению своего присутствия на рынке корпоративного ПО.",
-    "source": "3DNews: Новости",
-    "url": "https://3dnews.ru/1151985",
-    "image": "https://3dnews.ru/assets/external/illustrations/2026/11/30/1151985/aws_title.jpg",
-    "date": "2026-12-01",
-    "type": "article",
-    "timestamp": "2026-12-01T20:07:32.876582+00:00"
-  },
-  {
-    "type": "youtube",
-    "title": "I Tested 1,000 Replicated NPCs in Unreal Engine 5.9",
-    "source": "Smart Poly",
-    "videoId": "rIw2VZ9dxRo",
-    "url": "https://www.youtube.com/watch?v=rIw2VZ9dxRo",
-    "image": "https://i.ytimg.com/vi/rIw2VZ9dxRo/hqdefault.jpg",
-    "timestamp": "2026-11-30T16:39:21+00:00"
-  },
-  {
-    "type": "youtube",
-    "title": "RelayVSR — превращаем мыльное видео в 4K! Новый AI-апскейлер",
-    "source": "StableDif",
-    "videoId": "LawuoaaxlGI",
-    "url": "https://www.youtube.com/watch?v=LawuoaaxlGI",
-    "image": "https://i.ytimg.com/vi/LawuoaaxlGI/hqdefault.jpg",
-    "timestamp": "2026-12-01T07:00:03+00:00"
-  },
-  {
+    "id": "yt_lwoRn6Cy9c8",
     "type": "youtube",
     "title": "Про желтые страницы",
-    "source": "Wylsacom",
-    "videoId": "lwoRn6Cy9c8",
+    "channel": "Wylsacom",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T18:32:08+00:00",
+    "video_id": "lwoRn6Cy9c8",
     "url": "https://www.youtube.com/watch?v=lwoRn6Cy9c8",
-    "image": "https://i.ytimg.com/vi/lwoRn6Cy9c8/hqdefault.jpg",
-    "timestamp": "2026-12-01T18:32:08+00:00"
+    "image": "https://i.ytimg.com/vi/lwoRn6Cy9c8/hqdefault.jpg"
   },
   {
+    "id": "yt_0HYX6AdhxzE",
     "type": "youtube",
     "title": "АТОМ — первый российский электромобиль!",
-    "source": "Wylsacom",
-    "videoId": "0HYX6AdhxzE",
+    "channel": "Wylsacom",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T17:10:19+00:00",
+    "video_id": "0HYX6AdhxzE",
     "url": "https://www.youtube.com/watch?v=0HYX6AdhxzE",
-    "image": "https://i.ytimg.com/vi/0HYX6AdhxzE/hqdefault.jpg",
-    "timestamp": "2026-12-01T17:10:19+00:00"
+    "image": "https://i.ytimg.com/vi/0HYX6AdhxzE/hqdefault.jpg"
   },
   {
+    "id": "yt_6huWywRx2yo",
     "type": "youtube",
     "title": "Распаковка российского электромобиля",
-    "source": "Wylsacom",
-    "videoId": "6huWywRx2yo",
+    "channel": "Wylsacom",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T16:18:05+00:00",
+    "video_id": "6huWywRx2yo",
     "url": "https://www.youtube.com/watch?v=6huWywRx2yo",
-    "image": "https://i.ytimg.com/vi/6huWywRx2yo/hqdefault.jpg",
-    "timestamp": "2026-12-01T16:18:05+00:00"
+    "image": "https://i.ytimg.com/vi/6huWywRx2yo/hqdefault.jpg"
   },
   {
-    "type": "youtube",
-    "title": "Лучший экран для GTA VI и жизни",
-    "source": "Wylsacom",
-    "videoId": "bzujecUXg5o",
-    "url": "https://www.youtube.com/watch?v=bzujecUXg5o",
-    "image": "https://i.ytimg.com/vi/bzujecUXg5o/hqdefault.jpg",
-    "timestamp": "2026-12-01T15:52:05+00:00"
-  },
-  {
-    "type": "youtube",
-    "title": "LADA AZIMUT за 1.9 млн рублей!",
-    "source": "Wylsacom",
-    "videoId": "7aInmEyOezI",
-    "url": "https://www.youtube.com/watch?v=7aInmEyOezI",
-    "image": "https://i.ytimg.com/vi/7aInmEyOezI/hqdefault.jpg",
-    "timestamp": "2026-11-30T20:59:30+00:00"
-  },
-  {
-    "type": "youtube",
-    "title": "Сбили 571 дрон. Почему склад всё равно горит?",
-    "source": "Волк Текнолоджи",
-    "videoId": "5UJgm-EaUdA",
-    "url": "https://www.youtube.com/watch?v=5UJgm-EaUdA",
-    "image": "https://i.ytimg.com/vi/5UJgm-EaUdA/hqdefault.jpg",
-    "timestamp": "2026-12-01T11:00:02+00:00"
-  },
-  {
-    "type": "youtube",
-    "title": "Хватит платить за трекеры тренировок",
-    "source": "Нейропросвещение",
-    "videoId": "gRwSzKN9NsM",
-    "url": "https://www.youtube.com/watch?v=gRwSzKN9NsM",
-    "image": "https://i.ytimg.com/vi/gRwSzKN9NsM/hqdefault.jpg",
-    "timestamp": "2026-12-01T12:00:28+00:00"
-  },
-  {
-    "type": "youtube",
-    "title": "Твой постоянный гость — а ты даже не знаешь его имени",
-    "source": "Нейропросвещение",
-    "videoId": "ympr_3VJjmM",
-    "url": "https://www.youtube.com/watch?v=ympr_3VJjmM",
-    "image": "https://i.ytimg.com/vi/ympr_3VJjmM/hqdefault.jpg",
-    "timestamp": "2026-12-01T07:00:25+00:00"
-  },
-  {
+    "id": "yt_qNFtZqIw1jU",
     "type": "youtube",
     "title": "YaC Live 2026 уже завтра!",
-    "source": "Яндекс",
-    "videoId": "qNFtZqIw1jU",
+    "channel": "Яндекс",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T15:45:45+00:00",
+    "video_id": "qNFtZqIw1jU",
     "url": "https://www.youtube.com/watch?v=qNFtZqIw1jU",
-    "image": "https://i.ytimg.com/vi/qNFtZqIw1jU/hqdefault.jpg",
-    "timestamp": "2026-12-01T15:45:45+00:00"
+    "image": "https://i.ytimg.com/vi/qNFtZqIw1jU/hqdefault.jpg"
   },
   {
+    "id": "yt_msspaQ5Gebw",
     "type": "youtube",
     "title": "Как математика помогает нам в жизни? | Дмитрий Побединский",
-    "source": "Яндекс",
-    "videoId": "msspaQ5Gebw",
+    "channel": "Яндекс",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T13:55:20+00:00",
+    "video_id": "msspaQ5Gebw",
     "url": "https://www.youtube.com/watch?v=msspaQ5Gebw",
-    "image": "https://i.ytimg.com/vi/msspaQ5Gebw/hqdefault.jpg",
-    "timestamp": "2026-12-01T13:55:20+00:00"
+    "image": "https://i.ytimg.com/vi/msspaQ5Gebw/hqdefault.jpg"
   },
   {
+    "id": "yt_M5SOSgl2n8U",
     "type": "youtube",
     "title": "Как математика помогает нам в жизни? | Дмитрий Побединский",
-    "source": "Яндекс",
-    "videoId": "M5SOSgl2n8U",
+    "channel": "Яндекс",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T13:22:04+00:00",
+    "video_id": "M5SOSgl2n8U",
     "url": "https://www.youtube.com/watch?v=M5SOSgl2n8U",
-    "image": "https://i.ytimg.com/vi/M5SOSgl2n8U/hqdefault.jpg",
-    "timestamp": "2026-12-01T13:22:04+00:00"
+    "image": "https://i.ytimg.com/vi/M5SOSgl2n8U/hqdefault.jpg"
   },
   {
-    "type": "article",
-    "title": "Яндекс представил носимый ИИ-ассистент «Яндекс Пин»",
-    "summary": "Устройство весом в несколько граммов крепится на одежду и работает как персональный ИИ-секретарь на базе Алисы AI. Гаджет оснащён тремя микрофонами, нейропроцессором для шумоподавления, аккумулятором на 24 часа и памятью на 32 часа офлайн-записи. Поддерживается протокол MCP для интеграции расшифровок встреч с внешними ИИ-инструментами.",
-    "source": "Пресс-релиз Яндекс",
-    "url": "https://alice.yandex.ru/wearables/pin",
-    "image": "",
-    "date": "2026-11-30",
-    "timestamp": "2026-11-30T12:00:00+00:00"
+    "id": "yt_gRwSzKN9NsM",
+    "type": "youtube",
+    "title": "Хватит платить за трекеры тренировок",
+    "channel": "Нейропросвещение",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T12:00:28+00:00",
+    "video_id": "gRwSzKN9NsM",
+    "url": "https://www.youtube.com/watch?v=gRwSzKN9NsM",
+    "image": "https://i.ytimg.com/vi/gRwSzKN9NsM/hqdefault.jpg"
+  },
+  {
+    "id": "yt_5UJgm-EaUdA",
+    "type": "youtube",
+    "title": "Сбили 571 дрон. Почему склад всё равно горит?",
+    "channel": "Волк Текнолоджи",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T11:00:02+00:00",
+    "video_id": "5UJgm-EaUdA",
+    "url": "https://www.youtube.com/watch?v=5UJgm-EaUdA",
+    "image": "https://i.ytimg.com/vi/5UJgm-EaUdA/hqdefault.jpg"
+  },
+  {
+    "id": "yt_ympr_3VJjmM",
+    "type": "youtube",
+    "title": "Твой постоянный гость — а ты даже не знаешь его имени",
+    "channel": "Нейропросвещение",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T07:00:25+00:00",
+    "video_id": "ympr_3VJjmM",
+    "url": "https://www.youtube.com/watch?v=ympr_3VJjmM",
+    "image": "https://i.ytimg.com/vi/ympr_3VJjmM/hqdefault.jpg"
+  },
+  {
+    "id": "yt_LawuoaaxlGI",
+    "type": "youtube",
+    "title": "RelayVSR — превращаем мыльное видео в 4K! Новый AI-апскейлер",
+    "channel": "StableDif",
+    "date": "01.12.2026",
+    "timestamp": "2026-12-01T07:00:03+00:00",
+    "video_id": "LawuoaaxlGI",
+    "url": "https://www.youtube.com/watch?v=LawuoaaxlGI",
+    "image": "https://i.ytimg.com/vi/LawuoaaxlGI/hqdefault.jpg"
+  },
+  {
+    "id": "yt_rIw2VZ9dxRo",
+    "type": "youtube",
+    "title": "Unreal Engine 5.9's New Multiplayer System Is INSANE!",
+    "channel": "Smart Poly",
+    "date": "30.11.2026",
+    "timestamp": "2026-11-30T16:39:21+00:00",
+    "video_id": "rIw2VZ9dxRo",
+    "url": "https://www.youtube.com/watch?v=rIw2VZ9dxRo",
+    "image": "https://i.ytimg.com/vi/rIw2VZ9dxRo/hqdefault.jpg"
+  },
+  {
+    "id": "yt_2YE8LlKZa-s",
+    "type": "youtube",
+    "title": "Почему у Патриота кончаются ракеты",
+    "channel": "Волк Текнолоджи",
+    "date": "30.11.2026",
+    "timestamp": "2026-11-30T15:00:20+00:00",
+    "video_id": "2YE8LlKZa-s",
+    "url": "https://www.youtube.com/watch?v=2YE8LlKZa-s",
+    "image": "https://i.ytimg.com/vi/2YE8LlKZa-s/hqdefault.jpg"
+  },
+  {
+    "id": "yt_I6azSrU4BFE",
+    "type": "youtube",
+    "title": "Claude Code ответит клиентам в WhatsApp даже ночью",
+    "channel": "Нейропросвещение",
+    "date": "30.11.2026",
+    "timestamp": "2026-11-30T12:00:28+00:00",
+    "video_id": "I6azSrU4BFE",
+    "url": "https://www.youtube.com/watch?v=I6azSrU4BFE",
+    "image": "https://i.ytimg.com/vi/I6azSrU4BFE/hqdefault.jpg"
+  },
+  {
+    "id": "yt_oMBBmz1qsvE",
+    "type": "youtube",
+    "title": "Почему Т-90М оказался лучше Арматы",
+    "channel": "Волк Текнолоджи",
+    "date": "30.11.2026",
+    "timestamp": "2026-11-30T11:30:24+00:00",
+    "video_id": "oMBBmz1qsvE",
+    "url": "https://www.youtube.com/watch?v=oMBBmz1qsvE",
+    "image": "https://i.ytimg.com/vi/oMBBmz1qsvE/hqdefault.jpg"
   }
 ]
