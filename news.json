@@ -1,6 +1,30 @@
 [
   {
     "title": "...",
+    "summary": "First thesis: main fact.\nSecond thesis: details/numbers.\nThird thesis: practical conclusion.",
+    "url": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/",
+    "source": "NVIDIA AI",
+    "category": "ИИ-лаборатории и модели",
+    "published": "2026-12-01 10:00"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+    "source": "ComfyUI (GitHub Releases)",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-12-01 02:36"
+  },
+  {
+    "title": "Первые живые фото складного смартфона Motorola Razr Flex",
+    "summary": "В сеть утекли реальные снимки готовящегося к выпуску складного устройства Motorola Razr Flex. Аппарат получил обновленный форм-фактор с расширенным экраном по сравнению с классическими моделями серии. Публикация фото подтверждает активную стадию подготовки гаджета к скорому анонсу.",
+    "url": "https://kod.ru/motorola-razr-flex-zhivye-foto",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-01 10:21"
+  },
+  {
+    "title": "...",
     "summary": "First thesis: fact.\nSecond thesis: details.\nThird thesis: conclusion.",
     "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.926-beta",
     "source": "Unsloth AI (GitHub Releases)",
