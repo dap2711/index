@@ -431,7 +431,7 @@ applyNoIdx();
 let items=ls.get('items',[]),cats=ls.get('cats',['Работа','Дом','Здоровье','Учёба','Покупки']),gone=ls.get('gone',{});
 let catGone=ls.get('catgone',{}),catLive=ls.get('catlive',{});
 let trash=ls.get('trash',[]);
-items.forEach(r=>{if(r.cat&&String(r.cat).indexOf('Практикум')>=0)r.cat='Текучка'});cats=cats.filter(c=>String(c).indexOf('Практикум')<0);if(!cats.includes('Текучка'))cats.push('Текучка');if(!cats.includes('Без даты'))cats.push('Без даты');items.forEach(r=>{if(r.cat&&!cats.includes(r.cat))cats.push(r.cat)});if(!ls.get('mig_nodate',false)){setTimeout(()=>{items.forEach(r=>{if(!r.when&&!r.done&&r.cat!=='Без даты'){r.cat='Без даты';r.u=Date.now()}});ls.set('mig_nodate',true);save();render()},0)}
+items.forEach(r=>{if(r.cat&&String(r.cat).indexOf('Практикум')>=0)r.cat='Текучка'});cats=cats.filter(c=>String(c).indexOf('Практикум')<0);if(!cats.includes('Текучка'))cats.push('Текучка');if(!cats.includes('Без даты'))cats.push('Без даты');items.forEach(r=>{if(r.cat&&!cats.includes(r.cat))cats.push(r.cat)});
 const MD={exp:['Еда','Транспорт','Жильё','Здоровье','Развлечения','Прочее'],inc:['Зарплата','Подработка','Прочее']};
 let money=ls.get('money',null)||{};
 let catImg=ls.get('catimg',{});
@@ -455,7 +455,7 @@ async function del(id){delete mem[id];const d=await db();if(d)try{d.transaction(
 let pt=null;
 /* в синхронизацию идут отметки и числа только за последние 60 дней: ячейка Baza вмещает около 50 000 символов */
 function cellSync_(){const cut=Date.now()-60*864e5,a=cellAll_(),o={};Object.keys(a).forEach(k=>{if((a[k].t||0)>=cut)o[k]=a[k]});return o}
-const payload=()=>JSON.stringify({items,gone,cats,catGone,catLive,money,catImg,plog:plog.filter(x=>!x.u||x.u>Date.now()-60*864e5),pvid,tbl2:ls.get('tbl2',null),bal:ls.get('bal',{cells:{}}),mnotes:ls.get('mnotes',[]),tblcell:cellSync_(),tblts:+ls.get('tblts',0)||0,menu30:localStorage.getItem('menu30')||'',nap_mailcfg:ls.get('nap_mailcfg',null),nap_bkcfg:ls.get('nap_bkcfg',null),cfgts:+ls.get('cfgts',0)||0,menuNotes:ls.get('menuNotes',''),menuBlocks:ls.get('menuBlocks',null),menuts:+ls.get('menuts',0)||0,trash:ls.get('trash',[]),tblday:ls.get('tblday',null),dmcats:ls.get('dmcats',null),secretNote:ls.get('secretNote',''),secretts:+ls.get('secretts',0)||0});
+const payload=()=>JSON.stringify({items,gone,cats,catGone,catLive,money,catImg,plog:plog.filter(x=>!x.u||x.u>Date.now()-60*864e5),pvid,tbl2:ls.get('tbl2',null),bal:ls.get('bal',{cells:{}}),mnotes:ls.get('mnotes',[]),tblcell:cellSync_(),tblts:+ls.get('tblts',0)||0,menu30:localStorage.getItem('menu30')||'',nap_mailcfg:ls.get('nap_mailcfg',null),nap_bkcfg:ls.get('nap_bkcfg',null),cfgts:+ls.get('cfgts',0)||0,menuNotes:ls.get('menuNotes',''),menuBlocks:ls.get('menuBlocks',null),menuExtra:ls.get('menuExtra',null),menuxts:+ls.get('menuxts',0)||0,menuts:+ls.get('menuts',0)||0,trash:ls.get('trash',[]),tblday:ls.get('tblday',null),dmcats:ls.get('dmcats',null),secretNote:ls.get('secretNote',''),secretts:+ls.get('secretts',0)||0});
 function save(){ls.set('items',items);ls.set('cats',cats);ls.set('catgone',catGone);ls.set('catlive',catLive);ls.set('gone',gone);ls.set('money',money);ls.set('catimg',catImg);ls.set('plog',plog);ls.set('pvid',pvid);clearTimeout(pt);pt=setTimeout(push,700);wsDirty=true;if(wsc){clearTimeout(wst);wst=setTimeout(wsSync,1500)}}
 async function push(){if(!sdoc)return;try{await sdoc.set({p:payload()});sy(1)}catch(e){sy(0)}}
 function sy(ok){$('#sy').textContent=ok?'☁ Синхронизировано':'Только на этом устройстве'}
@@ -827,7 +827,7 @@ $('#om').classList.remove('open');done&&done(full)};upd();$('#ncn').focus()}
 const feedMedia=r=>{const L=attList(r).filter(a=>a.t==='l'?/\.(mp4|webm|mov|m4v|ogv)$/i.test(a.u.split('?')[0]):/^(image|video)/.test(ft(a.f)||''));
 return L.length?`<div class="mstrip">${L.map(a=>a.t==='l'?`<div>${media(a.u)}</div>`:`<div class="fm" data-f="${a.f.id}" data-t="${esc(ft(a.f))}"></div>`).join('')}</div>`:''};
 const dkey=t=>loc(new Date(t)).slice(0,10);
-const archCard=r=>`<div class="card done" data-id="${r.id}"><div class="sa-l" aria-hidden="true">✓</div><div class="sa-r"><button type="button" data-a="del" aria-label="Удалить">🗑</button></div><div class="cin"><div class="cr"><div class="tile">${iconOf(r)}</div><div><div class="ct1">${linkify(r.title)}</div>${(r.notes&&r.notes.length?r.notes:r.text?[r.text]:[]).map((t,i)=>`<div class="ct2 fn"><span class="fnn">${i+1}</span><span class="fnt fnt2">${linkify(String(t).split('\n').slice(0,2).join('\n')).replace(/\n/g,'<br>')}</span></div>`).join('')}${(m=>m?`<div class="ct2">${esc(m)}</div>`:'')([r.when?'Было на '+shD(r.when.slice(0,10)):'',r.links.length?'🔗'+r.links.length:''].filter(Boolean).join(' · '))}</div><div class="ca"><button type="button" data-a="done" title="Вернуть в ленту" aria-label="Вернуть в ленту">↩</button><button type="button" data-a="del" title="Удалить" aria-label="Удалить">🗑</button></div></div></div></div>`;
+const archCard=r=>`<div class="card done" data-id="${r.id}"><div class="sa-l" aria-hidden="true">✓</div><div class="sa-r"><button type="button" data-a="del" aria-label="Удалить">🗑</button></div><div class="cin"><div class="cr"><div class="tile">${iconOf(r)}</div><div><div class="ct1">${linkify(r.title)}</div>${(r.notes&&r.notes.length?r.notes:r.text?[r.text]:[]).map((t,i)=>`<div class="ct2 fn"><span class="fnn" data-si="${i}">${i+1}</span><span class="fnt fnt2">${linkify(String(t).split('\n').slice(0,2).join('\n')).replace(/\n/g,'<br>')}</span></div>`).join('')}${(m=>m?`<div class="ct2">${esc(m)}</div>`:'')([r.when?'Было на '+shD(r.when.slice(0,10)):'',r.links.length?'🔗'+r.links.length:''].filter(Boolean).join(' · '))}</div><div class="ca"><button type="button" data-a="done" title="Вернуть в ленту" aria-label="Вернуть в ленту">↩</button><button type="button" data-a="del" title="Удалить" aria-label="Удалить">🗑</button></div></div></div></div>`;
 function archHtml(q){const A=items.filter(r=>r.done&&(!q||hay(r).includes(q))).sort((x,y)=>(y.doneAt||0)-(x.doneAt||0));
 let h=`<div class="dcap">Выполненные · хранятся 1 месяц · видео, звук, фото и файлы удалены</div>`;
 if(!A.length)return h+'<p class="mu">'+(q?'Ничего не найдено.':'Здесь пока пусто.')+'</p>';
@@ -846,7 +846,7 @@ const missed=r=>!r.done&&r.when&&r.when.slice(0,10)<loc(new Date()).slice(0,10);
 const SI={0:'📝',1:'🌅',2:'💼',3:'☀️',4:'🧸',5:'🌙'};
 const ch=r=>`<div class="card ${r.done?'done':''} ${missed(r)?'miss':''}" data-id="${r.id}"><div class="sa-l" aria-hidden="true">✓</div><div class="sa-r"><button type="button" data-a="move" aria-label="Перенести на следующий день">➡️</button><button type="button" data-a="advice" aria-label="Совет">💡</button></div><div class="cin"><div class="cr"><div class="tile" title="${esc(r.cat?catLabel(r.cat):'Без категории')}">${iconOf(r)}</div>
 <div><div class="ct1">${linkify(r.title)}</div>${(m=>m?`<div class="ct2">${esc(m)}</div>`:'')([showDate&&r.when?dlbl(r.when.slice(0,10)):'',r.mt?'✉ '+r.mt:'',(n=>n?'🔗'+n:'')(r.links.filter(u=>!isMap(u)).length),(n=>n?'📍'+n:'')(r.links.filter(isMap).length),r.files.length?'📎'+r.files.length:''].filter(Boolean).join(' · '))}</div>
-<div class="ca">${r.done?'':'<span class="mvs"><button type="button" data-mv="-1" title="Выше" aria-label="Выше">▲</button><button type="button" data-mv="1" title="Ниже" aria-label="Ниже">▼</button></span>'}<button type="button" data-a="done" title="${r.done?'Вернуть':'Готово'}" aria-label="${r.done?'Вернуть':'Готово'}">${r.done?'↩':'✓'}</button><button type="button" data-a="edit" title="Редактировать" aria-label="Редактировать">✏️</button><button type="button" data-a="del" title="Удалить" aria-label="Удалить">🗑</button></div></div><div class="cnotes">${nlist(r).map((t,i)=>String(t).trim()==='---'?'<div class="sdiv"></div>':`<div class="ct2 fn ${pdone(r,i)?'nd':''}${isPr(r)&&!dueToday(r,i)?' nnd':''}${i>=3?' xhid':''}"${(r.det||[])[i]?` data-det="${i}"`:''}>${isPr(r)&&!r.done?`<button type="button" class="pchk${pdone(r,i)?' on':''}" data-na="done" data-ni="${i}" title="Отметить выполненным" aria-label="Отметить выполненным">${pdone(r,i)?'✓':''}</button>`:`<span class="fnn">${i+1}</span>`}<span class="fnt fnt2">${linkify(String(t).split('\n').slice(0,2).join('\n')).replace(/\n/g,'<br>')}</span></div>`).join('')}</div>${nlist(r).length>3?`<button type="button" class="nmore" aria-label="Показать все подзадачи, всего ${nlist(r).length}">⋯<span class="nbd">${nlist(r).length}</span></button>`:''}${(x=>x?`<div class="md">${x}</div>`:'')(feedAudio(r))}${feedMedia(r)}</div></div>`;
+<div class="ca">${r.done?'':'<span class="mvs"><button type="button" data-mv="-1" title="Выше" aria-label="Выше">▲</button><button type="button" data-mv="1" title="Ниже" aria-label="Ниже">▼</button></span>'}<button type="button" data-a="done" title="${r.done?'Вернуть':'Готово'}" aria-label="${r.done?'Вернуть':'Готово'}">${r.done?'↩':'✓'}</button><button type="button" data-a="edit" title="Редактировать" aria-label="Редактировать">✏️</button><button type="button" data-a="del" title="Удалить" aria-label="Удалить">🗑</button></div></div><div class="cnotes">${nlist(r).map((t,i)=>String(t).trim()==='---'?'<div class="sdiv"></div>':`<div class="ct2 fn ${pdone(r,i)?'nd':''}${isPr(r)&&!dueToday(r,i)?' nnd':''}${i>=3?' xhid':''}"${(r.det||[])[i]?` data-det="${i}"`:''}>${isPr(r)&&!r.done?`<button type="button" class="pchk${pdone(r,i)?' on':''}" data-na="done" data-ni="${i}" title="Отметить выполненным" aria-label="Отметить выполненным">${pdone(r,i)?'✓':''}</button>`:`<span class="fnn" data-si="${i}">${i+1}</span>`}<span class="fnt fnt2">${linkify(String(t).split('\n').slice(0,2).join('\n')).replace(/\n/g,'<br>')}</span></div>`).join('')}</div>${nlist(r).length>3?`<button type="button" class="nmore" aria-label="Показать все подзадачи, всего ${nlist(r).length}">⋯<span class="nbd">${nlist(r).length}</span></button>`:''}${(x=>x?`<div class="md">${x}</div>`:'')(feedAudio(r))}${feedMedia(r)}</div></div>`;
 /* скрытая заметка: строка «. секрет» видна только по слову; текст синхронизируется между устройствами */
 function secretLine_(){return '<div class="secretline"><span class="sdot">. </span><button type="button" id="secretBtn" class="sword">секрет</button></div>'}
 function openSecret_(){winModal('Заметка','<textarea id="secTa" style="width:100%;min-height:200px;box-sizing:border-box;padding:10px;font:inherit;font-size:15px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx)">'+esc(ls.get('secretNote',''))+'</textarea><button type="button" class="p" id="secSave" style="margin-top:8px">Сохранить</button>')}
@@ -988,130 +988,70 @@ function openAdvice_(){
 })();
 /* меню: рецепты и заметки (заметки синхронизируются между устройствами) */
 const MENU_RECIPES=`
-<h2>Борщ</h2>
-<p class="mu">На 3 порции</p>
-<h3>Подготовка продуктов</h3>
-<ul>
-<li>говядина — 390 г (промыть, лишнюю плёнку и жир срезать; до варки не нарезать — мясо останется сочнее)</li>
-<li>картофель — 300 г (кубики 1,5–2 см, залить холодной водой, чтобы не потемнел)</li>
-<li>капуста белокочанная — 300 г (тонкая соломка)</li>
-<li>свёкла — 240 г и морковь — 120 г (очистить, натереть на крупной тёрке)</li>
-<li>зелень: укроп, петрушка (промыть, обсушить, мелко нарезать)</li>
-<li>вода — 1,5 л, соль, лавровый лист — 1–2 шт., сметана — 45 г на всех</li>
-</ul>
-<h3>Пошаговое приготовление</h3>
-<ol class="steps">
-<li><span class="ico">🥩</span><div><b>Варка бульона.</b> Говядину целым куском положить в кастрюлю, залить 1,5 л холодной воды. Поставить на сильный огонь. Когда закипит, тщательно снять серую пену, чтобы бульон был прозрачным. Убавить огонь, накрыть крышкой с небольшой щелью и варить 1–1,5 часа до мягкости мяса.</div></li>
-<li><span class="ico">🍲</span><div><b>Заправка.</b> Пока варится бульон, натёртую свёклу выложить на сковороду, добавить 1 ст. л. воды (или пару ложек бульона) и тушить под крышкой на слабом огне 10 минут, помешивая, чтобы не пригорела. Морковь можно не тушить.</div></li>
-<li><span class="ico">🥔</span><div><b>Овощи.</b> Мясо достать на тарелку и дать немного остыть. Картофель слить и опустить в кипящий бульон, варить 10 минут на среднем огне. Затем добавить капусту.</div></li>
-<li><span class="ico">🧂</span><div><b>Финал.</b> Через 5 минут после капусты добавить натёртую морковь и тушёную свёклу. Посолить по вкусу (примерно 1–1,5 чайной ложки соли без горки, лучше пробовать), положить лавровый лист. Варить на слабом огне 10–15 минут до мягкости всех овощей.</div></li>
-<li><span class="ico">🌿</span><div><b>Подача.</b> Остывшее мясо нарезать порциями и вернуть в кастрюлю. Выключить плиту, добавить зелень, накрыть крышкой и дать настояться 20 минут. В каждую тарелку положить по 1 ст. л. сметаны.</div></li>
-</ol>
-
-<h2>Куриная грудка в аэрогриле</h2>
-<p class="mu">Филе 600 г · около 25 минут · 190–200 °C</p>
+<h2>Борщ классический</h2>
+<p class="mu">На 4 порции · около 2 часов</p>
 <h3>Продукты</h3>
 <ul>
-<li>куриное филе — 600 г</li>
-<li>масло растительное — 15 г</li>
-<li>соль, чёрный перец — по вкусу</li>
-<li>паприка молотая — по вкусу</li>
+<li>говядина на кости — 500 г</li>
+<li>вода — 3 л</li>
+<li>свёкла — 2 шт. (около 300 г)</li>
+<li>капуста белокочанная — 300 г</li>
+<li>картофель — 4 шт.</li>
+<li>морковь — 1 шт.</li>
+<li>лук — 1 шт.</li>
+<li>томатная паста — 2 ст. л.</li>
+<li>уксус 9% или лимонный сок — 1 ст. л.</li>
+<li>сахар — 1 ч. л.</li>
+<li>масло растительное — 2 ст. л.</li>
+<li>лавровый лист — 2 шт., соль, перец</li>
+<li>для подачи: сметана, зелень</li>
 </ul>
-<h3>Пошаговое приготовление</h3>
-<ol class="steps">
-<li><span class="ico">🧂</span><div><b>Подготовка мяса.</b> Промокнуть филе бумажным полотенцем. Смешать масло, соль, перец и паприку и натереть этой смесью грудку со всех сторон.</div></li>
-<li><span class="ico">🔥</span><div><b>Разогрев.</b> Включить пустой аэрогриль на 200 °C на 3–5 минут, чтобы решётка прогрелась и мясо сразу запечаталось.</div></li>
-<li><span class="ico">⏱</span><div><b>Запекание.</b> Выложить филе в корзину так, чтобы куски не касались друг друга. Готовить 8–9 минут при 190–200 °C, затем перевернуть щипцами и жарить ещё 7–9 минут. При проколе должен выделяться прозрачный сок (внутри 74–75 °C).</div></li>
-<li><span class="ico">🍽</span><div><b>Отдых.</b> Переложить грудку на тарелку, накрыть фольгой на 5 минут и только потом нарезать или убрать в контейнер.</div></li>
+<h3>Приготовление</h3>
+<ol>
+<li><b>Бульон.</b> Мясо промыть, залить холодной водой, довести до кипения, снять пену. Варить на слабом огне 1,5–2 часа, до мягкости мяса. Мясо достать, бульон процедить.</li>
+<li><b>Свёкла.</b> Натереть на крупной тёрке, добавить уксус (или лимонный сок) и немного масла, тушить 5–7 минут. Кислота сохраняет яркий цвет.</li>
+<li><b>Зажарка.</b> Лук и морковь нарезать, обжарить 5 минут. Добавить свёклу, сахар и томатную пасту, прогреть ещё 2 минуты.</li>
+<li><b>Картофель.</b> Нарезать кубиками, опустить в бульон, варить 10 минут.</li>
+<li><b>Капуста.</b> Тонко нашинковать, добавить в бульон, варить 10 минут.</li>
+<li><b>Заправка.</b> Выложить зажарку, лавровый лист, соль и перец. Варить 5 минут.</li>
+<li><b>Настаивание.</b> Выключить огонь, закрыть крышкой, дать постоять 20–30 минут.</li>
+<li><b>Подача.</b> Мясо нарезать и положить в тарелку, борщ налить, добавить сметану и зелень.</li>
 </ol>
+<h3>Советы</h3>
+<ul>
+<li>Свёклу сначала тушить с кислотой: цвет остаётся ярким.</li>
+<li>Капусту класть в последнюю очередь, иначе она станет мягкой и потеряет вкус.</li>
+</ul>
+
+<h2>Куриная грудка сочная</h2>
+<p class="mu">На 2 порции · около 40 минут, с маринадом — больше</p>
+<h3>Продукты</h3>
+<ul>
+<li>куриная грудка — 2 шт. (около 400 г)</li>
+<li>кефир — 150 мл (или 2 ст. л. соевого соуса, 1 ст. л. мёда, 1 ч. л. горчицы)</li>
+<li>чеснок — 2 зубчика</li>
+<li>паприка молотая — 1 ч. л.</li>
+<li>соль, чёрный перец — по вкусу</li>
+<li>масло растительное — 1 ст. л.</li>
+<li>термометр для мяса (по желанию, но очень полезен)</li>
+</ul>
+<h3>Приготовление</h3>
+<ol>
+<li><b>Подготовка.</b> Грудку разрезать вдоль на две тонкие части, слегка отбить. Посолить.</li>
+<li><b>Маринад.</b> Смешать кефир (или соус с мёдом и горчицей), измельчённый чеснок, паприку и перец. Залить грудку, мариновать 30 минут — 2 часа, а лучше ночь в холодильнике.</li>
+<li><b>Комнатная температура.</b> За 20–30 минут до жарки достать мясо из холодильника.</li>
+<li><b>Обжарка.</b> Разогреть сковороду с маслом на среднем огне. Жарить по 4–5 минут с каждой стороны, до золотистой корочки.</li>
+<li><b>Доведение.</b> Убавить огонь, накрыть крышкой на 5–7 минут. Или поставить в духовку на 180 °C на 15–20 минут.</li>
+<li><b>Проверка.</b> Термометр в самой толстой части: 74 °C — безопасная температура.</li>
+<li><b>Отдых.</b> Завернуть в фольгу на 10 минут: сок распределится, мясо станет сочнее.</li>
+</ol>
+<h3>Советы</h3>
+<ul>
+<li>Без термометра ориентируйтесь на цвет: внутри не должно быть розовых прожилок, а сок должен быть прозрачным.</li>
+<li>Не переваривайте: сухое мясо получается от лишнего времени, а не от маленького огня.</li>
+</ul>
 `;
-function menuBlocks_(){
- const saved=ls.get('menuBlocks',null);
- if(Array.isArray(saved))return saved;
- const parts=MENU_RECIPES.replace(/<span class="ico">[^<]*<\/span>/g,'').split('<h2>').slice(1);
- return parts.map((s,i)=>{const k=s.indexOf('</h2>');return {id:'d'+i,title:s.slice(0,k).trim(),html:true,body:s.slice(k+5),media:[]}});
-}
-function menuSave_(B){ls.set('menuBlocks',B);ls.set('menuts',Date.now());tblTouch_()}
-function ytId_(u){const m=String(u||'').match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/);return m?m[1]:''}
-function resizeImg_(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.75))};im.onerror=()=>rej(new Error('не открыть картинку'));im.src=fr.result};fr.onerror=()=>rej(new Error('не прочитан файл'));fr.readAsDataURL(f)})}
-function renderMenuBlocks_(){
- const B=menuBlocks_();
- const host=document.getElementById('mList');if(!host)return;
- host.innerHTML=B.map((bl,i)=>{
-  const body=bl.html?bl.body:esc(bl.body||'').replace(/\n/g,'<br>');
-  const media=(bl.media||[]).map((m,j)=>m.t==='txt'
-    ?'<div class="mmed mtxt">'+esc(m.s).replace(/\n/g,'<br>')+'<button class="mdel" data-mb="mdel" data-id="'+bl.id+'" data-j="'+j+'">✕</button></div>'
-    :m.t==='img'
-    ?'<div class="mmed"><img src="'+m.d+'" alt=""><button class="mdel" data-mb="mdel" data-id="'+bl.id+'" data-j="'+j+'">✕</button></div>'
-    :'<div class="mmed"><div class="vw"><iframe src="https://www.youtube-nocookie.com/embed/'+m.id+'" loading="lazy" allowfullscreen></iframe></div><button class="mdel" data-mb="mdel" data-id="'+bl.id+'" data-j="'+j+'">✕</button></div>').join('');
-  return '<section class="mblk"><div class="mhead"><h3>'+esc(bl.title)+'</h3><div class="mctl">'
-   +'<button data-mb="up" data-id="'+bl.id+'" title="Выше">▲</button><button data-mb="down" data-id="'+bl.id+'" title="Ниже">▼</button>'
-   +'<button data-mb="edit" data-id="'+bl.id+'" title="Изменить">✏</button><button data-mb="img" data-id="'+bl.id+'" title="Добавить фото">🖼</button>'
-   +'<button data-mb="txt" data-id="'+bl.id+'" title="Добавить текст">📝</button><button data-mb="yt" data-id="'+bl.id+'" title="Добавить видео YouTube">▶</button><button data-mb="del" data-id="'+bl.id+'" title="Удалить блок">✕</button>'
-   +'</div></div><div class="mbody">'+body+'</div>'+media+'</section>';
- }).join('');
-}
-function openMen(){
- const host=document.getElementById('nbody');
- const notes=ls.get('menuNotes','')||'';
- host.innerHTML='<div class="menuw"><div class="mtop"><button id="mAdd" class="mb">＋ Блок</button></div>'
-  +'<div id="mList"></div>'
-  +'<h2>Мои заметки</h2><textarea id="menuNotesTa" placeholder="Заметки по меню, покупки, идеи…">'+esc(notes)+'</textarea>'
-  +'<div class="mu" style="font-size:12px">Заметки и блоки синхронизируются между устройствами.</div>'
-  +'<input type="file" id="mimg" accept="image/*" hidden></div>';
- renderMenuBlocks_();
- const ta=document.getElementById('menuNotesTa');let tm=null;
- ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{ls.set('menuNotes',ta.value);ls.set('menuts',Date.now());tblTouch_()},600)});
-}
-let mImgTarget=null;
-document.addEventListener('change',async e=>{
- if(e.target.id!=='mimg')return;
- const f=e.target.files&&e.target.files[0];e.target.value='';
- if(!f||!mImgTarget)return;
- try{
-  const d=await resizeImg_(f);
-  const B=menuBlocks_();const bl=B.find(x=>x.id===mImgTarget);
-  if(bl){bl.media=(bl.media||[]).concat([{t:'img',d:d}]);menuSave_(B);renderMenuBlocks_()}
- }catch(err){toast('Не получилось: '+err.message)}
-});
-document.addEventListener('click',e=>{
- const add=e.target.closest&&e.target.closest('#mAdd');
- if(add){const nb={id:'b'+Date.now(),title:'Новый блок',html:false,body:'',media:[]};const B=menuBlocks_().concat([nb]);menuSave_(B);renderMenuBlocks_();return}
- const btn=e.target.closest&&e.target.closest('[data-mb]');if(!btn)return;
- const act=btn.dataset.mb,id=btn.dataset.id;
- const B=menuBlocks_();const i=B.findIndex(x=>x.id===id);
- if(act==='up'&&i>0){[B[i-1],B[i]]=[B[i],B[i-1]];menuSave_(B);renderMenuBlocks_();return}
- if(act==='down'&&i>=0&&i<B.length-1){[B[i+1],B[i]]=[B[i],B[i+1]];menuSave_(B);renderMenuBlocks_();return}
- if(act==='del'){if(!confirm('Удалить блок?'))return;menuSave_(B.filter(x=>x.id!==id));renderMenuBlocks_();return}
- if(act==='mdel'){const j=+btn.dataset.j;const bl=B.find(x=>x.id===id);if(bl){bl.media=bl.media.filter((_,k)=>k!==j);menuSave_(B);renderMenuBlocks_()}return}
- if(act==='img'){mImgTarget=id;document.getElementById('mimg').click();return}
- if(act==='txt'){
-  winModal('Текст в блок','<textarea id="txIn" style="width:100%;min-height:200px;box-sizing:border-box;padding:10px;font:inherit;font-size:16px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx)" placeholder="Напишите или вставьте текст"></textarea><button id="txS" class="p" style="margin-top:8px">Добавить в блок</button>');
-  document.getElementById('txS').onclick=()=>{
-   const s=document.getElementById('txIn').value.trim();if(!s){toast('Пусто — ничего не добавлено');return}
-   const B2=menuBlocks_();const b2=B2.find(x=>x.id===id);if(b2){b2.media=(b2.media||[]).concat([{t:'txt',s:s}]);menuSave_(B2);renderMenuBlocks_()}
-   const x=document.getElementById('omx');if(x)x.click();
-  };
-  return;
- }
- if(act==='yt'){const u=prompt('Ссылка на видео YouTube:');if(!u)return;const vid=ytId_(u);if(!vid){toast('Не нашёл код видео в ссылке');return}const bl=B.find(x=>x.id===id);if(bl){bl.media=(bl.media||[]).concat([{t:'yt',id:vid}]);menuSave_(B);renderMenuBlocks_()}return}
- if(act==='edit'){
-  const bl=B.find(x=>x.id===id);if(!bl)return;
-  const plain=bl.html?bl.body.replace(/<br\s*\/?>/g,'\n').replace(/<\/(p|li|h3|div)>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\n{3,}/g,'\n\n').trim():bl.body;
-  winModal('Блок',
-   '<input id="ebT" value="'+esc(bl.title)+'" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;font-size:16px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);margin-bottom:8px">'
-   +'<textarea id="ebB" style="width:100%;min-height:260px;box-sizing:border-box;padding:10px;font:inherit;font-size:15px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx)">'+esc(plain)+'</textarea>'
-   +'<button id="ebS" class="p" style="margin-top:8px">Сохранить</button>');
-  document.getElementById('ebS').onclick=()=>{
-   const B2=menuBlocks_();const b2=B2.find(x=>x.id===id);if(!b2)return;
-   b2.title=document.getElementById('ebT').value.trim()||b2.title;
-   b2.body=document.getElementById('ebB').value;b2.html=false;
-   menuSave_(B2);renderMenuBlocks_();
-   const x=document.getElementById('omx');if(x)x.click();
-  };
-  return;
- }
-});
+function openMen(){const b=$('#nbody');if(!b.firstChild){const f=document.createElement('iframe');f.title='Меню на 30 дней';f.srcdoc=MEN;f.style.cssText='width:100%;height:100%;border:0;background:transparent';f.addEventListener('load',()=>menuExtraInit_(f));b.appendChild(f)}tg('n',true)}
 /* удалённые категории можно вернуть (напоминания из них уже в «Без категорий» — их нужно перенести вручную) */
 function restCatsHtml_(){
  const del=Object.keys(catGone).filter(c=>(catGone[c]||0)>(catLive[c]||0)&&!cats.includes(c));
@@ -1123,6 +1063,59 @@ document.addEventListener('click',e=>{
  const c=b.dataset.restcat;
  cats.push(c);catLive[c]=Date.now();save();catUI();render();toast('Категория «'+c+'» возвращена');
 },true);
+/* нажатие на номер подзадачи в ленте отмечает её выполненной */
+document.addEventListener('click',e=>{
+ const n=e.target.closest&&e.target.closest('.card .fnn[data-si]');if(!n)return;
+ e.stopPropagation();
+ const card=n.closest('.card[data-id]');const r=card&&items.find(x=>x.id===card.dataset.id);if(!r)return;
+ const i=+n.dataset.si;
+ const nd=(r.nd||[]).slice();while(nd.length<=i)nd.push(false);
+ nd[i]=!nd[i];r.nd=nd;r.u=Date.now();save();render();
+},true);
+/* рецепты в «Готовке»: к каждому блюду можно добавить текст, фото и видео YouTube (поиск «рецепт <блюдо>») */
+function menuExtraInit_(f){
+ const d=f.contentDocument;if(!d||d.__mx)return;d.__mx=true;
+ const getX=()=>{try{return JSON.parse(localStorage.getItem('menuExtra')||'{}')||{}}catch(e){return {}}};
+ const saveX=(m)=>{localStorage.setItem('menuExtra',JSON.stringify(m));localStorage.setItem('menuxts',String(Date.now()));if(window.tblTouch_)tblTouch_()};
+ const e2=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const st=d.createElement('style');
+ st.textContent='#mxp{position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:#fff;border-top:1px solid #d9e2dc;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.18);padding:12px 14px 20px;display:none;font:15px/1.5 system-ui,sans-serif;color:#1b1f1c;z-index:50}#mxp h3{margin:0 0 8px;font-size:17px;padding-right:30px}#mxp .mxb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}#mxp button{padding:7px 12px;border-radius:999px;border:1px solid #cfd8d3;background:#f6f9f7;font:inherit;font-size:14px;color:#1b1f1c}#mxp .mx{margin:10px 0;padding:10px;border-radius:12px;background:#f1f5f2}#mxp img{max-width:100%;border-radius:10px;display:block}#mxp iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}#mxp textarea{width:100%;min-height:90px;box-sizing:border-box;padding:8px;font:inherit;border:1px solid #cfd8d3;border-radius:10px}#mxp .mxx{position:absolute;right:12px;top:10px;background:none;border:0;font-size:18px}';
+ d.head.appendChild(st);
+ const p=d.createElement('div');p.id='mxp';d.body.appendChild(p);
+ let cur=null,curName='';
+ const cfg=()=>{try{return JSON.parse(localStorage.getItem('nap_mailcfg'))}catch(e){return null}};
+ const items=()=>(getX()[cur]||[]);
+ const setItems=(arr)=>{const x=getX();x[cur]=arr;saveX(x)};
+ function render(){
+  const its=items();
+  p.innerHTML='<button class="mxx" data-mx="close">✕</button><h3>'+e2(curName)+'</h3>'
+   +'<div class="mxb"><button data-mx="txt">📝 Текст</button><button data-mx="img">🖼 Фото</button><button data-mx="yt">▶ Видео по ссылке</button><button data-mx="find">🔎 Найти видео «рецепт»</button></div>'
+   +'<div id="mxa"></div>'
+   +its.map((x,j)=>'<div class="mx">'+(x.t==='txt'?'<div style="white-space:pre-wrap">'+e2(x.s)+'</div>':x.t==='img'?'<img src="'+x.d+'" alt="">':'<iframe src="https://www.youtube-nocookie.com/embed/'+x.id+'" allowfullscreen loading="lazy"></iframe>')+'<button data-mx="del" data-j="'+j+'" style="margin-top:6px">✕ удалить</button></div>').join('');
+ }
+ d.addEventListener('click',e=>{
+  const dish=e.target.closest&&e.target.closest('.dish[data-r]');
+  if(dish){cur=dish.dataset.r;curName=dish.textContent.trim();p.style.display='block';render();return}
+  const b=e.target.closest&&e.target.closest('#mxp [data-mx]');if(!b)return;
+  const a=b.dataset.mx;
+  if(a==='close'){p.style.display='none';return}
+  if(a==='del'){const arr=items();arr.splice(+b.dataset.j,1);setItems(arr);render();return}
+  const box=p.querySelector('#mxa');
+  if(a==='txt'){box.innerHTML='<textarea id="mxt" placeholder="Текст рецепта"></textarea><button data-mx="savetxt" style="margin-top:6px">Сохранить</button>';return}
+  if(a==='savetxt'){const v=p.querySelector('#mxt').value.trim();if(!v)return;const arr=items();arr.push({t:'txt',s:v});setItems(arr);render();return}
+  if(a==='img'){const inp=d.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f2=inp.files&&inp.files[0];if(!f2)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height));const c=d.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const arr=items();arr.push({t:'img',d:c.toDataURL('image/jpeg',0.75)});setItems(arr);render()};im.src=fr.result};fr.readAsDataURL(f2)};inp.click();return}
+  if(a==='yt'){box.innerHTML='<input id="mxu" placeholder="Ссылка на видео YouTube" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cfd8d3;border-radius:10px"><button data-mx="saveyt" style="margin-top:6px">Добавить</button>';return}
+  if(a==='saveyt'){const v=p.querySelector('#mxu').value.trim();const m=v.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/);if(!m){alert('Не нашёл код видео в ссылке');return}const arr=items();arr.push({t:'yt',id:m[1]});setItems(arr);render();return}
+  if(a==='find'){const c=cfg();if(!c||!c.url||!c.secret){alert('Сначала укажите адрес писем в настройках напоминалки');return}
+   box.innerHTML='<div>Ищу видео…</div>';
+   fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'videos',secret:c.secret,q:'рецепт '+curName})})
+    .then(r=>r.text()).then(tx=>{const L=JSON.parse(tx);if(!Array.isArray(L)||!L.length)throw new Error('нет результатов');
+     box.innerHTML=L.slice(0,5).map(v=>{const m=String(v.url).match(/[?&]v=([\w-]+)/);return '<div class="mx" style="background:#fff;border:1px solid #cfd8d3"><div style="font-weight:600;margin-bottom:6px">'+e2(v.title)+'</div>'+(m?'<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'" allowfullscreen loading="lazy"></iframe>':'')+'<button data-mx="pick" data-id="'+(m?m[1]:'')+'" style="margin-top:6px">＋ Добавить в рецепт</button></div>'}).join('')})
+    .catch(err=>{box.innerHTML='<div>Не получилось: '+e2(err.message)+'</div>'});
+   return}
+  if(a==='pick'){const arr=items();arr.push({t:'yt',id:b.dataset.id});setItems(arr);render();return}
+ });
+}
 function catUI(){const live=items.filter(r=>!r.done),c=n=>live.filter(r=>r.cat===n).length;
 const nv=(on,attr,ic,lab,n,x)=>`<div class="row" style="flex-wrap:nowrap"><button type="button" class="nv ${on?'on':''}" ${attr}><span>${ic} ${esc(lab)}</span><span>${n}</span></button>${x||''}</div>`,sep='<div class="cl-sep"></div>';
 const others=cats.filter(n=>n!=='Входящие').filter(c=>String(c).indexOf('Практикум')<0);
@@ -1393,7 +1386,7 @@ function tcVal_(k){const c=cellAll_()[k];return (c&&c.v!=null)?c.v:''}
 function tblTouch_(){ls.set('tblts',Date.now());wsDirty=true;if(wsc){clearTimeout(wst);wst=setTimeout(wsSync,1500)}}
 function mergeCells_(rc){if(!rc)return;const all=cellAll_();Object.keys(rc).forEach(k=>{if(!all[k]||(rc[k].t||0)>(all[k].t||0))all[k]=rc[k]});ls.set('tblcell',all)}
 function cfgTouch_(){ls.set('cfgts',Date.now());tblTouch_()}
-function mergeCfg_(rm){if((+rm.menuts||0)>(+ls.get('menuts',0)||0)){ls.set('menuNotes',rm.menuNotes||'');if(Array.isArray(rm.menuBlocks))ls.set('menuBlocks',rm.menuBlocks);ls.set('menuts',rm.menuts)}if(rm.dmcats&&(+rm.cfgts||0)>(+ls.get('cfgts',0)||0))ls.set('dmcats',rm.dmcats);if(Array.isArray(rm.trash)){const mp=new Map();ls.get('trash',[]).concat(rm.trash).forEach(x=>{const o=mp.get(x.id);if(!o||(x.delAt||0)>(o.delAt||0))mp.set(x.id,x)});trash=[...mp.values()];ls.set('trash',trash)}if((+rm.secretts||0)>(+ls.get('secretts',0)||0)){ls.set('secretNote',rm.secretNote||'');ls.set('secretts',rm.secretts)}if((+rm.cfgts||0)>(+ls.get('cfgts',0)||0)){if(rm.nap_mailcfg)ls.set('nap_mailcfg',rm.nap_mailcfg);if(rm.nap_bkcfg)ls.set('nap_bkcfg',rm.nap_bkcfg);ls.set('cfgts',rm.cfgts)}}
+function mergeCfg_(rm){if((+rm.menuxts||0)>(+ls.get('menuxts',0)||0)){if(rm.menuExtra)ls.set('menuExtra',rm.menuExtra);ls.set('menuxts',rm.menuxts)}if((+rm.menuts||0)>(+ls.get('menuts',0)||0)){ls.set('menuNotes',rm.menuNotes||'');if(Array.isArray(rm.menuBlocks))ls.set('menuBlocks',rm.menuBlocks);ls.set('menuts',rm.menuts)}if(rm.dmcats&&(+rm.cfgts||0)>(+ls.get('cfgts',0)||0))ls.set('dmcats',rm.dmcats);if(Array.isArray(rm.trash)){const mp=new Map();ls.get('trash',[]).concat(rm.trash).forEach(x=>{const o=mp.get(x.id);if(!o||(x.delAt||0)>(o.delAt||0))mp.set(x.id,x)});trash=[...mp.values()];ls.set('trash',trash)}if((+rm.secretts||0)>(+ls.get('secretts',0)||0)){ls.set('secretNote',rm.secretNote||'');ls.set('secretts',rm.secretts)}if((+rm.cfgts||0)>(+ls.get('cfgts',0)||0)){if(rm.nap_mailcfg)ls.set('nap_mailcfg',rm.nap_mailcfg);if(rm.nap_bkcfg)ls.set('nap_bkcfg',rm.nap_bkcfg);ls.set('cfgts',rm.cfgts)}}
 function mergeTables_(rm){
  const lt=+ls.get('tblts',0)||0,rt=+rm.tblts||0;const ct=Math.max(0,...Object.values(rm.tblcell||{}).map(c=>+c.t||0));
  if(rt>lt){if(rm.tblday)ls.set('tblday',rm.tblday);if(rm.tbl2)ls.set('tbl2',rm.tbl2);if(rm.bal)ls.set('bal',rm.bal);if(Array.isArray(rm.mnotes))ls.set('mnotes',rm.mnotes);ls.set('tblts',rt)}
@@ -1669,15 +1662,15 @@ document.addEventListener('click',e=>{
  const ba=e.target.closest&&e.target.closest('[data-bal-add]');
  if(ba){const m=document.getElementById('balm').value;if(!m){toast('Выберите месяц');return}const d=balData();if(d.months.indexOf(m)<0){d.months.push(m);d.months.sort()}balSave(d);renderMoneyTables();return}
 },true);
-function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();return}renderMoneyTables();const k=mTab,m=money[k],R0=m.rows,sum=a=>a.reduce((s,r)=>s+r.a,0),mk=r=>r.d.slice(0,7),ml=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4),op=key=>mOpen[k+key]?' open':'';
-const cs=[...m.cats,...[...new Set(R0.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
+function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();return}renderMoneyTables();const k=mTab,m=money[k],RA=m.rows,R0=RA.filter(r=>r.d.slice(0,7)===loc(new Date()).slice(0,7)),sum=a=>a.reduce((s,r)=>s+r.a,0),mk=r=>r.d.slice(0,7),ml=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4),op=key=>mOpen[k+key]?' open':'';
+const cs=[...m.cats,...[...new Set(RA.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
 let h=`<div class="msum"><span>${k==='exp'?'Всего расходов':'Всего доходов'}</span><b>${fmt(sum(R0))}</b></div>`;
-h+=cs.map(c=>{const L=R0.filter(r=>r.c===c),yms=[...new Set(L.map(mk))].sort().reverse();
-return `<details class="mc" data-k="c:${esc(c)}"${op('c:'+c)}><summary><span>${esc(c)}</span><b>${fmt(sum(L))}</b></summary>`+(yms.length?yms.map(ym=>{const LM=L.filter(r=>mk(r)===ym).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1));
+h+=cs.map(c=>{const L=R0.filter(r=>r.c===c),yms=[...new Set(RA.filter(r=>r.c===c).map(mk))].sort().reverse();
+return `<details class="mc" data-k="c:${esc(c)}"${op('c:'+c)}><summary><span>${esc(c)}</span><b>${fmt(sum(L))}</b></summary>`+(yms.length?yms.map(ym=>{const LM=RA.filter(r=>r.c===c&&mk(r)===ym).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1));
 return `<details class="mm" data-k="c:${esc(c)}|${ym}"${op('c:'+c+'|'+ym)}><summary><span>${ml(ym)}</span><b>${fmt(sum(LM))}</b></summary>${LM.map(r=>`<div class="mer"><span class="mu">${shD(r.d)}</span><span class="mea">${fmt(r.a)}</span><button type="button" class="x" data-md="${r.id}" aria-label="Удалить запись">✕</button></div>`).join('')}</details>`}).join(''):`<div class="mu mem">Пока нет записей</div>`)
-+`<div class="mem"><button type="button" class="x" data-dc="${esc(c)}">Удалить категорию</button></div>`+`</details>`}).join('');
-const ya=[...new Set(R0.map(mk))].sort().reverse();
-if(ya.length)h+=`<details class="mc" data-k="tot"${op('tot')}><summary><span>Итого по месяцам</span><b></b></summary>${ya.map(ym=>`<div class="mer"><span>${ml(ym)}</span><span class="mea">${fmt(sum(R0.filter(r=>mk(r)===ym)))}</span></div>`).join('')}</details>`;
++`</details>`}).join('');
+const ya=[...new Set(RA.map(mk))].sort().reverse();
+if(ya.length)h+=`<details class="mc" data-k="tot"${op('tot')}><summary><span>Итого по месяцам</span><b></b></summary>${ya.map(ym=>`<div class="mer"><span>${ml(ym)}</span><span class="mea">${fmt(sum(RA.filter(r=>mk(r)===ym)))}</span></div>`).join('')}</details>`;
 h+=`<button type="button" class="mlink" id="mac">＋ Добавить категорию</button>`;
 const L=$('#mls');L.innerHTML=h;
 L.querySelectorAll('details').forEach(d=>{d.open=!!mOpen[k+d.dataset.k];d.ontoggle=()=>{mOpen[k+d.dataset.k]=d.open}});
