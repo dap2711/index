@@ -1,0 +1,76 @@
+{
+  "companies": [
+    "Яндекс",
+    "Сбер",
+    "VK",
+    "Т-Банк",
+    "Лаборатория Касперского",
+    "Google",
+    "Apple",
+    "Microsoft",
+    "OpenAI",
+    "Meta",
+    "Anthropic",
+    "Amazon",
+    "NVIDIA",
+    "xAI",
+    "Huawei",
+    "Xiaomi",
+    "Alibaba",
+    "Qwen",
+    "Baidu",
+    "ByteDance",
+    "Tencent",
+    "DeepSeek",
+    "Lenovo",
+    "Honor",
+    "Oppo",
+    "Vivo",
+    "Zhipu AI",
+    "Moonshot AI"
+  ],
+  "rss_feeds": [
+    {
+      "name": "Google News: ИИ и нейросети",
+      "url": "https://news.google.com/rss/search?q=ИИ+нейросети+релиз+модель+when:1d&hl=ru&gl=RU&ceid=RU:ru"
+    },
+    {
+      "name": "Google News: Смартфоны и гаджеты",
+      "url": "https://news.google.com/rss/search?q=анонс+смартфон+гаджет+Яндекс+Apple+Xiaomi+Huawei+when:1d&hl=ru&gl=RU&ceid=RU:ru"
+    },
+    {
+      "name": "Google News: AI Tech Global",
+      "url": "https://news.google.com/rss/search?q=(OpenAI+OR+Google+Gemini+OR+Anthropic+OR+DeepSeek+OR+Qwen+OR+NVIDIA)+release+when:1d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Habr: Искусственный интеллект",
+      "url": "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/?fl=ru"
+    },
+    {
+      "name": "3DNews: Новости",
+      "url": "https://3dnews.ru/news/rss/"
+    }
+  ],
+  "youtube_channels": [
+    "808",
+    "ComfyUI Workflow Blog",
+    "Droider",
+    "KirA-ComfyUI",
+    "QWERTY",
+    "SeTka Project",
+    "Smart Poly",
+    "Smart Vision",
+    "StableDif",
+    "SYNTX AI",
+    "Wylsacom",
+    "АИшник",
+    "Волк Текнолоджи",
+    "НЕЙРОСЕТИ Midjourney",
+    "Нейропросвещение",
+    "ОСНОВА",
+    "Компьютерная Графика",
+    "ЭйАй Генератьон",
+    "Яндекс"
+  ],
+  "youtube_channel_ids": []
+}
