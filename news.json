@@ -2,6 +2,78 @@
   {
     "title": "...",
     "summary": "...",
+    "url": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+    "source": "GitHub Blog",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-11-30 16:00"
+  },
+  {
+    "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://blog.github.com/changelog/2026-12-01-a-rebuilt-command-palette-is-now-generally-available/",
+    "source": "GitHub Changelog",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-12-01 20:08"
+  },
+  {
+    "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/",
+    "source": "Android Blog",
+    "category": "ИТ-гиганты и медиа",
+    "published": "2026-12-01 19:00"
+  },
+  {
+    "title": "Полезные функции Windows 11: захват текста и запись экрана",
+    "summary": "Инструмент «Ножницы» в Windows 11 позволяет извлекать текст из изображений и записывать видео с экрана. Функционал поддерживает распознавание символов с сохранением форматирования и захват аудиопотока. Использование встроенных горячих клавиш значительно ускоряет выполнение рутинных задач пользователя.",
+    "url": "https://www.windowslatest.com/2026/12/01/youre-missing-out-on-two-windows-11-shortcuts-one-copies-text-from-any-image-or-screenshot-and-the-other-records-your-screen-and-your-voice/",
+    "source": "Windows Latest",
+    "category": "ИТ-гиганты и медиа",
+    "published": "2026-12-01 15:14"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://kod.ru/google-izbrannye-istochniki-poiska",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-01 20:00"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://kod.ru/belfort-bel0-shifrovanie-zaprosov",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-01 19:33"
+  },
+  {
+    "title": "Обновление облачной среды Codex: поддержка браузера и десктопа",
+    "summary": "В облачную платформу Codex добавлена возможность полноценного взаимодействия с браузером и рабочим столом для тестирования функций и отладки. Пользователи могут подключаться через SSH или запускать среду с интеграцией репозиториев GitHub и GitLab. Инструмент позволяет ускорить процесс разработки и воспроизведения ошибок в изолированном окружении.",
+    "url": "https://www.youtube.com/watch?v=LmvFi7__9fc",
+    "source": "OpenAI (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-01 21:29"
+  },
+  {
+    "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://www.youtube.com/watch?v=6rfb8K0oasI",
+    "source": "ComfyUI (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-01 14:49"
+  },
+  {
+    "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://www.youtube.com/watch?v=imrS34g2dno",
+    "source": "Tripo AI (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-01 15:00"
+  },
+  {
+    "title": "...",
+    "summary": "...",
     "url": "https://t.me/turbotext_ai/4872",
     "source": "TurboText AI (Telegram)",
     "category": "Telegram-каналы",
