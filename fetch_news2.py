@@ -1,385 +1,430 @@
+import json
 import os
 import re
-import json
 import time
-import urllib.request
 import urllib.parse
-import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone, timedelta
-from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 
 SOURCES_FILE = "sources2.json"
 OUTPUT_FILE = "news2.json"
-DAYS_BACK = 5
+
+BAD_IMAGE_SUBSTRINGS = [
+    "lh3.googleusercontent.com",
+    "news.google.com",
+    "gstatic.com",
+    "google.com/images",
+    "favicon",
+    "logo",
+    "icon",
+    "avatar",
+    "placeholder",
+    "default",
+    "1x1",
+    "pixel"
+]
 
 def encode_url(url):
+    if not url or not isinstance(url, str):
+        return ""
+    url = url.strip()
     parts = urllib.parse.urlsplit(url)
-    path = urllib.parse.quote(urllib.parse.unquote(parts.path), safe="/:@!$&'()*+,;=")
-    query = urllib.parse.quote(urllib.parse.unquote(parts.query), safe="=&?:@!$'()*+,;/")
+    path = urllib.parse.quote(parts.path, safe="/:@!$&'()*+,;=-._~")
+    query = urllib.parse.quote(parts.query, safe="=&?/:@!$'()*+,;-._~")
     return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, parts.fragment))
 
-def fetch_bytes(url, headers=None, data=None, timeout=20):
+def fetch_url(url, timeout=15):
     safe_url = encode_url(url)
-    req_headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-    }
-    if headers:
-        req_headers.update(headers)
-    req = urllib.request.Request(safe_url, data=data, headers=req_headers)
+    req = urllib.request.Request(
+        safe_url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
+            "Accept": "application/rss+xml, application/xml, text/xml, text/html, */*"
+        }
+    )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
 def load_sources():
     if not os.path.exists(SOURCES_FILE):
-        return {"rss": [], "youtube": [], "companies": []}
+        print(f"Файл {SOURCES_FILE} не найден.")
+        return {}, [], [], []
     with open(SOURCES_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
-    if isinstance(data, list):
-        return {"rss": data, "youtube": [], "companies": []}
-    return data
 
-def parse_date(date_str):
-    if not date_str:
-        return datetime.now(timezone.utc)
-    date_str = date_str.strip()
-    try:
-        dt = parsedate_to_datetime(date_str)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc)
-    except Exception:
-        pass
-    try:
-        clean = date_str.replace("Z", "+00:00")
-        dt = datetime.fromisoformat(clean)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc)
-    except Exception:
-        return datetime.now(timezone.utc)
+    rss_list = []
+    yt_list = []
+    companies = []
 
-def clean_html(raw):
-    if not raw:
-        return ""
-    text = re.sub(r"<[^>]+>", " ", raw)
-    text = text.replace("&nbsp;", " ").replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&#39;", "'")
-    return re.sub(r"\s+", " ", text).strip()
+    if isinstance(data, dict):
+        companies = data.get("companies", []) or data.get("keywords", []) or []
+        for k in ["rss", "rss_feeds", "feeds", "sources"]:
+            val = data.get(k)
+            if isinstance(val, list):
+                for item in val:
+                    if isinstance(item, str):
+                        rss_list.append({"name": item, "url": item})
+                    elif isinstance(item, dict) and item.get("url"):
+                        rss_list.append({"name": item.get("name", item["url"]), "url": item["url"]})
+        for k in ["youtube", "youtube_channels", "channels"]:
+            val = data.get(k)
+            if isinstance(val, list):
+                yt_list.extend(val)
+    elif isinstance(data, list):
+        for item in data:
+            if isinstance(item, str):
+                if "youtube.com" in item or item.startswith("@") or item.startswith("UC"):
+                    yt_list.append(item)
+                else:
+                    rss_list.append({"name": item, "url": item})
+            elif isinstance(item, dict):
+                t = str(item.get("type", "")).lower()
+                u = item.get("url", "")
+                if t == "youtube" or "youtube.com" in u or item.get("channel_id") or item.get("handle"):
+                    yt_list.append(item)
+                elif u:
+                    rss_list.append({"name": item.get("name", u), "url": u})
+
+    return data, rss_list, yt_list, companies
 
 def is_valid_image(img_url):
     if not img_url or not isinstance(img_url, str):
         return False
-    low = img_url.lower()
+    low = img_url.lower().strip()
     if not low.startswith("http"):
         return False
-    bad_markers = [
-        "googleusercontent.com",
-        "news.google.com",
-        "gstatic.com",
-        "favicon",
-        "logo",
-        "avatar",
-        "icon",
-        "badge",
-        "pixel",
-        "1x1",
-        "blank",
-        "placeholder",
-        "default",
-        "sprite",
-        ".svg",
-        ".gif"
-    ]
-    return not any(m in low for m in bad_markers)
+    if low.endswith(".svg") or low.endswith(".ico"):
+        return False
+    for bad in BAD_IMAGE_SUBSTRINGS:
+        if bad in low:
+            return False
+    return True
 
 def extract_og_image(article_url):
     if not article_url or "news.google.com" in article_url:
         return ""
     try:
-        html = fetch_bytes(article_url, timeout=8).decode("utf-8", errors="ignore")
-        patterns = [
-            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']'
-        ]
-        for pat in patterns:
-            m = re.search(pat, html, re.IGNORECASE)
-            if m:
-                candidate = m.group(1).strip()
-                if is_valid_image(candidate):
-                    return candidate
+        raw = fetch_url(article_url, timeout=8)
+        html = raw.decode("utf-8", errors="ignore")[:40000]
+        m = re.search(r'<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']', html, re.I)
+        if not m:
+            m = re.search(r'<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']', html, re.I)
+        if m:
+            candidate = m.group(1).strip()
+            if is_valid_image(candidate):
+                return candidate
     except Exception:
         pass
     return ""
 
-def collect_rss(rss_list):
-    cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS_BACK)
+def parse_rss_feeds(rss_list):
     entries = []
-    seen_urls = set()
+    now_ts = time.time()
+    max_age = 5 * 86400
 
-    for item in rss_list:
-        if isinstance(item, dict):
-            name = item.get("name", "RSS")
-            url = item.get("url", "")
-        else:
-            name = "RSS"
-            url = str(item)
+    for feed in rss_list:
+        name = feed.get("name", "RSS")
+        url = feed.get("url", "")
         if not url:
             continue
-
         try:
-            xml_data = fetch_bytes(url, timeout=15)
-            root = ET.fromstring(xml_data)
-            ns = {
-                "atom": "http://www.w3.org/2005/Atom",
-                "media": "http://search.yahoo.com/mrss/",
-                "content": "http://purl.org/rss/1.0/modules/content/"
-            }
-
+            raw = fetch_url(url, timeout=15)
+            root = ET.fromstring(raw)
             items = root.findall(".//item")
-            is_atom = False
             if not items:
-                items = root.findall(".//atom:entry", ns) or root.findall(".//{http://www.w3.org/2005/Atom}entry")
-                is_atom = True
+                items = root.findall(".//{http://www.w3.org/2005/Atom}entry")
 
-            for el in items[:25]:
-                if not is_atom:
-                    title = clean_html(el.findtext("title", ""))
-                    link = (el.findtext("link") or "").strip()
-                    pub = el.findtext("pubDate") or el.findtext("{http://purl.org/dc/elements/1.1/}date") or ""
-                    desc = clean_html(el.findtext("description") or el.findtext("content:encoded", "", ns) or "")
-                    src_el = el.find("source")
-                    real_source = src_el.text.strip() if (src_el is not None and src_el.text) else name
-                else:
-                    title = clean_html(el.findtext("{http://www.w3.org/2005/Atom}title", ""))
-                    link_el = el.find("{http://www.w3.org/2005/Atom}link")
-                    link = link_el.attrib.get("href", "").strip() if link_el is not None else ""
-                    pub = el.findtext("{http://www.w3.org/2005/Atom}published") or el.findtext("{http://www.w3.org/2005/Atom}updated") or ""
-                    desc = clean_html(el.findtext("{http://www.w3.org/2005/Atom}summary") or el.findtext("{http://www.w3.org/2005/Atom}content") or "")
-                    real_source = name
+            for item in items[:25]:
+                title_el = item.find("title")
+                if title_el is None:
+                    title_el = item.find("{http://www.w3.org/2005/Atom}title")
+                title = (title_el.text or "").strip() if title_el is not None else ""
 
-                if not title or not link or link in seen_urls:
-                    continue
+                link_el = item.find("link")
+                link = ""
+                if link_el is not None:
+                    link = (link_el.text or link_el.attrib.get("href", "")).strip()
+                if not link:
+                    atom_link = item.find("{http://www.w3.org/2005/Atom}link")
+                    if atom_link is not None:
+                        link = atom_link.attrib.get("href", "").strip()
 
-                dt = parse_date(pub)
-                if dt < cutoff:
+                desc_el = item.find("description")
+                if desc_el is None:
+                    desc_el = item.find("{http://www.w3.org/2005/Atom}summary")
+                desc = (desc_el.text or "").strip() if desc_el is not None else ""
+                desc = re.sub(r"<[^>]+>", " ", desc)
+                desc = re.sub(r"\s+", " ", desc).strip()[:600]
+
+                pub_el = item.find("pubDate")
+                if pub_el is None:
+                    pub_el = item.find("{http://www.w3.org/2005/Atom}published")
+                if pub_el is None:
+                    pub_el = item.find("{http://www.w3.org/2005/Atom}updated")
+                pub_str = (pub_el.text or "").strip() if pub_el is not None else ""
+
+                ts = now_ts
+                date_formatted = datetime.now(timezone.utc).strftime("%d.%m.%Y")
+                if pub_str:
+                    for fmt in [
+                        "%a, %d %b %Y %H:%M:%S %z",
+                        "%a, %d %b %Y %H:%M:%S GMT",
+                        "%Y-%m-%dT%H:%M:%SZ",
+                        "%Y-%m-%dT%H:%M:%S%z"
+                    ]:
+                        try:
+                            dt = datetime.strptime(pub_str, fmt)
+                            if dt.tzinfo is None:
+                                dt = dt.replace(tzinfo=timezone.utc)
+                            ts = dt.timestamp()
+                            date_formatted = dt.strftime("%d.%m.%Y")
+                            break
+                        except Exception:
+                            pass
+
+                if (now_ts - ts) > max_age:
                     continue
 
                 img = ""
-                for tag in el.iter():
-                    if tag.tag.endswith("content") or tag.tag.endswith("thumbnail") or tag.tag.endswith("enclosure"):
-                        cand = tag.attrib.get("url", "")
+                for child in item:
+                    tag = child.tag.lower()
+                    if "thumbnail" in tag or "content" in tag or "enclosure" in tag:
+                        cand = child.attrib.get("url", "")
                         if is_valid_image(cand):
                             img = cand
                             break
 
-                seen_urls.add(link)
-                entries.append({
-                    "title": title,
-                    "url": link,
-                    "source": real_source,
-                    "date": dt.strftime("%d.%m.%Y"),
-                    "timestamp": int(dt.timestamp()),
-                    "summary": desc[:600],
-                    "image": img
-                })
+                src_el = item.find("source")
+                real_source = (src_el.text or "").strip() if src_el is not None and src_el.text else name
+
+                if title and link:
+                    entries.append({
+                        "title": title,
+                        "url": link,
+                        "description": desc,
+                        "source": real_source,
+                        "date": date_formatted,
+                        "timestamp": int(ts),
+                        "image": img
+                    })
         except Exception as e:
             print(f"Ошибка RSS ({name}): {e}")
 
     print(f"Собрано сырых записей: {len(entries)}")
     return entries
 
-def call_gemini(raw_entries, companies):
-    if not GEMINI_API_KEY or not raw_entries:
+def call_gemini(entries, companies):
+    if not GEMINI_API_KEY or not entries:
         return []
 
-    compact_feed = []
-    for idx, e in enumerate(raw_entries[:90]):
-        compact_feed.append({
+    compact_items = []
+    for idx, e in enumerate(entries[:90]):
+        compact_items.append({
             "idx": idx,
             "title": e["title"],
             "source": e["source"],
             "date": e["date"],
             "url": e["url"],
-            "text": e["summary"]
+            "desc": e["description"][:350]
         })
 
-    comp_str = ", ".join(companies) if companies else "Яндекс, Сбер, VK, OpenAI, Google, Apple, Microsoft, Meta, Anthropic, NVIDIA, xAI, Huawei, Xiaomi, Alibaba, DeepSeek, ByteDance, Tencent"
+    comp_hint = ", ".join([str(c) for c in companies[:40]]) if companies else "Яндекс, Сбер, VK, Google, Apple, Microsoft, OpenAI, Meta, Anthropic, NVIDIA, xAI, Huawei, Xiaomi, Alibaba, Qwen, Baidu, ByteDance, DeepSeek"
 
-    prompt = f"""Ты — технический редактор новостной ленты. Проанализируй список свежих новостей ниже и отбери ТОЛЬКО реальные, значимые технологические релизы: выпуск новых ИИ-моделей, крупных обновлений софта/ОС, API, открытых весов, анонсы новых смартфонов, компьютеров и носимых ИИ-устройств.
-Особый фокус на компании: {comp_str} (а также другие заметные ИИ-релизы).
-ЖЁСТКО ОТБРОСЬ: финансы, акции, суды, слухи, скидки, обзоры без релиза, политику, кадровые перестановки, олимпиады/чемпионаты.
-
-ВАЖНЫЕ ПРАВИЛА ОФОРМЛЕНИЯ:
-1. Объединяй дубли: если об одном событии написали несколько источников, объедини их в ОДНУ развёрнутую карточку.
-2. Весь текст строго на русском языке.
-3. Дата строго в формате ДД.ММ.ГГГГ (например, 01.12.2026).
-4. Верни СТРОГО валидный JSON-массив объектов без markdown-обёртки, по такой схеме:
-[
-  {{
-    "title": "Чёткий заголовок события на русском (без даты внутри заголовка)",
-    "date": "ДД.ММ.ГГГГ",
-    "source_idx": 0,
-    "intro": "Вводный абзац в 1-2 предложения: что именно произошло и кто выпустил.",
-    "main_source_name": "Название главного источника",
-    "main_source_url": "Полный URL главного источника",
-    "bullets": [
-      {{
-        "label": "Тематический подзаголовок (например: Техническая начинка и функции / Интеграция и API / Цена и старт продаж / Производительность)",
-        "text": "Конкретные цифры, характеристики и суть без воды.",
-        "source_name": "Название источника этого факта",
-        "source_url": "Полный URL источника"
-      }}
-    ]
-  }}
-]
-
-Если ни одного значимого технологического релиза в списке нет, верни пустой массив [].
-
-Входящие новости:
-{json.dumps(compact_feed, ensure_ascii=False)}"""
+    prompt = (
+        "Ты технический редактор. Из переданного списка новостей отбери ТОЛЬКО реальные технологические релизы: "
+        "выход или обновление ИИ-моделей, нейросетей, нового софта, ОС, API, смартфонов, ПК и гаджетов "
+        f"(в приоритете компании: {comp_hint}). "
+        "Игнорируй финансы, акции, суды, слухи, скидки и корпоративные сплетни. "
+        "Если несколько записей рассказывают об одном событии — объедини их в одну новость. "
+        "Верни СТРОГО валидный JSON-массив объектов. Каждый объект должен иметь поля:\n"
+        "- title: заголовок на русском языке (без даты в скобках)\n"
+        "- date: дата в формате ДД.ММ.ГГГГ\n"
+        "- intro: вводный абзац на русском (1-2 предложения о сути события)\n"
+        "- source_name: название главного источника\n"
+        "- source_url: URL главного источника\n"
+        "- bullets: массив из 2-4 объектов с полями: label (жирный подзаголовок пункта, например 'Технические детали'), "
+        "text (подробные факты и цифры на русском), source_name (источник пункта), source_url (ссылка на источник пункта)\n"
+        "- ref_idx: индекс (idx) главной исходной записи из списка\n\n"
+        f"Входные новости:\n{json.dumps(compact_items, ensure_ascii=False)}"
+    )
 
     models = ["gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"]
-    payload = json.dumps({
+    payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.2,
             "responseMimeType": "application/json"
         }
-    }).encode("utf-8")
+    }
 
     for model in models:
-        api_url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
         try:
-            resp_bytes = fetch_bytes(api_url, headers={"Content-Type": "application/json"}, data=payload, timeout=45)
-            resp_json = json.loads(resp_bytes.decode("utf-8"))
-            text = resp_json["candidates"][0]["content"]["parts"][0]["text"].strip()
-            text = re.sub(r"^```json\s*|\s*```$", "", text).strip()
+            api_url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+            req = urllib.request.Request(
+                api_url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST"
+            )
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                res_data = json.loads(resp.read().decode("utf-8"))
+            text = res_data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            text = re.sub(r"^```json\s*|\s*```$", "", text)
             parsed = json.loads(text)
-            if isinstance(parsed, list):
-                print(f"Успешно обработано моделью {model}: {len(parsed)} новостей.")
-                result = []
-                for idx, item in enumerate(parsed):
-                    s_idx = item.get("source_idx", 0)
-                    orig = raw_entries[s_idx] if (isinstance(s_idx, int) and 0 <= s_idx < len(raw_entries)) else {}
-                    img = orig.get("image", "")
-                    main_url = item.get("main_source_url") or orig.get("url", "")
-                    if not img and main_url:
-                        img = extract_og_image(main_url)
-                    if not is_valid_image(img):
-                        img = ""
+            if isinstance(parsed, dict) and "items" in parsed:
+                parsed = parsed["items"]
+            if not isinstance(parsed, list):
+                continue
 
-                    date_str = item.get("date") or orig.get("date") or datetime.now(timezone.utc).strftime("%d.%m.%Y")
-                    try:
-                        ts = int(datetime.strptime(date_str, "%d.%m.%Y").replace(tzinfo=timezone.utc).timestamp())
-                    except Exception:
-                        ts = orig.get("timestamp", int(time.time()))
+            results = []
+            for i, item in enumerate(parsed):
+                ref_idx = item.get("ref_idx")
+                orig = entries[ref_idx] if isinstance(ref_idx, int) and 0 <= ref_idx < len(entries) else {}
+                src_url = item.get("source_url") or orig.get("url", "")
+                img = orig.get("image", "")
+                if not img and src_url:
+                    img = extract_og_image(src_url)
+                if not is_valid_image(img):
+                    img = ""
 
-                    result.append({
-                        "id": f"ai_{ts}_{idx}",
-                        "type": "ai",
-                        "title": item.get("title", ""),
-                        "date": date_str,
-                        "timestamp": ts,
-                        "intro": item.get("intro", ""),
-                        "source": item.get("main_source_name") or orig.get("source", "Источник"),
-                        "url": main_url,
-                        "bullets": item.get("bullets", []),
-                        "image": img
-                    })
-                return result
+                results.append({
+                    "id": f"ai_{int(time.time())}_{i}",
+                    "type": "ai",
+                    "title": item.get("title", orig.get("title", "Без названия")),
+                    "date": item.get("date", orig.get("date", datetime.now(timezone.utc).strftime("%d.%m.%Y"))),
+                    "timestamp": orig.get("timestamp", int(time.time()) - i * 60),
+                    "intro": item.get("intro", ""),
+                    "source": item.get("source_name", orig.get("source", "Источник")),
+                    "url": src_url,
+                    "bullets": item.get("bullets", []),
+                    "image": img
+                })
+            print(f"Успешно обработано моделью {model}: {len(results)} новостей.")
+            return results
         except Exception as e:
-            print(f"Модель {model} недоступна или вернула ошибку: {e}")
+            print(f"Модель {model} не ответила: {e}")
 
     return []
 
 def resolve_channel_id(ch_entry):
     if isinstance(ch_entry, dict):
         cid = ch_entry.get("channel_id") or ch_entry.get("id") or ""
-        if cid.startswith("UC"):
-            return cid, ch_entry.get("name", "")
-        query = ch_entry.get("handle") or ch_entry.get("name") or ""
+        if str(cid).startswith("UC"):
+            return str(cid).strip()
+        query = ch_entry.get("handle") or ch_entry.get("name") or ch_entry.get("url") or ""
     else:
         s = str(ch_entry).strip()
         if s.startswith("UC") and len(s) >= 20:
-            return s, s
+            return s
         query = s
 
     if not query or not YOUTUBE_API_KEY:
-        return "", query
+        return ""
 
+    q_clean = query.replace("https://www.youtube.com/", "").replace("https://youtube.com/", "").strip("/")
     try:
-        q_enc = urllib.parse.quote(query)
-        search_url = f"https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=1&q={q_enc}&key={YOUTUBE_API_KEY}"
-        data = json.loads(fetch_bytes(search_url, timeout=12).decode("utf-8"))
+        search_url = (
+            "https://www.googleapis.com/youtube/v3/search"
+            f"?part=snippet&type=channel&maxResults=1&q={urllib.parse.quote(q_clean)}&key={YOUTUBE_API_KEY}"
+        )
+        raw = fetch_url(search_url, timeout=12)
+        data = json.loads(raw.decode("utf-8"))
         items = data.get("items", [])
         if items:
-            cid = items[0]["snippet"]["channelId"]
-            title = items[0]["snippet"]["title"]
-            return cid, title
-    except Exception as e:
-        print(f"Не удалось найти channel_id для {query}: {e}")
-    return "", query
+            return items[0]["snippet"]["channelId"]
+    except Exception:
+        pass
+    return ""
 
-def collect_youtube(yt_list):
-    cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS_BACK)
+def fetch_youtube_videos(raw_data, yt_list):
     videos = []
-    seen_vids = set()
+    now_ts = time.time()
+    max_age = 5 * 86400
+    updated_ids = False
 
     for ch in yt_list:
-        cid, ch_name = resolve_channel_id(ch)
+        cid = resolve_channel_id(ch)
         if not cid:
             continue
-        feed_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
+        if isinstance(ch, dict) and not ch.get("channel_id"):
+            ch["channel_id"] = cid
+            updated_ids = True
+
+        rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
         try:
-            xml_data = fetch_bytes(feed_url, timeout=12)
-            root = ET.fromstring(xml_data)
+            raw = fetch_url(rss_url, timeout=12)
+            root = ET.fromstring(raw)
             ns = {
                 "atom": "http://www.w3.org/2005/Atom",
-                "yt": "http://www.youtube.com/xml/schemas/2015"
+                "yt": "http://www.youtube.com/xml/schemas/2015",
+                "media": "http://search.yahoo.com/mrss/"
             }
-            author = root.findtext("atom:title", "", ns) or ch_name
-            for entry in root.findall("atom:entry", ns)[:5]:
-                vid = entry.findtext("yt:videoId", "", ns)
-                if not vid or vid in seen_vids:
+            author_el = root.find("atom:author/atom:name", ns)
+            ch_name = author_el.text.strip() if author_el is not None and author_el.text else (
+                ch.get("name", "YouTube") if isinstance(ch, dict) else "YouTube"
+            )
+
+            for entry in root.findall("atom:entry", ns)[:3]:
+                vid_el = entry.find("yt:videoId", ns)
+                title_el = entry.find("atom:title", ns)
+                pub_el = entry.find("atom:published", ns)
+                if vid_el is None or title_el is None:
                     continue
-                pub = entry.findtext("atom:published", "", ns)
-                dt = parse_date(pub)
-                if dt < cutoff:
+                vid = (vid_el.text or "").strip()
+                title = (title_el.text or "").strip()
+                pub_str = (pub_el.text or "").strip() if pub_el is not None else ""
+
+                ts = now_ts
+                date_fmt = datetime.now(timezone.utc).strftime("%d.%m.%Y")
+                if pub_str:
+                    try:
+                        dt = datetime.fromisoformat(pub_str.replace("Z", "+00:00"))
+                        ts = dt.timestamp()
+                        date_fmt = dt.strftime("%d.%m.%Y")
+                    except Exception:
+                        pass
+
+                if (now_ts - ts) > max_age:
                     continue
-                title = entry.findtext("atom:title", "", ns).strip()
-                link = f"https://www.youtube.com/watch?v={vid}"
-                seen_vids.add(vid)
+
                 videos.append({
                     "id": f"yt_{vid}",
                     "type": "youtube",
                     "videoId": vid,
                     "title": title,
-                    "source": author,
-                    "date": dt.strftime("%d.%m.%Y"),
-                    "timestamp": int(dt.timestamp()),
-                    "url": link,
+                    "source": ch_name,
+                    "date": date_fmt,
+                    "timestamp": int(ts),
+                    "url": f"https://www.youtube.com/watch?v={vid}",
                     "image": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
                 })
-        except Exception as e:
-            print(f"Ошибка YouTube RSS ({ch_name}): {e}")
+        except Exception:
+            pass
+
+    if updated_ids and isinstance(raw_data, dict):
+        try:
+            with open(SOURCES_FILE, "w", encoding="utf-8") as f:
+                json.dump(raw_data, f, ensure_ascii=False, indent=2)
+        except Exception:
+            pass
 
     print(f"Собрано видео YouTube: {len(videos)}")
     return videos
 
 def main():
-    sources = load_sources()
     print("1. Сбор RSS-новостей...")
-    raw_rss = collect_rss(sources.get("rss", []))
+    raw_data, rss_list, yt_list, companies = load_sources()
+    entries = parse_rss_feeds(rss_list)
 
     print("2. Обработка через Gemini...")
-    ai_news = call_gemini(raw_rss, sources.get("companies", []))
+    ai_news = call_gemini(entries, companies)
 
     print("3. Сбор роликов YouTube...")
-    yt_videos = collect_youtube(sources.get("youtube", []))
+    yt_videos = fetch_youtube_videos(raw_data, yt_list)
 
     all_items = ai_news + yt_videos
     all_items.sort(key=lambda x: x.get("timestamp", 0), reverse=True)
