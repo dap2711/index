@@ -1,216 +1,206 @@
 {
-  "updated_at": "01.12.2026 21:18 UTC",
+  "updated_at": "01.12.2026 21:29 UTC",
   "items": [
     {
-      "id": "ai_1796159930_0",
+      "id": "ai_6785095847848113601",
       "type": "ai",
-      "title": "Релиз мультимодальной модели Xiaomi Lens-0",
+      "title": "NVIDIA анонсировала семейство открытых моделей Nemotron 4",
       "date": "01.12.2026",
-      "timestamp": 1796159930,
-      "intro": "Компания Xiaomi представила Lens-0 — компактную мультимодальную нейросеть с 4 млрд параметров, способную распознавать объекты на изображениях и строить их точные пиксельные маски. Модель распространяется с открытыми весами и доступна для локального запуска и дообучения.",
-      "intro_source": "Tproger",
-      "intro_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5",
+      "timestamp": "2026-12-01T20:15:17+00:00",
+      "intro": "Компания NVIDIA представила новое семейство открытых LLM-моделей Nemotron 4, предназначенных для корпоративных ИИ-агентов, задач программирования и автоматизации рабочих процессов. Релиз направлен на повышение эффективности вычислений и ускорение разработки специализированных нейросетевых решений.",
+      "source_name": "prospect.com.ru",
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdm56YjFhRlg5eTNZZ05EcVlmSWt3V1NnNXNKanIwMkoyNUxzVWtPR0NlSjVMeWtxOXZiQ25lRzhPME41VFlyanVMdWFaa2Fld0pEUVBLM05Yb2c5cnF1dk5OLVViUGJQd21qcHpydldSS0thbG50THllVzdBVllpZVB0ZS02aURYQkJkWmdxeWFwZjBISWxLR2Q5RzVkcjNWNjRka1l0alNwbTJrXzJjWWJkM0xtNlNUTWlad1MxaHpabUFuX1EtR3hueVo0eFRmeUlNZTY4NFo2Zw?oc=5",
       "bullets": [
         {
-          "label": "Технические возможности",
-          "text": "Модель специализируется на сегментации объектов, позволяя определять их точное местоположение на снимках с точностью до пикселя. Благодаря небольшому размеру (4B параметров), она эффективна для задач компьютерного зрения на устройствах с ограниченными ресурсами.",
-          "source": "Habr",
-          "url": "https://habr.com/ru/companies/selectel/articles/1114572/?utm_campaign=1114572&utm_source=habrahabr&utm_medium=rss"
+          "heading": "Производительность и архитектурные улучшения",
+          "text": "По заявлениям разработчиков, новая архитектура моделей позволяет достичь прироста пропускной способности до пяти раз в специализированных тестах. Это критически важно для корпоративных сред, где требуется быстрая обработка больших массивов данных в реальном времени.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152039"
         },
         {
-          "label": "Доступность и лицензирование",
-          "text": "Xiaomi открыла веса модели и исходный код для широкого сообщества разработчиков. Опробовать работу нейросети можно через платформу Hugging Face.",
-          "source": "Tproger",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5"
+          "heading": "Планы по развитию линейки",
+          "text": "Первая флагманская модель серии, получившая название Nemotron 4 Super, запланирована к выпуску в начале 2027 года. Она ориентирована на максимальную оптимизацию под задачи автоматизации и сложные вычислительные сценарии.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152039"
         }
       ],
       "image": ""
     },
     {
-      "id": "ai_1796159930_1",
+      "id": "ai_8027942224500721141",
       "type": "ai",
-      "title": "Анонс ИИ-сервера 3Logic Group Crusader Squire 2255R",
+      "title": "Google DeepMind представила модель CellGemma для биомедицинских исследований",
       "date": "01.12.2026",
-      "timestamp": 1796159930,
-      "intro": "Компания 3Logic Group представила сервер начального уровня Crusader Squire 2255R, предназначенный для задач искусственного интеллекта. Устройство оптимизировано для работы с нейросетями и поддерживает установку до трех графических ускорителей.",
-      "intro_source": "Пресс-релиз.ру",
-      "intro_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNN0ZmVFRkSUh2RzBTcktMRmdqeFlvYzVQWjBfVEJIMUZJSWhtN3Y4S1ZjVVN3S2FiWjViV1ZkYXZTd00zYmtoWHFsTVQwTTJMZzVDdExTWGZGcnZOZVRtaXRyTUkzazlLWVFGeGl6QnFVQWhabE5uQ0FLQnJ1NHZ2ZmVXb2t2Y3ZWUkN4QU5hOGtaV01nd195azgzeWswNGs?oc=5",
+      "timestamp": "2026-12-01T17:29:42+00:00",
+      "intro": "Подразделение Google DeepMind выпустило специализированную модель CellGemma, предназначенную для ускорения процессов скрининга лекарственных препаратов. Инструмент интегрирует передовые методы машинного обучения в фармацевтическую разработку.",
+      "source_name": "The Defiant",
+      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5",
       "bullets": [
         {
-          "label": "Техническая начинка",
-          "text": "Сервер спроектирован для обеспечения высокой плотности вычислений при компактных размерах. Основной особенностью является возможность интеграции трех графических ускорителей, что позволяет эффективно обучать и запускать инференс моделей среднего размера.",
-          "source": "Пресс-релиз.ру",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNN0ZmVFRkSUh2RzBTcktMRmdqeFlvYzVQWjBfVEJIMUZJSWhtN3Y4S1ZjVVN3S2FiWjViV1ZkYXZTd00zYmtoWHFsTVQwTTJMZzVDdExTWGZGcnZOZVRtaXRyTUkzazlLWVFGeGl6QnFVQWhabE5uQ0FLQnJ1NHZ2ZmVXb2t2Y3ZWUkN4QU5hOGtaV01nd195azgzeWswNGs?oc=5"
+          "heading": "Применение в фармацевтике",
+          "text": "CellGemma оптимизирована для анализа биологических данных, что позволяет значительно сократить время на первичный отбор перспективных химических соединений. Модель использует архитектуру семейства Gemma для обработки сложных молекулярных структур.",
+          "source_name": "The Defiant",
+          "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5"
         }
       ],
       "image": ""
-    },
-    {
-      "id": "ai_1796159930_2",
-      "type": "ai",
-      "title": "Релиз мультимодальной модели Mistral Clipstral",
-      "date": "01.12.2026",
-      "timestamp": 1796159930,
-      "intro": "Французская лаборатория Mistral AI выпустила Clipstral — компактный мультимодальный энкодер, предназначенный для поиска по изображениям и видео. Модель распространяется под свободной лицензией Apache 2.0 и оптимизирована для работы на одном графическом ускорителе H100.",
-      "intro_source": "Tproger",
-      "intro_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQOVJwV0doVi1RN002YW5jTWxUZWpXZmhfTTFxTzZqdnp0SnNWUnI1SjVwNUo4RUwtUndNcTJBeVFVcHpzMUxnQXR1RFptbmhVUF9DTUpPQjdaejhYY3pHQ3BrNTBtSHJ3ay0tR3AxWTlqSTMwemJMSHk5bkRqUGZLUUU3a3BPSGxCNzlqaXZHUWk?oc=5",
-      "bullets": [
-        {
-          "label": "Архитектура и производительность",
-          "text": "Модель содержит 1,24 млрд параметров и способна проецировать текст, изображения и короткие видео в единое векторное пространство размером 1024 пикселя. Компактность архитектуры позволяет развертывать систему на одной видеокарте, что значительно снижает порог входа для задач мультимодального поиска.",
-          "source": "Habr",
-          "url": "https://habr.com/ru/companies/selectel/articles/1114566/?utm_campaign=1114566&utm_source=habrahabr&utm_medium=rss"
-        }
-      ],
-      "image": ""
-    },
-    {
-      "id": "ai_1796159930_3",
-      "type": "ai",
-      "title": "Анонс открытых LLM NVIDIA Nemotron 4",
-      "date": "01.12.2026",
-      "timestamp": 1796159930,
-      "intro": "NVIDIA представила семейство открытых языковых моделей Nemotron 4, ориентированных на корпоративные задачи, работу с ИИ-агентами и программирование. Новинка демонстрирует пятикратный прирост скорости работы по сравнению с предыдущими поколениями.",
-      "intro_source": "prospect.com.ru",
-      "intro_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdm56YjFhRlg5eTNZZ05EcVlmSWt3V1NnNXNKanIwMkoyNUxzVWtPR0NlSjVMeWtxOXZiQ25lRzhPME41VFlyanVMdWFaa2Fld0pEUVBLM05Yb2c5cnF1dk5OLVViUGJQd21qcHpydldSS0thbG50THllVzdBVllpZVB0ZS02aURYQkJkWmdxeWFwZjBISWxLR2Q5RzVkcjNWNjRka1l0alNwbTJrXzJjWWJkM0xtNlNUTWlad1MxaHpabUFuX1EtR3hueVo0eFRmeUlNZTY4NFo2Zw?oc=5",
-      "bullets": [
-        {
-          "label": "Специализация и эффективность",
-          "text": "Модели Nemotron 4 оптимизированы для сложных сценариев использования, включая автоматизацию разработки ПО и функционирование корпоративных агентов. Архитектурные улучшения позволили добиться пятикратного ускорения инференса, что критически важно для высоконагруженных систем.",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1xUFhacExBVDZONW42Wm1Lbm8xZ0o4LS1RV1ZmWkRfV1pCeVR2UmFPdzZudTJpSEJuQlZtSGF5MGc5X1RKVWxLQ0xiS3g5Z0twRzBQSDI4MFAxMEM5TzhLUTBVUWdHRWNEQ1k2ejNKbUlTZ2560gF6QVVfeXFMTngzMG5xTkRpRlJBeGpYMTZadENSVHhiUU41U1k2QWhlWjloRDh1V1FqMVJfa3M0QnB5aWszbW9NOEJmUjF3UXF0cVVuUEJMQ1BENzhpanp0R014TFh3LTA1RkJ1cTVGMUJwRkptTzRqa0R2SVBhUTlrRHc?oc=5"
-        }
-      ],
-      "image": ""
-    },
-    {
-      "id": "ai_1796159930_4",
-      "type": "ai",
-      "title": "Amazon представила офисный пакет с ИИ-агентами",
-      "date": "30.11.2026",
-      "timestamp": 1796159930,
-      "intro": "Облачное подразделение Amazon Web Services (AWS) анонсировало выпуск собственного набора офисных приложений, включающего аналоги Word и Excel. Главной особенностью пакета стала глубокая интеграция ИИ-агентов для автоматизации рабочих процессов.",
-      "intro_source": "3DNews",
-      "intro_url": "https://3dnews.ru/1151985",
-      "bullets": [
-        {
-          "label": "Конкуренция и функционал",
-          "text": "Новые инструменты позиционируются как прямое решение для замены Microsoft Office. Встроенные ИИ-агенты позволяют пользователям автоматизировать создание документов, анализ данных и выполнение рутинных офисных задач непосредственно внутри приложений.",
-          "source": "3DNews",
-          "url": "https://3dnews.ru/1151985"
-        }
-      ],
-      "image": "https://3dnews.ru/assets/external/illustrations/2026/11/30/1151985/aws_title.jpg"
     },
     {
       "id": "yt_bzujecUXg5o",
       "type": "youtube",
-      "videoId": "bzujecUXg5o",
+      "video_id": "bzujecUXg5o",
       "title": "Лучший экран для GTA VI и жизни",
-      "source": "Wylsacom",
+      "channel": "Wylsacom",
       "date": "01.12.2026",
-      "timestamp": 1796140325,
+      "timestamp": "2026-12-01T15:52:05+00:00",
       "url": "https://www.youtube.com/watch?v=bzujecUXg5o",
-      "image": "https://i.ytimg.com/vi/bzujecUXg5o/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/bzujecUXg5o/hqdefault.jpg"
+    },
+    {
+      "id": "ai_4698346461208370502",
+      "type": "ai",
+      "title": "Xiaomi выпустила мультимодальную модель Lens-0 с открытыми весами",
+      "date": "01.12.2026",
+      "timestamp": "2026-12-01T15:42:08+00:00",
+      "intro": "Компания Xiaomi представила компактную мультимодальную нейросеть Lens-0, способную выполнять точное распознавание объектов и построение пиксельных масок. Модель распространяется с открытыми весами и исходным кодом, что делает её доступной для широкого круга разработчиков.",
+      "source_name": "Tproger",
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5",
+      "bullets": [
+        {
+          "heading": "Технические характеристики и возможности",
+          "text": "Модель обладает высокой эффективностью при размере всего 4 миллиарда параметров. Она специализируется на сегментации изображений, позволяя определять границы объектов с точностью до отдельного пикселя.",
+          "source_name": "Habr",
+          "source_url": "https://habr.com/ru/companies/selectel/articles/1114572/"
+        },
+        {
+          "heading": "Доступность для сообщества",
+          "text": "Благодаря открытой лицензии, любой желающий может запускать и дообучать Lens-0 под свои задачи. Инструмент уже доступен для тестирования на платформе Hugging Face.",
+          "source_name": "Habr",
+          "source_url": "https://habr.com/ru/companies/selectel/articles/1114572/"
+        }
+      ],
+      "image": ""
     },
     {
       "id": "yt_M5SOSgl2n8U",
       "type": "youtube",
-      "videoId": "M5SOSgl2n8U",
+      "video_id": "M5SOSgl2n8U",
       "title": "Как математика помогает нам в жизни? | Дмитрий Побединский",
-      "source": "Яндекс",
+      "channel": "Яндекс",
       "date": "01.12.2026",
-      "timestamp": 1796131324,
+      "timestamp": "2026-12-01T13:22:04+00:00",
       "url": "https://www.youtube.com/watch?v=M5SOSgl2n8U",
-      "image": "https://i.ytimg.com/vi/M5SOSgl2n8U/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/M5SOSgl2n8U/hqdefault.jpg"
     },
     {
       "id": "yt_LawuoaaxlGI",
       "type": "youtube",
-      "videoId": "LawuoaaxlGI",
+      "video_id": "LawuoaaxlGI",
       "title": "RelayVSR — превращаем мыльное видео в 4K! Новый AI-апскейлер",
-      "source": "StableDif",
+      "channel": "StableDif",
       "date": "01.12.2026",
-      "timestamp": 1796108403,
+      "timestamp": "2026-12-01T07:00:03+00:00",
       "url": "https://www.youtube.com/watch?v=LawuoaaxlGI",
-      "image": "https://i.ytimg.com/vi/LawuoaaxlGI/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/LawuoaaxlGI/hqdefault.jpg"
+    },
+    {
+      "id": "yt_7aInmEyOezI",
+      "type": "youtube",
+      "video_id": "7aInmEyOezI",
+      "title": "LADA AZIMUT за 1.9 млн рублей!",
+      "channel": "Wylsacom",
+      "date": "30.11.2026",
+      "timestamp": "2026-11-30T20:59:30+00:00",
+      "url": "https://www.youtube.com/watch?v=7aInmEyOezI",
+      "thumbnail": "https://i.ytimg.com/vi/7aInmEyOezI/hqdefault.jpg"
+    },
+    {
+      "id": "yt_l0O31HLOTM0",
+      "type": "youtube",
+      "video_id": "l0O31HLOTM0",
+      "title": "Year in Review 2026 | Inside Unreal",
+      "channel": "Unreal Engine",
+      "date": "30.11.2026",
+      "timestamp": "2026-11-30T18:42:08+00:00",
+      "url": "https://www.youtube.com/watch?v=l0O31HLOTM0",
+      "thumbnail": "https://i.ytimg.com/vi/l0O31HLOTM0/hqdefault.jpg"
     },
     {
       "id": "yt_rIw2VZ9dxRo",
       "type": "youtube",
-      "videoId": "rIw2VZ9dxRo",
+      "video_id": "rIw2VZ9dxRo",
       "title": "Unreal Engine 5.9's New Multiplayer System Is INSANE!",
-      "source": "Smart Poly",
+      "channel": "Smart Poly",
       "date": "30.11.2026",
-      "timestamp": 1796056761,
+      "timestamp": "2026-11-30T16:39:21+00:00",
       "url": "https://www.youtube.com/watch?v=rIw2VZ9dxRo",
-      "image": "https://i.ytimg.com/vi/rIw2VZ9dxRo/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/rIw2VZ9dxRo/hqdefault.jpg"
     },
     {
       "id": "yt_oMBBmz1qsvE",
       "type": "youtube",
-      "videoId": "oMBBmz1qsvE",
+      "video_id": "oMBBmz1qsvE",
       "title": "Почему Т-90М оказался лучше Арматы",
-      "source": "Волк Текнолоджи",
+      "channel": "Волк Текнолоджи",
       "date": "30.11.2026",
-      "timestamp": 1796038224,
+      "timestamp": "2026-11-30T11:30:24+00:00",
       "url": "https://www.youtube.com/watch?v=oMBBmz1qsvE",
-      "image": "https://i.ytimg.com/vi/oMBBmz1qsvE/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/oMBBmz1qsvE/hqdefault.jpg"
     },
     {
       "id": "yt_a5TG0XGy7O4",
       "type": "youtube",
-      "videoId": "a5TG0XGy7O4",
+      "video_id": "a5TG0XGy7O4",
       "title": "Witness the Success of Forex Traders Expo & Summit Dubai 2026 – 6th Edition",
-      "source": "Smart Vision",
+      "channel": "Smart Vision",
       "date": "29.11.2026",
-      "timestamp": 1795968859,
+      "timestamp": "2026-11-29T16:14:19+00:00",
       "url": "https://www.youtube.com/watch?v=a5TG0XGy7O4",
-      "image": "https://i.ytimg.com/vi/a5TG0XGy7O4/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/a5TG0XGy7O4/hqdefault.jpg"
     },
     {
       "id": "yt_WYA00lalsic",
       "type": "youtube",
-      "videoId": "WYA00lalsic",
+      "video_id": "WYA00lalsic",
       "title": "ЭЛЬ-НИНЬО: ГЛАВНАЯ КЛИМАТИЧЕСКАЯ УГРОЗА",
-      "source": "ОСНОВА",
+      "channel": "ОСНОВА",
       "date": "29.11.2026",
-      "timestamp": 1795961435,
+      "timestamp": "2026-11-29T14:10:35+00:00",
       "url": "https://www.youtube.com/watch?v=WYA00lalsic",
-      "image": "https://i.ytimg.com/vi/WYA00lalsic/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/WYA00lalsic/hqdefault.jpg"
     },
     {
       "id": "yt_Bwe3pzgVMGE",
       "type": "youtube",
-      "videoId": "Bwe3pzgVMGE",
+      "video_id": "Bwe3pzgVMGE",
       "title": "FLOCK – Большой Брат XXI века",
-      "source": "Droider",
+      "channel": "Droider",
       "date": "29.11.2026",
-      "timestamp": 1795942804,
+      "timestamp": "2026-11-29T09:00:04+00:00",
       "url": "https://www.youtube.com/watch?v=Bwe3pzgVMGE",
-      "image": "https://i.ytimg.com/vi/Bwe3pzgVMGE/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/Bwe3pzgVMGE/hqdefault.jpg"
     },
     {
       "id": "yt_qp4nIBmkGaQ",
       "type": "youtube",
-      "videoId": "qp4nIBmkGaQ",
+      "video_id": "qp4nIBmkGaQ",
       "title": "Повторяем тренд: Как я встретил Вашу Маму",
-      "source": "SeTka Project | AI и Технологии",
+      "channel": "SeTka Project | AI и Технологии",
       "date": "27.11.2026",
-      "timestamp": 1795787278,
+      "timestamp": "2026-11-27T13:47:58+00:00",
       "url": "https://www.youtube.com/watch?v=qp4nIBmkGaQ",
-      "image": "https://i.ytimg.com/vi/qp4nIBmkGaQ/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/qp4nIBmkGaQ/hqdefault.jpg"
     },
     {
       "id": "yt_cObDPk1roYI",
       "type": "youtube",
-      "videoId": "cObDPk1roYI",
+      "video_id": "cObDPk1roYI",
       "title": "177 видео про ИИ-реализм за 20 минут: что реально работает",
-      "source": "SYNTX AI — все об ИИ",
+      "channel": "SYNTX AI — все об ИИ",
       "date": "27.11.2026",
-      "timestamp": 1795777441,
+      "timestamp": "2026-11-27T11:04:01+00:00",
       "url": "https://www.youtube.com/watch?v=cObDPk1roYI",
-      "image": "https://i.ytimg.com/vi/cObDPk1roYI/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/cObDPk1roYI/hqdefault.jpg"
     }
   ]
 }
