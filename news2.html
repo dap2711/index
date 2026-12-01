@@ -1,85 +1,97 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Техно-лента и YouTube</title>
   <style>
     :root {
-      --bg: #f5f7fa;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --text: #1a1d24;
-      --text-secondary: #4b5563;
+      --border: #e2e8f0;
+      --text: #111827;
+      --text-secondary: #374151;
       --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --pill-bg: #e5e7eb;
       --read-bg: #f9fafb;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      padding: 20px 16px 60px;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       line-height: 1.55;
     }
+
     .container {
       max-width: 920px;
       margin: 0 auto;
     }
-    .topbar {
+
+    .header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      margin-bottom: 24px;
     }
+
     .title-block h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--text);
     }
+
     .updated {
-      font-size: 12px;
+      margin-top: 4px;
+      font-size: 13px;
       color: var(--muted);
-      margin-top: 3px;
     }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .tab {
+
+    .tab-btn {
       border: 1px solid var(--border);
-      background: var(--card);
+      background: #ffffff;
       color: var(--text-secondary);
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .tab:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+
+    .tab-btn:hover {
+      background: #f1f5f9;
     }
-    .tab.active {
+
+    .tab-btn.active {
       background: var(--accent);
-      border-color: var(--accent);
       color: #ffffff;
+      border-color: var(--accent);
     }
+
     .feed {
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -88,142 +100,169 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
       transition: opacity 0.2s ease, background 0.2s ease;
     }
+
     .card.is-read {
-      opacity: 0.62;
       background: var(--read-bg);
+      opacity: 0.72;
     }
+
     .card-header {
       display: flex;
       align-items: flex-start;
       gap: 12px;
       margin-bottom: 12px;
     }
+
     .actions {
       display: flex;
+      align-items: center;
       gap: 6px;
       flex-shrink: 0;
-      margin-top: 2px;
+      padding-top: 2px;
     }
+
     .icon-btn {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: 50%;
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 0;
       transition: all 0.15s ease;
     }
+
     .icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: #cbd5e1;
+      color: var(--text);
     }
+
     .icon-btn.active-read {
       background: #dcfce7;
-      border-color: #22c55e;
+      border-color: #86efac;
       color: #15803d;
     }
+
     .icon-btn.active-fav {
       background: #fef9c3;
-      border-color: #eab308;
-      color: #a16207;
+      border-color: #fde047;
+      color: #b45309;
     }
+
     .card-title {
       margin: 0;
       font-size: 18px;
       font-weight: 700;
-      color: #111827;
-      line-height: 1.35;
+      line-height: 1.38;
+      color: var(--text);
     }
+
     .card-date {
-      font-weight: 500;
-      color: var(--muted);
+      font-weight: 400;
       font-size: 15px;
+      color: var(--muted);
       margin-left: 4px;
     }
-    .news-body {
+
+    .ai-body {
       display: flex;
       align-items: flex-start;
+      justify-content: space-between;
       gap: 18px;
     }
-    .news-text {
+
+    .ai-text {
       flex: 1;
       min-width: 0;
+      font-size: 15.5px;
+      color: var(--text-secondary);
     }
-    .intro {
+
+    .ai-intro {
       margin: 0 0 12px 0;
-      font-size: 15px;
-      color: #1f2937;
     }
-    .source-inline {
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .source-inline a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .source-inline a:hover {
-      text-decoration: underline;
-    }
-    .bullets {
+
+    .ai-bullets {
       margin: 0;
       padding-left: 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
-    .bullets li {
-      font-size: 14.5px;
-      color: #1f2937;
+
+    .ai-bullets li {
+      padding-left: 2px;
     }
-    .bullets li strong {
-      color: #111827;
+
+    .bullet-label {
       font-weight: 700;
+      color: var(--text);
     }
-    .thumb-wrap {
-      width: 115px;
-      height: 82px;
+
+    .source-ref {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .source-ref a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .source-ref a:hover {
+      text-decoration: underline;
+      color: var(--accent-hover);
+    }
+
+    .ai-thumb-wrap {
       flex-shrink: 0;
-      border-radius: 10px;
+      width: 118px;
+      height: 84px;
+      border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #f3f4f6;
+      background: #f8fafc;
       cursor: zoom-in;
     }
-    .thumb-wrap img {
+
+    .ai-thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    /* YouTube large layout */
-    .yt-meta {
-      font-size: 13px;
+
+    .yt-channel {
+      font-size: 14px;
       color: var(--muted);
-      margin-bottom: 12px;
-      padding-left: 74px;
+      margin: -4px 0 14px 68px;
     }
-    .yt-meta a {
+
+    .yt-channel a {
       color: var(--accent);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
     }
+
+    .yt-channel a:hover {
+      text-decoration: underline;
+    }
+
     .yt-player-box {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
-      background: #0f172a;
+      background: #000000;
       cursor: pointer;
+      border: 1px solid var(--border);
     }
+
     .yt-player-box img {
       width: 100%;
       height: 100%;
@@ -231,9 +270,11 @@
       display: block;
       transition: transform 0.25s ease;
     }
+
     .yt-player-box:hover img {
-      transform: scale(1.02);
+      transform: scale(1.015);
     }
+
     .yt-play-btn {
       position: absolute;
       top: 50%;
@@ -246,8 +287,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: background 0.15s ease, transform 0.15s ease;
     }
+
+    .yt-player-box:hover .yt-play-btn {
+      background: #dc2626;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
     .yt-play-btn::after {
       content: "";
       display: block;
@@ -258,22 +306,25 @@
       border-color: transparent transparent transparent #ffffff;
       margin-left: 3px;
     }
+
     .yt-player-box iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
-      display: block;
     }
-    .empty {
-      background: var(--card);
+
+    .empty-state {
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 36px 20px;
+      padding: 40px 20px;
       text-align: center;
       color: var(--muted);
       font-size: 15px;
     }
-    /* Modal for image zoom */
+
     .modal {
       display: none;
       position: fixed;
@@ -283,176 +334,201 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      cursor: zoom-out;
     }
+
     .modal.open {
       display: flex;
     }
+
     .modal img {
       max-width: 95vw;
       max-height: 90vh;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
+
     @media (max-width: 640px) {
-      .news-body {
-        flex-direction: column;
-      }
-      .thumb-wrap {
-        width: 120px;
-        height: 85px;
-      }
-      .yt-meta {
-        padding-left: 0;
-      }
       .card {
         padding: 16px;
+      }
+      .ai-body {
+        flex-direction: column-reverse;
+      }
+      .ai-thumb-wrap {
+        width: 118px;
+        height: 84px;
+      }
+      .yt-channel {
+        margin-left: 0;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="topbar">
+    <div class="header">
       <div class="title-block">
         <h1>Техно-лента и YouTube</h1>
         <div class="updated" id="updatedAt">Загрузка...</div>
       </div>
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-filter="all">Все</button>
-        <button class="tab" data-filter="news">Отчёты ИИ</button>
-        <button class="tab" data-filter="youtube">YouTube</button>
-        <button class="tab" data-filter="fav">Избранное ★</button>
+      <div class="tabs">
+        <button class="tab-btn active" data-filter="all">Все</button>
+        <button class="tab-btn" data-filter="ai">Отчёты ИИ</button>
+        <button class="tab-btn" data-filter="youtube">YouTube</button>
+        <button class="tab-btn" data-filter="fav">Избранное ★</button>
       </div>
     </div>
+
     <div class="feed" id="feed"></div>
   </div>
 
   <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
-    <img id="modalImg" src="" alt="">
+    <img id="modalImg" src="" alt="" />
   </div>
 
   <script>
+    const READ_KEY = "news2_read_ids";
+    const FAV_KEY = "news2_fav_ids";
+
     let allItems = [];
     let currentFilter = "all";
-    const readSet = new Set(JSON.parse(localStorage.getItem("news2_read") || "[]"));
-    const favSet = new Set(JSON.parse(localStorage.getItem("news2_fav") || "[]"));
+    let readSet = new Set(JSON.parse(localStorage.getItem(READ_KEY) || "[]"));
+    let favSet = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
 
     function saveState() {
-      localStorage.setItem("news2_read", JSON.stringify([...readSet]));
-      localStorage.setItem("news2_fav", JSON.stringify([...favSet]));
+      localStorage.setItem(READ_KEY, JSON.stringify([...readSet]));
+      localStorage.setItem(FAV_KEY, JSON.stringify([...favSet]));
     }
 
     function escapeHtml(str) {
-      return String(str || "")
+      if (!str) return "";
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function stripInlineSource(text) {
-      return String(text || "").replace(/\s*\(источник:[^)]+\)\.?/gi, "").replace(/\.$/, "").trim();
+    function renderSourceLink(sourceName, url) {
+      const s = escapeHtml(sourceName || "Источник");
+      if (url && url.startsWith("http")) {
+        return `<span class="source-ref">(источник: <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${s}</a>)</span>`;
+      }
+      return `<span class="source-ref">(источник: ${s})</span>`;
     }
 
-    function openZoom(src) {
-      document.getElementById("modalImg").src = src;
-      document.getElementById("imgModal").classList.add("open");
+    function isAiItem(item) {
+      if (!item) return false;
+      const t = String(item.type || "").toLowerCase();
+      if (t === "ai" || t === "news" || t === "article" || t === "report") return true;
+      if (!item.videoId && (item.intro || (Array.isArray(item.bullets) && item.bullets.length > 0) || item.summary)) {
+        return true;
+      }
+      return false;
     }
 
-    function playVideo(box, videoId) {
-      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    function isYoutubeItem(item) {
+      if (!item) return false;
+      const t = String(item.type || "").toLowerCase();
+      return t === "youtube" || Boolean(item.videoId);
     }
 
     function toggleRead(id) {
       if (readSet.has(id)) readSet.delete(id);
       else readSet.add(id);
       saveState();
-      render();
+      renderFeed();
     }
 
     function toggleFav(id) {
       if (favSet.has(id)) favSet.delete(id);
       else favSet.add(id);
       saveState();
-      render();
+      renderFeed();
     }
 
-    function render() {
-      const feed = document.getElementById("feed");
+    function openImage(src) {
+      const modal = document.getElementById("imgModal");
+      const img = document.getElementById("modalImg");
+      img.src = src;
+      modal.classList.add("open");
+    }
+
+    function playYoutube(boxEl, videoId) {
+      boxEl.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    function renderFeed() {
+      const feedEl = document.getElementById("feed");
       const filtered = allItems.filter(item => {
-        if (currentFilter === "news") return item.type === "news";
-        if (currentFilter === "youtube") return item.type === "youtube";
+        if (currentFilter === "ai") return isAiItem(item);
+        if (currentFilter === "youtube") return isYoutubeItem(item);
         if (currentFilter === "fav") return favSet.has(item.id);
         return true;
       });
 
       if (!filtered.length) {
-        feed.innerHTML = `<div class="empty">Пока нет записей в этом разделе.</div>`;
+        feedEl.innerHTML = `<div class="empty-state">Пока нет записей в этом разделе.</div>`;
         return;
       }
 
-      feed.innerHTML = filtered.map(item => {
+      feedEl.innerHTML = filtered.map(item => {
         const isRead = readSet.has(item.id);
         const isFav = favSet.has(item.id);
-        const actionsHtml = `
-          <div class="actions">
-            <button class="icon-btn ${isRead ? 'active-read' : ''}" title="Прочитано" onclick="toggleRead('${escapeHtml(item.id)}')">✓</button>
-            <button class="icon-btn ${isFav ? 'active-fav' : ''}" title="В избранное" onclick="toggleFav('${escapeHtml(item.id)}')">★</button>
+        const dateStr = item.date ? `<span class="card-date">(${escapeHtml(item.date)})</span>` : "";
+
+        const headerHtml = `
+          <div class="card-header">
+            <div class="actions">
+              <button class="icon-btn ${isRead ? "active-read" : ""}" title="Отметить прочитанным" onclick="toggleRead('${escapeHtml(item.id)}')">✓</button>
+              <button class="icon-btn ${isFav ? "active-fav" : ""}" title="В избранное" onclick="toggleFav('${escapeHtml(item.id)}')">★</button>
+            </div>
+            <h2 class="card-title">${escapeHtml(item.title)} ${dateStr}</h2>
           </div>
         `;
 
-        if (item.type === "youtube") {
-          const vid = escapeHtml(item.videoId || "");
-          const thumb = escapeHtml(item.image || `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg`);
+        if (isYoutubeItem(item)) {
+          const vid = item.videoId || "";
+          const thumb = `https://i.ytimg.com/vi/${encodeURIComponent(vid)}/hqdefault.jpg`;
           return `
-            <article class="card ${isRead ? 'is-read' : ''}">
-              <div class="card-header">
-                ${actionsHtml}
-                <h2 class="card-title">${escapeHtml(item.title)} <span class="card-date">(${escapeHtml(item.date)})</span></h2>
-              </div>
-              <div class="yt-meta">
-                Канал: <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.source)}</a>
-              </div>
-              <div class="yt-player-box" onclick="playVideo(this, '${vid}')">
-                <img src="${thumb}" alt="" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/${vid}/hqdefault.jpg'">
+            <article class="card ${isRead ? "is-read" : ""}">
+              ${headerHtml}
+              <div class="yt-channel">Канал: <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.source || "YouTube")}</a></div>
+              <div class="yt-player-box" onclick="playYoutube(this, '${escapeHtml(vid)}')">
+                <img src="${thumb}" alt="${escapeHtml(item.title)}" loading="lazy" />
                 <div class="yt-play-btn"></div>
               </div>
             </article>
           `;
         }
 
-        const cleanIntro = stripInlineSource(item.intro);
-        const srcName = escapeHtml(item.source_name || item.source || "источник");
-        const srcUrl = escapeHtml(item.source_url || item.url || "#");
-        const introHtml = cleanIntro
-          ? `<p class="intro">${escapeHtml(cleanIntro)} <span class="source-inline">(источник: <a href="${srcUrl}" target="_blank" rel="noopener">${srcName}</a>).</span></p>`
+        // Карточка ИИ-отчёта
+        let introText = item.intro || item.summary || "";
+        introText = introText.replace(/\s*\(источник:[^)]+\)\.?\s*$/i, "").trim();
+        const introSourceHtml = (item.intro_source || item.source)
+          ? " " + renderSourceLink(item.intro_source || item.source, item.intro_url || item.url)
           : "";
 
         const bullets = Array.isArray(item.bullets) ? item.bullets : [];
         const bulletsHtml = bullets.length
-          ? `<ul class="bullets">` + bullets.map(b => {
-              const bHead = escapeHtml(b.heading || "Подробности");
-              const bText = escapeHtml(stripInlineSource(b.text));
-              const bSrcName = escapeHtml(b.source_name || srcName);
-              const bSrcUrl = escapeHtml(b.source_url || srcUrl);
-              return `<li><strong>${bHead}:</strong> ${bText} <span class="source-inline">(источник: <a href="${bSrcUrl}" target="_blank" rel="noopener">${bSrcName}</a>).</span></li>`;
-            }).join("") + `</ul>`
+          ? `<ul class="ai-bullets">${bullets.map(b => {
+              let bText = (b.text || "").replace(/\s*\(источник:[^)]+\)\.?\s*$/i, "").trim();
+              const bSrcHtml = b.source ? " " + renderSourceLink(b.source, b.url) : "";
+              return `<li><span class="bullet-label">${escapeHtml(b.label || "Детали")}:</span> ${escapeHtml(bText)}${bSrcHtml}</li>`;
+            }).join("")}</ul>`
           : "";
 
-        const hasImg = item.image && item.image.startsWith("http");
-        const thumbHtml = hasImg
-          ? `<div class="thumb-wrap" onclick="openZoom('${escapeHtml(item.image)}')"><img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`
+        const thumbHtml = (item.image && item.image.startsWith("http"))
+          ? `<div class="ai-thumb-wrap" onclick="openImage('${escapeHtml(item.image)}')"><img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
           : "";
 
         return `
-          <article class="card ${isRead ? 'is-read' : ''}">
-            <div class="card-header">
-              ${actionsHtml}
-              <h2 class="card-title">${escapeHtml(item.title)} <span class="card-date">(${escapeHtml(item.date)})</span></h2>
-            </div>
-            <div class="news-body">
-              <div class="news-text">
-                ${introHtml}
+          <article class="card ${isRead ? "is-read" : ""}">
+            ${headerHtml}
+            <div class="ai-body">
+              <div class="ai-text">
+                ${introText ? `<p class="ai-intro">${escapeHtml(introText)}${introSourceHtml}</p>` : ""}
                 ${bulletsHtml}
               </div>
               ${thumbHtml}
@@ -462,31 +538,33 @@
       }).join("");
     }
 
-    document.getElementById("tabs").addEventListener("click", e => {
-      const btn = e.target.closest(".tab");
-      if (!btn) return;
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      currentFilter = btn.dataset.filter;
-      render();
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderFeed();
+      });
     });
 
     async function init() {
       try {
-        const res = await fetch("news2.json?t=" + Date.now());
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        const res = await fetch(`news2.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (Array.isArray(data)) {
           allItems = data;
-          document.getElementById("updatedAt").textContent = "Загружено записей: " + allItems.length;
+          document.getElementById("updatedAt").textContent = `Записей: ${allItems.length}`;
         } else {
           allItems = Array.isArray(data.items) ? data.items : [];
-          document.getElementById("updatedAt").textContent = data.updated_at ? ("Обновлено: " + data.updated_at) : "";
+          document.getElementById("updatedAt").textContent = data.updated_at
+            ? `Обновлено: ${data.updated_at}`
+            : `Записей: ${allItems.length}`;
         }
-        render();
+        renderFeed();
       } catch (err) {
         document.getElementById("updatedAt").textContent = "Ошибка загрузки news2.json";
-        document.getElementById("feed").innerHTML = `<div class="empty">Не удалось загрузить news2.json (${escapeHtml(err.message)})</div>`;
+        document.getElementById("feed").innerHTML = `<div class="empty-state">Не удалось загрузить news2.json (${escapeHtml(err.message)}).</div>`;
       }
     }
 
