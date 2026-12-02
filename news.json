@@ -1,6 +1,22 @@
 [
   {
     "title": "...",
+    "summary": "Thesis 1\nThesis 2\nThesis 3",
+    "url": "https://kod.ru/umer-warren-buffett",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-01 23:47"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://www.securitylab.ru/news/584935.php",
+    "source": "SecurityLab.ru",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-01 18:31"
+  },
+  {
+    "title": "...",
     "summary": "First thesis: ...\nSecond thesis: ...\nThird thesis: ...",
     "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.1",
     "source": "ComfyUI (GitHub Releases)",
@@ -620,12 +636,5 @@
     "url": "https://www.hibiny.ru/murmanskaya-oblast/news/item-bolee-4-tysyach-chelovek-zahoteli-pereehat-vmurmansk-radi-raboty-v2026-godu-chem-tak-manit-sever-478940/",
     "source": "Google Alerts",
     "date": "27.11.2026 18:05"
-  },
-  {
-    "title": "Газпром может воспользоваться регуляторным контрактом на поставку газа в Мурманск",
-    "summary": "Газпром рассматривает возможность применения регуляторного контракта для поставки газа по газопроводу в Мурманск. Это позволит обеспечить стабильные поставки и гибко реагировать на изменения спроса в регионе. Ожидается, что решение укрепит энергетическую безопасность Северного региона.",
-    "url": "https://www.vesti.ru/ns/gazprom-mozhet-ispolzovat-regulyatornyj-kontrakt-na-gazoprovode-v-murmansk",
-    "source": "Google Alerts",
-    "date": "27.11.2026 18:06"
   }
 ]
