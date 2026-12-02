@@ -1,110 +1,384 @@
 {
-  "updated_at": "02.12.2026 09:27 UTC",
+  "updated_at": "02.12.2026 09:45 UTC",
   "items": [
     {
-      "id": "ai_6321848473186434931",
+      "id": "ai_0_1796203800",
       "type": "ai",
-      "title": "Сбер выпустил открытую модель мира Kandinsky WM 1.5",
+      "title": "Baidu выпустила нейросеть для конвертации растровых изображений в векторный формат SVG",
       "date": "02.12.2026",
-      "timestamp": "2026-12-02T08:08:15+00:00",
-      "intro": "Сбер представил Kandinsky WM 1.5 — новую открытую модель мира, способную генерировать физически корректные видеопоследовательности. На базе этой технологии компания также продемонстрировала генеративный симулятор вождения.",
+      "timestamp": 1796203800.0,
+      "image": "",
+      "intro": "Компания Baidu разработала нейросетевую модель для преобразования растровой графики в векторный формат SVG. Алгоритм выполняет автоматическую векторизацию пиксельных исходников с сохранением возможности их послойного редактирования.",
+      "source_name": "SecurityLab.ru",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyY1o5dnRFLThURUVqWnluazlKXzNfSTE0MWJGQjNPSnFpVktQNGM0ODVWaHpXX1NuWFU2Z3JaWmFGT21mZ2JzRVZGX3lRbEtHV052Vw?oc=5",
+      "bullets": [
+        {
+          "header": "Специфика вывода данных",
+          "text": "Модель генерирует векторные контуры и примитивы напрямую из растровых файлов без потери разрешения при масштабировании. Результирующий код формируется в стандартном формате SVG, пригодном для открытия в векторных редакторах.",
+          "source_name": "SecurityLab.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyY1o5dnRFLThURUVqWnluazlKXzNfSTE0MWJGQjNPSnFpVktQNGM0ODVWaHpXX1NuWFU2Z3JaWmFGT21mZ2JzRVZGX3lRbEtHV052Vw?oc=5"
+        },
+        {
+          "header": "Интеграция в дизайн-процессы",
+          "text": "Инструмент предназначен для автоматизации ручной отрисовки векторных ассетов. Сгенерированные SVG-файлы готовы к встраиванию в веб-разметку и программные графические интерфейсы.",
+          "source_name": "SecurityLab.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyY1o5dnRFLThURUVqWnluazlKXzNfSTE0MWJGQjNPSnFpVktQNGM0ODVWaHpXX1NuWFU2Z3JaWmFGT21mZ2JzRVZGX3lRbEtHV052Vw?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "ai_5_1796198895",
+      "type": "ai",
+      "title": "Сбербанк выпустил открытую модель мира Kandinsky WM 1.5",
+      "date": "02.12.2026",
+      "timestamp": 1796198895.0,
+      "image": "",
+      "intro": "Сбербанк представил модель мира Kandinsky WM 1.5 с открытым кодом. В качестве практического применения архитектуры продемонстрирован генеративный симулятор вождения автотранспорта.",
       "source_name": "prospect.com.ru",
       "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeWZUVHpPeFJSWW44S1pMcHhzWmhCLXA0MDdnSTRJMGxYUURPVDVoLUFjUGhUYjhreHhYLW9tTkdQYnQ1WUJXX2xNVmpaZXptVlRxbTRuNktoeG0yeU5admRITUp2TkJSMlRUWVB5VFd6Mm9Jak9zTDI3S1hJNDlOWFhXXzdTZ3pEM05EY0dsaEN0ME1XNmVYai05b1FvYlRTUUZJLURFUk44N21mWmpNdWd0ZHpCOU42MmluNFo4NWZzSWVtUjFQamxuZjlDNjlkRnU3N2d1c0d0dw?oc=5",
       "bullets": [
         {
-          "heading": "Технологические возможности",
-          "text": "Модель Kandinsky WM 1.5 позволяет создавать реалистичные визуальные миры, которые могут использоваться для обучения автономных систем. Симулятор вождения на её основе демонстрирует способность ИИ предсказывать поведение окружения в динамике.",
+          "header": "Характеристики архитектуры мира",
+          "text": "Kandinsky WM 1.5 моделирует физические взаимодействия и пространственные изменения внешней среды во времени. Система способна синтезировать непрерывные динамические последовательности кадров в ответ на управляющие воздействия.",
+          "source_name": "prospect.com.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeWZUVHpPeFJSWW44S1pMcHhzWmhCLXA0MDdnSTRJMGxYUURPVDVoLUFjUGhUYjhreHhYLW9tTkdQYnQ1WUJXX2xNVmpaZXptVlRxbTRuNktoeG0yeU5admRITUp2TkJSMlRUWVB5VFd6Mm9Jak9zTDI3S1hJNDlOWFhXXzdTZ3pEM05EY0dsaEN0ME1XNmVYai05b1FvYlRTUUZJLURFUk44N21mWmpNdWd0ZHpCOU42MmluNFo4NWZzSWVtUjFQamxuZjlDNjlkRnU3N2d1c0d0dw?oc=5"
+        },
+        {
+          "header": "Применение в симуляции",
+          "text": "На базе алгоритма развернут симулятор для моделирования дорожных ситуаций и движения транспортных потоков в реальном времени. Инструмент используется для верификации и тестирования алгоритмов беспилотного вождения.",
           "source_name": "prospect.com.ru",
           "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeWZUVHpPeFJSWW44S1pMcHhzWmhCLXA0MDdnSTRJMGxYUURPVDVoLUFjUGhUYjhreHhYLW9tTkdQYnQ1WUJXX2xNVmpaZXptVlRxbTRuNktoeG0yeU5admRITUp2TkJSMlRUWVB5VFd6Mm9Jak9zTDI3S1hJNDlOWFhXXzdTZ3pEM05EY0dsaEN0ME1XNmVYai05b1FvYlRTUUZJLURFUk44N21mWmpNdWd0ZHpCOU42MmluNFo4NWZzSWVtUjFQamxuZjlDNjlkRnU3N2d1c0d0dw?oc=5"
         }
-      ],
-      "image": ""
+      ]
     },
     {
-      "id": "ai_6006530298035354414",
+      "id": "ai_1_1796197996",
       "type": "ai",
-      "title": "Т-Банк представил семейство открытых decision-моделей T-Decision-1",
+      "title": "Amazon представила открытую языковую модель Ergo на 1,1 трлн параметров",
       "date": "02.12.2026",
-      "timestamp": "2026-12-02T07:02:08+00:00",
-      "intro": "Команда Т-Банка выпустила пять открытых моделей T-Decision-1, предназначенных для принятия решений на основе контекста. Модели доступны на платформе Hugging Face под лицензией Apache 2.0 и не требуют дообучения для выполнения специфических задач.",
-      "source_name": "Хабр",
+      "timestamp": 1796197996.0,
+      "image": "",
+      "intro": "Корпорация Amazon опубликовала веса открытой языковой модели Amazon Ergo с 1,1 трлн параметров. Релиз ориентирован на выполнение масштабных задач инференса и исследовательскую деятельность.",
+      "source_name": "ForkLog",
+      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObHBjRHp4NHo1dlZqVl9xTHp1TmwxbEhST3J0S3p2MkxBMUNLVWw1bmFnM2VNMkdsVXRQMnhBNFI2RXZydnVnLWYtdE5DbkcyMXJ6eVJYbHBEaW1rLTRCUVFaWXhRTDNYM0lIVjNiVVlWX1g1VHFIMnNOQWxnc3l2WGJaQXg0bGk3RTJGbEYwOA?oc=5",
+      "bullets": [
+        {
+          "header": "Вычислительные параметры",
+          "text": "Общий объем архитектуры составляет 1,1 трлн параметров. Модель выпущена с открытыми весами для возможности локального развертывания на кластерных мощностях.",
+          "source_name": "ForkLog",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObHBjRHp4NHo1dlZqVl9xTHp1TmwxbEhST3J0S3p2MkxBMUNLVWw1bmFnM2VNMkdsVXRQMnhBNFI2RXZydnVnLWYtdE5DbkcyMXJ6eVJYbHBEaW1rLTRCUVFaWXhRTDNYM0lIVjNiVVlWX1g1VHFIMnNOQWxnc3l2WGJaQXg0bGk3RTJGbEYwOA?oc=5"
+        },
+        {
+          "header": "Лицензирование и бенчмарки",
+          "text": "Amazon опубликовала результаты синтетических и прикладных тестов производительности новой архитектуры. Веса и документация распространяются под открытой лицензией с расчетом стоимости инференса для корпоративных контуров.",
+          "source_name": "Tproger",
+          "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTV8zQVdVZ291UGlEMmxueHFTa2hpc1pCSG01dWZndXF4cVloNWhXeWpNcVBEVEZxeUs5bUtfd3ZTMkloR0E3TEdhaWhXU2pkRV9YUkhHN0JOaV80QkFBeWpfbEkxR2djWmFQem1xdmxoMnlPZmlvSnVqeGlyOWswWF80amhmYVFPUHBoSHlScV91a3c?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "ai_10_1796194928",
+      "type": "ai",
+      "title": "Т-Банк выпустил открытые decision-модели T-Decision-1 размером от 0,8 до 27 млрд параметров",
+      "date": "02.12.2026",
+      "timestamp": 1796194928.0,
+      "image": "https://habr.com/share/publication/1114614/a28dc672823a76c143657a73f5e2082a/",
+      "intro": "Т-Банк представил семейство из пяти открытых моделей T-Decision-1 для классификации, скоринга и маршрутизации запросов без генерации текста. Веса всех версий выложены на Hugging Face под свободной лицензией Apache 2.0.",
+      "source_name": "Habr: Искусственный интеллект",
       "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss",
       "bullets": [
         {
-          "heading": "Технические характеристики",
-          "text": "Линейка включает модели с параметрами от 0,8B до 27B. Старшая модель 27B базируется на архитектуре Qwen3.8, в то время как версии 9B, 4B, 2B и 0,8B построены на базе Qwen3.5.",
-          "source_name": "Хабр",
+          "header": "Архитектура и механизм классификации",
+          "text": "Старшая версия 27B обучена на базе Qwen3.8, а версии 9B, 4B, 2B и 0,8B — на базе Qwen3.5. Модели не используют отдельную голову: вероятности допустимых ответов вычисляются за один проход через сопоставление однотокеновых меток в словарной голове с применением softmax.",
+          "source_name": "Habr: Искусственный интеллект",
           "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss"
         },
         {
-          "heading": "Функциональность и применение",
-          "text": "Модели способны оценивать вероятность вариантов ответа, классифицировать обращения в поддержку или проверять соблюдение правил. Новые критерии оценки задаются непосредственно в промпте, что упрощает внедрение в бизнес-процессы.",
-          "source_name": "Хабр",
+          "header": "Производительность и бенчмарки",
+          "text": "На одном GPU Nvidia H100 в формате BF16 скорость инференса составляет от 5,94 запроса в секунду для версии 27B до 112,38 для 0,8B. В бенчмарке T Decision Index модель 27B показала лучший результат в русскоязычной части, обойдя Perplexity Decider v1.3 и Copernicus-57B.",
+          "source_name": "Habr: Искусственный интеллект",
+          "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss"
+        },
+        {
+          "header": "Обучение и калибровка вероятностей",
+          "text": "Слои полного внимания переведены в двунаправленный режим, а для калибровки вероятностей выходов внедрена функция потерь Brier loss. Отбор датасета по таксономии снизил объем обучающей выборки в 2,4 раза и сократил затраты GPU-часов в 3 раза.",
+          "source_name": "Habr: Искусственный интеллект",
           "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss"
         }
-      ],
-      "image": "https://habr.com/share/publication/1114614/a28dc672823a76c143657a73f5e2082a/"
+      ]
     },
     {
-      "id": "ai_4237669517531282922",
-      "type": "ai",
-      "title": "NVIDIA представила семейство открытых ИИ-моделей Nemotron 4",
+      "id": "yt_HQ1t_PUi99s",
+      "type": "youtube",
+      "video_id": "HQ1t_PUi99s",
+      "title": "Больше 100 каруселей в месяц — одним скиллом в Claude",
+      "channel": "Нейропросвещение",
       "date": "02.12.2026",
-      "timestamp": "2026-12-02T00:05:21+00:00",
-      "intro": "Компания NVIDIA анонсировала новую серию открытых LLM Nemotron 4, предназначенных для корпоративных ИИ-агентов и задач программирования. В линейку вошли модели, оптимизированные для высокой производительности, включая будущую версию Nemotron 4 Super, запланированную на начало 2027 года.",
+      "timestamp": 1796194838.0,
+      "url": "https://www.youtube.com/watch?v=HQ1t_PUi99s",
+      "thumbnail": "https://i.ytimg.com/vi/HQ1t_PUi99s/hqdefault.jpg",
+      "intro": "Демонстрация автоматизации создания контента для соцсетей с использованием кастомного навыка в Claude.",
+      "bullets": [
+        {
+          "header": "Генерация каруселей через Claude",
+          "text": "Показан алгоритм массового производства более 100 слайд-каруселей в месяц с помощью единого настроенного промпт-скилла в LLM."
+        }
+      ]
+    },
+    {
+      "id": "ai_2_1796193301",
+      "type": "ai",
+      "title": "Nvidia опубликовала открытое семейство моделей Nemotron 4",
+      "date": "02.12.2026",
+      "timestamp": 1796193301.0,
+      "image": "",
+      "intro": "Компания Nvidia анонсировала семейство открытых больших языковых моделей Nemotron 4. Линейка оптимизирована для генерации программного кода и построения автономных корпоративных агентов.",
       "source_name": "prospect.com.ru",
       "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdm56YjFhRlg5eTNZZ05EcVlmSWt3V1NnNXNKanIwMkoyNUxzVWtPR0NlSjVMeWtxOXZiQ25lRzhPME41VFlyanVMdWFaa2Fld0pEUVBLM05Yb2c5cnF1dk5OLVViUGJQd21qcHpydldSS0thbG50THllVzdBVllpZVB0ZS02aURYQkJkWmdxeWFwZjBISWxLR2Q5RzVkcjNWNjRka1l0alNwbTJrXzJjWWJkM0xtNlNUTWlad1MxaHpabUFuX1EtR3hueVo0eFRmeUlNZTY4NFo2Zw?oc=5",
       "bullets": [
         {
-          "heading": "Производительность и архитектура",
-          "text": "Разработчики заявляют, что новые модели работают до 5 раз быстрее своих предшественников в специализированных тестах. Архитектура ориентирована на эффективную автоматизацию рабочих процессов и интеграцию в корпоративные системы.",
-          "source_name": "3DNews",
-          "source_url": "https://3dnews.ru/1152039"
+          "header": "Скорость инференса",
+          "text": "Модели Nemotron 4 демонстрируют пятикратное ускорение времени обработки запросов по сравнению с моделями прошлого поколения. Архитектура спроектирована для минимизации задержек при исполнении многоэтапных агентных цепочек.",
+          "source_name": "prospect.com.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdm56YjFhRlg5eTNZZ05EcVlmSWt3V1NnNXNKanIwMkoyNUxzVWtPR0NlSjVMeWtxOXZiQ25lRzhPME41VFlyanVMdWFaa2Fld0pEUVBLM05Yb2c5cnF1dk5OLVViUGJQd21qcHpydldSS0thbG50THllVzdBVllpZVB0ZS02aURYQkJkWmdxeWFwZjBISWxLR2Q5RzVkcjNWNjRka1l0alNwbTJrXzJjWWJkM0xtNlNUTWlad1MxaHpabUFuX1EtR3hueVo0eFRmeUlNZTY4NFo2Zw?oc=5"
         },
         {
-          "heading": "Доступность и кастомизация",
-          "text": "Модели являются открытыми, что позволяет клиентам дообучать их на собственных закрытых данных. В процессе обучения принимали участие такие партнеры, как Mistral, Perplexity и Cognition.",
-          "source_name": "3DNews",
-          "source_url": "https://3dnews.ru/1152039"
-        },
-        {
-          "heading": "Специализированные версии",
-          "text": "Помимо основной линейки, представлена 8B Decision-модель, специально спроектированная для принятия решений ИИ-агентами. Флагманская версия Nemotron 4 Super ожидается в начале следующего года.",
-          "source_name": "Pasquale Pillitteri",
-          "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOZGJ2aFNBLXg3NFhnZWlXMHMtcXFxcGVmSFFpOElvbUlkTDJPSFN1U3h2amVyR3Q0WGtkMEZMNlVlaFVxTTlscDY1U1lEangyY3hjanc1NEtHZmpWTTFwODBYbEVyWnV3c0NJUGJ1cmxtcUNlSlpvT2dRcGEtUGJYdnBWMnNBUDZCc2tQaEpHZ1RFYU5Cay1Z?oc=5"
+          "header": "Целевое назначение и архитектура",
+          "text": "Веса оптимизированы для выполнения задач функционального программирования, оркестрации инструментов и работы в корпоративной среде. Модели поддерживают эффективное исполнение на GPU-кластерах под управлением стека Nvidia TensorRT-LLM.",
+          "source_name": "CNBC",
+          "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1xUFhacExBVDZONW42Wm1Lbm8xZ0o4LS1RV1ZmWkRfV1pCeVR2UmFPdzZudTJpSEJuQlZtSGF5MGc5X1RKVWxLQ0xiS3g5Z0twRzBQSDI4MFAxMEM5TzhLUTBVUWdHRWNEQ1k2ejNKbUlTZ2560gF6QVVfeXFMTngzMG5xTkRpRlJBeGpYMTZadENSVHhiUU41U1k2QWhlWjloRDh1V1FqMVJfa3M0QnB5aWszbW9NOEJmUjF3UXF0cVVuUEJMQ1BENzhpanp0R014TFh3LTA1RkJ1cTVGMUJwRkptTzRqa0R2SVBhUTlrRHc?oc=5"
         }
-      ],
-      "image": ""
+      ]
     },
     {
-      "id": "yt_bzujecUXg5o",
+      "id": "ai_6_1796186345",
+      "type": "ai",
+      "title": "Google представила Gemini 4 Argon и расширила интеграцию ассистента в автомобили",
+      "date": "02.12.2026",
+      "timestamp": 1796186345.0,
+      "image": "",
+      "intro": "Google анонсировала языковую модель Gemini 4 Argon с контекстным окном в 1 миллион токенов и обновила ценовую политику. Параллельно экосистема Gemini была интегрирована в интерфейсы CarPlay и Auto.",
+      "source_name": "shattered.io",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNR2UxaExNT3NnT1VMSm5jTE83bkYxUXR2RUZnb3hyVEd0ZG1kUEFhYzRTQ001NGpJRUxpbUllMGtGZTdhZ3piUWE3WkpZcThUMjRDZGY3Vi1jVjNYQkJKdmFQRV9mc2szelg5N09DSVBNcVNjc1dYXzExQnR2dlZTeDBOQmFyMzQ?oc=5",
+      "bullets": [
+        {
+          "header": "Параметры контекста и тарификация",
+          "text": "Контекстное окно модели Gemini 4 Argon составляет 1 000 000 токенов. С 1 декабря стоимость инференса зафиксирована на уровне 2 долларов за расчетную единицу объема входящих данных.",
+          "source_name": "shattered.io",
+          "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNR2UxaExNT3NnT1VMSm5jTE83bkYxUXR2RUZnb3hyVEd0ZG1kUEFhYzRTQ001NGpJRUxpbUllMGtGZTdhZ3piUWE3WkpZcThUMjRDZGY3Vi1jVjNYQkJKdmFQRV9mc2szelg5N09DSVBNcVNjc1dYXzExQnR2dlZTeDBOQmFyMzQ?oc=5"
+        },
+        {
+          "header": "Интеграция в автомобильные платформы",
+          "text": "Голосовой ассистент Gemini подключен к платформе Apple CarPlay для выполнения рабочих сценариев во время движения. Система интегрирована с Gmail для обработки входящих писем и управления коммуникациями через бортовую консоль.",
+          "source_name": "Android Police",
+          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQnVSR3UtdldFclJmMklqOEhSTk9pZEtzRk1JWjh6cXhPSEg4RkM2WEt4V3J3NnBTSGp2N043bTVCMkN5aFFQV0UxeFdQVlQ3clVwSTY0Y2RnTUlSblMyN1I0WFMxZTMwdURaZXNiU2ZTLTV1VUZNdTRSVG5ENjNOWHd6Y2ZOQUdSMTE1dW1hM1d5X2hCRnc?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "ai_3_1796172022",
+      "type": "ai",
+      "title": "Anthropic приостановила обучение флагманской модели минимум на 1,5 месяца",
+      "date": "02.12.2026",
+      "timestamp": 1796172022.0,
+      "image": "",
+      "intro": "Anthropic перенесла график предобучения своей следующей базовой модели на срок не менее полутора месяцев. Пауза связана с изменением приоритетов инженерных процессов в пользу процедур тестирования безопасности.",
+      "source_name": "dev.by",
+      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbFNJQUVJLWYtQzExcktONUtCOEZUWmVoZjZDQ3dWeDJIX29yRExuS0lsX0RDVTlmb3duY0FVQ1A0aUd4SWZoX1c4NDVtMVlMcWVDX0ozb2pmQlFRZ0VMX1p0NWlpaURrbjVCeDRxNjQtXzhtRDE2SWJESF9QbmVuWlNaMXNxdzJSX3JSTzkzNXhCU2ZhTDREOElDdlVEQQ?oc=5",
+      "bullets": [
+        {
+          "header": "Сроки переноса",
+          "text": "Вычислительный запуск обучения новой архитектуры отложен минимум на 1,5 месяца. В этот период ресурсы тренировочных кластеров компании задействованы на промежуточных и вспомогательных задачах.",
+          "source_name": "dev.by",
+          "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbFNJQUVJLWYtQzExcktONUtCOEZUWmVoZjZDQ3dWeDJIX29yRExuS0lsX0RDVTlmb3duY0FVQ1A0aUd4SWZoX1c4NDVtMVlMcWVDX0ozb2pmQlFRZ0VMX1p0NWlpaURrbjVCeDRxNjQtXzhtRDE2SWJESF9QbmVuWlNaMXNxdzJSX3JSTzkzNXhCU2ZhTDREOElDdlVEQQ?oc=5"
+        },
+        {
+          "header": "Перераспределение штата",
+          "text": "Более 100 специалистов технического профиля были переведены в отделы оценки безопасности и проверки моделей. Инженеры заняты стресс-тестированием механизмов контроля поведения систем перед финальным обучением.",
+          "source_name": "prospect.com.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOS3VhZDFCeTcxRDh2ekYyRERUY0lsUmFMMFd0SmFyc1NmY1MxM0JFdHE3eHQ1bDBPNG03VmtNZnV1S1NZM0pFbVh0SHlEUFVxZFJQV0ZGcU44OXktYy03SnF0TjM2TkFaOHF5QkNuZkxtN0hweHRoWExoUjlMOW4yWHJBMzdvdUE2X1lOUnhSWkVlQTBRdTNLcDdjRl9sT0dMUzUyTkdmQnUxS0xRdmJYbzlxRWpEcURON183TGRJd21CM3hTVmZmNnJndkJjbUxLWWdXdU54bEtlZw?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "ai_7_1796169300",
+      "type": "ai",
+      "title": "Anthropic выпустила нативное приложение Claude для часов Apple Watch",
+      "date": "01.12.2026",
+      "timestamp": 1796169300.0,
+      "image": "",
+      "intro": "Компания Anthropic представила отдельное приложение Claude для смарт-часов Apple Watch под управлением watchOS. Программа обеспечивает автономное взаимодействие с языковой моделью с носимого устройства.",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5USV8tQ0dzajJIM09jeTBKdEVhRXlZa09DZEdjaFBjRVZCYU02OGM0TFBtdXlNXzZCTGZzZ2NQMWJ0UU1aaU83QkE1NXlndi1laG04TW9uQnNvZG1oOWR2cm1FSzR3TC11OXg2clc1Nms4NFphTVE?oc=5",
+      "bullets": [
+        {
+          "header": "Интерфейс и голосовое управление",
+          "text": "Приложение скомпилировано для экранов watchOS с поддержкой речевого ввода вопросов и синхронного вывода ответов. Клиент работает независимо от экрана смартфона при наличии активного сетевого подключения.",
+          "source_name": "BigGo Finance",
+          "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5USV8tQ0dzajJIM09jeTBKdEVhRXlZa09DZEdjaFBjRVZCYU02OGM0TFBtdXlNXzZCTGZzZ2NQMWJ0UU1aaU83QkE1NXlndi1laG04TW9uQnNvZG1oOWR2cm1FSzR3TC11OXg2clc1Nms4NFphTVE?oc=5"
+        },
+        {
+          "header": "Функциональные возможности",
+          "text": "Приложение поддерживает синхронизацию контекста текущих диалогов с веб-клиентом и мобильным приложением. Релиз состоялся раньше появления аналогичного автономного решения от конкурирующих провайдеров.",
+          "source_name": "BigGo Finance",
+          "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5USV8tQ0dzajJIM09jeTBKdEVhRXlZa09DZEdjaFBjRVZCYU02OGM0TFBtdXlNXzZCTGZzZ2NQMWJ0UU1aaU83QkE1NXlndi1laG04TW9uQnNvZG1oOWR2cm1FSzR3TC11OXg2clc1Nms4NFphTVE?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "ai_9_1796157694",
+      "type": "ai",
+      "title": "Google DeepMind представила модель CellGemma для скрининга лекарственных препаратов",
+      "date": "01.12.2026",
+      "timestamp": 1796157694.0,
+      "image": "",
+      "intro": "Подразделение Google DeepMind разработало биомедицинскую модель CellGemma для прогнозирования реакций живых клеток на химические соединения. Архитектура ориентирована на ускорение скрининга кандидатов в лекарства против онкологических заболеваний.",
+      "source_name": "The Defiant",
+      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5",
+      "bullets": [
+        {
+          "header": "Биомедицинское моделирование",
+          "text": "CellGemma выполняет расчеты клеточных откликов и изменений морфологии под воздействием различных молекул. Это сокращает объем первичных лабораторных проб при тестировании противоопухолевых терапий.",
+          "source_name": "blog.google",
+          "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNVHo4RUROaEh3RXFQZXF4SHpWRzBWWEdMQjhEYnZlaDZBU1hJOVgzOFpReklIbi1DdTkyMl9waFRyMFp2Q3ZoNzBibHhlOVczRkFOTHJYa1ZlLVBUWGFTYkY1ZFp5dF9qbjFzUXhLVlNOMGJiOHhhb0Npd09hU2plUkc1ZlBPQUJqQmVDbA?oc=5"
+        },
+        {
+          "header": "Базовая архитектура",
+          "text": "Модель создана на основе архитектурной базы открытых моделей семейства Gemma. Обучение проводилось на специализированных массивах данных клеточного профилирования и микроскопических измерений.",
+          "source_name": "TestingCatalog AI News",
+          "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaUNzN0UxSUR3ZDlFYTJEV2ZiaDY0T29YUGZxal9LZXpWa3YycXptaWVqWXBhc0o4VkcweWk0WVd5ZE4wSkM1MVVaSURPSHc5eTNuMXhVOWsyZjV5ZXA2M3pJSGYtUF9rME5OQ1dpV0lvdkswM1YxdzBhRlZjN3dwZzlzdUg5aDZNRUE2cDA1WFg4TzFVaG5z?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "ai_8_1796151600",
+      "type": "ai",
+      "title": "Google выпустила обновление December Android Drop с функциями обмена и Gemini",
+      "date": "01.12.2026",
+      "timestamp": 1796151600.0,
+      "image": "",
+      "intro": "Google представила функциональный пакет December Android Drop в связке с релизом компонентов Android 17. Обновление включает расширение системных протоколов передачи данных и новые сценарии для встроенного ИИ.",
+      "source_name": "9to5Google",
+      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE11dG5JTGZDTldiWGtPcXJiUVMtSXBCdUZmdnVqWjFtZk1Kblhfc1R4dzJUMGllai1iQUU3ZVBlU3FudGh1NExaYlQ3R3ZobHI3U0dPUDZlN1lHNmh2Z3V2Rm5rVmFHUmVGSVdOWnRR?oc=5",
+      "bullets": [
+        {
+          "header": "Протоколы локальной передачи",
+          "text": "Механизм Tap to Share интегрирован в сервис Google Photos для мгновенной передачи медиафайлов касанием устройств. Протокол оптимизирует прямое беспроводное соединение между совместимыми смартфонами.",
+          "source_name": "9to5Google",
+          "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE11dG5JTGZDTldiWGtPcXJiUVMtSXBCdUZmdnVqWjFtZk1Kblhfc1R4dzJUMGllai1iQUU3ZVBlU3FudGh1NExaYlQ3R3ZobHI3U0dPUDZlN1lHNmh2Z3V2Rm5rVmFHUmVGSVdOWnRR?oc=5"
+        },
+        {
+          "header": "Автомобильная интеграция почты",
+          "text": "В интерфейс Gemini on Auto добавлена прямая интеграция почтового ящика Gmail. Водители получили возможность голосовой фильтрации и озвучивания писем в связке с декабрьской веткой Android 17.",
+          "source_name": "G Style Magazine",
+          "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3V2kyYXUxY2k2dVI1eHZZSnN5VXJUcUZWUVBqZ0gxUnZLNng3dERGVlhydGwwLXQ2OFBTV1l3aERzLXJ2VHFGNTFwSWpYVFVEZThGTnhqN1VjNk9EQlpyOG90LTBTeDh0UnJNYw?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "yt_lwoRn6Cy9c8",
       "type": "youtube",
-      "video_id": "bzujecUXg5o",
-      "title": "Лучший экран для GTA VI и жизни",
+      "video_id": "lwoRn6Cy9c8",
+      "title": "Про желтые страницы",
       "channel": "Wylsacom",
       "date": "01.12.2026",
-      "timestamp": "2026-12-01T15:52:05+00:00",
-      "url": "https://www.youtube.com/watch?v=bzujecUXg5o",
-      "thumbnail": "https://i.ytimg.com/vi/bzujecUXg5o/hqdefault.jpg"
+      "timestamp": 1796149928.0,
+      "url": "https://www.youtube.com/watch?v=lwoRn6Cy9c8",
+      "thumbnail": "https://i.ytimg.com/vi/lwoRn6Cy9c8/hqdefault.jpg",
+      "intro": "Короткий тематический ролик канала Wylsacom из цикла Unlock Show, посвященный феномену телефонных справочников «Желтые страницы».",
+      "bullets": [
+        {
+          "header": "Тематика выпуска",
+          "text": "Выпуск рассматривает историю и контекст использования классических бумажных каталогов и справочников сервисов «Желтые страницы»."
+        }
+      ]
     },
     {
-      "id": "ai_6964133957813032683",
-      "type": "ai",
-      "title": "Xiaomi открыла веса модели Lens-0 для создания пиксельных масок",
+      "id": "yt_0HYX6AdhxzE",
+      "type": "youtube",
+      "video_id": "0HYX6AdhxzE",
+      "title": "АТОМ — первый российский электромобиль!",
+      "channel": "Wylsacom",
       "date": "01.12.2026",
-      "timestamp": "2026-12-01T15:42:08+00:00",
-      "intro": "Компания Xiaomi опубликовала веса своей новой нейросети Lens-0. Модель с 4 миллиардами параметров специализируется на построении точных пиксельных масок объектов на изображениях.",
+      "timestamp": 1796145019.0,
+      "url": "https://www.youtube.com/watch?v=0HYX6AdhxzE",
+      "thumbnail": "https://i.ytimg.com/vi/0HYX6AdhxzE/hqdefault.jpg",
+      "intro": "Обзор отечественного электромобиля «Атом», демонстрирующий его конструкцию и ключевые особенности разработки.",
+      "bullets": [
+        {
+          "header": "Российский электрокар",
+          "text": "Ролик посвящен демонстрации концепта и технологических решений первого серийно разрабатываемого российского электромобиля «Атом»."
+        }
+      ]
+    },
+    {
+      "id": "yt_6huWywRx2yo",
+      "type": "youtube",
+      "video_id": "6huWywRx2yo",
+      "title": "Распаковка российского электромобиля",
+      "channel": "Wylsacom",
+      "date": "01.12.2026",
+      "timestamp": 1796141885.0,
+      "url": "https://www.youtube.com/watch?v=6huWywRx2yo",
+      "thumbnail": "https://i.ytimg.com/vi/6huWywRx2yo/hqdefault.jpg",
+      "intro": "Экспресс-обзор и первый взгляд на компоненты и особенности отечественного электромобиля «Атом».",
+      "bullets": [
+        {
+          "header": "Формат распаковки",
+          "text": "Видео представляет собой распаковку и визуальное знакомство с предсерийным образцом российского городского электрокара."
+        }
+      ]
+    },
+    {
+      "id": "yt_qNFtZqIw1jU",
+      "type": "youtube",
+      "video_id": "qNFtZqIw1jU",
+      "title": "YaC Live 2026 уже завтра!",
+      "channel": "Яндекс",
+      "date": "01.12.2026",
+      "timestamp": 1796139945.0,
+      "url": "https://www.youtube.com/watch?v=qNFtZqIw1jU",
+      "thumbnail": "https://i.ytimg.com/vi/qNFtZqIw1jU/hqdefault.jpg",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "ai_4_1796139728",
+      "type": "ai",
+      "title": "Xiaomi опубликовала веса модели сегментации Lens-0 на 4 млрд параметров",
+      "date": "01.12.2026",
+      "timestamp": 1796139728.0,
+      "image": "",
+      "intro": "Компания Xiaomi выложила в открытый доступ веса нейросетевой модели Lens-0. Модель размером 4B параметров специализируется на компьютерном зрении и пространственной сегментации.",
       "source_name": "Tproger",
       "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5",
       "bullets": [
         {
-          "heading": "Архитектура и возможности",
-          "text": "Модель Lens-0 использует 4B параметров для высокоточной сегментации объектов. Открытие весов позволяет разработчикам интегрировать технологию в собственные решения для компьютерного зрения.",
+          "header": "Архитектурные характеристики",
+          "text": "Модель содержит 4 млрд параметров и ориентирована на генерацию масок объектов с точностью до отдельных пикселей. Алгоритм выделяет контуры сложных геометрических структур на двухмерных изображениях.",
+          "source_name": "Tproger",
+          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5"
+        },
+        {
+          "header": "Доступность исходного кода",
+          "text": "Веса архитектуры выложены в публичный доступ для локального инференса. Модель может интегрироваться в конвейеры редактирования изображений и задачи роботизированного зрения.",
           "source_name": "Tproger",
           "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5"
         }
-      ],
-      "image": ""
+      ]
+    },
+    {
+      "id": "yt_msspaQ5Gebw",
+      "type": "youtube",
+      "video_id": "msspaQ5Gebw",
+      "title": "Как математика помогает нам в жизни? | Дмитрий Побединский",
+      "channel": "Яндекс",
+      "date": "01.12.2026",
+      "timestamp": 1796133320.0,
+      "url": "https://www.youtube.com/watch?v=msspaQ5Gebw",
+      "thumbnail": "https://i.ytimg.com/vi/msspaQ5Gebw/hqdefault.jpg",
+      "intro": "",
+      "bullets": []
     },
     {
       "id": "yt_M5SOSgl2n8U",
@@ -113,9 +387,65 @@
       "title": "Как математика помогает нам в жизни? | Дмитрий Побединский",
       "channel": "Яндекс",
       "date": "01.12.2026",
-      "timestamp": "2026-12-01T13:22:04+00:00",
+      "timestamp": 1796131324.0,
       "url": "https://www.youtube.com/watch?v=M5SOSgl2n8U",
-      "thumbnail": "https://i.ytimg.com/vi/M5SOSgl2n8U/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/M5SOSgl2n8U/hqdefault.jpg",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "yt_gRwSzKN9NsM",
+      "type": "youtube",
+      "video_id": "gRwSzKN9NsM",
+      "title": "Хватит платить за трекеры тренировок",
+      "channel": "Нейропросвещение",
+      "date": "01.12.2026",
+      "timestamp": 1796126428.0,
+      "url": "https://www.youtube.com/watch?v=gRwSzKN9NsM",
+      "thumbnail": "https://i.ytimg.com/vi/gRwSzKN9NsM/hqdefault.jpg",
+      "intro": "Разбор создания персонального фитнес-трекера с помощью ИИ без платных мобильных подписок.",
+      "bullets": [
+        {
+          "header": "Альтернатива платным трекерам",
+          "text": "Автор предлагает методику логирования тренировочного процесса и генерации прогрессивных программ занятий на базе языковых моделей."
+        }
+      ]
+    },
+    {
+      "id": "yt_5UJgm-EaUdA",
+      "type": "youtube",
+      "video_id": "5UJgm-EaUdA",
+      "title": "Сбили 571 дрон. Почему склад всё равно горит?",
+      "channel": "Волк Текнолоджи",
+      "date": "01.12.2026",
+      "timestamp": 1796122802.0,
+      "url": "https://www.youtube.com/watch?v=5UJgm-EaUdA",
+      "thumbnail": "https://i.ytimg.com/vi/5UJgm-EaUdA/hqdefault.jpg",
+      "intro": "Аналитический разбор эффективности противодействия массированным налетам БПЛА и причин возгораний инфраструктуры при перехвате целей.",
+      "bullets": [
+        {
+          "header": "Факторы вторичного ущерба",
+          "text": "Видео объясняет, почему даже при статистически высоком проценте сбитых дронов падение обломков, детонация боевой части и несдетонировавшее топливо способны вызывать масштабные пожары складов."
+        }
+      ]
+    },
+    {
+      "id": "yt_ympr_3VJjmM",
+      "type": "youtube",
+      "video_id": "ympr_3VJjmM",
+      "title": "Твой постоянный гость — а ты даже не знаешь его имени",
+      "channel": "Нейропросвещение",
+      "date": "01.12.2026",
+      "timestamp": 1796108425.0,
+      "url": "https://www.youtube.com/watch?v=ympr_3VJjmM",
+      "thumbnail": "https://i.ytimg.com/vi/ympr_3VJjmM/hqdefault.jpg",
+      "intro": "Короткий ролик о персонализации клиентского опыта и удержании постоянной аудитории с помощью современных инструментов.",
+      "bullets": [
+        {
+          "header": "Клиентский сервис",
+          "text": "Рассматривается важность идентификации постоянных клиентов и внедрения инструментов учета взаимодействий для повышения лояльности."
+        }
+      ]
     },
     {
       "id": "yt_LawuoaaxlGI",
@@ -124,20 +454,20 @@
       "title": "RelayVSR — превращаем мыльное видео в 4K! Новый AI-апскейлер",
       "channel": "StableDif",
       "date": "01.12.2026",
-      "timestamp": "2026-12-01T07:00:03+00:00",
+      "timestamp": 1796108403.0,
       "url": "https://www.youtube.com/watch?v=LawuoaaxlGI",
-      "thumbnail": "https://i.ytimg.com/vi/LawuoaaxlGI/hqdefault.jpg"
-    },
-    {
-      "id": "yt_7aInmEyOezI",
-      "type": "youtube",
-      "video_id": "7aInmEyOezI",
-      "title": "LADA AZIMUT за 1.9 млн рублей!",
-      "channel": "Wylsacom",
-      "date": "30.11.2026",
-      "timestamp": "2026-11-30T20:59:30+00:00",
-      "url": "https://www.youtube.com/watch?v=7aInmEyOezI",
-      "thumbnail": "https://i.ytimg.com/vi/7aInmEyOezI/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/LawuoaaxlGI/hqdefault.jpg",
+      "intro": "Презентация ИИ-модели RelayVSR для четырехкратного апскейла видео и оптимизированных нод для ComfyUI.",
+      "bullets": [
+        {
+          "header": "Архитектура RelayVSR",
+          "text": "Решение базируется на генеративной модели Wan 2.2 5B, восстанавливающей ключевые кадры (по умолчанию каждый 15-й), и компактном видеотрансформере на 31.9 млн параметров для интерполяции деталей."
+        },
+        {
+          "header": "Оптимизация под 12 ГБ VRAM",
+          "text": "Через кастомный набор Orex Nodes решена проблема утечек оперативной памяти и VRAM: апскейлер работает на видеокартах от 12 ГБ и поддерживает прерывание/возобновление обработки длинных видео."
+        }
+      ]
     },
     {
       "id": "yt_l0O31HLOTM0",
@@ -146,9 +476,11 @@
       "title": "Year in Review 2026 | Inside Unreal",
       "channel": "Unreal Engine",
       "date": "30.11.2026",
-      "timestamp": "2026-11-30T18:42:08+00:00",
+      "timestamp": 1796064128.0,
       "url": "https://www.youtube.com/watch?v=l0O31HLOTM0",
-      "thumbnail": "https://i.ytimg.com/vi/l0O31HLOTM0/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/l0O31HLOTM0/hqdefault.jpg",
+      "intro": "",
+      "bullets": []
     },
     {
       "id": "yt_rIw2VZ9dxRo",
@@ -157,9 +489,38 @@
       "title": "Unreal Engine 5.9's New Multiplayer System Is INSANE!",
       "channel": "Smart Poly",
       "date": "30.11.2026",
-      "timestamp": "2026-11-30T16:39:21+00:00",
+      "timestamp": 1796056761.0,
       "url": "https://www.youtube.com/watch?v=rIw2VZ9dxRo",
-      "thumbnail": "https://i.ytimg.com/vi/rIw2VZ9dxRo/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/rIw2VZ9dxRo/hqdefault.jpg",
+      "intro": "Обзор плагина Mass Characters в Unreal Engine 5.9 для масштабной оптимизации репликации NPC в сетевых проектах.",
+      "bullets": [
+        {
+          "header": "Архитектура Mass Entity",
+          "text": "Плагин заменяет традиционную «тяжелую» репликацию Character на легковесную ECS-систему Mass Entity с использованием Significance-based подхода для обновления только значимых акторов."
+        },
+        {
+          "header": "Прирост производительности",
+          "text": "Технология позволяет спавнить тысячи синхронизированных NPC с минимальной нагрузкой на клиентский FPS, серверные тики и пропускную способность сети, что применимо для MMO и масштабных симуляторов толпы."
+        }
+      ]
+    },
+    {
+      "id": "yt_2YE8LlKZa-s",
+      "type": "youtube",
+      "video_id": "2YE8LlKZa-s",
+      "title": "Почему у Патриота кончаются ракеты",
+      "channel": "Волк Текнолоджи",
+      "date": "30.11.2026",
+      "timestamp": 1796050820.0,
+      "url": "https://www.youtube.com/watch?v=2YE8LlKZa-s",
+      "thumbnail": "https://i.ytimg.com/vi/2YE8LlKZa-s/hqdefault.jpg",
+      "intro": "Анализ причин дефицита зенитных управляемых ракет в батареях ЗРК Patriot в условиях интенсивных боевых действий.",
+      "bullets": [
+        {
+          "header": "Логистика и расход боекомплекта",
+          "text": "Рассматриваются дисбаланс между темпами промышленного производства дорогостоящих ракет-перехватчиков PAC-2/PAC-3 и плотностью современных ракетно-дроновых атак."
+        }
+      ]
     },
     {
       "id": "yt_oMBBmz1qsvE",
@@ -168,9 +529,20 @@
       "title": "Почему Т-90М оказался лучше Арматы",
       "channel": "Волк Текнолоджи",
       "date": "30.11.2026",
-      "timestamp": "2026-11-30T11:30:24+00:00",
+      "timestamp": 1796038224.0,
       "url": "https://www.youtube.com/watch?v=oMBBmz1qsvE",
-      "thumbnail": "https://i.ytimg.com/vi/oMBBmz1qsvE/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/oMBBmz1qsvE/hqdefault.jpg",
+      "intro": "Сравнительный технический анализ серийного танка Т-90М «Прорыв» и перспективной платформы Т-14 «Армата».",
+      "bullets": [
+        {
+          "header": "Модернизация Т-90М",
+          "text": "Машина получила обновленную башню, усовершенствованный прицельный комплекс и защитные модули (включая КАЗ «Арена-М»), но сохранила ограничения платформы Т-72 по скорости заднего хода и компоновке боекомплекта."
+        },
+        {
+          "header": "Причины выбора в пользу Т-90М",
+          "text": "Производство знакомого Т-90М экономически и логистически выгоднее Т-14 из-за готовых производственных линий, развитой базы запчастей и отработанной системы полевого ремонта."
+        }
+      ]
     },
     {
       "id": "yt_a5TG0XGy7O4",
@@ -179,9 +551,16 @@
       "title": "Witness the Success of Forex Traders Expo & Summit Dubai 2026 – 6th Edition",
       "channel": "Smart Vision",
       "date": "29.11.2026",
-      "timestamp": "2026-11-29T16:14:19+00:00",
+      "timestamp": 1795968859.0,
       "url": "https://www.youtube.com/watch?v=a5TG0XGy7O4",
-      "thumbnail": "https://i.ytimg.com/vi/a5TG0XGy7O4/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/a5TG0XGy7O4/hqdefault.jpg",
+      "intro": "Видеоматериал об итогах проведения 6-го международного финансового форума Forex Traders Expo & Summit Dubai 2026.",
+      "bullets": [
+        {
+          "header": "Событие индустрии",
+          "text": "Ролик посвящен отчету об успешном проведении профильного саммита трейдеров и участников рынка Forex в Дубае."
+        }
+      ]
     },
     {
       "id": "yt_WYA00lalsic",
@@ -190,9 +569,11 @@
       "title": "ЭЛЬ-НИНЬО: ГЛАВНАЯ КЛИМАТИЧЕСКАЯ УГРОЗА",
       "channel": "ОСНОВА",
       "date": "29.11.2026",
-      "timestamp": "2026-11-29T14:10:35+00:00",
+      "timestamp": 1795961435.0,
       "url": "https://www.youtube.com/watch?v=WYA00lalsic",
-      "thumbnail": "https://i.ytimg.com/vi/WYA00lalsic/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/WYA00lalsic/hqdefault.jpg",
+      "intro": "",
+      "bullets": []
     },
     {
       "id": "yt_Bwe3pzgVMGE",
@@ -201,9 +582,20 @@
       "title": "FLOCK – Большой Брат XXI века",
       "channel": "Droider",
       "date": "29.11.2026",
-      "timestamp": "2026-11-29T09:00:04+00:00",
+      "timestamp": 1795942804.0,
       "url": "https://www.youtube.com/watch?v=Bwe3pzgVMGE",
-      "thumbnail": "https://i.ytimg.com/vi/Bwe3pzgVMGE/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/Bwe3pzgVMGE/hqdefault.jpg",
+      "intro": "Разбор экосистемы умных камер наблюдения от частной американской компании Flock Safety и связанных с ней рисков тотальной слежки.",
+      "bullets": [
+        {
+          "header": "Принцип работы и развертывание",
+          "text": "Flock Safety предлагает камеры с распознаванием автомобильных номеров и характеристик машин, которые легко монтируются в любых локациях и объединяются в централизованную сеть поиска подозреваемых."
+        },
+        {
+          "header": "Проблема приватности",
+          "text": "Изначально созданная для поимки грабителей и угонщиков система фактически превратилась в инструмент массового отслеживания перемещений всех граждан, что вызывает критику общества."
+        }
+      ]
     },
     {
       "id": "yt_qp4nIBmkGaQ",
@@ -212,9 +604,20 @@
       "title": "Повторяем тренд: Как я встретил Вашу Маму",
       "channel": "SeTka Project | AI и Технологии",
       "date": "27.11.2026",
-      "timestamp": "2026-11-27T13:47:58+00:00",
+      "timestamp": 1795787278.0,
       "url": "https://www.youtube.com/watch?v=qp4nIBmkGaQ",
-      "thumbnail": "https://i.ytimg.com/vi/qp4nIBmkGaQ/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/qp4nIBmkGaQ/hqdefault.jpg",
+      "intro": "Практическое руководство по созданию вирусных ИИ-роликов с участием пользователя с помощью сервиса Syntx и модели Seedance 2.5.",
+      "bullets": [
+        {
+          "header": "Подготовка референсов и окружения",
+          "text": "Для генерации используются исходные фотографии пользователя и генерация фоновых локаций через модель GPT Image 2.6 с настройкой промпта под конкретный тренд."
+        },
+        {
+          "header": "Настройка генерации в Seedance 2.5",
+          "text": "В интерфейсе Syntx настраивается Omni Reference, задаются параметры качества и соотношения сторон, а референсы персонажей и объектов привязываются через символ '@'."
+        }
+      ]
     },
     {
       "id": "yt_cObDPk1roYI",
@@ -223,9 +626,20 @@
       "title": "177 видео про ИИ-реализм за 20 минут: что реально работает",
       "channel": "SYNTX AI — все об ИИ",
       "date": "27.11.2026",
-      "timestamp": "2026-11-27T11:04:01+00:00",
+      "timestamp": 1795777441.0,
       "url": "https://www.youtube.com/watch?v=cObDPk1roYI",
-      "thumbnail": "https://i.ytimg.com/vi/cObDPk1roYI/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/cObDPk1roYI/hqdefault.jpg",
+      "intro": "Анализ 177 экспертных руководств по генерации фотореалистичных ИИ-видео с выжимкой эффективных методик пайплайна.",
+      "bullets": [
+        {
+          "header": "Подготовка референсов и локаций",
+          "text": "Для генерации карт персонажей оптимально использовать GPT Image (включая тренд карты без головы для общих планов), а для окружения в ракурсе три четверти — Nano Banana."
+        },
+        {
+          "header": "Пайплайн Seedance 2.5",
+          "text": "Для видео применяется модель Seedance 2.5 с соблюдением пяти правил формулирования реалистичных промптов, генерацией мультишотов за один проход и очисткой от нежелательных аудиодорожек."
+        }
+      ]
     }
   ]
 }
