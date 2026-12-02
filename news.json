@@ -1,5 +1,77 @@
 [
   {
+    "title": "Short title < 75 chars",
+    "summary": "Point 1: main fact.\nPoint 2: details/numbers.\nPoint 3: practical conclusion.",
+    "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+    "source": "OpenAI / ChatGPT",
+    "category": "ИИ-лаборатории и модели",
+    "published": "2026-12-02 20:00"
+  },
+  {
+    "title": "Обеспечение безопасности кода при использовании AI-агентов",
+    "summary": "GitHub фиксирует двукратный рост числа уязвимостей в коде за последний год, что связано с активным внедрением AI-агентов в разработку. Платформа предлагает использовать встроенные инструменты автоматической проверки и локального анализа безопасности для выявления рисков до слияния веток. Разработчикам рекомендуется интегрировать непрерывный аудит безопасности в рабочий процесс, чтобы минимизировать ошибки, пропускаемые AI-агентами.",
+    "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+    "source": "GitHub Blog",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-12-02 18:30"
+  },
+  {
+    "title": "GitHub добавил детализацию токенов по моделям в REST API",
+    "summary": "API GitHub теперь предоставляет подробную статистику использования токенов для каждой AI-модели отдельно. В отчеты включены данные по входным, выходным, кэшированным и графическим токенам. Разработчики могут интегрировать эти метрики в собственные панели мониторинга для более точного контроля расходов.",
+    "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+    "source": "GitHub Changelog",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-12-02 18:22"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://kod.ru/wildberries-wb-track-belarus",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-02 21:00"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://kod.ru/meizu-ai-square-testy",
+    "source": "Код.ру",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-02 20:04"
+  },
+  {
+    "title": "...",
+    "summary": "First thesis: ...\nSecond thesis: ...\nThird thesis: ...",
+    "url": "https://www.securitylab.ru/news/584948.php",
+    "source": "SecurityLab.ru",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-02 06:39"
+  },
+  {
+    "title": "...",
+    "summary": "First thesis: main fact.\nSecond thesis: details/numbers.\nThird thesis: practical conclusion.",
+    "url": "https://www.securitylab.ru/news/584966.php",
+    "source": "SecurityLab.ru",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-02 06:04"
+  },
+  {
+    "title": "Использование OpenAI Codex для создания прототипов",
+    "summary": "Креативный специалист OpenAI Чед Нельсон применяет модель Codex для быстрой разработки интерактивных прототипов. Инструмент позволяет визуализировать идеи и находить нестандартные творческие решения в процессе написания кода. Практика показывает, что взаимодействие с нейросетью помогает генерировать концепции, которые изначально не были запланированы.",
+    "url": "https://www.youtube.com/watch?v=NXDwvNO4_HI",
+    "source": "OpenAI (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-02 20:42"
+  },
+  {
+    "title": "Обучающий курс по созданию 3D-моделей в Tripo Studio",
+    "summary": "Tripo AI запустили серию уроков по генерации 3D-объектов из изображений. В первом эпизоде рассматриваются инструменты настройки геометрии, топологии и сравнения вариантов генерации. Материал предназначен для освоения базового функционала платформы с нуля.",
+    "url": "https://www.youtube.com/watch?v=Ktd0vZBKqpc",
+    "source": "Tripo AI (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-02 01:00"
+  },
+  {
     "title": "...",
     "summary": "Thesis 1\nThesis 2\nThesis 3",
     "url": "https://blog.github.com/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/",
@@ -566,77 +638,5 @@
     "source": "SecurityLab.ru",
     "category": "Российские медиа и финансы",
     "published": "2026-11-29 18:22"
-  },
-  {
-    "title": "...",
-    "summary": "...",
-    "url": "https://kod.ru/telegram-iphone-vzlomy-zashchita",
-    "source": "Код.ру",
-    "category": "Российские медиа и финансы",
-    "published": "2026-11-29 15:45"
-  },
-  {
-    "title": "Китайские физики разработали новый метод управления квантовыми кубитами",
-    "summary": "Китайские ученые создали квантовый процессор, кодирующий данные через пространственное положение атомов рубидия-87 в лазерных ловушках. Система из 123 запутанных кубитов использует квантовое туннелирование для взаимодействия между соседними частицами. Новый подход позволяет управлять плотными массивами атомов, что приближает создание масштабируемых квантовых вычислительных систем.",
-    "url": "https://www.securitylab.ru/news/584849.php",
-    "source": "SecurityLab.ru",
-    "category": "Российские медиа и финансы",
-    "published": "2026-11-29 19:58"
-  },
-  {
-    "title": "Short title < 75 chars",
-    "summary": "Point 1: main fact.\nPoint 2: details/numbers.\nPoint 3: practical conclusion.",
-    "url": "https://www.youtube.com/watch?v=Ie6oMgF_ae8",
-    "source": "Tripo AI (YouTube)",
-    "category": "Официальные YouTube-каналы",
-    "published": "2026-11-28 15:00"
-  },
-  {
-    "title": "Эволюция Copilot: от помощника к автономному агенту",
-    "summary": "Microsoft пересмотрела концепцию Copilot, перейдя от модели «второго пилота» к полноценной автономной работе. Новые функции позволяют ИИ самостоятельно управлять файлами, создавать приложения и выполнять задачи в фоновом режиме без участия пользователя. Стратегия Сатьи Наделлы сместилась от усиления человеческих способностей к созданию систем, способных действовать независимо.",
-    "url": "https://www.windowslatest.com/2026/11/29/satya-nadellas-slop-essay-sent-microslop-trending-and-now-the-copilot-he-designed-as-a-copilot-not-as-an-autopilot-has-an-autopilot-that-works-while-you-sleep/",
-    "source": "Windows Latest",
-    "category": "ИТ-гиганты и медиа",
-    "published": "2026-11-29 16:00"
-  },
-  {
-    "title": "Short accurate title < 75 chars",
-    "summary": "Point 1: main fact.\nPoint 2: details/numbers.\nPoint 3: practical conclusion.",
-    "url": "https://kod.ru/spain-telegram-gdpr-durov",
-    "source": "Код.ру",
-    "category": "Российские медиа и финансы",
-    "published": "2026-11-29 15:17"
-  },
-  {
-    "title": "...",
-    "summary": "...",
-    "url": "https://t.me/turbotext_ai/4870",
-    "source": "TurboText AI (Telegram)",
-    "category": "Telegram-каналы",
-    "published": "2026-11-28 08:45"
-  },
-  {
-    "title": "...",
-    "summary": "...",
-    "url": "https://www.securitylab.ru/news/584796.php",
-    "source": "SecurityLab.ru",
-    "category": "Российские медиа и финансы",
-    "published": "2026-11-29 13:05"
-  },
-  {
-    "title": "...",
-    "summary": "...",
-    "url": "https://t.me/neuroartist/2",
-    "source": "Нейрохудожник (Telegram)",
-    "category": "Telegram-каналы",
-    "published": "2026-11-29 12:54"
-  },
-  {
-    "id": "https://severpost.ru/read/216707",
-    "source": "Google Alerts",
-    "date": "29.11.2026 16:43",
-    "title": "В Мурманске при пожаре в пятиэтажке спасли троих",
-    "summary": "Первый тезис: Вечером 21:38 в Мурманске произошёл пожар в пятиэтажном жилом доме, в результате которого спасли трёх человек.\nВторой тезис: Пожар был зафиксирован Управлением по ГОЧС и ПБ Мурманской области, пострадавших кроме спасённых нет, ущерб оценивается как локальный.\nТретий тезис: Инцидент подчёркивает необходимость своевременного реагирования служб и повышенной пожарной безопасности в многоквартирных домах.",
-    "url": "https://severpost.ru/read/216707"
   }
 ]
