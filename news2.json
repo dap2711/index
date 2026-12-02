@@ -1,46 +1,77 @@
 {
-  "updated_at": "01.12.2026 21:29 UTC",
+  "updated_at": "02.12.2026 09:27 UTC",
   "items": [
     {
-      "id": "ai_6785095847848113601",
+      "id": "ai_6321848473186434931",
       "type": "ai",
-      "title": "NVIDIA анонсировала семейство открытых моделей Nemotron 4",
-      "date": "01.12.2026",
-      "timestamp": "2026-12-01T20:15:17+00:00",
-      "intro": "Компания NVIDIA представила новое семейство открытых LLM-моделей Nemotron 4, предназначенных для корпоративных ИИ-агентов, задач программирования и автоматизации рабочих процессов. Релиз направлен на повышение эффективности вычислений и ускорение разработки специализированных нейросетевых решений.",
+      "title": "Сбер выпустил открытую модель мира Kandinsky WM 1.5",
+      "date": "02.12.2026",
+      "timestamp": "2026-12-02T08:08:15+00:00",
+      "intro": "Сбер представил Kandinsky WM 1.5 — новую открытую модель мира, способную генерировать физически корректные видеопоследовательности. На базе этой технологии компания также продемонстрировала генеративный симулятор вождения.",
       "source_name": "prospect.com.ru",
-      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdm56YjFhRlg5eTNZZ05EcVlmSWt3V1NnNXNKanIwMkoyNUxzVWtPR0NlSjVMeWtxOXZiQ25lRzhPME41VFlyanVMdWFaa2Fld0pEUVBLM05Yb2c5cnF1dk5OLVViUGJQd21qcHpydldSS0thbG50THllVzdBVllpZVB0ZS02aURYQkJkWmdxeWFwZjBISWxLR2Q5RzVkcjNWNjRka1l0alNwbTJrXzJjWWJkM0xtNlNUTWlad1MxaHpabUFuX1EtR3hueVo0eFRmeUlNZTY4NFo2Zw?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeWZUVHpPeFJSWW44S1pMcHhzWmhCLXA0MDdnSTRJMGxYUURPVDVoLUFjUGhUYjhreHhYLW9tTkdQYnQ1WUJXX2xNVmpaZXptVlRxbTRuNktoeG0yeU5admRITUp2TkJSMlRUWVB5VFd6Mm9Jak9zTDI3S1hJNDlOWFhXXzdTZ3pEM05EY0dsaEN0ME1XNmVYai05b1FvYlRTUUZJLURFUk44N21mWmpNdWd0ZHpCOU42MmluNFo4NWZzSWVtUjFQamxuZjlDNjlkRnU3N2d1c0d0dw?oc=5",
       "bullets": [
         {
-          "heading": "Производительность и архитектурные улучшения",
-          "text": "По заявлениям разработчиков, новая архитектура моделей позволяет достичь прироста пропускной способности до пяти раз в специализированных тестах. Это критически важно для корпоративных сред, где требуется быстрая обработка больших массивов данных в реальном времени.",
-          "source_name": "3DNews",
-          "source_url": "https://3dnews.ru/1152039"
-        },
-        {
-          "heading": "Планы по развитию линейки",
-          "text": "Первая флагманская модель серии, получившая название Nemotron 4 Super, запланирована к выпуску в начале 2027 года. Она ориентирована на максимальную оптимизацию под задачи автоматизации и сложные вычислительные сценарии.",
-          "source_name": "3DNews",
-          "source_url": "https://3dnews.ru/1152039"
+          "heading": "Технологические возможности",
+          "text": "Модель Kandinsky WM 1.5 позволяет создавать реалистичные визуальные миры, которые могут использоваться для обучения автономных систем. Симулятор вождения на её основе демонстрирует способность ИИ предсказывать поведение окружения в динамике.",
+          "source_name": "prospect.com.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeWZUVHpPeFJSWW44S1pMcHhzWmhCLXA0MDdnSTRJMGxYUURPVDVoLUFjUGhUYjhreHhYLW9tTkdQYnQ1WUJXX2xNVmpaZXptVlRxbTRuNktoeG0yeU5admRITUp2TkJSMlRUWVB5VFd6Mm9Jak9zTDI3S1hJNDlOWFhXXzdTZ3pEM05EY0dsaEN0ME1XNmVYai05b1FvYlRTUUZJLURFUk44N21mWmpNdWd0ZHpCOU42MmluNFo4NWZzSWVtUjFQamxuZjlDNjlkRnU3N2d1c0d0dw?oc=5"
         }
       ],
       "image": ""
     },
     {
-      "id": "ai_8027942224500721141",
+      "id": "ai_6006530298035354414",
       "type": "ai",
-      "title": "Google DeepMind представила модель CellGemma для биомедицинских исследований",
-      "date": "01.12.2026",
-      "timestamp": "2026-12-01T17:29:42+00:00",
-      "intro": "Подразделение Google DeepMind выпустило специализированную модель CellGemma, предназначенную для ускорения процессов скрининга лекарственных препаратов. Инструмент интегрирует передовые методы машинного обучения в фармацевтическую разработку.",
-      "source_name": "The Defiant",
-      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5",
+      "title": "Т-Банк представил семейство открытых decision-моделей T-Decision-1",
+      "date": "02.12.2026",
+      "timestamp": "2026-12-02T07:02:08+00:00",
+      "intro": "Команда Т-Банка выпустила пять открытых моделей T-Decision-1, предназначенных для принятия решений на основе контекста. Модели доступны на платформе Hugging Face под лицензией Apache 2.0 и не требуют дообучения для выполнения специфических задач.",
+      "source_name": "Хабр",
+      "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss",
       "bullets": [
         {
-          "heading": "Применение в фармацевтике",
-          "text": "CellGemma оптимизирована для анализа биологических данных, что позволяет значительно сократить время на первичный отбор перспективных химических соединений. Модель использует архитектуру семейства Gemma для обработки сложных молекулярных структур.",
-          "source_name": "The Defiant",
-          "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5"
+          "heading": "Технические характеристики",
+          "text": "Линейка включает модели с параметрами от 0,8B до 27B. Старшая модель 27B базируется на архитектуре Qwen3.8, в то время как версии 9B, 4B, 2B и 0,8B построены на базе Qwen3.5.",
+          "source_name": "Хабр",
+          "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss"
+        },
+        {
+          "heading": "Функциональность и применение",
+          "text": "Модели способны оценивать вероятность вариантов ответа, классифицировать обращения в поддержку или проверять соблюдение правил. Новые критерии оценки задаются непосредственно в промпте, что упрощает внедрение в бизнес-процессы.",
+          "source_name": "Хабр",
+          "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss"
+        }
+      ],
+      "image": "https://habr.com/share/publication/1114614/a28dc672823a76c143657a73f5e2082a/"
+    },
+    {
+      "id": "ai_4237669517531282922",
+      "type": "ai",
+      "title": "NVIDIA представила семейство открытых ИИ-моделей Nemotron 4",
+      "date": "02.12.2026",
+      "timestamp": "2026-12-02T00:05:21+00:00",
+      "intro": "Компания NVIDIA анонсировала новую серию открытых LLM Nemotron 4, предназначенных для корпоративных ИИ-агентов и задач программирования. В линейку вошли модели, оптимизированные для высокой производительности, включая будущую версию Nemotron 4 Super, запланированную на начало 2027 года.",
+      "source_name": "prospect.com.ru",
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdm56YjFhRlg5eTNZZ05EcVlmSWt3V1NnNXNKanIwMkoyNUxzVWtPR0NlSjVMeWtxOXZiQ25lRzhPME41VFlyanVMdWFaa2Fld0pEUVBLM05Yb2c5cnF1dk5OLVViUGJQd21qcHpydldSS0thbG50THllVzdBVllpZVB0ZS02aURYQkJkWmdxeWFwZjBISWxLR2Q5RzVkcjNWNjRka1l0alNwbTJrXzJjWWJkM0xtNlNUTWlad1MxaHpabUFuX1EtR3hueVo0eFRmeUlNZTY4NFo2Zw?oc=5",
+      "bullets": [
+        {
+          "heading": "Производительность и архитектура",
+          "text": "Разработчики заявляют, что новые модели работают до 5 раз быстрее своих предшественников в специализированных тестах. Архитектура ориентирована на эффективную автоматизацию рабочих процессов и интеграцию в корпоративные системы.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152039"
+        },
+        {
+          "heading": "Доступность и кастомизация",
+          "text": "Модели являются открытыми, что позволяет клиентам дообучать их на собственных закрытых данных. В процессе обучения принимали участие такие партнеры, как Mistral, Perplexity и Cognition.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152039"
+        },
+        {
+          "heading": "Специализированные версии",
+          "text": "Помимо основной линейки, представлена 8B Decision-модель, специально спроектированная для принятия решений ИИ-агентами. Флагманская версия Nemotron 4 Super ожидается в начале следующего года.",
+          "source_name": "Pasquale Pillitteri",
+          "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOZGJ2aFNBLXg3NFhnZWlXMHMtcXFxcGVmSFFpOElvbUlkTDJPSFN1U3h2amVyR3Q0WGtkMEZMNlVlaFVxTTlscDY1U1lEangyY3hjanc1NEtHZmpWTTFwODBYbEVyWnV3c0NJUGJ1cmxtcUNlSlpvT2dRcGEtUGJYdnBWMnNBUDZCc2tQaEpHZ1RFYU5Cay1Z?oc=5"
         }
       ],
       "image": ""
@@ -57,26 +88,20 @@
       "thumbnail": "https://i.ytimg.com/vi/bzujecUXg5o/hqdefault.jpg"
     },
     {
-      "id": "ai_4698346461208370502",
+      "id": "ai_6964133957813032683",
       "type": "ai",
-      "title": "Xiaomi выпустила мультимодальную модель Lens-0 с открытыми весами",
+      "title": "Xiaomi открыла веса модели Lens-0 для создания пиксельных масок",
       "date": "01.12.2026",
       "timestamp": "2026-12-01T15:42:08+00:00",
-      "intro": "Компания Xiaomi представила компактную мультимодальную нейросеть Lens-0, способную выполнять точное распознавание объектов и построение пиксельных масок. Модель распространяется с открытыми весами и исходным кодом, что делает её доступной для широкого круга разработчиков.",
+      "intro": "Компания Xiaomi опубликовала веса своей новой нейросети Lens-0. Модель с 4 миллиардами параметров специализируется на построении точных пиксельных масок объектов на изображениях.",
       "source_name": "Tproger",
       "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5",
       "bullets": [
         {
-          "heading": "Технические характеристики и возможности",
-          "text": "Модель обладает высокой эффективностью при размере всего 4 миллиарда параметров. Она специализируется на сегментации изображений, позволяя определять границы объектов с точностью до отдельного пикселя.",
-          "source_name": "Habr",
-          "source_url": "https://habr.com/ru/companies/selectel/articles/1114572/"
-        },
-        {
-          "heading": "Доступность для сообщества",
-          "text": "Благодаря открытой лицензии, любой желающий может запускать и дообучать Lens-0 под свои задачи. Инструмент уже доступен для тестирования на платформе Hugging Face.",
-          "source_name": "Habr",
-          "source_url": "https://habr.com/ru/companies/selectel/articles/1114572/"
+          "heading": "Архитектура и возможности",
+          "text": "Модель Lens-0 использует 4B параметров для высокоточной сегментации объектов. Открытие весов позволяет разработчикам интегрировать технологию в собственные решения для компьютерного зрения.",
+          "source_name": "Tproger",
+          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5"
         }
       ],
       "image": ""
