@@ -1,396 +1,49 @@
 {
-  "updated_at": "03.12.2026 01:03 МСК",
+  "updated_at": "03.12.2026 01:13 МСК",
   "items": [
     {
-      "id": "news_kYtdEpnYlBfUFJCbnpTWQoc5",
+      "id": "news_rcehabrahabrutmmediumrss",
       "type": "news",
       "category": "ai",
-      "title": "Отмена релиза новой ИИ-модели OpenAI",
-      "date": "29.09.2026",
-      "intro": "Компания OpenAI официально отменила релиз своей новой флагманской ИИ-модели из соображений безопасности. Данное решение принималось на фоне регуляторного давления и требований властей США, ранее уже приводивших к отсрочкам выпусков семейств моделей компании. Представители индустрии отмечают жесткий контроль за разработкой передовых нейросетей со стороны государственных структур. Отмененный релиз должен был стать продолжением линейки ИИ-решений после выхода GPT-6 Astra и GPT-5.6 в предыдущие месяцы 2026 года.",
-      "source_name": "BBC",
-      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE94Y2tIUXdYUmVfdEFEMDRBRXN4Vno0c0lKVTQ4Um1mZFNDWGVKZU4wdGtLVkt1Si0taVZ0eHJMN0RMWGZoMHQ2XzNVT0M1MGl5QXNzdE1pZWtDb2d4LUM40gFkQVVfeXFMTm43T0lXQjZieU9fWWxqNmdJNlFvQ3l5RGtTRFE1STVWNlhrelVSY0tnckJjZWQ4RHljSmE5bEhqbTBTY1FvcUttVHRibU9aaHFXZ3JLNkYtdEpnYlBfUFJCbnpTWQ?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Причины отмены релиза",
-          "text": "Решение об отмене выпуска флагманской модели было принято исключительно из соображений безопасности. Разработчики и регуляторы выявили потенциальные риски, требующие устранения перед запуском. Ранее аналогичные требования властей США уже становились причиной переноса релизов других версий нейросетей компании.",
-          "source_name": "BBC",
-          "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE94Y2tIUXdYUmVfdEFEMDRBRXN4Vno0c0lKVTQ4Um1mZFNDWGVKZU4wdGtLVkt1Si0taVZ0eHJMN0RMWGZoMHQ2XzNVT0M1MGl5QXNzdE1pZWtDb2d4LUM40gFkQVVfeXFMTm43T0lXQjZieU9fWWxqNmdJNlFvQ3l5RGtTRFE1STVWNlhrelVSY0tnckJjZWQ4RHljSmE5bEhqbTBTY1FvcUttVHRibU9aaHFXZ3JLNkYtdEpnYlBfUFJCbnpTWQ?oc=5"
-        },
-        {
-          "title": "Контекст линейки продуктов",
-          "text": "В сентябре 2026 года также сообщалось о выпуске модели GPT-6 Astra, названной началом новой эры. Незадолго до этого, в июле 2026 года, на рынок вышло семейство моделей GPT-5.6, релиз которого также задерживался по требованию регуляторов. Текущая отмена подчеркивает ужесточение внутренней и внешней политики безопасности для флагманских систем.",
-          "source_name": "Meduza",
-          "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQWXRiMW5GUlhnM0xxRnFKOXY1U3YtNlU0VlN4VlQ5NGNsSGkwaUdtcFpGVDh0czhHQlFuU1dfQ1pBMVc3NXNvWGhGaDJ6NXF4SEY3d3JMWkltMTFfbEJjZlh4QnVRMzFQbmhBb0JVXzZxamhDbm1pNHhLamptRDk0VXlMOHE4QXJvb2EwQTFYZE1KdUpFZEpJNklrNmJwZ09xX2FYSlJyUTRXclZVM3p6ajF4RUhPMkFDQ05KWXF0b1hkZ0ttZEZCazc2YWJIdUZ0Q1pzZEthUDhFM1pZb19CNFJhQljSAeoBQVVfeXFMT0hMWGZKaVQ4ektmczNYQzJHTHlWa3hyaUEwajRSS1lVMHNkOEJDTldVY3RyYUdNdms1U2VobzNVajRpajZtcS05aDB4Ri16ckRrVGFpeVhkQ2tzbF9PR1hDU194aWpKWU5zOVZCQ3ZvT2pWR0FLVFp6NGlMOWpUQms5SVpSYmlldEFmV3N1Qmh1N0ZfS0lrV0FRa2pZQUNlZ0pXTzFuM3ZQQktVOHNlYjJZcmZrNE5jVU1EUU9Kem5XcU05R2ZpRm9qYjgxTXZjNWJQZ3Y4WXlHb1pHOTdlaFhVSmNvaHZyNUtn?oc=5"
-        },
-        {
-          "title": "Реакция и освещение в СМИ",
-          "text": "Информацию об отмене релиза подтвердили ведущие международные и российские агентства, включая BBC и Интерфакс. Эксперты связывают этот шаг с превентивными мерами против возможных угроз безопасности ИИ. Точные сроки возможного возобновления работы над проектом пока не объявлены.",
-          "source_name": "Интерфакс",
-          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBKQmt2d3A3Tk1UTVRjaEUzTFpiWEViYVBVZ2VKOVgyaW1kMkdFV2tmZkFQaGhrWGxadWx4VVp3bGxxeWZKcktfUzB1UXM5dWloQXfSAUtBVV95cUxQQ3dxaUVhZXBzOENXelFtVzVmTzdxRjMxdzcxU0tnMDU1ekZ1X2wwWHZoRkNpXzF5aThRd1lzUFJEMnRaR25OZVZROVE?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_CWXpLUDBIajhtVUtISXZRoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Приостановка релиза новых моделей Anthropic",
-      "date": "30.11.2026",
-      "intro": "Компания Anthropic объявила о паузе в выпуске передовых ИИ-моделей для усиления защиты от кибератак. Релиз новых версий перенесен на 2027 год с целью проведения дополнительных проверок безопасности. Новость вызвала позитивную реакцию рынка, на фоне которой акции компании выросли. Ранее в сентябре 2026 года компания уже опережала конкурентов из OpenAI с выпуском флагманской модели.",
-      "source_name": "Delo.ua",
-      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMS1QN1EtYWFHcXJkblVZVVVkSk43cWlfOHRNeUhQSzVyd2JjaXNkR1VzdkxZcGV0d0JWQllqcldXQ0Fyc2V2OU1vVWdDeWRLbzhzNkNnZU9hdkt3bV9pSDBuUzFhOGJzLWlNT0d4Qnk3OURhYTY0enlWWGJPOWtGQ1NKWkdsbkoydW1ualRJdGNsa2RSVkpIaDNzMFZYb0loSFkwZlJiVDh4M3VpeWRCWXpLUDBIajhtVUtISXZR?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Сроки и цели паузы",
-          "text": "Релиз новых моделей отложен на 2027 год. Главной целью приостановки является техническое усиление защиты от кибератак. Компания намерена сфокусироваться на создании более безопасных технологий перед их широким внедрением.",
-          "source_name": "Delo.ua",
-          "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMS1QN1EtYWFHcXJkblVZVVVkSk43cWlfOHRNeUhQSzVyd2JjaXNkR1VzdkxZcGV0d0JWQllqcldXQ0Fyc2V2OU1vVWdDeWRLbzhzNkNnZU9hdkt3bV9pSDBuUzFhOGJzLWlNT0d4Qnk3OURhYTY0enlWWGJPOWtGQ1NKWkdsbkoydW1ualRJdGNsa2RSVkpIaDNzMFZYb0loSFkwZlJiVDh4M3VpeWRCWXpLUDBIajhtVUtISXZR?oc=5"
-        },
-        {
-          "title": "Реакция финансовых рынков",
-          "text": "Несмотря на заморозку выпуска продуктов, акции Anthropic выросли на новостях о паузе. Инвесторы оценили стремление компании минимизировать риски безопасности. Эксперты отмечают тенденцию к замедлению гонки релизов в пользу стабильности.",
-          "source_name": "Fortune",
-          "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOV0ZJby13QTR0T0JNTTlxdHc5dTdVTVo5czF4Um9jSDBObTlhNmtKdlRzYnY4LURCbjE3SnFneDlkLXhXSWtJUU0yaDFYZ3RXOWs3SEFjd0dJVEJycW5ZTHdvZUNkVnNRazBBWU5nbUhrckhFUDl1am9IaHJuQ0NIbi15WmM3R2x4Q0xwNG9PSkpVOXg0T3JRSWdR?oc=5"
-        },
-        {
-          "title": "Предыдущие достижения",
-          "text": "В сентябре 2026 года Anthropic выпустила новую флагманскую модель, опередив релиз конкурента от OpenAI всего на один час. Текущая остановка распространяется на широкий коммерческий выпуск продвинутых архитектур. Компания планирует доработать системы перед коммерческой эксплуатацией.",
-          "source_name": "Inc. Russia",
-          "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVDVsU2oteFhwX0gyaERscWNfM3pzZG82UDdUbTY2ZXhxb3RlMmtRZzZsby1JWVRmYjA2RHFkY0oxVnFDcEVjckp1ZUl2aUQ1ZG0zd0VWeXV6TlVuNnNMNkVOc2NZWGNBTUI5LTkyZ1RYdmMtSHJzeUwtQXVBV0gtblVTc1gzMGdlX293c0RLTUZYNzVseGxSNFdKTlFQc2l0MnpyYm9LcTlJSlhBYUx5SU0wVzFkUQ?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_ydU9JR05yazZWMFlzUnQ4oc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Официальный релиз Gemini 4 Carbon от Google",
-      "date": "10.11.2026",
-      "intro": "Компания Google осуществила официальный релиз новой ИИ-модели Gemini 4 Carbon. Обновление принесло ряд новых функций, расширенный обзор возможностей и доступность для пользователей из России. Модель призвана укрепить позиции поискового гиганта на рынке генеративного искусственного интеллекта. Технические параметры новинки ориентированы на повышение производительности и точности обработки данных.",
-      "source_name": "Хабр",
-      "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05UkpuNS10b3h5UjR1VUY2TlR3NHBtV1YxckUtWTl4ZU1yUGQxQ1dGMG9CZ3RvajF3LVd2V3FGVjJQSkxPXzNFY2ZZLTFZdHFQOXdvLUtVMGcyc2VtQmw5Sm82OWLSAVhBVV95cUxOYW1TakJZMHhUY2JwNHBpVzFuX0F5Sk5vZURiWGd6cDZ1LXdpOHFYb0JSUTgycXpfWGs3Ull1ZUtjSUpvTVpOOWIydU9JR05yazZWMFlzUnQ4?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Функциональные возможности",
-          "text": "Gemini 4 Carbon получила расширенный набор инструментов для обработки текста и мультимедиа. Модель демонстрирует улучшенные показатели контекстного анализа по сравнению с предыдущими версиями. Интегрированные алгоритмы оптимизированы для снижения вычислительных затрат.",
-          "source_name": "Хабр",
-          "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05UkpuNS10b3h5UjR1VUY2TlR3NHBtV1YxckUtWTl4ZU1yUGQxQ1dGMG9CZ3RvajF3LVd2V3FGVjJQSkxPXzNFY2ZZLTFZdHFQOXdvLUtVMGcyc2VtQmw5Sm82OWLSAVhBVV95cUxOYW1TakJZMHhUY2JwNHBpVzFuX0F5Sk5vZURiWGd6cDZ1LXdpOHFYb0JSUTgycXpfWGs3Ull1ZUtjSUpvTVpOOWIydU9JR05yazZWMFlzUnQ4?oc=5"
-        },
-        {
-          "title": "Доступность для пользователей",
-          "text": "Официальный релиз включает поддержку работы сервиса на территории России. Пользователи получили доступ через стандартные интерфейсы и обновленные API Google. Платформа адаптирована под локальные языковые стандарты и запросы.",
-          "source_name": "Хабр",
-          "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05UkpuNS10b3h5UjR1VUY2TlR3NHBtV1YxckUtWTl4ZU1yUGQxQ1dGMG9CZ3RvajF3LVd2V3FGVjJQSkxPXzNFY2ZZLTFZdHFQOXdvLUtVMGcyc2VtQmw5Sm82OWLSAVhBVV95cUxOYW1TakJZMHhUY2JwNHBpVzFuX0F5Sk5vZURiWGd6cDZ1LXdpOHFYb0JSUTgycXpfWGs3Ull1ZUtjSUpvTVpOOWIydU9JR05yazZWMFlzUnQ4?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_tUkpDNm5HWWtUNHdMUjB3oc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Анонс открытой модели и чипа Amazon",
-      "date": "01.12.2026",
-      "intro": "Компания Amazon в ходе ежегодной конференции представила новую открытую ИИ-модель (open-weight) и специализированный ускоренный чип. Презентация прошла на фоне потенциальных ограничений и проверок со стороны Китая. Новая аппаратная платформа создана специально для эффективного запуска представленных языковых моделей. Стратегия компании направлена на предоставление разработчикам независимых открытых инструментов.",
-      "source_name": "Reuters",
-      "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSTA1VDkyWkIyNExZTjVoaGNHVWhuT2EzMUFfdU1ybHFiU19tNEltR1p4MG45RW5oU1VoSFlaSDFOTzZhVE5xTXEtbE0tek9QSFFuUlF0XzN4N1FIV2VSZEstUVJUa2RFN201aE1hT0RZa0FBN1lJRHlJNFZfaDBaVEIxSXFuOWE1cGtESTVvdlByWjVYMnFUX09ITWpDSTBIcXBLZmdjTlE5NlA0aDRidXNxTS03blhTajYtUkpDNm5HWWtUNHdMUjB3?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Характеристики открытой модели",
-          "text": "Представленная open-weight модель обладает гибкой архитектурой для корпоративных и исследовательских задач. Открытый вес позволяет разработчикам дообучать систему под специфические бизнес-процессы. Релиз состоялся на фоне усиления регуляторного давления и возможных ограничений со стороны Китая.",
-          "source_name": "CNBC",
-          "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE84V0RSemFkNk5DLWszNEo5eDN5Y19SV1dxdExhUG9pcXhNUFFhZ0NzWHhiNE5COHpSaG1TbGFHZlRFal9wWldqcXZjaVNRbE9KT3N6TlAtSC1obGVnVjBDaG5XckRKRHBmNmNhUy1PdThzQjkt0gF6QVVfeXFMTnR5SEZQRTJCdXFLMXN0Qm5zSWJ1dENOajczbGZaRkZqaEJKeURvb0xuTm9SNktrcnNxWmhLaTdNYTRmT2w2UF92eXo2NzlpZXduLWJBdjI5TnVhODVNZ1pHMC1GVEVnRno2RUtKQ1RJaFVtZ1ZFY3prcVE?oc=5"
-        },
-        {
-          "title": "Аппаратная база",
-          "text": "Amazon разработала новый специализированный чип, оптимизированный под архитектуру представленной модели. Процессор обеспечивает высокую скорость вычислений при сниженном энергопотреблении. Связка из чипа и модели позиционируется как единое комплексное решение для дата-центров.",
-          "source_name": "WSJ",
-          "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbUJwenQzYnVLaE4xQ1lMRDBxOGtvSmF1Ml9yanlkVngyTHhCS1Flb1BxamF6eFVxNFYtOTdZMUpxYWk5YjA3aFFBSDQxMl9sX0NaZmtuSmZfVWJaY1RnNXlYcTAzNkxzMl9OVnhpQ3ZZdjE0b29CNU9uQzBrYldrU1Itb1d1NzI3dWVwRm1WcEpxeldKLW9HT2ZGejA4MlAxelBORFdCOA?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_VZ3RTdU1jdFdiUmw2ZlB3oc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Выход предварительной версии Unreal Engine 5.9",
-      "date": "10.11.2026",
-      "intro": "Epic Games выпустила превью-версию движка Unreal Engine 5.9, ключевой особенностью которой стало активное использование искусственного интеллекта. Данное обновление вызвало споры и разделение мнений среди игровых разработчиков из-за глубокой интеграции ИИ-инструментов. Источники в индустрии отмечают, что версия 5.9 станет последним промежуточным обновлением перед выходом мажорного Unreal Engine 6. Программный пакет уже доступен для тестирования студиями визуального контента.",
-      "source_name": "80 Level",
-      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNcUU4cEk0NWZqWDhCMTB4UXhZX2RpbDdFTjBWWUxoUG9CVnNMaFpGeVNySThaZTJkRDJhZUlCeE1kZVNUdExyaWQyMDl6alpfVzRnc3RaMjd0bXVKeDFRYmhlMVp2b3hzR1lSVmdzZGxmd1JVZ3RTdU1jdFdiUmw2ZlB3?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Интеграция искусственного интеллекта",
-          "text": "Unreal Engine 5.9 Preview создавался с применением ИИ-технологий для автоматизации процессов разработки. Интегрированные функции вызывают разногласия среди разработчиков из-за изменения привычных рабочих процессов. Инструменты ИИ направлены на ускорение генерации ассетов и оптимизацию рендеринга.",
-          "source_name": "80 Level",
-          "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNcUU4cEk0NWZqWDhCMTB4UXhZX2RpbDdFTjBWWUxoUG9CVnNMaFpGeVNySThaZTJkRDJhZUlCeE1kZVNUdExyaWQyMDl6alpfVzRnc3RaMjd0bXVKeDFRYmhlMVp2b3hzR1lSVmdzZGxmd1JVZ3RTdU1jdFdiUmw2ZlB3?oc=5"
-        },
-        {
-          "title": "Жизненный цикл движка",
-          "text": "Версия 5.9 является финальным этапом развития ветки UE5 перед переходом на шестое поколение. Ранее в июне 2026 года также состоялся релиз версии 5.8 с пятью ключевыми функциями для CG-артистов. Следующим крупным технологическим скачком станет релиз Unreal Engine 6.",
-          "source_name": "GameGPU",
-          "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSDV3S21QTGRyc2F5Ui1mSzJPNFFTZGl5MTBqc0V4UEFNeDJWLUZycU5zb01UTUZJZXVhYk5uY09JaW5CYnZJQmpfdlRFdDI0blpMbGw3LWRQdjIwbV9aRkIycjFscThSYnl0bU1RTXljTHVIMVByYU9FNmk4WmIwRzJLaWVudkJyN0Z3bUNLbEo5ZElhM1UzcmY2cU9PR2RGNE9N?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_04YXRWX2RVMU00SC1KcXUoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "График релиза и демонстрация Unreal Engine 6",
-      "date": "17.06.2026",
-      "intro": "Компания Epic Games раскрыла официальный график выхода Unreal Engine 6, включающий ранний доступ в конце 2027 года и полноценный релиз в середине 2029 года. Первым публичным примером возможностей нового движка стал визуальный апгрейд игры Rocket League. Графические инновации демонстрируют качественный рост производительности и детализации рендеринга. Проект задает технологический вектор развития игровой индустрии на ближайшие годы.",
-      "source_name": "Digital Foundry",
-      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZ2xmcU1nUTc1aHdnd082OHZiSGIzelgxSnNlRXlwX2s2ZTRvakNHV2YxV2tTSUkwbGtibnZOTm1pc21sT09XOF95Snk2dDdqWW1nb2VoUGtVSVRmS2w0aWUwYkdHb3pqdFJtVHl6cGYtdDFmQ1NsYnBrYzJnV3RBSURDT2pUeDdoTVlYcHJaWFJTaUliTUpOV2V0Nzk5Y3ZsbE1YZ01rMDhGN094TzlXdW04YXRWX2RVMU00SC1KcXU?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Сроки и этапы выпуска",
-          "text": "Выход версии Early Access для Unreal Engine 6 запланирован на четвертый квартал 2027 года. Полноценный релиз финальной версии ожидается в середине 2029 года. Разработка ведется с учетом интеграции передовых аппаратных платформ.",
-          "source_name": "Digital Foundry",
-          "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZ2xmcU1nUTc1aHdnd082OHZiSGIzelgxSnNlRXlwX2s2ZTRvakNHV2YxV2tTSUkwbGtibnZOTm1pc21sT09XOF95Snk2dDdqWW1nb2VoUGtVSVRmS2w0aWUwYkdHb3pqdFJtVHl6cGYtdDFmQ1NsYnBrYzJnV3RBSURDT2pUeDdoTVlYcHJaWFJTaUliTUpOV2V0Nzk5Y3ZsbE1YZ01rMDhGN094TzlXdW04YXRWX2RVMU00SC1KcXU?oc=5"
-        },
-        {
-          "title": "Демонстрация возможностей",
-          "text": "Первый публичный показ графики движка состоялся на примере проекта Rocket League. Обновление демонстрирует работу улучшенных систем освещения, физики и геометрии. Разработчики получили превью инструментов для создания игр нового поколения.",
-          "source_name": "Engadget",
-          "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNVNvU3JNQzNZakVBa2F5ZVdlT0hITGVkOTREeVFZY2IyWTJWVnV3YWFDTkk4R2lhLTI2ZnRwX1dPNWdLT2tjckVTTERnVThKazdCdHFnbnJpSXdMUXh5Z0h4Z1J5dzdhNnY2NXlqcExQZTJzc0pGejVHV0ZCdzdBcWpHRjhjLWhjSXhuRXVJSU5mVktsbHJCX2luS3BuQkhkWE5mMmpFb29fUGNwdzBB?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_UNmRUNYZDNOTHYwN2pfOAoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Обновление Unreal Engine 5 для Nintendo Switch 2",
-      "date": "17.06.2026",
-      "intro": "Epic Games представила крупное обновление движка Unreal Engine 5, оптимизированное под консоль Nintendo Switch 2. Архитектура движка позволяет запускать проекты на новом устройстве в два раза быстрее по сравнению с предыдущими конфигурациями. Анонс подчеркивает масштабируемость графического инструментария под мобильное и гибридное железо. Обновление открывает разработчикам возможность переноса требовательных проектов на портативную платформу.",
-      "source_name": "Video Games Chronicle",
-      "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZzZpMFZsYndtclEtV2dSMExua3pVZHZDdDZvbXpDdlozTGFJeUpObzBwRTZ6Uml1ZGZIaEMydUZRZm52WUZNVm5XOHJaRUlVQ1Y1UkllWExneDlaZmwzNE5UbS01OTdHbEpYYl9nak8ycTVVbHV4Y0hDTlZMTUNZa2tGd3l1cjZHb3puckZtYmE5eGpZcXlsSmxrYkNjZ05sai1YcWVYa3A5elJHOFh3cU5rRW5OT2VWLVBFZUNmRUNYZDNOTHYwN2pfOA?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Производительность на Nintendo Switch 2",
-          "text": "Обновленный движок обеспечивает двукратный прирост скорости работы приложений на Nintendo Switch 2. Достичь таких показателей удалось за счет оптимизации конвейера рендеринга под аппаратные особенности консоли. Потери в качестве графики при этом сведены к минимуму.",
-          "source_name": "Video Games Chronicle",
-          "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZzZpMFZsYndtclEtV2dSMExua3pVZHZDdDZvbXpDdlozTGFJeUpObzBwRTZ6Uml1ZGZIaEMydUZRZm52WUZNVm5XOHJaRUlVQ1Y1UkllWExneDlaZmwzNE5UbS01OTdHbEpYYl9nak8ycTVVbHV4Y0hDTlZMTUNZa2tGd3l1cjZHb3puckZtYmE5eGpZcXlsSmxrYkNjZ05sai1YcWVYa3A5elJHOFh3cU5rRW5OT2VWLVBFZUNmRUNYZDNOTHYwN2pfOA?oc=5"
-        },
-        {
-          "title": "Последствия для разработчиков",
-          "text": "Студии получают готовый инструментарий для портирования тяжелых AAA-игр на новую портативную консоль. Оптимизация снижает трудозатраты на адаптацию кода и графических ассетов. Обновление уже интегрировано в текущие релизные сборки движка.",
-          "source_name": "Video Games Chronicle",
-          "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZzZpMFZsYndtclEtV2dSMExua3pVZHZDdDZvbXpDdlozTGFJeUpObzBwRTZ6Uml1ZGZIaEMydUZRZm52WUZNVm5XOHJaRUlVQ1Y1UkllWExneDlaZmwzNE5UbS01OTdHbEpYYl9nak8ycTVVbHV4Y0hDTlZMTUNZa2tGd3l1cjZHb3puckZtYmE5eGpZcXlsSmxrYkNjZ05sai1YcWVYa3A5elJHOFh3cU5rRW5OT2VWLVBFZUNmRUNYZDNOTHYwN2pfOA?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_https3dnewsru1152039",
-      "type": "news",
-      "category": "ai",
-      "title": "Анонс открытого семейства ИИ-моделей Nvidia Nemotron 4",
-      "date": "01.12.2026",
-      "intro": "Компания Nvidia анонсировала семейство открытых больших языковых моделей Nemotron 4 для корпоративных ИИ-агентов и задач программирования. Первая модель линейки, Nemotron 4 Super, выйдет в начале 2027 года и продемонстрирует до пятикратного роста пропускной способности в тестах. Данные для обучения моделей собирались при участии партнеров, включая Mistral и Perplexity. Решение разработано для автоматизации рабочих процессов внутри корпоративных систем.",
-      "source_name": "3DNews",
-      "source_url": "https://3dnews.ru/1152039",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Производительность и характеристики",
-          "text": "Пропускная способность модели Nemotron 4 Super в отдельных тестах превышает показатели предшественников до пяти раз. Архитектура оптимизирована для работы корпоративных ИИ-агентов и написания программного кода. Модели ориентированы на интеграцию в промышленные автоматизированные системы.",
-          "source_name": "3DNews",
-          "source_url": "https://3dnews.ru/1152039"
-        },
-        {
-          "title": "Сроки выхода и партнеры",
-          "text": "Запуск первой модели Nemotron 4 Super запланирован на начало 2027 года. К обучению моделей привлекались сторонние индустриальные партнеры, в числе которых компании Mistral и Perplexity. Открытый статус моделей позволит компаниям развертывать их на собственной инфраструктуре.",
-          "source_name": "3DNews",
-          "source_url": "https://3dnews.ru/1152039"
-        }
-      ]
-    },
-    {
-      "id": "news_0hfYmxYQjJhN2swTmc1awoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Анонс интеллектуального кинотеатра от Сбера",
-      "date": "26.11.2026",
-      "intro": "Компания «Сбер» представила новое устройство — домашний интеллектуальный кинотеатр со встроенными цифровыми сервисами экосистемы. Продукт объединяет функции медиацентра и голосового управления на базе фирменных алгоритмов искусственного интеллекта. Устройство ориентировано на российский рынок домашних развлечений и стриминговых услуг. Технические параметры и сроки начала продаж объявлены в рамках презентации.",
-      "source_name": "Ведомости",
-      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNal9HSUY5am1Rc3IzOFRhbDA1NXhXdlBwaFk3SjZKbVJxNHRLRUVacVRwTGxyV2YyM003Z25vRVlKTnFnRmYyMnNhQW5UWUVRMnJhTVVQNmttUTRBVkpocjdVa1pZbl9lWmhWRS1Ea0xtQW5KdHhjdktxNExJSlZmdHl0WG5BbGhuNk44Z0hfYmxYQjJhN2swTmc1aw?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Функциональные возможности",
-          "text": "Кинотеатр оснащен встроенными алгоритмами искусственного интеллекта для подписки и рекомендации контента. Поддерживается управление с помощью голосовых ассистентов семейства Сбер. Устройство интегрировано с ключевыми видеосервисами и экосистемными подписками компании.",
-          "source_name": "Ведомости",
-          "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNal9HSUY5am1Rc3IzOFRhbDA1NXhXdlBwaFk3SjZKbVJxNHRLRUVacVRwTGxyV2YyM003Z25vRVlKTnFnRmYyMnNhQW5UWUVRMnJhTVVQNmttUTRBVkpocjdVa1pZbl9lWmhWRS1Ea0xtQW5KdHhjdktxNExJSlZmdHl0WG5BbGhuNk44Z0hfYmxYQjJhN2swTmc1aw?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_R0Y3VOZEZSb1dOZzZoVkEoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Выход новой проприетарной ИИ-модели Muse Spark от Meta",
-      "date": "08.04.2026",
-      "intro": "Компания Meta выпустила новую проприетарную ИИ-модель Muse Spark после годового перерыва в разработке языковых моделей и формирования Superintelligence Labs. Релиз состоялся на фоне миллиардных инвестиций и попыток догнать лидеров рынка — Google и OpenAI. Ранее в марте 2026 года компания откладывала запуск из-за проблем с производительностью. Выход модели также совпал с привлечением к работе новых ключевых специалистов, включая Александре Ванга.",
-      "source_name": "CNBC",
-      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNM25rWXBKX2traWptOXQtUjRQcUtmZkNrME8zR2RLS2V0djhxdU5kMVRmS2t2YmM2anhhVzcwS1F6cDJyTWZrYl9RRW01QjJ4SWJxQnVSRUpJNldVd1RaNnNDcE9LWnI3bUw3ZllIUmN0cG1FNUp0LUJvU0RnQUpESUs0NjN1Y1B5b2x2ZjlFTDM3ek5uaXZ6ZERqaXkybV82V2VkcjZwQ0VPaW5BalI2aURNTFZMdDN20gG-AUFVX3lxTE9RR0xuc3VtZFluTjJObG0zYWZEZDVZektxRzZoMGtjQzJIYWNqLVlULVUyNEZ1QUN5N0RucVdzYnBHZjM2UzY3WUFoNm9wa29xQmpnbFlfT3lOMm9DN0k2RlhCZ2NPdXJGNlhmTTNxakl4bXF3cEUwM005OGJpTkF3WXItb0xTeDUxRDdYYkw4emtpMXkxV3pRUlU0THRhcFM3bUZCWEF6Q0JncXl6bjR0Y3VOZEZSb1dOZzZoVkE?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Контекст и сроки разработки",
-          "text": "Muse Spark стала первой новой моделью Meta после годового перерыва в выпуске LLM. В марте 2026 года компания вынужденно задерживала релиз из-за неудовлетворительных результатов производительности на тестах. Проект реализован новым подразделением Superintelligence Labs под руководством привлеченных экспертов.",
-          "source_name": "The New York Times",
-          "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeXl0eGNHU29tczAwSWtkRjlkODFhVkJmdTVCTVg2bGdKZWVJMHA3NEtiZHlDWENZZ1lQLWJKd3k1dHJrOWo2a1hBRl9hcnpFemRJbEoxLUtkcnR4NlB5ZG1FVW5OVEVHT1JqY2RRalhFTkJnZzBDVlBVUFhPbFozX1RQRk1Bdk0?oc=5"
-        },
-        {
-          "title": "Позиционирование на рынке",
-          "text": "Модель отходит от линейки открытых решений Llama, представляя собой проприетарный продукт. Компания инвестировала миллиарды долларов в попытке сократить технологическое отставание от OpenAI и Google. Привлечение Александре Ванга сыграло роль в ускорении финальной доработки системы.",
-          "source_name": "VentureBeat",
-          "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPOU82OVQ1U0U3d3NVMXRHQ1NhRzhPVThxcmw1MFBJaXVvaWFwVm1VSXk2ZjQ1dVZlTm1Bby1kZDdjVzNxT1VtX3o1bG9JdEl3WTZxTGV1V2g4amZuZHFqaGp3b3ZobDQwc3JHdTk4bHBGbjZ5RXNudjJaYU56bG0yLUwyeDRSZ0NzMF9nV2RTZmszMEY1MmJPR3VKQ1NHUE1tTlE1aE1MQjlRdkd6bnA0?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_0FweTZDaVRmNi01dm5sOAoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Начало полярной ночи в Мурманске",
+      "title": "Amazon представила открытую языковую модель Ergo на 1,1 трлн параметров",
       "date": "02.12.2026",
-      "intro": "На широте Мурманска официально началась традиционная полярная ночь, продлившаяся 40 дней. Жители города запечатлели последний закат перед началом длительного периода без прямого солнечного света. Природное явление ежегодно фиксируется метеорологическими службами в начале декабря. Продолжительность светового дня будет постепенно сокращаться до минимума перед возвращением солнца.",
-      "source_name": "www.mvestnik.ru",
-      "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBONHR6T3hoQ3huZHBrX3RURHNwRUpaMDhMS09tZnlzTzdvZzhPbFpLa0pGeDRBLThob0lWbzVPajVwb1R5alROWkItUEdPYjVrYk1nZkxxNzV3eVJzeWc0U0NfUzV5VFU4d0FVV0FweTZDaVRmNi01dm5sOA?oc=5",
-      "image": "",
+      "intro": "Amazon выпустила большую языковую модель Ergo с открытыми весами и архитектурой Mixture-of-Experts, содержащую 1,1 трлн параметров, из которых 55 млрд активны на токен. Релиз состоялся 1 декабря 2026 года на конференции AWS re:Invent в рамках подразделения Amazon Frontier Model Research. Модель ориентирована на разработку ПО и агентные рабочие процессы с контекстным окном в 1 млн токенов. Доступны облачный инференс через Amazon Bedrock и локальное развёртывание под лицензией Amazon Ergo Open-Weights License.",
+      "source_name": "Habr (ИИ и разработка)",
+      "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss",
+      "image": "https://habr.com/share/publication/1115208/233868ecac1a3c62e75a90ecb7fcf333/",
       "bullets": [
         {
-          "title": "Параметры природного явления",
-          "text": "Период полярной ночи в Мурманске составляет ровно 40 дней без выхода солнца из-за горизонтной линии. За день до наступления горожане наблюдали прощальный закат. Метеорологи фиксируют стабильность астрономического циклического процесса.",
-          "source_name": "Погода Mail",
-          "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE56V2NQdWpqSXZxdGZOTkk4dEx4YXR0ckowV0V0b1lxWXJoUzUtbW81ZUVqbFhFZnREV2tvcXN5czlLcVg4bEZRSGNpRVlRUQ?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_uTWJOTjE5N0c0TFZRS3lhoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Назначение дат Международного арктического форума в Мурманске",
-      "date": "01.12.2026",
-      "intro": "Объявлены официальные даты проведения Международного арктического форума в Мурманске. Мероприятие запланировано на 25-26 марта 2027 года. Форум вновь соберет ведущих экспертов, представителей бизнеса и власти для обсуждения развития арктических территорий. Организаторы уже начали подготовку инфраструктуры для приема делегатов.",
-      "source_name": "Ведомости. Северо-Запад",
-      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPazBZZnF4c2hCWUVycVhhS0lMOFpyV1ltUDVzN0hNakljeWl3d0J4QkJIZkxNZjVXeUdqQTd5Vi1aMFI2TDZ2VUNzWmtnS1hhN0hVLUJEQ0lLVzEwaDJXTm9tZE1RNEg5WUs4ejJINzVFSFdOamRhYkxVcFVybzJtcWowV1BuTWJOTjE5N0c0TFZRS3lh?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Сроки и место проведения",
-          "text": "Международный арктический форум пройдет в Мурманске 25 и 26 марта. Площадка примет участников для обсуждения экономических и логистических проектов Арктики. Город выбран в качестве ключевого стратегического центра проведения мероприятия.",
-          "source_name": "Ведомости. Северо-Запад",
-          "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPazBZZnF4c2hCWUVycVhhS0lMOFpyV1ltUDVzN0hNakljeWl3d0J4QkJIZkxNZjVXeUdqQTd5Vi1aMFI2TDZ2VUNzWmtnS1hhN0hVLUJEQ0lLVzEwaDJXTm9tZE1RNEg5WUs4ejJINzVFSFdOamRhYkxVcFVybzJtcWowV1BuTWJOTjE5N0c0TFZRS3lh?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_IR0FtdkhPQXh1MlJtWVN3oc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Статистика использования цифрового рубля в России",
-      "date": "01.12.2026",
-      "intro": "Президент РФ озвучил актуальные данные по внедрению цифрового рубля: новой национальной валютой пользуются 290 000 граждан. Параллельно к системе подключилось 16 000 компаний и юридических лиц. Масштабирование платформы идет поэтапно в рамках пилотного тестирования финансовой инфраструктуры. Рост показателей свидетельствует о расширении практического применения цифровых активов.",
-      "source_name": "Ведомости",
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSlM1dHhCWTZKeXpuMUlYbVZJN25KZzNDaklZUWlxbUFKd0ZsZWhuWC15dGhQcFYwczhIOEg1R1ZkY0thckVfOHl2OXJxbEI0bWRVRUJZaUV3ZENNakdZc1YxczBEcmh1RlliRTdTWnpWSWs5d0tfSmJRcGs0d05IR0FtdkhPQXh1MlJtWVN3?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Показатели охвата пользователей",
-          "text": "Число активных пользователей цифрового рубля среди физических лиц достигло почти 290 тысяч человек. К финансовой сети также присоединилось 16 тысяч коммерческих организаций. Транзакции проводятся в рамках действующей тестовой зоны ЦБ РФ.",
-          "source_name": "BanksToday",
-          "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNbFIxWS1obHZRRG5yZDRJX1QySUhaRTRRU0lJSUg1czVTRWNNR2R4YWZYeEcwazR0SkJMWFY4UU9xNEFIUjJEQ0k5ODhibjlyTFQ2YXJRd21SeEFyQWQ5Tjg4ajBxTXpEXy1XanJuaFZvQm5HMkQ1UVBIeU1jTFZzMGRIeXBZSm1CUEtXVEtWN1piVEFad2NFcHd3VXVycHowb19MZWE3cWZ5bzZ1Um9kZEV0aXRxVmY1cDV4RWFER0ZmNTkyLWxzdTN3?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_psbankinformrunews143960",
-      "type": "news",
-      "category": "misc",
-      "title": "Снижение ставок по потребительским кредитам в Сбере",
-      "date": "03.12.2026",
-      "intro": "Сбер объявил о снижении процентных ставок по всей линейке потребительских кредитов для всех категорий клиентов. Минимальные ставки уменьшились на 1 процентный пункт, при этом итоговая ставка напрямую зависит от суммы займа. Обновленные условия будут действовать на протяжении всех новогодних и январских праздников. Мера направлена на стимулирование потребительской активности в конце года.",
-      "source_name": "БанкИнформСервис",
-      "source_url": "https://bankinform.ru/news/143960",
-      "image": "https://bankinform.ru/images/share/news/143960",
-      "bullets": [
-        {
-          "title": "Условия и процентные ставки",
-          "text": "Снижение минимальных ставок составило 1 процентный пункт. При сумме кредита от 1 млн рублей минимальная ставка установлена на уровне 17,4% годовых. Для займов от 100 тыс. до 1 млн рублей ставка составляет 18,4%, а для сумм до 100 тыс. рублей — 19,4% годовых.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/143960"
+          "title": "Архитектура и производительность",
+          "text": "Модель использует архитектуру Mixture-of-Experts с 1,1 трлн общих и 55 млрд активных параметров на токен при объёме контекстного окна 1 млн токенов. В стандартном режиме через Amazon Bedrock скорость генерации превышает 400 выходных токенов в секунду на ускорителях AWS Trainium3. В Turbo-режиме с использованием Trainium3SR производительность достигает 2200 выходных токенов в секунду. Текущая версия работает исключительно с текстом без поддержки мультимодальности и использует фиксированный режим рассуждения.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
         },
         {
-          "title": "Сроки действия акции",
-          "text": "Новые льготные условия распространяются на все сроки и суммы кредитования. Руководство банка подтвердило намерение зафиксировать эти ставки на время январских праздников. Предложение доступно всем категориям заемщиков без исключений.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/143960"
+          "title": "Лицензионные ограничения и коммерческие условия",
+          "text": "Модель распространяется под специальной лицензией Amazon Ergo Open-Weights License. Если совокупная валовая выручка компании и аффилированных лиц превышает $20 млн за 12 месяцев, для предоставления модели в рамках Model-as-a-Service (MaaS) требуется отдельное письменное соглашение. Ограничение не затрагивает внутреннее использование, исследования и коммерческие продукты вне MaaS-бизнеса. Также запрещены попытки реконструкции обучающих данных и обход механизмов безопасности.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
         }
       ]
     },
     {
-      "id": "news_psbankinformrunews143955",
+      "id": "news_XhCU2ZhTDREOElDdlVEQQoc5",
       "type": "news",
-      "category": "misc",
-      "title": "Запуск криптокошелька в приложении Т-Банк",
-      "date": "03.12.2026",
-      "intro": "Т-Банк интегрировал криптокошелек в свое мобильное приложение для первой группы клиентов. Сервис позволяет покупать, продавать и хранить Bitcoin и Ethereum, с добавлением TRON в декабре и USDT в январе 2027 года. Подключение происходит поэтапно для самых активных пользователей с прохождением обязательного тестирования. Безопасность активов обеспечивается технологией раздельного хранения ключей с цифровым депозитарием «Атомайз».",
-      "source_name": "БанкИнформСервис",
-      "source_url": "https://bankinform.ru/news/143955",
-      "image": "https://bankinform.ru/images/share/news/143955",
+      "category": "ai",
+      "title": "Anthropic отложила релиз новой модели для усиления безопасности",
+      "date": "01.12.2026",
+      "intro": "Компания Anthropic приняла решение приостановить обучение и отложить выпуск своей следующей передовой ИИ-модели минимум на полтора месяца. Перенос релиза на январь 2027 года связан с необходимостью дополнительной проработки мер безопасности и киберзащиты. На фоне новостей о замедлении темпов выпуска акции компании продемонстрировали рост.",
+      "source_name": "dev.by",
+      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbFNJQUVJLWYtQzExcktONUtCOEZUWmVoZjZDQ3dWeDJIX29yRExuS0lsX0RDVTlmb3duY0FVQ1A0aUd4SWZoX1c4NDVtMVlMcWVDX0ozb2pmQlFRZ0VMX1p0NWlpaURrbjVCeDRxNjQtXzhtRDE2SWJESF9QbmVuWlNaMXNxdzJSX3JSTzkzNXhCU2ZhTDREOElDdlVEQQ?oc=5",
+      "image": "",
       "bullets": [
         {
-          "title": "Поддерживаемые активы и график",
-          "text": "На старте пользователям доступны криптовалюты Bitcoin (BTC) и Ethereum (ETH). До конца декабря 2026 года в систему интеграции добавится TRON (TRX), а в январе 2027 года — стейблкоин USDT. Баланс кошелька отображается в специальном подразделе «Накопления» внутри основного приложения.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/143955"
-        },
-        {
-          "title": "Лимиты и безопасность",
-          "text": "Годовой лимит покупки цифровых активов для неквалифицированных инвесторов составляет 300 тыс. рублей, для квалифицированных лимиты отсутствуют. Технология безопасности использует раздельное хранение ключей: одна часть на смартфоне клиента, вторая — у депозитария «Атомайз». Хранение криптовалюты бесплатно, а комиссия за обмена заложена в котировки покупки и продажи.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/143955"
+          "title": "Сроки и причины задержки",
+          "text": "Релиз новой версии Claude перенесён на январь 2027 года, а пауза в обучении составит не менее полутора месяцев. Руководство разработки приняло решение притормозить внедрение передовых технологий ради улучшения стандартов безопасности и систем контроля. Шаг направлен на предотвращение потенциальных рисков при масштабном развёртывании систем нового поколения.",
+          "source_name": "dev.by",
+          "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbFNJQUVJLWYtQzExcktONUtCOEZUWmVoZjZDQ3dWeDJIX29yRExuS0lsX0RDVTlmb3duY0FVQ1A0aUd4SWZoX1c4NDVtMVlMcWVDX0ozb2pmQlFRZ0VMX1p0NWlpaURrbjVCeDRxNjQtXzhtRDE2SWJESF9QbmVuWlNaMXNxdzJSX3JSTzkzNXhCU2ZhTDREOElDdlVEQQ?oc=5"
         }
       ]
-    },
-    {
-      "id": "yt_nac6j7kbu9Q",
-      "type": "youtube",
-      "category": "youtube",
-      "videoId": "nac6j7kbu9Q",
-      "title": "Шальная императрица 40qwerty",
-      "channel": "Екатерина Кочетова",
-      "date": "21.10.2023",
-      "url": "https://www.youtube.com/watch?v=nac6j7kbu9Q",
-      "thumbnail": "https://i.ytimg.com/vi/nac6j7kbu9Q/hqdefault.jpg",
-      "summary": "",
-      "bullets": [],
-      "yadisk_url": ""
-    },
-    {
-      "id": "yt_h3Bh7m46PqU",
-      "type": "youtube",
-      "category": "youtube",
-      "videoId": "h3Bh7m46PqU",
-      "title": "Terrion 7360",
-      "channel": "Екатерина Кочетова",
-      "date": "17.06.2022",
-      "url": "https://www.youtube.com/watch?v=h3Bh7m46PqU",
-      "thumbnail": "https://i.ytimg.com/vi/h3Bh7m46PqU/hqdefault.jpg",
-      "summary": "",
-      "bullets": [],
-      "yadisk_url": ""
     },
     {
       "id": "yt_cLHTaaHDwLs",
@@ -461,6 +114,34 @@
         "Использование методов расширения в коде"
       ],
       "videoId": "8xf5Cvgs0W0"
+    },
+    {
+      "id": "yt_nac6j7kbu9Q",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "nac6j7kbu9Q",
+      "title": "Шальная императрица 40qwerty",
+      "channel": "Екатерина Кочетова",
+      "date": "21.10.2023",
+      "url": "https://www.youtube.com/watch?v=nac6j7kbu9Q",
+      "thumbnail": "https://i.ytimg.com/vi/nac6j7kbu9Q/hqdefault.jpg",
+      "summary": "",
+      "bullets": [],
+      "yadisk_url": ""
+    },
+    {
+      "id": "yt_h3Bh7m46PqU",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "h3Bh7m46PqU",
+      "title": "Terrion 7360",
+      "channel": "Екатерина Кочетова",
+      "date": "17.06.2022",
+      "url": "https://www.youtube.com/watch?v=h3Bh7m46PqU",
+      "thumbnail": "https://i.ytimg.com/vi/h3Bh7m46PqU/hqdefault.jpg",
+      "summary": "",
+      "bullets": [],
+      "yadisk_url": ""
     },
     {
       "id": "yt_Iq9_ehnb-BE",
