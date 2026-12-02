@@ -1,644 +1,372 @@
 {
-  "updated_at": "02.12.2026 09:45 UTC",
+  "updated_at": "02.12.2026 19:18 UTC",
   "items": [
     {
-      "id": "ai_0_1796203800",
+      "id": "news_3554388813634839362",
       "type": "ai",
-      "title": "Baidu выпустила нейросеть для конвертации растровых изображений в векторный формат SVG",
-      "date": "02.12.2026",
-      "timestamp": 1796203800.0,
+      "category": "ai",
+      "title": "Nvidia представила Nemotron 4 — открытые LLM для корпоративных агентов и программирования",
+      "date": "01.12.2026",
+      "intro": "Nvidia анонсировала семейство открытых языковых моделей Nemotron 4 для автоматизации и корпоративных ИИ-агентов. Первая модель серии, Nemotron 4 Super, выйдет в начале 2027 года.",
+      "source_name": "3DNews",
+      "source_url": "https://3dnews.ru/1152039",
       "image": "",
-      "intro": "Компания Baidu разработала нейросетевую модель для преобразования растровой графики в векторный формат SVG. Алгоритм выполняет автоматическую векторизацию пиксельных исходников с сохранением возможности их послойного редактирования.",
-      "source_name": "SecurityLab.ru",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyY1o5dnRFLThURUVqWnluazlKXzNfSTE0MWJGQjNPSnFpVktQNGM0ODVWaHpXX1NuWFU2Z3JaWmFGT21mZ2JzRVZGX3lRbEtHV052Vw?oc=5",
       "bullets": [
         {
-          "header": "Специфика вывода данных",
-          "text": "Модель генерирует векторные контуры и примитивы напрямую из растровых файлов без потери разрешения при масштабировании. Результирующий код формируется в стандартном формате SVG, пригодном для открытия в векторных редакторах.",
-          "source_name": "SecurityLab.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyY1o5dnRFLThURUVqWnluazlKXzNfSTE0MWJGQjNPSnFpVktQNGM0ODVWaHpXX1NuWFU2Z3JaWmFGT21mZ2JzRVZGX3lRbEtHV052Vw?oc=5"
-        },
-        {
-          "header": "Интеграция в дизайн-процессы",
-          "text": "Инструмент предназначен для автоматизации ручной отрисовки векторных ассетов. Сгенерированные SVG-файлы готовы к встраиванию в веб-разметку и программные графические интерфейсы.",
-          "source_name": "SecurityLab.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyY1o5dnRFLThURUVqWnluazlKXzNfSTE0MWJGQjNPSnFpVktQNGM0ODVWaHpXX1NuWFU2Z3JaWmFGT21mZ2JzRVZGX3lRbEtHV052Vw?oc=5"
+          "heading": "Производительность и обучение",
+          "text": "Пропускная способность Nemotron 4 Super в отдельных тестах превышает стандартные показатели до пяти раз. Данные для обучения моделей предоставили партнеры Mistral, Perplexity и Cognition, а дообучение проводится клиентами на собственных данных.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152039"
         }
       ]
     },
     {
-      "id": "ai_5_1796198895",
-      "type": "ai",
-      "title": "Сбербанк выпустил открытую модель мира Kandinsky WM 1.5",
-      "date": "02.12.2026",
-      "timestamp": 1796198895.0,
-      "image": "",
-      "intro": "Сбербанк представил модель мира Kandinsky WM 1.5 с открытым кодом. В качестве практического применения архитектуры продемонстрирован генеративный симулятор вождения автотранспорта.",
-      "source_name": "prospect.com.ru",
-      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeWZUVHpPeFJSWW44S1pMcHhzWmhCLXA0MDdnSTRJMGxYUURPVDVoLUFjUGhUYjhreHhYLW9tTkdQYnQ1WUJXX2xNVmpaZXptVlRxbTRuNktoeG0yeU5admRITUp2TkJSMlRUWVB5VFd6Mm9Jak9zTDI3S1hJNDlOWFhXXzdTZ3pEM05EY0dsaEN0ME1XNmVYai05b1FvYlRTUUZJLURFUk44N21mWmpNdWd0ZHpCOU42MmluNFo4NWZzSWVtUjFQamxuZjlDNjlkRnU3N2d1c0d0dw?oc=5",
-      "bullets": [
-        {
-          "header": "Характеристики архитектуры мира",
-          "text": "Kandinsky WM 1.5 моделирует физические взаимодействия и пространственные изменения внешней среды во времени. Система способна синтезировать непрерывные динамические последовательности кадров в ответ на управляющие воздействия.",
-          "source_name": "prospect.com.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeWZUVHpPeFJSWW44S1pMcHhzWmhCLXA0MDdnSTRJMGxYUURPVDVoLUFjUGhUYjhreHhYLW9tTkdQYnQ1WUJXX2xNVmpaZXptVlRxbTRuNktoeG0yeU5admRITUp2TkJSMlRUWVB5VFd6Mm9Jak9zTDI3S1hJNDlOWFhXXzdTZ3pEM05EY0dsaEN0ME1XNmVYai05b1FvYlRTUUZJLURFUk44N21mWmpNdWd0ZHpCOU42MmluNFo4NWZzSWVtUjFQamxuZjlDNjlkRnU3N2d1c0d0dw?oc=5"
-        },
-        {
-          "header": "Применение в симуляции",
-          "text": "На базе алгоритма развернут симулятор для моделирования дорожных ситуаций и движения транспортных потоков в реальном времени. Инструмент используется для верификации и тестирования алгоритмов беспилотного вождения.",
-          "source_name": "prospect.com.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeWZUVHpPeFJSWW44S1pMcHhzWmhCLXA0MDdnSTRJMGxYUURPVDVoLUFjUGhUYjhreHhYLW9tTkdQYnQ1WUJXX2xNVmpaZXptVlRxbTRuNktoeG0yeU5admRITUp2TkJSMlRUWVB5VFd6Mm9Jak9zTDI3S1hJNDlOWFhXXzdTZ3pEM05EY0dsaEN0ME1XNmVYai05b1FvYlRTUUZJLURFUk44N21mWmpNdWd0ZHpCOU42MmluNFo4NWZzSWVtUjFQamxuZjlDNjlkRnU3N2d1c0d0dw?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "ai_1_1796197996",
-      "type": "ai",
-      "title": "Amazon представила открытую языковую модель Ergo на 1,1 трлн параметров",
-      "date": "02.12.2026",
-      "timestamp": 1796197996.0,
-      "image": "",
-      "intro": "Корпорация Amazon опубликовала веса открытой языковой модели Amazon Ergo с 1,1 трлн параметров. Релиз ориентирован на выполнение масштабных задач инференса и исследовательскую деятельность.",
-      "source_name": "ForkLog",
-      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObHBjRHp4NHo1dlZqVl9xTHp1TmwxbEhST3J0S3p2MkxBMUNLVWw1bmFnM2VNMkdsVXRQMnhBNFI2RXZydnVnLWYtdE5DbkcyMXJ6eVJYbHBEaW1rLTRCUVFaWXhRTDNYM0lIVjNiVVlWX1g1VHFIMnNOQWxnc3l2WGJaQXg0bGk3RTJGbEYwOA?oc=5",
-      "bullets": [
-        {
-          "header": "Вычислительные параметры",
-          "text": "Общий объем архитектуры составляет 1,1 трлн параметров. Модель выпущена с открытыми весами для возможности локального развертывания на кластерных мощностях.",
-          "source_name": "ForkLog",
-          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObHBjRHp4NHo1dlZqVl9xTHp1TmwxbEhST3J0S3p2MkxBMUNLVWw1bmFnM2VNMkdsVXRQMnhBNFI2RXZydnVnLWYtdE5DbkcyMXJ6eVJYbHBEaW1rLTRCUVFaWXhRTDNYM0lIVjNiVVlWX1g1VHFIMnNOQWxnc3l2WGJaQXg0bGk3RTJGbEYwOA?oc=5"
-        },
-        {
-          "header": "Лицензирование и бенчмарки",
-          "text": "Amazon опубликовала результаты синтетических и прикладных тестов производительности новой архитектуры. Веса и документация распространяются под открытой лицензией с расчетом стоимости инференса для корпоративных контуров.",
-          "source_name": "Tproger",
-          "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTV8zQVdVZ291UGlEMmxueHFTa2hpc1pCSG01dWZndXF4cVloNWhXeWpNcVBEVEZxeUs5bUtfd3ZTMkloR0E3TEdhaWhXU2pkRV9YUkhHN0JOaV80QkFBeWpfbEkxR2djWmFQem1xdmxoMnlPZmlvSnVqeGlyOWswWF80amhmYVFPUHBoSHlScV91a3c?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "ai_10_1796194928",
-      "type": "ai",
-      "title": "Т-Банк выпустил открытые decision-модели T-Decision-1 размером от 0,8 до 27 млрд параметров",
-      "date": "02.12.2026",
-      "timestamp": 1796194928.0,
-      "image": "https://habr.com/share/publication/1114614/a28dc672823a76c143657a73f5e2082a/",
-      "intro": "Т-Банк представил семейство из пяти открытых моделей T-Decision-1 для классификации, скоринга и маршрутизации запросов без генерации текста. Веса всех версий выложены на Hugging Face под свободной лицензией Apache 2.0.",
-      "source_name": "Habr: Искусственный интеллект",
-      "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss",
-      "bullets": [
-        {
-          "header": "Архитектура и механизм классификации",
-          "text": "Старшая версия 27B обучена на базе Qwen3.8, а версии 9B, 4B, 2B и 0,8B — на базе Qwen3.5. Модели не используют отдельную голову: вероятности допустимых ответов вычисляются за один проход через сопоставление однотокеновых меток в словарной голове с применением softmax.",
-          "source_name": "Habr: Искусственный интеллект",
-          "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss"
-        },
-        {
-          "header": "Производительность и бенчмарки",
-          "text": "На одном GPU Nvidia H100 в формате BF16 скорость инференса составляет от 5,94 запроса в секунду для версии 27B до 112,38 для 0,8B. В бенчмарке T Decision Index модель 27B показала лучший результат в русскоязычной части, обойдя Perplexity Decider v1.3 и Copernicus-57B.",
-          "source_name": "Habr: Искусственный интеллект",
-          "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss"
-        },
-        {
-          "header": "Обучение и калибровка вероятностей",
-          "text": "Слои полного внимания переведены в двунаправленный режим, а для калибровки вероятностей выходов внедрена функция потерь Brier loss. Отбор датасета по таксономии снизил объем обучающей выборки в 2,4 раза и сократил затраты GPU-часов в 3 раза.",
-          "source_name": "Habr: Искусственный интеллект",
-          "source_url": "https://habr.com/ru/companies/tbank/articles/1114614/?utm_campaign=1114614&utm_source=habrahabr&utm_medium=rss"
-        }
-      ]
-    },
-    {
-      "id": "yt_HQ1t_PUi99s",
+      "id": "yt_cLHTaaHDwLs",
       "type": "youtube",
-      "video_id": "HQ1t_PUi99s",
-      "title": "Больше 100 каруселей в месяц — одним скиллом в Claude",
-      "channel": "Нейропросвещение",
+      "category": "youtube",
+      "video_id": "cLHTaaHDwLs",
+      "title": "Зачем платить за видеомонтаж? Создаём свой AI-видеоредактор БЕСПЛАТНО!",
+      "channel": "SeTka Project",
       "date": "02.12.2026",
-      "timestamp": 1796194838.0,
-      "url": "https://www.youtube.com/watch?v=HQ1t_PUi99s",
-      "thumbnail": "https://i.ytimg.com/vi/HQ1t_PUi99s/hqdefault.jpg",
-      "intro": "Демонстрация автоматизации создания контента для соцсетей с использованием кастомного навыка в Claude.",
+      "url": "https://www.youtube.com/watch?v=cLHTaaHDwLs",
+      "thumbnail": "https://i.ytimg.com/vi/cLHTaaHDwLs/hqdefault.jpg",
+      "summary": "Создание бесплатного локального ИИ-видеоредактора с помощью методов вайбкодинга.",
       "bullets": [
-        {
-          "header": "Генерация каруселей через Claude",
-          "text": "Показан алгоритм массового производства более 100 слайд-каруселей в месяц с помощью единого настроенного промпт-скилла в LLM."
-        }
+        "Интеграция инструментов автоматической транскрибации и генерации субтитров",
+        "Удаление пауз и повторяющихся фрагментов в автоматическом режиме",
+        "Использование репозиториев с GitHub для сборки единой студии"
       ]
     },
     {
-      "id": "ai_2_1796193301",
+      "id": "news_7985361096963814742",
       "type": "ai",
-      "title": "Nvidia опубликовала открытое семейство моделей Nemotron 4",
+      "category": "ai",
+      "title": "Amazon Ergo: 1.1 трлн параметров, открытые веса и до 2200 токенов в секунду",
       "date": "02.12.2026",
-      "timestamp": 1796193301.0,
-      "image": "",
-      "intro": "Компания Nvidia анонсировала семейство открытых больших языковых моделей Nemotron 4. Линейка оптимизирована для генерации программного кода и построения автономных корпоративных агентов.",
-      "source_name": "prospect.com.ru",
-      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdm56YjFhRlg5eTNZZ05EcVlmSWt3V1NnNXNKanIwMkoyNUxzVWtPR0NlSjVMeWtxOXZiQ25lRzhPME41VFlyanVMdWFaa2Fld0pEUVBLM05Yb2c5cnF1dk5OLVViUGJQd21qcHpydldSS0thbG50THllVzdBVllpZVB0ZS02aURYQkJkWmdxeWFwZjBISWxLR2Q5RzVkcjNWNjRka1l0alNwbTJrXzJjWWJkM0xtNlNUTWlad1MxaHpabUFuX1EtR3hueVo0eFRmeUlNZTY4NFo2Zw?oc=5",
+      "intro": "Подразделение Amazon Frontier Model Research представило большую языковую модель Ergo с открытыми весами. Модель оптимизирована для разработки ПО, создания ИИ-агентов и выполнения многоэтапных задач.",
+      "source_name": "Habr (ИИ и разработка)",
+      "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss",
+      "image": "https://habr.com/share/publication/1115208/233868ecac1a3c62e75a90ecb7fcf333/",
       "bullets": [
         {
-          "header": "Скорость инференса",
-          "text": "Модели Nemotron 4 демонстрируют пятикратное ускорение времени обработки запросов по сравнению с моделями прошлого поколения. Архитектура спроектирована для минимизации задержек при исполнении многоэтапных агентных цепочек.",
-          "source_name": "prospect.com.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdm56YjFhRlg5eTNZZ05EcVlmSWt3V1NnNXNKanIwMkoyNUxzVWtPR0NlSjVMeWtxOXZiQ25lRzhPME41VFlyanVMdWFaa2Fld0pEUVBLM05Yb2c5cnF1dk5OLVViUGJQd21qcHpydldSS0thbG50THllVzdBVllpZVB0ZS02aURYQkJkWmdxeWFwZjBISWxLR2Q5RzVkcjNWNjRka1l0alNwbTJrXzJjWWJkM0xtNlNUTWlad1MxaHpabUFuX1EtR3hueVo0eFRmeUlNZTY4NFo2Zw?oc=5"
+          "heading": "Архитектурные параметры",
+          "text": "Модель использует архитектуру Mixture-of-Experts с общим числом параметров 1.1 трлн, из которых 55 млрд активируются на каждый токен. Контекстное окно модели составляет 1 млн токенов.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
         },
         {
-          "header": "Целевое назначение и архитектура",
-          "text": "Веса оптимизированы для выполнения задач функционального программирования, оркестрации инструментов и работы в корпоративной среде. Модели поддерживают эффективное исполнение на GPU-кластерах под управлением стека Nvidia TensorRT-LLM.",
-          "source_name": "CNBC",
-          "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1xUFhacExBVDZONW42Wm1Lbm8xZ0o4LS1RV1ZmWkRfV1pCeVR2UmFPdzZudTJpSEJuQlZtSGF5MGc5X1RKVWxLQ0xiS3g5Z0twRzBQSDI4MFAxMEM5TzhLUTBVUWdHRWNEQ1k2ejNKbUlTZ2560gF6QVVfeXFMTngzMG5xTkRpRlJBeGpYMTZadENSVHhiUU41U1k2QWhlWjloRDh1V1FqMVJfa3M0QnB5aWszbW9NOEJmUjF3UXF0cVVuUEJMQ1BENzhpanp0R014TFh3LTA1RkJ1cTVGMUJwRkptTzRqa0R2SVBhUTlrRHc?oc=5"
+          "heading": "Производительность инференса",
+          "text": "В стандартном режиме через Amazon Bedrock скорость генерации превышает 400 выходных токенов в секунду на ускорителях AWS Trainium3. В режиме Turbo на базе Trainium3SR производительность достигает 2200 токенов в секунду.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
+        },
+        {
+          "heading": "Интеграция и ограничения",
+          "text": "Заявлена совместимость с Claude Code через LiteLLM, Codex, Kiro и OpenCode, а веса опубликованы в трех форматах точности. Текущая версия работает исключительно с текстом без поддержки мультимодальности и использует фиксированный режим рассуждения.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
         }
       ]
     },
     {
-      "id": "ai_6_1796186345",
-      "type": "ai",
-      "title": "Google представила Gemini 4 Argon и расширила интеграцию ассистента в автомобили",
-      "date": "02.12.2026",
-      "timestamp": 1796186345.0,
-      "image": "",
-      "intro": "Google анонсировала языковую модель Gemini 4 Argon с контекстным окном в 1 миллион токенов и обновила ценовую политику. Параллельно экосистема Gemini была интегрирована в интерфейсы CarPlay и Auto.",
-      "source_name": "shattered.io",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNR2UxaExNT3NnT1VMSm5jTE83bkYxUXR2RUZnb3hyVEd0ZG1kUEFhYzRTQ001NGpJRUxpbUllMGtGZTdhZ3piUWE3WkpZcThUMjRDZGY3Vi1jVjNYQkJKdmFQRV9mc2szelg5N09DSVBNcVNjc1dYXzExQnR2dlZTeDBOQmFyMzQ?oc=5",
-      "bullets": [
-        {
-          "header": "Параметры контекста и тарификация",
-          "text": "Контекстное окно модели Gemini 4 Argon составляет 1 000 000 токенов. С 1 декабря стоимость инференса зафиксирована на уровне 2 долларов за расчетную единицу объема входящих данных.",
-          "source_name": "shattered.io",
-          "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNR2UxaExNT3NnT1VMSm5jTE83bkYxUXR2RUZnb3hyVEd0ZG1kUEFhYzRTQ001NGpJRUxpbUllMGtGZTdhZ3piUWE3WkpZcThUMjRDZGY3Vi1jVjNYQkJKdmFQRV9mc2szelg5N09DSVBNcVNjc1dYXzExQnR2dlZTeDBOQmFyMzQ?oc=5"
-        },
-        {
-          "header": "Интеграция в автомобильные платформы",
-          "text": "Голосовой ассистент Gemini подключен к платформе Apple CarPlay для выполнения рабочих сценариев во время движения. Система интегрирована с Gmail для обработки входящих писем и управления коммуникациями через бортовую консоль.",
-          "source_name": "Android Police",
-          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQnVSR3UtdldFclJmMklqOEhSTk9pZEtzRk1JWjh6cXhPSEg4RkM2WEt4V3J3NnBTSGp2N043bTVCMkN5aFFQV0UxeFdQVlQ3clVwSTY0Y2RnTUlSblMyN1I0WFMxZTMwdURaZXNiU2ZTLTV1VUZNdTRSVG5ENjNOWHd6Y2ZOQUdSMTE1dW1hM1d5X2hCRnc?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "ai_3_1796172022",
-      "type": "ai",
-      "title": "Anthropic приостановила обучение флагманской модели минимум на 1,5 месяца",
-      "date": "02.12.2026",
-      "timestamp": 1796172022.0,
-      "image": "",
-      "intro": "Anthropic перенесла график предобучения своей следующей базовой модели на срок не менее полутора месяцев. Пауза связана с изменением приоритетов инженерных процессов в пользу процедур тестирования безопасности.",
-      "source_name": "dev.by",
-      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbFNJQUVJLWYtQzExcktONUtCOEZUWmVoZjZDQ3dWeDJIX29yRExuS0lsX0RDVTlmb3duY0FVQ1A0aUd4SWZoX1c4NDVtMVlMcWVDX0ozb2pmQlFRZ0VMX1p0NWlpaURrbjVCeDRxNjQtXzhtRDE2SWJESF9QbmVuWlNaMXNxdzJSX3JSTzkzNXhCU2ZhTDREOElDdlVEQQ?oc=5",
-      "bullets": [
-        {
-          "header": "Сроки переноса",
-          "text": "Вычислительный запуск обучения новой архитектуры отложен минимум на 1,5 месяца. В этот период ресурсы тренировочных кластеров компании задействованы на промежуточных и вспомогательных задачах.",
-          "source_name": "dev.by",
-          "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbFNJQUVJLWYtQzExcktONUtCOEZUWmVoZjZDQ3dWeDJIX29yRExuS0lsX0RDVTlmb3duY0FVQ1A0aUd4SWZoX1c4NDVtMVlMcWVDX0ozb2pmQlFRZ0VMX1p0NWlpaURrbjVCeDRxNjQtXzhtRDE2SWJESF9QbmVuWlNaMXNxdzJSX3JSTzkzNXhCU2ZhTDREOElDdlVEQQ?oc=5"
-        },
-        {
-          "header": "Перераспределение штата",
-          "text": "Более 100 специалистов технического профиля были переведены в отделы оценки безопасности и проверки моделей. Инженеры заняты стресс-тестированием механизмов контроля поведения систем перед финальным обучением.",
-          "source_name": "prospect.com.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOS3VhZDFCeTcxRDh2ekYyRERUY0lsUmFMMFd0SmFyc1NmY1MxM0JFdHE3eHQ1bDBPNG03VmtNZnV1S1NZM0pFbVh0SHlEUFVxZFJQV0ZGcU44OXktYy03SnF0TjM2TkFaOHF5QkNuZkxtN0hweHRoWExoUjlMOW4yWHJBMzdvdUE2X1lOUnhSWkVlQTBRdTNLcDdjRl9sT0dMUzUyTkdmQnUxS0xRdmJYbzlxRWpEcURON183TGRJd21CM3hTVmZmNnJndkJjbUxLWWdXdU54bEtlZw?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "ai_7_1796169300",
-      "type": "ai",
-      "title": "Anthropic выпустила нативное приложение Claude для часов Apple Watch",
-      "date": "01.12.2026",
-      "timestamp": 1796169300.0,
-      "image": "",
-      "intro": "Компания Anthropic представила отдельное приложение Claude для смарт-часов Apple Watch под управлением watchOS. Программа обеспечивает автономное взаимодействие с языковой моделью с носимого устройства.",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5USV8tQ0dzajJIM09jeTBKdEVhRXlZa09DZEdjaFBjRVZCYU02OGM0TFBtdXlNXzZCTGZzZ2NQMWJ0UU1aaU83QkE1NXlndi1laG04TW9uQnNvZG1oOWR2cm1FSzR3TC11OXg2clc1Nms4NFphTVE?oc=5",
-      "bullets": [
-        {
-          "header": "Интерфейс и голосовое управление",
-          "text": "Приложение скомпилировано для экранов watchOS с поддержкой речевого ввода вопросов и синхронного вывода ответов. Клиент работает независимо от экрана смартфона при наличии активного сетевого подключения.",
-          "source_name": "BigGo Finance",
-          "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5USV8tQ0dzajJIM09jeTBKdEVhRXlZa09DZEdjaFBjRVZCYU02OGM0TFBtdXlNXzZCTGZzZ2NQMWJ0UU1aaU83QkE1NXlndi1laG04TW9uQnNvZG1oOWR2cm1FSzR3TC11OXg2clc1Nms4NFphTVE?oc=5"
-        },
-        {
-          "header": "Функциональные возможности",
-          "text": "Приложение поддерживает синхронизацию контекста текущих диалогов с веб-клиентом и мобильным приложением. Релиз состоялся раньше появления аналогичного автономного решения от конкурирующих провайдеров.",
-          "source_name": "BigGo Finance",
-          "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5USV8tQ0dzajJIM09jeTBKdEVhRXlZa09DZEdjaFBjRVZCYU02OGM0TFBtdXlNXzZCTGZzZ2NQMWJ0UU1aaU83QkE1NXlndi1laG04TW9uQnNvZG1oOWR2cm1FSzR3TC11OXg2clc1Nms4NFphTVE?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "ai_9_1796157694",
-      "type": "ai",
-      "title": "Google DeepMind представила модель CellGemma для скрининга лекарственных препаратов",
-      "date": "01.12.2026",
-      "timestamp": 1796157694.0,
-      "image": "",
-      "intro": "Подразделение Google DeepMind разработало биомедицинскую модель CellGemma для прогнозирования реакций живых клеток на химические соединения. Архитектура ориентирована на ускорение скрининга кандидатов в лекарства против онкологических заболеваний.",
-      "source_name": "The Defiant",
-      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3F2OVVjbDN0cHRWLU5vZzhRcXN5UlFnRU9iNGtJVFpHTU1ZWWFWSzluZktIMHdZMWZsSGV5c3o4VGQ3QzV6S184VW1JMmlwRUNpeHVFS2xoWmMxbmx2RE1OWHZ3cWMyZWF6LXYtdkg0d3QtU2hUVWp2U1FhRkxhVHNUVUdHc1NWMW9Ed0ZBU2E?oc=5",
-      "bullets": [
-        {
-          "header": "Биомедицинское моделирование",
-          "text": "CellGemma выполняет расчеты клеточных откликов и изменений морфологии под воздействием различных молекул. Это сокращает объем первичных лабораторных проб при тестировании противоопухолевых терапий.",
-          "source_name": "blog.google",
-          "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNVHo4RUROaEh3RXFQZXF4SHpWRzBWWEdMQjhEYnZlaDZBU1hJOVgzOFpReklIbi1DdTkyMl9waFRyMFp2Q3ZoNzBibHhlOVczRkFOTHJYa1ZlLVBUWGFTYkY1ZFp5dF9qbjFzUXhLVlNOMGJiOHhhb0Npd09hU2plUkc1ZlBPQUJqQmVDbA?oc=5"
-        },
-        {
-          "header": "Базовая архитектура",
-          "text": "Модель создана на основе архитектурной базы открытых моделей семейства Gemma. Обучение проводилось на специализированных массивах данных клеточного профилирования и микроскопических измерений.",
-          "source_name": "TestingCatalog AI News",
-          "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaUNzN0UxSUR3ZDlFYTJEV2ZiaDY0T29YUGZxal9LZXpWa3YycXptaWVqWXBhc0o4VkcweWk0WVd5ZE4wSkM1MVVaSURPSHc5eTNuMXhVOWsyZjV5ZXA2M3pJSGYtUF9rME5OQ1dpV0lvdkswM1YxdzBhRlZjN3dwZzlzdUg5aDZNRUE2cDA1WFg4TzFVaG5z?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "ai_8_1796151600",
-      "type": "ai",
-      "title": "Google выпустила обновление December Android Drop с функциями обмена и Gemini",
-      "date": "01.12.2026",
-      "timestamp": 1796151600.0,
-      "image": "",
-      "intro": "Google представила функциональный пакет December Android Drop в связке с релизом компонентов Android 17. Обновление включает расширение системных протоколов передачи данных и новые сценарии для встроенного ИИ.",
-      "source_name": "9to5Google",
-      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE11dG5JTGZDTldiWGtPcXJiUVMtSXBCdUZmdnVqWjFtZk1Kblhfc1R4dzJUMGllai1iQUU3ZVBlU3FudGh1NExaYlQ3R3ZobHI3U0dPUDZlN1lHNmh2Z3V2Rm5rVmFHUmVGSVdOWnRR?oc=5",
-      "bullets": [
-        {
-          "header": "Протоколы локальной передачи",
-          "text": "Механизм Tap to Share интегрирован в сервис Google Photos для мгновенной передачи медиафайлов касанием устройств. Протокол оптимизирует прямое беспроводное соединение между совместимыми смартфонами.",
-          "source_name": "9to5Google",
-          "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE11dG5JTGZDTldiWGtPcXJiUVMtSXBCdUZmdnVqWjFtZk1Kblhfc1R4dzJUMGllai1iQUU3ZVBlU3FudGh1NExaYlQ3R3ZobHI3U0dPUDZlN1lHNmh2Z3V2Rm5rVmFHUmVGSVdOWnRR?oc=5"
-        },
-        {
-          "header": "Автомобильная интеграция почты",
-          "text": "В интерфейс Gemini on Auto добавлена прямая интеграция почтового ящика Gmail. Водители получили возможность голосовой фильтрации и озвучивания писем в связке с декабрьской веткой Android 17.",
-          "source_name": "G Style Magazine",
-          "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3V2kyYXUxY2k2dVI1eHZZSnN5VXJUcUZWUVBqZ0gxUnZLNng3dERGVlhydGwwLXQ2OFBTV1l3aERzLXJ2VHFGNTFwSWpYVFVEZThGTnhqN1VjNk9EQlpyOG90LTBTeDh0UnJNYw?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "yt_lwoRn6Cy9c8",
+      "id": "yt_rIw2VZ9dxRo",
       "type": "youtube",
-      "video_id": "lwoRn6Cy9c8",
-      "title": "Про желтые страницы",
+      "category": "youtube",
+      "video_id": "rIw2VZ9dxRo",
+      "title": "Unreal Engine 5.9's New Multiplayer System Is INSANE!",
+      "channel": "Smart Poly",
+      "date": "30.11.2026",
+      "url": "https://www.youtube.com/watch?v=rIw2VZ9dxRo",
+      "thumbnail": "https://i.ytimg.com/vi/rIw2VZ9dxRo/hqdefault.jpg",
+      "summary": "Тестирование новой мультиплеерной системы Mass Characters в Unreal Engine 5.9.",
+      "bullets": [
+        "Сравнение традиционной репликации персонажей с системой Mass Entity",
+        "Бенчмаркинг клиентского FPS, серверной нагрузки и сетевого трафика при спавне тысяч NPC",
+        "Анализ применимости технологии для масштабных открытых миров и MMO"
+      ]
+    },
+    {
+      "id": "news_1278199612466389752",
+      "type": "misc",
+      "category": "misc",
+      "title": "Путин: цифровым рублем пользуются 290 000 россиян",
+      "date": "01.12.2026",
+      "intro": "Президент РФ озвучил актуальные показатели использования цифрового рубля. Полномасштабный запуск данного финансового инструмента был назван безусловным шагом вперед.",
+      "source_name": "Ведомости",
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSlM1dHhCWTZKeXpuMUlYbVZJN25KZzNDaklZUWlxbUFKd0ZsZWhuWC15dGhQcFYwczhIOEg1R1ZkY0thckVfOHl2OXJxbEI0bWRVRUJZaUV3ZENNakdZc1YxczBEcmh1RlliRTdTWnpWSWs5d0tfSmJRcGs0d05IR0FtdkhPQXh1MlJtWVN3?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "heading": "Статистика использования",
+          "text": "По состоянию на 1 декабря 2026 года регулярными пользователями цифрового рубля являются 290 000 граждан России. Инструмент оценивается как востребованный элемент национальной экономики.",
+          "source_name": "Ведомости",
+          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSlM1dHhCWTZKeXpuMUlYbVZJN25KZzNDaklZUWlxbUFKd0ZsZWhuWC15dGhQcFYwczhIOEg1R1ZkY0thckVfOHl2OXJxbEI0bWRVRUJZaUV3ZENNakdZc1YxczBEcmh1RlliRTdTWnpWSWs5d0tfSmJRcGs0d05IR0FtdkhPQXh1MlJtWVN3?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "yt_Bwe3pzgVMGE",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "Bwe3pzgVMGE",
+      "title": "FLOCK – Большой Брат XXI века",
+      "channel": "Droider",
+      "date": "29.11.2026",
+      "url": "https://www.youtube.com/watch?v=Bwe3pzgVMGE",
+      "thumbnail": "https://i.ytimg.com/vi/Bwe3pzgVMGE/hqdefault.jpg",
+      "summary": "Обзор деятельности американской частной системы видеонаблюдения и распознавания Flock Safety.",
+      "bullets": [
+        "Принцип работы сети камер для автоматического поиска угнанных машин и подозреваемых",
+        "Проблемы конфиденциальности данных и расширения функционала слежки за гражданами"
+      ]
+    },
+    {
+      "id": "news_5001901591812763664",
+      "type": "misc",
+      "category": "misc",
+      "title": "Мурманск вышел в финал конкурса «Молодежная столица России — 2027» и встретил полярную ночь",
+      "date": "02.12.2026",
+      "intro": "Мурманск вышел в финал федерального конкурса на статус молодежной столицы России 2027 года. Параллельно на широте города официально началась полярная ночь.",
+      "source_name": "www.mvestnik.ru",
+      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSW1CZk9LdXdrUUpKbVB0TFRxc1ctcXRheHhEVjAzYjRxRTRGOG16eEVuaEdfV1h4cmRLUGQ2N0NpWHhJSVhwQ09LSGNJTU1qZEwwdGZUMTd2S3B5ZEpYbzNhT3FlYlJzeGg2Mk41SXZRbHRnRmtzQ1ZsLTE1NWZJVHNUSlpYVTZGM0lkV3o5QkF3ckYzWjAxNUZZRTladGhC?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "heading": "Конкурсные показатели",
+          "text": "Город успешно преодолел отборочные этапы и вошел в финальную часть конкурса «Молодежная столица России — 2027».",
+          "source_name": "www.mvestnik.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSW1CZk9LdXdrUUpKbVB0TFRxc1ctcXRheHhEVjAzYjRxRTRGOG16eEVuaEdfV1h4cmRLUGQ2N0NpWHhJSVhwQ09LSGNJTU1qZEwwdGZUMTd2S3B5ZEpYbzNhT3FlYlJzeGg2Mk41SXZRbHRnRmtzQ1ZsLTE1NWZJVHNUSlpYVTZGM0lkV3o5QkF3ckYzWjAxNUZZRTladGhC?oc=5"
+        },
+        {
+          "heading": "Астрономические условия",
+          "text": "На широте Мурманска зафиксировано начало ежегодной полярной ночи, сопровождающейся отсутствием естественного солнечного света.",
+          "source_name": "www.mvestnik.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBONHR6T3hoQ3huZHBrX3RURHNwRUpaMDhMS09tZnlzTzdvZzhPbFpLa0pGeDRBLThob0lWbzVPajVwb1R5alROWkItUEdPYjVrYk1nZkxxNzV3eVJzeWc0U0NfUzV5VFU4d0FVV0FweTZDaVRmNi01dm5sOA?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "yt_GnTzdqk0fV8",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "GnTzdqk0fV8",
+      "title": "АТОМ – электрические двери",
       "channel": "Wylsacom",
-      "date": "01.12.2026",
-      "timestamp": 1796149928.0,
-      "url": "https://www.youtube.com/watch?v=lwoRn6Cy9c8",
-      "thumbnail": "https://i.ytimg.com/vi/lwoRn6Cy9c8/hqdefault.jpg",
-      "intro": "Короткий тематический ролик канала Wylsacom из цикла Unlock Show, посвященный феномену телефонных справочников «Желтые страницы».",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=GnTzdqk0fV8",
+      "thumbnail": "https://i.ytimg.com/vi/GnTzdqk0fV8/hqdefault.jpg",
+      "summary": "Краткий обзор особенностей конструкции электрических дверей автомобиля АТОМ.",
       "bullets": [
-        {
-          "header": "Тематика выпуска",
-          "text": "Выпуск рассматривает историю и контекст использования классических бумажных каталогов и справочников сервисов «Желтые страницы»."
-        }
+        "Демонстрация работы механизмов открывания и закрывания дверей",
+        "Анализ эргономики и электронных систем управления"
       ]
     },
     {
-      "id": "yt_0HYX6AdhxzE",
+      "id": "yt_oqDtUlBBtjM",
       "type": "youtube",
-      "video_id": "0HYX6AdhxzE",
-      "title": "АТОМ — первый российский электромобиль!",
+      "category": "youtube",
+      "video_id": "oqDtUlBBtjM",
+      "title": "Полный обзор секретного приложения",
       "channel": "Wylsacom",
-      "date": "01.12.2026",
-      "timestamp": 1796145019.0,
-      "url": "https://www.youtube.com/watch?v=0HYX6AdhxzE",
-      "thumbnail": "https://i.ytimg.com/vi/0HYX6AdhxzE/hqdefault.jpg",
-      "intro": "Обзор отечественного электромобиля «Атом», демонстрирующий его конструкцию и ключевые особенности разработки.",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=oqDtUlBBtjM",
+      "thumbnail": "https://i.ytimg.com/vi/oqDtUlBBtjM/hqdefault.jpg",
+      "summary": "Демонстрация возможностей и интерфейса скрытого мобильного приложения.",
       "bullets": [
-        {
-          "header": "Российский электрокар",
-          "text": "Ролик посвящен демонстрации концепта и технологических решений первого серийно разрабатываемого российского электромобиля «Атом»."
-        }
+        "Пошаговый разбор функционала утилиты",
+        "Способы активации и настройки через бота"
       ]
     },
     {
-      "id": "yt_6huWywRx2yo",
+      "id": "yt_bmmlLTEy8ao",
       "type": "youtube",
-      "video_id": "6huWywRx2yo",
-      "title": "Распаковка российского электромобиля",
+      "category": "youtube",
+      "video_id": "bmmlLTEy8ao",
+      "title": "звонок Вилсакому",
       "channel": "Wylsacom",
-      "date": "01.12.2026",
-      "timestamp": 1796141885.0,
-      "url": "https://www.youtube.com/watch?v=6huWywRx2yo",
-      "thumbnail": "https://i.ytimg.com/vi/6huWywRx2yo/hqdefault.jpg",
-      "intro": "Экспресс-обзор и первый взгляд на компоненты и особенности отечественного электромобиля «Атом».",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=bmmlLTEy8ao",
+      "thumbnail": "https://i.ytimg.com/vi/bmmlLTEy8ao/hqdefault.jpg",
+      "summary": "Телефонный разговор с ведущим канала Wylsacom.",
       "bullets": [
-        {
-          "header": "Формат распаковки",
-          "text": "Видео представляет собой распаковку и визуальное знакомство с предсерийным образцом российского городского электрокара."
-        }
+        "Аудиоформат без визуальной демонстрации техники",
+        "Обсуждение текущих тем и формата звонка"
       ]
     },
     {
-      "id": "yt_qNFtZqIw1jU",
+      "id": "yt_1c4D4mf2llw",
       "type": "youtube",
-      "video_id": "qNFtZqIw1jU",
-      "title": "YaC Live 2026 уже завтра!",
-      "channel": "Яндекс",
-      "date": "01.12.2026",
-      "timestamp": 1796139945.0,
-      "url": "https://www.youtube.com/watch?v=qNFtZqIw1jU",
-      "thumbnail": "https://i.ytimg.com/vi/qNFtZqIw1jU/hqdefault.jpg",
-      "intro": "",
-      "bullets": []
-    },
-    {
-      "id": "ai_4_1796139728",
-      "type": "ai",
-      "title": "Xiaomi опубликовала веса модели сегментации Lens-0 на 4 млрд параметров",
-      "date": "01.12.2026",
-      "timestamp": 1796139728.0,
-      "image": "",
-      "intro": "Компания Xiaomi выложила в открытый доступ веса нейросетевой модели Lens-0. Модель размером 4B параметров специализируется на компьютерном зрении и пространственной сегментации.",
-      "source_name": "Tproger",
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5",
+      "category": "youtube",
+      "video_id": "1c4D4mf2llw",
+      "title": "Understanding Data Types in Verse",
+      "channel": "Unreal Engine",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=1c4D4mf2llw",
+      "thumbnail": "https://i.ytimg.com/vi/1c4D4mf2llw/hqdefault.jpg",
+      "summary": "Разбор пяти базовых типов данных в языке программирования Verse для UEFN.",
       "bullets": [
-        {
-          "header": "Архитектурные характеристики",
-          "text": "Модель содержит 4 млрд параметров и ориентирована на генерацию масок объектов с точностью до отдельных пикселей. Алгоритм выделяет контуры сложных геометрических структур на двухмерных изображениях.",
-          "source_name": "Tproger",
-          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5"
-        },
-        {
-          "header": "Доступность исходного кода",
-          "text": "Веса архитектуры выложены в публичный доступ для локального инференса. Модель может интегрироваться в конвейеры редактирования изображений и задачи роботизированного зрения.",
-          "source_name": "Tproger",
-          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmlwWmc5ZWdCR1pNa3BoQnFZdUduOG1uc2VweXhnSmxfMDlMdHNZRTZxZk01VDNfRWQ0dnU4T2UzQXd3d3F2Tms1SDI5Y3ZzWE1GQ3RXWmxNNVlnUXA5R0RObnZjWjlVbmE4OS1vbWtGeWlpS25FazgyOGNSNGw5Um1PUDhjQm51VGttdFVn?oc=5"
-        }
+        "Изучение типов int, float, string, char и logic",
+        "Применение типов данных в экосистеме Fortnite Creative"
       ]
     },
     {
-      "id": "yt_msspaQ5Gebw",
+      "id": "yt_8xf5Cvgs0W0",
       "type": "youtube",
-      "video_id": "msspaQ5Gebw",
-      "title": "Как математика помогает нам в жизни? | Дмитрий Побединский",
-      "channel": "Яндекс",
-      "date": "01.12.2026",
-      "timestamp": 1796133320.0,
-      "url": "https://www.youtube.com/watch?v=msspaQ5Gebw",
-      "thumbnail": "https://i.ytimg.com/vi/msspaQ5Gebw/hqdefault.jpg",
-      "intro": "",
-      "bullets": []
-    },
-    {
-      "id": "yt_M5SOSgl2n8U",
-      "type": "youtube",
-      "video_id": "M5SOSgl2n8U",
-      "title": "Как математика помогает нам в жизни? | Дмитрий Побединский",
-      "channel": "Яндекс",
-      "date": "01.12.2026",
-      "timestamp": 1796131324.0,
-      "url": "https://www.youtube.com/watch?v=M5SOSgl2n8U",
-      "thumbnail": "https://i.ytimg.com/vi/M5SOSgl2n8U/hqdefault.jpg",
-      "intro": "",
-      "bullets": []
-    },
-    {
-      "id": "yt_gRwSzKN9NsM",
-      "type": "youtube",
-      "video_id": "gRwSzKN9NsM",
-      "title": "Хватит платить за трекеры тренировок",
-      "channel": "Нейропросвещение",
-      "date": "01.12.2026",
-      "timestamp": 1796126428.0,
-      "url": "https://www.youtube.com/watch?v=gRwSzKN9NsM",
-      "thumbnail": "https://i.ytimg.com/vi/gRwSzKN9NsM/hqdefault.jpg",
-      "intro": "Разбор создания персонального фитнес-трекера с помощью ИИ без платных мобильных подписок.",
+      "category": "youtube",
+      "video_id": "8xf5Cvgs0W0",
+      "title": "Parameters & Return Values · How to Write Functions in Verse",
+      "channel": "Unreal Engine",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=8xf5Cvgs0W0",
+      "thumbnail": "https://i.ytimg.com/vi/8xf5Cvgs0W0/hqdefault.jpg",
+      "summary": "Руководство по созданию и использованию функций в языке Verse.",
       "bullets": [
-        {
-          "header": "Альтернатива платным трекерам",
-          "text": "Автор предлагает методику логирования тренировочного процесса и генерации прогрессивных программ занятий на базе языковых моделей."
-        }
+        "Передача параметров и обработка возвращаемых значений",
+        "Использование методов расширения в коде"
+      ]
+    },
+    {
+      "id": "yt_ITSJvNyFP7U",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "ITSJvNyFP7U",
+      "title": "Verse If Expressions & Control Flow",
+      "channel": "Unreal Engine",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=ITSJvNyFP7U",
+      "thumbnail": "https://i.ytimg.com/vi/ITSJvNyFP7U/hqdefault.jpg",
+      "summary": "Изучение логических операторов и управления потоком выполнения в Verse.",
+      "bullets": [
+        "Применение конструкций if, else if и else для ветвления кода",
+        "Работа с условиями, которые могут завершиться успехом или неудачей"
+      ]
+    },
+    {
+      "id": "yt_5f2YtyMOEQE",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "5f2YtyMOEQE",
+      "title": "Список дел на лето из 2004 года | 2 серия",
+      "channel": "SYNTX AI — все об ИИ",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=5f2YtyMOEQE",
+      "thumbnail": "https://i.ytimg.com/vi/5f2YtyMOEQE/hqdefault.jpg",
+      "summary": "Демонстрация второй серии анимационного проекта на тему ностальгии по 2004 году.",
+      "bullets": [
+        "Использование ИИ-инструментов при создании анимации",
+        "Отсылка к туториалам по генерации мультсериалов"
+      ]
+    },
+    {
+      "id": "yt_JvP-xWCR5a8",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "JvP-xWCR5a8",
+      "title": "ИИ-видео почти бесплатно и по-русски (MAGI-2 vs Seedance)",
+      "channel": "SYNTX AI — все об ИИ",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=JvP-xWCR5a8",
+      "thumbnail": "https://i.ytimg.com/vi/JvP-xWCR5a8/hqdefault.jpg",
+      "summary": "Тестирование китайской модели генерации видео MAGI-2 от компании Sand.ai.",
+      "bullets": [
+        "Генерация до 30 секунд видео в Full HD со встроенным звуком и липсинком",
+        "Сравнение качества русской речи и генерации сложных сцен с аналогами вроде Seedance и Kling"
+      ]
+    },
+    {
+      "id": "yt_TiWUNm_N_KI",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "TiWUNm_N_KI",
+      "title": "Как бомба без двигателя летит на 80 км",
+      "channel": "Волк Текнолоджи",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=TiWUNm_N_KI",
+      "thumbnail": "https://i.ytimg.com/vi/TiWUNm_N_KI/hqdefault.jpg",
+      "summary": "Технический разбор принципа действия планирующих авиабомб большой дальности.",
+      "bullets": [
+        "Анализ аэродинамической схемы и дальности полета без силовой установки",
+        "Применение систем наведения"
       ]
     },
     {
       "id": "yt_5UJgm-EaUdA",
       "type": "youtube",
+      "category": "youtube",
       "video_id": "5UJgm-EaUdA",
       "title": "Сбили 571 дрон. Почему склад всё равно горит?",
       "channel": "Волк Текнолоджи",
       "date": "01.12.2026",
-      "timestamp": 1796122802.0,
       "url": "https://www.youtube.com/watch?v=5UJgm-EaUdA",
       "thumbnail": "https://i.ytimg.com/vi/5UJgm-EaUdA/hqdefault.jpg",
-      "intro": "Аналитический разбор эффективности противодействия массированным налетам БПЛА и причин возгораний инфраструктуры при перехвате целей.",
+      "summary": "Анализ эффективности ПВО и причин возгорания объектов при массированных атаках дронов.",
       "bullets": [
-        {
-          "header": "Факторы вторичного ущерба",
-          "text": "Видео объясняет, почему даже при статистически высоком проценте сбитых дронов падение обломков, детонация боевой части и несдетонировавшее топливо способны вызывать масштабные пожары складов."
-        }
-      ]
-    },
-    {
-      "id": "yt_ympr_3VJjmM",
-      "type": "youtube",
-      "video_id": "ympr_3VJjmM",
-      "title": "Твой постоянный гость — а ты даже не знаешь его имени",
-      "channel": "Нейропросвещение",
-      "date": "01.12.2026",
-      "timestamp": 1796108425.0,
-      "url": "https://www.youtube.com/watch?v=ympr_3VJjmM",
-      "thumbnail": "https://i.ytimg.com/vi/ympr_3VJjmM/hqdefault.jpg",
-      "intro": "Короткий ролик о персонализации клиентского опыта и удержании постоянной аудитории с помощью современных инструментов.",
-      "bullets": [
-        {
-          "header": "Клиентский сервис",
-          "text": "Рассматривается важность идентификации постоянных клиентов и внедрения инструментов учета взаимодействий для повышения лояльности."
-        }
-      ]
-    },
-    {
-      "id": "yt_LawuoaaxlGI",
-      "type": "youtube",
-      "video_id": "LawuoaaxlGI",
-      "title": "RelayVSR — превращаем мыльное видео в 4K! Новый AI-апскейлер",
-      "channel": "StableDif",
-      "date": "01.12.2026",
-      "timestamp": 1796108403.0,
-      "url": "https://www.youtube.com/watch?v=LawuoaaxlGI",
-      "thumbnail": "https://i.ytimg.com/vi/LawuoaaxlGI/hqdefault.jpg",
-      "intro": "Презентация ИИ-модели RelayVSR для четырехкратного апскейла видео и оптимизированных нод для ComfyUI.",
-      "bullets": [
-        {
-          "header": "Архитектура RelayVSR",
-          "text": "Решение базируется на генеративной модели Wan 2.2 5B, восстанавливающей ключевые кадры (по умолчанию каждый 15-й), и компактном видеотрансформере на 31.9 млн параметров для интерполяции деталей."
-        },
-        {
-          "header": "Оптимизация под 12 ГБ VRAM",
-          "text": "Через кастомный набор Orex Nodes решена проблема утечек оперативной памяти и VRAM: апскейлер работает на видеокартах от 12 ГБ и поддерживает прерывание/возобновление обработки длинных видео."
-        }
-      ]
-    },
-    {
-      "id": "yt_l0O31HLOTM0",
-      "type": "youtube",
-      "video_id": "l0O31HLOTM0",
-      "title": "Year in Review 2026 | Inside Unreal",
-      "channel": "Unreal Engine",
-      "date": "30.11.2026",
-      "timestamp": 1796064128.0,
-      "url": "https://www.youtube.com/watch?v=l0O31HLOTM0",
-      "thumbnail": "https://i.ytimg.com/vi/l0O31HLOTM0/hqdefault.jpg",
-      "intro": "",
-      "bullets": []
-    },
-    {
-      "id": "yt_rIw2VZ9dxRo",
-      "type": "youtube",
-      "video_id": "rIw2VZ9dxRo",
-      "title": "Unreal Engine 5.9's New Multiplayer System Is INSANE!",
-      "channel": "Smart Poly",
-      "date": "30.11.2026",
-      "timestamp": 1796056761.0,
-      "url": "https://www.youtube.com/watch?v=rIw2VZ9dxRo",
-      "thumbnail": "https://i.ytimg.com/vi/rIw2VZ9dxRo/hqdefault.jpg",
-      "intro": "Обзор плагина Mass Characters в Unreal Engine 5.9 для масштабной оптимизации репликации NPC в сетевых проектах.",
-      "bullets": [
-        {
-          "header": "Архитектура Mass Entity",
-          "text": "Плагин заменяет традиционную «тяжелую» репликацию Character на легковесную ECS-систему Mass Entity с использованием Significance-based подхода для обновления только значимых акторов."
-        },
-        {
-          "header": "Прирост производительности",
-          "text": "Технология позволяет спавнить тысячи синхронизированных NPC с минимальной нагрузкой на клиентский FPS, серверные тики и пропускную способность сети, что применимо для MMO и масштабных симуляторов толпы."
-        }
+        "Статистика перехвата беспилотников",
+        "Факторы, приводящие к поражению целей несмотря на работу ПВО"
       ]
     },
     {
       "id": "yt_2YE8LlKZa-s",
       "type": "youtube",
+      "category": "youtube",
       "video_id": "2YE8LlKZa-s",
       "title": "Почему у Патриота кончаются ракеты",
       "channel": "Волк Текнолоджи",
       "date": "30.11.2026",
-      "timestamp": 1796050820.0,
       "url": "https://www.youtube.com/watch?v=2YE8LlKZa-s",
       "thumbnail": "https://i.ytimg.com/vi/2YE8LlKZa-s/hqdefault.jpg",
-      "intro": "Анализ причин дефицита зенитных управляемых ракет в батареях ЗРК Patriot в условиях интенсивных боевых действий.",
+      "summary": "Разбор факторов, влияющих на истощение боекомплекта зенитно-ракетных комплексов Patriot.",
       "bullets": [
-        {
-          "header": "Логистика и расход боекомплекта",
-          "text": "Рассматриваются дисбаланс между темпами промышленного производства дорогостоящих ракет-перехватчиков PAC-2/PAC-3 и плотностью современных ракетно-дроновых атак."
-        }
+        "Анализ соотношения затрат ракет-перехватчиков и средств нападения",
+        "Логистические и производственные ограничения"
       ]
     },
     {
-      "id": "yt_oMBBmz1qsvE",
+      "id": "yt_qNFtZqIw1jU",
       "type": "youtube",
-      "video_id": "oMBBmz1qsvE",
-      "title": "Почему Т-90М оказался лучше Арматы",
-      "channel": "Волк Текнолоджи",
-      "date": "30.11.2026",
-      "timestamp": 1796038224.0,
-      "url": "https://www.youtube.com/watch?v=oMBBmz1qsvE",
-      "thumbnail": "https://i.ytimg.com/vi/oMBBmz1qsvE/hqdefault.jpg",
-      "intro": "Сравнительный технический анализ серийного танка Т-90М «Прорыв» и перспективной платформы Т-14 «Армата».",
+      "category": "youtube",
+      "video_id": "qNFtZqIw1jU",
+      "title": "YaC Live 2026 уже завтра!",
+      "channel": "Яндекс",
+      "date": "01.12.2026",
+      "url": "https://www.youtube.com/watch?v=qNFtZqIw1jU",
+      "thumbnail": "https://i.ytimg.com/vi/qNFtZqIw1jU/hqdefault.jpg",
+      "summary": "Анонс технологической конференции YaC Live 2026 и презентация обновлений сервисов Яндекса.",
       "bullets": [
-        {
-          "header": "Модернизация Т-90М",
-          "text": "Машина получила обновленную башню, усовершенствованный прицельный комплекс и защитные модули (включая КАЗ «Арена-М»), но сохранила ограничения платформы Т-72 по скорости заднего хода и компоновке боекомплекта."
-        },
-        {
-          "header": "Причины выбора в пользу Т-90М",
-          "text": "Производство знакомого Т-90М экономически и логистически выгоднее Т-14 из-за готовых производственных линий, развитой базы запчастей и отработанной системы полевого ремонта."
-        }
+        "Ответы на пользовательские вопросы о работе Навигатора, Алисы, Лавки и Диска",
+        "Демонстрация новых технологий в прямом эфире"
       ]
     },
     {
-      "id": "yt_a5TG0XGy7O4",
+      "id": "yt_msspaQ5Gebw",
       "type": "youtube",
-      "video_id": "a5TG0XGy7O4",
-      "title": "Witness the Success of Forex Traders Expo & Summit Dubai 2026 – 6th Edition",
-      "channel": "Smart Vision",
-      "date": "29.11.2026",
-      "timestamp": 1795968859.0,
-      "url": "https://www.youtube.com/watch?v=a5TG0XGy7O4",
-      "thumbnail": "https://i.ytimg.com/vi/a5TG0XGy7O4/hqdefault.jpg",
-      "intro": "Видеоматериал об итогах проведения 6-го международного финансового форума Forex Traders Expo & Summit Dubai 2026.",
+      "category": "youtube",
+      "video_id": "msspaQ5Gebw",
+      "title": "Как математика помогает нам в жизни? | Дмитрий Побединский",
+      "channel": "Яндекс",
+      "date": "01.12.2026",
+      "url": "https://www.youtube.com/watch?v=msspaQ5Gebw",
+      "thumbnail": "https://i.ytimg.com/vi/msspaQ5Gebw/hqdefault.jpg",
+      "summary": "Видеоэссе популяризатора науки Дмитрия Побединского о прикладном значении математики.",
       "bullets": [
-        {
-          "header": "Событие индустрии",
-          "text": "Ролик посвящен отчету об успешном проведении профильного саммита трейдеров и участников рынка Forex в Дубае."
-        }
+        "Использование геометрии Лобачевского в алгоритмах машинного обучения",
+        "Примеры работы математических моделей в сервисах Яндекса (Алиса AI, роботы-доставщики)"
       ]
     },
     {
-      "id": "yt_WYA00lalsic",
+      "id": "yt_M5SOSgl2n8U",
       "type": "youtube",
-      "video_id": "WYA00lalsic",
-      "title": "ЭЛЬ-НИНЬО: ГЛАВНАЯ КЛИМАТИЧЕСКАЯ УГРОЗА",
-      "channel": "ОСНОВА",
-      "date": "29.11.2026",
-      "timestamp": 1795961435.0,
-      "url": "https://www.youtube.com/watch?v=WYA00lalsic",
-      "thumbnail": "https://i.ytimg.com/vi/WYA00lalsic/hqdefault.jpg",
-      "intro": "",
-      "bullets": []
-    },
-    {
-      "id": "yt_Bwe3pzgVMGE",
-      "type": "youtube",
-      "video_id": "Bwe3pzgVMGE",
-      "title": "FLOCK – Большой Брат XXI века",
-      "channel": "Droider",
-      "date": "29.11.2026",
-      "timestamp": 1795942804.0,
-      "url": "https://www.youtube.com/watch?v=Bwe3pzgVMGE",
-      "thumbnail": "https://i.ytimg.com/vi/Bwe3pzgVMGE/hqdefault.jpg",
-      "intro": "Разбор экосистемы умных камер наблюдения от частной американской компании Flock Safety и связанных с ней рисков тотальной слежки.",
+      "category": "youtube",
+      "video_id": "M5SOSgl2n8U",
+      "title": "Как математика помогает нам в жизни? | Дмитрий Побединский",
+      "channel": "Яндекс",
+      "date": "01.12.2026",
+      "url": "https://www.youtube.com/watch?v=M5SOSgl2n8U",
+      "thumbnail": "https://i.ytimg.com/vi/M5SOSgl2n8U/hqdefault.jpg",
+      "summary": "Видеоэссе популяризатора науки Дмитрия Побединского о прикладном значении математики.",
       "bullets": [
-        {
-          "header": "Принцип работы и развертывание",
-          "text": "Flock Safety предлагает камеры с распознаванием автомобильных номеров и характеристик машин, которые легко монтируются в любых локациях и объединяются в централизованную сеть поиска подозреваемых."
-        },
-        {
-          "header": "Проблема приватности",
-          "text": "Изначально созданная для поимки грабителей и угонщиков система фактически превратилась в инструмент массового отслеживания перемещений всех граждан, что вызывает критику общества."
-        }
-      ]
-    },
-    {
-      "id": "yt_qp4nIBmkGaQ",
-      "type": "youtube",
-      "video_id": "qp4nIBmkGaQ",
-      "title": "Повторяем тренд: Как я встретил Вашу Маму",
-      "channel": "SeTka Project | AI и Технологии",
-      "date": "27.11.2026",
-      "timestamp": 1795787278.0,
-      "url": "https://www.youtube.com/watch?v=qp4nIBmkGaQ",
-      "thumbnail": "https://i.ytimg.com/vi/qp4nIBmkGaQ/hqdefault.jpg",
-      "intro": "Практическое руководство по созданию вирусных ИИ-роликов с участием пользователя с помощью сервиса Syntx и модели Seedance 2.5.",
-      "bullets": [
-        {
-          "header": "Подготовка референсов и окружения",
-          "text": "Для генерации используются исходные фотографии пользователя и генерация фоновых локаций через модель GPT Image 2.6 с настройкой промпта под конкретный тренд."
-        },
-        {
-          "header": "Настройка генерации в Seedance 2.5",
-          "text": "В интерфейсе Syntx настраивается Omni Reference, задаются параметры качества и соотношения сторон, а референсы персонажей и объектов привязываются через символ '@'."
-        }
-      ]
-    },
-    {
-      "id": "yt_cObDPk1roYI",
-      "type": "youtube",
-      "video_id": "cObDPk1roYI",
-      "title": "177 видео про ИИ-реализм за 20 минут: что реально работает",
-      "channel": "SYNTX AI — все об ИИ",
-      "date": "27.11.2026",
-      "timestamp": 1795777441.0,
-      "url": "https://www.youtube.com/watch?v=cObDPk1roYI",
-      "thumbnail": "https://i.ytimg.com/vi/cObDPk1roYI/hqdefault.jpg",
-      "intro": "Анализ 177 экспертных руководств по генерации фотореалистичных ИИ-видео с выжимкой эффективных методик пайплайна.",
-      "bullets": [
-        {
-          "header": "Подготовка референсов и локаций",
-          "text": "Для генерации карт персонажей оптимально использовать GPT Image (включая тренд карты без головы для общих планов), а для окружения в ракурсе три четверти — Nano Banana."
-        },
-        {
-          "header": "Пайплайн Seedance 2.5",
-          "text": "Для видео применяется модель Seedance 2.5 с соблюдением пяти правил формулирования реалистичных промптов, генерацией мультишотов за один проход и очисткой от нежелательных аудиодорожек."
-        }
+        "Использование геометрии Лобачевского в алгоритмах машинного обучения",
+        "Примеры работы математических моделей в сервисах Яндекса (Алиса AI, роботы-доставщики)"
       ]
     }
   ]
