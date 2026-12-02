@@ -2,6 +2,7 @@ import os
 import re
 import json
 import html
+import time
 import subprocess
 import urllib.request
 import urllib.parse
@@ -268,15 +269,20 @@ def call_gemini(prompt, models):
             "generationConfig": {"responseMimeType": "application/json"}
         }
         data = json.dumps(payload).encode("utf-8")
-        req = urllib.request.Request(endpoint, data=data, headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-                text = body["candidates"][0]["content"]["parts"][0]["text"]
-                print(f"Gemini OK: {model}")
-                return json.loads(text)
-        except Exception as e:
-            print(f"Gemini fallback from {model}: {e}")
+        for attempt in range(2):
+            req = urllib.request.Request(endpoint, data=data, headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=75) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                    text = body["candidates"][0]["content"]["parts"][0]["text"]
+                    print(f"Gemini OK: {model}")
+                    return json.loads(text)
+            except Exception as e:
+                print(f"Gemini fallback from {model} (try {attempt + 1}): {e}")
+                if attempt == 0 and ("503" in str(e) or "timed out" in str(e).lower()):
+                    time.sleep(3)
+                else:
+                    break
     return None
 
 
@@ -307,6 +313,8 @@ def filter_and_summarize_news(raw_items):
     selected_indices = set()
     groups = stage1["groups"][:16]
     for g in groups:
+        if not isinstance(g, dict):
+            continue
         for i in g.get("indices", []):
             if isinstance(i, int) and 0 <= i < len(raw_items):
                 selected_indices.add(i)
@@ -323,6 +331,8 @@ def filter_and_summarize_news(raw_items):
 
     articles_block = []
     for g_idx, g in enumerate(groups):
+        if not isinstance(g, dict):
+            continue
         idxs = [i for i in g.get("indices", []) if isinstance(i, int) and 0 <= i < len(raw_items)]
         if not idxs:
             continue
@@ -342,41 +352,66 @@ def filter_and_summarize_news(raw_items):
         "- Заголовок: точная суть события.\n"
         "- date: строго в формате ДД.ММ.ГГГГ.\n"
         "- intro: 2 плотных предложения с главной сутью события.\n"
-        "- bullets: от 2 до 4 тематических пунктов. Заголовок каждого пункта (title) должен отражать конкретную тему (например: 'Технические характеристики', 'Производительность и тесты', 'Интеграция и API', 'Условия и сроки'). ЗАПРЕЩЕНО использовать слова 'Детали', 'Основное', 'Суть', 'Подробности'.\n"
+        "- bullets: от 2 до 4 тематических пунктов. Каждый пункт в массиве bullets ДОЛЖЕН быть JSON-объектом вида {\"title\": \"...\", \"text\": \"...\", \"source_idx\": 0}. Заголовок пункта (title) должен отражать конкретную тему (например: 'Технические характеристики', 'Производительность и тесты', 'Интеграция и API', 'Условия и сроки'). ЗАПРЕЩЕНО использовать слова 'Детали', 'Основное', 'Суть', 'Подробности'.\n"
         "- Для intro и каждого пункта укажи точный номер source_idx статьи, откуда взят факт.\n"
         "Верни строго JSON:\n"
         '{"cards": [{"title": "...", "date": "02.12.2026", "category": "ai", "intro": "...", "intro_source_idx": 0, "bullets": [{"title": "...", "text": "...", "source_idx": 0}]}]}\n\n'
         + "\n\n".join(articles_block)
     )
 
-    stage2 = call_gemini(prompt_stage2, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"])
+    stage2 = call_gemini(prompt_stage2, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])
     if not stage2 or not isinstance(stage2.get("cards"), list):
         return []
 
     final_cards = []
     for card in stage2["cards"]:
+        if not isinstance(card, dict):
+            continue
         intro_idx = card.get("intro_source_idx", 0)
-        if not isinstance(intro_idx, int) or intro_idx >= len(raw_items):
+        if not isinstance(intro_idx, int) or intro_idx < 0 or intro_idx >= len(raw_items):
             intro_idx = 0
         main_src = raw_items[intro_idx]
 
         bullets_clean = []
         card_img = main_src.get("image", "")
-        for b in card.get("bullets", []):
-            b_idx = b.get("source_idx", intro_idx)
-            if not isinstance(b_idx, int) or b_idx >= len(raw_items):
-                b_idx = intro_idx
-            b_src = raw_items[b_idx]
-            if not card_img and b_src.get("image"):
-                card_img = b_src["image"]
+        raw_bullets = card.get("bullets", [])
+        if not isinstance(raw_bullets, list):
+            raw_bullets = []
 
-            b_title = str(b.get("title", "Технический обзор")).strip().rstrip(":")
-            if b_title.lower() in BANNED_BULLET_TITLES:
-                b_title = "Технические параметры"
+        for b in raw_bullets:
+            if isinstance(b, dict):
+                b_idx = b.get("source_idx", intro_idx)
+                if not isinstance(b_idx, int) or b_idx < 0 or b_idx >= len(raw_items):
+                    b_idx = intro_idx
+                b_src = raw_items[b_idx]
+                if not card_img and b_src.get("image"):
+                    card_img = b_src["image"]
+
+                b_title = str(b.get("title", "Технический обзор")).strip().rstrip(":")
+                if b_title.lower() in BANNED_BULLET_TITLES or not b_title:
+                    b_title = "Технические параметры"
+                b_text = str(b.get("text", "")).strip()
+            elif isinstance(b, str) and b.strip():
+                b_src = main_src
+                raw_s = b.strip()
+                if ":" in raw_s and len(raw_s.split(":", 1)[0]) <= 45:
+                    t_part, txt_part = raw_s.split(":", 1)
+                    b_title = t_part.strip().lstrip("-•* ")
+                    b_text = txt_part.strip()
+                else:
+                    b_title = "Технические параметры"
+                    b_text = raw_s.lstrip("-•* ")
+                if b_title.lower() in BANNED_BULLET_TITLES or not b_title:
+                    b_title = "Технические параметры"
+            else:
+                continue
+
+            if not b_text:
+                continue
 
             bullets_clean.append({
                 "title": b_title,
-                "text": str(b.get("text", "")).strip(),
+                "text": b_text,
                 "source_name": b_src["source"],
                 "source_url": b_src["url"]
             })
@@ -398,7 +433,7 @@ def filter_and_summarize_news(raw_items):
     return final_cards
 
 
-# --- БЛОК YOUTUBE И ЯНДЕКС ДИСК (БЕЗ АВТОУДАЛЕНИЯ, С ПОДДЕРЖКОЙ ПАПКИ ПРИЛОЖЕНИЯ app:/) ---
+# --- БЛОК YOUTUBE И ЯНДЕКС ДИСК (БЕЗ АВТОУДАЛЕНИЯ, С ПОДДЕРЖКОЙ ПАПКИ ПРИЛОЖЕНИЯ app:) ---
 
 def extract_video_id(item):
     if not isinstance(item, dict):
@@ -438,6 +473,11 @@ def get_yadisk_free_bytes():
         free = max(0, total - used)
         print(f"Yandex Disk free space: {free / (1024*1024):.1f} MB")
         return free
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            return None
+        print(f"Yandex Disk quota check error: {e}")
+        return 0
     except Exception as e:
         print(f"Yandex Disk quota check error: {e}")
         return 0
@@ -451,12 +491,12 @@ def ensure_yadisk_folder():
         if e.code == 409:
             return
         if e.code == 403:
-            print("Root access 403 Forbidden -> switching to app:/ folder")
+            print("Root access 403 Forbidden -> switching to app: folder")
             YANDEX_FOLDER = "app:"
             try:
                 yadisk_request("GET", "/resources", params={"path": YANDEX_FOLDER})
             except Exception as e2:
-                print(f"Yandex app:/ folder error: {e2}")
+                print(f"Yandex app: folder error: {e2}")
         else:
             print(f"Yandex folder error: {e}")
 
@@ -479,9 +519,9 @@ def list_existing_yadisk_videos():
 
 def download_and_upload_to_yadisk(video_id):
     free_bytes = get_yadisk_free_bytes()
-    if free_bytes < MIN_FREE_BYTES:
+    if free_bytes is not None and free_bytes < MIN_FREE_BYTES:
         print(f"Yandex Disk full ({free_bytes / (1024*1024):.1f} MB free). Skipping {video_id} until manual cleanup.")
-        return None
+        return None, True
 
     os.makedirs("temp_vid", exist_ok=True)
     local_path = os.path.join("temp_vid", f"{video_id}.mp4")
@@ -502,24 +542,24 @@ def download_and_upload_to_yadisk(video_id):
         print(f"yt-dlp failed for {video_id}: {e}")
         if os.path.exists(local_path):
             os.remove(local_path)
-        return None
+        return None, False
 
     if not os.path.exists(local_path):
-        return None
+        return None, False
 
     file_size = os.path.getsize(local_path)
     free_bytes = get_yadisk_free_bytes()
-    if file_size + (50 * 1024 * 1024) > free_bytes:
+    if free_bytes is not None and (file_size + (50 * 1024 * 1024) > free_bytes):
         print(f"Not enough space on Yandex Disk for {video_id} ({file_size / (1024*1024):.1f} MB). Pausing upload.")
         os.remove(local_path)
-        return None
+        return None, True
 
     remote_path = f"{YANDEX_FOLDER}/{video_id}.mp4"
     try:
         up_info = yadisk_request("GET", "/resources/upload", params={"path": remote_path, "overwrite": "true"})
         href = up_info.get("href")
         if not href:
-            return None
+            return None, False
         with open(local_path, "rb") as f:
             file_bytes = f.read()
         req = urllib.request.Request(href, data=file_bytes, method="PUT")
@@ -530,10 +570,16 @@ def download_and_upload_to_yadisk(video_id):
         meta = yadisk_request("GET", "/resources", params={"path": remote_path})
         public_url = meta.get("public_url")
         print(f"Uploaded {video_id}.mp4 to Yandex Disk ({remote_path}) -> {public_url}")
-        return public_url
+        return public_url, False
+    except urllib.error.HTTPError as e:
+        if e.code == 507:
+            print("Yandex Disk returned 507 Insufficient Storage. Pausing downloads until manual cleanup.")
+            return None, True
+        print(f"Yandex upload HTTP error for {video_id}: {e}")
+        return None, False
     except Exception as e:
         print(f"Yandex upload error for {video_id}: {e}")
-        return None
+        return None, False
     finally:
         if os.path.exists(local_path):
             os.remove(local_path)
@@ -659,13 +705,16 @@ def fetch_youtube_videos(yt_channels, existing_items):
             if uploads_done >= 8:
                 break
             if not v.get("yadisk_url"):
-                if get_yadisk_free_bytes() < MIN_FREE_BYTES:
+                free_bytes = get_yadisk_free_bytes()
+                if free_bytes is not None and free_bytes < MIN_FREE_BYTES:
                     print("Storage limit reached on Yandex Disk. Pausing downloads until manual cleanup.")
                     break
-                pub_url = download_and_upload_to_yadisk(v["videoId"])
+                pub_url, disk_full = download_and_upload_to_yadisk(v["videoId"])
                 if pub_url:
                     v["yadisk_url"] = pub_url
                     uploads_done += 1
+                if disk_full:
+                    break
 
     need_summary = [v for v in videos if not v.get("summary") and v.get("description")][:12]
     if need_summary and GEMINI_API_KEY:
@@ -678,9 +727,11 @@ def fetch_youtube_videos(yt_channels, existing_items):
             'Формат JSON: {"videos": [{"idx": 0, "summary": "...", "bullets": ["...", "..."]}]}\n\n'
             + "\n\n".join(blocks)
         )
-        res_yt = call_gemini(prompt_yt, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"])
+        res_yt = call_gemini(prompt_yt, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])
         if res_yt and isinstance(res_yt.get("videos"), list):
             for entry in res_yt["videos"]:
+                if not isinstance(entry, dict):
+                    continue
                 i = entry.get("idx")
                 if isinstance(i, int) and 0 <= i < len(need_summary):
                     need_summary[i]["summary"] = str(entry.get("summary", "")).strip()
@@ -702,6 +753,10 @@ def main():
     print(f"RSS raw items: {len(raw_news)}")
 
     news_cards = filter_and_summarize_news(raw_news)
+    if not news_cards:
+        news_cards = [it for it in existing_items if it.get("type") == "news"]
+        print(f"Preserved previous news cards due to temporary API issue: {len(news_cards)}")
+
     yt_cards = fetch_youtube_videos(yt_channels, existing_items)
 
     fresh_yt_ids = {v["videoId"] for v in yt_cards if v.get("videoId")}
