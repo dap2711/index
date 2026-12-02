@@ -1,210 +1,64 @@
 {
-  "companies": [
-    "Яндекс",
-    "Сбер",
-    "VK",
-    "Т-Банк",
-    "Лаборатория Касперского",
-    "Google",
-    "Apple",
-    "Microsoft",
-    "OpenAI",
-    "Meta",
-    "Anthropic",
-    "Amazon",
-    "NVIDIA",
-    "xAI",
-    "Huawei",
-    "Xiaomi",
-    "Alibaba",
-    "Qwen",
-    "Baidu",
-    "ByteDance",
-    "Tencent",
-    "DeepSeek",
-    "Lenovo",
-    "Honor",
-    "Oppo",
-    "Vivo",
-    "Zhipu AI",
-    "Moonshot AI"
-  ],
+  "companies": {
+    "Russia": [
+      "Яндекс", "Yandex", "Сбер", "Sber", "SberDevices", "GigaChat", "Kandinsky",
+      "VK", "ВКонтакте", "Маруся", "Т-Банк", "Т-Технологии", "Gen-T",
+      "Лаборатория Касперского", "Kaspersky", "Аквариус", "Yadro", "Fplus"
+    ],
+    "USA": [
+      "Google", "Alphabet", "Gemini", "Gemma", "Android", "Pixel",
+      "Apple", "Apple Intelligence", "iOS", "macOS", "iPhone", "MacBook", "Vision Pro",
+      "Microsoft", "Copilot", "Windows", "Azure", "GitHub", "Surface",
+      "OpenAI", "ChatGPT", "GPT", "Sora",
+      "Meta", "Llama", "Quest", "Ray-Ban Meta",
+      "Anthropic", "Claude", "MCP",
+      "Amazon", "AWS", "Alexa",
+      "NVIDIA", "Nemotron", "CUDA", "Omniverse",
+      "xAI", "Grok", "HP", "Dell",
+      "Epic Games", "Unreal Engine", "UE5", "MetaHuman"
+    ],
+    "China": [
+      "Huawei", "Pangu", "HarmonyOS",
+      "Xiaomi", "Redmi", "POCO", "HyperOS", "MiLM",
+      "Alibaba", "Qwen",
+      "Baidu", "Ernie",
+      "ByteDance", "Doubao", "TikTok", "CapCut", "Seedance",
+      "Tencent", "Hunyuan", "WeChat",
+      "DeepSeek",
+      "Lenovo", "Motorola",
+      "Honor", "MagicOS", "Oppo", "ColorOS", "Vivo", "OriginOS",
+      "Zhipu AI", "GLM", "Moonshot AI", "Kimi"
+    ]
+  },
   "rss_feeds": [
-    {
-      "name": "Google News: ИИ и нейросети",
-      "url": "https://news.google.com/rss/search?q=ИИ+нейросети+релиз+модель+when:1d&hl=ru&gl=RU&ceid=RU:ru"
-    },
-    {
-      "name": "Google News: Смартфоны и гаджеты",
-      "url": "https://news.google.com/rss/search?q=анонс+смартфон+гаджет+Яндекс+Apple+Xiaomi+Huawei+when:1d&hl=ru&gl=RU&ceid=RU:ru"
-    },
-    {
-      "name": "Google News: AI Tech Global",
-      "url": "https://news.google.com/rss/search?q=(OpenAI+OR+Google+Gemini+OR+Anthropic+OR+DeepSeek+OR+Qwen+OR+NVIDIA)+release+when:1d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
-      "name": "Habr: Искусственный интеллект",
-      "url": "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/?fl=ru"
-    },
-    {
-      "name": "3DNews: Новости",
-      "url": "https://3dnews.ru/news/rss/"
-    }
+    {"name": "Google News AI & Tech RU", "url": "https://news.google.com/rss/search?q=Яндекс+OR+Сбер+OR+нейросети+OR+искусственный+интеллект+релиз&hl=ru&gl=RU&ceid=RU:ru", "category": "ai"},
+    {"name": "Google News Tech EN", "url": "https://news.google.com/rss/search?q=(OpenAI+OR+Google+Gemini+OR+Apple+OR+Microsoft+OR+NVIDIA+OR+Anthropic+OR+Meta+Llama+OR+DeepSeek+OR+Qwen+OR+Xiaomi+OR+Huawei)+release+OR+launch&hl=en-US&gl=US&ceid=US:en", "category": "ai"},
+    {"name": "Google News Unreal Engine", "url": "https://news.google.com/rss/search?q=Unreal+Engine+OR+Epic+Games+MetaHuman+release+OR+update&hl=en-US&gl=US&ceid=US:en", "category": "ai"},
+    {"name": "Habr AI & Dev", "url": "https://habr.com/ru/rss/hub/artificial_intelligence/all/?fl=ru", "category": "ai"},
+    {"name": "3DNews", "url": "https://3dnews.ru/news/rss/", "category": "ai"},
+    {"name": "Google News Мурманск", "url": "https://news.google.com/rss/search?q=Мурманск+OR+Мурманская+область&hl=ru&gl=RU&ceid=RU:ru", "category": "misc"},
+    {"name": "Google News Цифровой рубль", "url": "https://news.google.com/rss/search?q=цифровой+рубль&hl=ru&gl=RU&ceid=RU:ru", "category": "misc"}
   ],
   "youtube_channels": [
-    {
-      "name": "808",
-      "channel_id": "UCRP4EhX1Op-jL7D87PB3qhQ"
-    },
-    {
-      "name": "ComfyUI Workflow Blog",
-      "channel_id": "UCENpHj4RqKfxaAGbiDp0QAA"
-    },
-    {
-      "name": "Droider",
-      "channel_id": "UCY03gpyR__MuJtBpoSyIGnw"
-    },
-    {
-      "name": "KirA-ComfyUI",
-      "channel_id": "UC4N4q2afYPayTthoQdYPQtA"
-    },
-    {
-      "name": "QWERTY",
-      "channel_id": "UCMR8RxR6J8U5QIJmUTADLAA"
-    },
-    {
-      "name": "SeTka Project | AI и Технологии",
-      "channel_id": "UC0GJ7Hs4YqH4wk8PPahMdRw"
-    },
-    {
-      "name": "Smart Poly",
-      "channel_id": "UCp1e34nrTQqVXkNU5ekH9CQ"
-    },
-    {
-      "name": "Smart Vision",
-      "channel_id": "UC2oQR9C5Dsa0kUOvQOZ-HfQ"
-    },
-    {
-      "name": "StableDif",
-      "channel_id": "UCZ27fIfsyzgBtaH0SVFvpEA"
-    },
-    {
-      "name": "SYNTX AI — все об ИИ",
-      "channel_id": "UCmxeYVU2qMS-w5G3QQpQ1tA"
-    },
-    {
-      "name": "Wylsacom",
-      "channel_id": "UCt7sv-NKh44rHAEb-qCCxvA"
-    },
-    {
-      "name": "АИшник",
-      "channel_id": "UCFOXt5OtaQkuk0BAF3_JMWA"
-    },
-    {
-      "name": "Волк Текнолоджи",
-      "channel_id": "UCgnTYQ43RTATIM3EJ6Xnwhw"
-    },
-    {
-      "name": "НЕЙРОСЕТИ: Midjourney, Kling Ai, Photoshop ",
-      "channel_id": "UCL9qmgOJwczxpMmtgKwDDeA"
-    },
-    {
-      "name": "Нейропросвещение",
-      "channel_id": "UCRdFU98_6_SVmtSfhPaKDKw"
-    },
-    {
-      "name": "ОСНОВА",
-      "channel_id": "UC1a2rnuwCw6rEbAxclIHkng"
-    },
-    {
-      "name": "Инженерная и компьютерная графика AutoCAD",
-      "channel_id": "UC0vRB08PPFjJj5eDiCp3DrQ"
-    },
-    {
-      "name": "ЭйАй Генератьон",
-      "channel_id": "UCo2q87E0HlAweBEnhkAKjRw"
-    },
-    {
-      "name": "Яндекс",
-      "channel_id": "UCixlrqz8w-oa4UzdKyHLMaA"
-    }
-  ],
-  "youtube_channel_ids": [
-    {
-      "name": "808",
-      "id": "UCRP4EhX1Op-jL7D87PB3qhQ"
-    },
-    {
-      "name": "ComfyUI Workflow Blog",
-      "id": "UCENpHj4RqKfxaAGbiDp0QAA"
-    },
-    {
-      "name": "Droider",
-      "id": "UCY03gpyR__MuJtBpoSyIGnw"
-    },
-    {
-      "name": "KirA-ComfyUI",
-      "id": "UC4N4q2afYPayTthoQdYPQtA"
-    },
-    {
-      "name": "QWERTY",
-      "id": "UCMR8RxR6J8U5QIJmUTADLAA"
-    },
-    {
-      "name": "SeTka Project",
-      "id": "UC0GJ7Hs4YqH4wk8PPahMdRw"
-    },
-    {
-      "name": "Smart Poly",
-      "id": "UCp1e34nrTQqVXkNU5ekH9CQ"
-    },
-    {
-      "name": "Smart Vision",
-      "id": "UC2oQR9C5Dsa0kUOvQOZ-HfQ"
-    },
-    {
-      "name": "StableDif",
-      "id": "UCZ27fIfsyzgBtaH0SVFvpEA"
-    },
-    {
-      "name": "SYNTX AI",
-      "id": "UCmxeYVU2qMS-w5G3QQpQ1tA"
-    },
-    {
-      "name": "Wylsacom",
-      "id": "UCt7sv-NKh44rHAEb-qCCxvA"
-    },
-    {
-      "name": "АИшник",
-      "id": "UCFOXt5OtaQkuk0BAF3_JMWA"
-    },
-    {
-      "name": "Волк Текнолоджи",
-      "id": "UCgnTYQ43RTATIM3EJ6Xnwhw"
-    },
-    {
-      "name": "НЕЙРОСЕТИ Midjourney",
-      "id": "UCL9qmgOJwczxpMmtgKwDDeA"
-    },
-    {
-      "name": "Нейропросвещение",
-      "id": "UCRdFU98_6_SVmtSfhPaKDKw"
-    },
-    {
-      "name": "ОСНОВА",
-      "id": "UC1a2rnuwCw6rEbAxclIHkng"
-    },
-    {
-      "name": "Компьютерная Графика",
-      "id": "UC0vRB08PPFjJj5eDiCp3DrQ"
-    },
-    {
-      "name": "ЭйАй Генератьон",
-      "id": "UCo2q87E0HlAweBEnhkAKjRw"
-    },
-    {
-      "name": "Яндекс",
-      "id": "UCixlrqz8w-oa4UzdKyHLMaA"
-    }
+    {"name": "808", "handle": "@808media", "channel_id": ""},
+    {"name": "ComfyUI Workflow Blog", "handle": "@ComfyUIworkflows", "channel_id": ""},
+    {"name": "Droider", "handle": "@droiderru", "channel_id": ""},
+    {"name": "KirA-ComfyUI", "handle": "@KirA-ComfyUI", "channel_id": ""},
+    {"name": "QWERTY", "handle": "@QWERTY", "channel_id": ""},
+    {"name": "SeTka Project", "handle": "", "channel_id": "UC0GJ7Hs4YqH4wk8PPahMdRw"},
+    {"name": "Smart Poly", "handle": "@SmartPoly", "channel_id": ""},
+    {"name": "Smart Vision", "handle": "@SmartVisionAI", "channel_id": ""},
+    {"name": "StableDif", "handle": "@StableDif", "channel_id": ""},
+    {"name": "SYNTX AI", "handle": "@SYNTXAI", "channel_id": ""},
+    {"name": "Wylsacom", "handle": "@Wylsacom", "channel_id": ""},
+    {"name": "АИшник", "handle": "@aishnik", "channel_id": ""},
+    {"name": "Волк Текнолоджи", "handle": "@VolkTechnology", "channel_id": ""},
+    {"name": "НЕЙРОСЕТИ: Midjourney", "handle": "@neuroseti_mj", "channel_id": ""},
+    {"name": "Нейропросвещение", "handle": "@neuroprosveshenie", "channel_id": ""},
+    {"name": "ОСНОВА", "handle": "@osnova_tech", "channel_id": ""},
+    {"name": "Компьютерная Графика", "handle": "@cg_channel_ru", "channel_id": ""},
+    {"name": "ЭйАй Генератьон", "handle": "@ai_generation_ru", "channel_id": ""},
+    {"name": "Яндекс", "handle": "@yandex", "channel_id": ""},
+    {"name": "Unreal Engine", "handle": "@UnrealEngine", "channel_id": "UCBobmJyzsJ6Ll7UbfhI4iwQ"}
   ]
 }
