@@ -241,7 +241,7 @@ def download_article_content(item):
             if len(txt) > 50:
                 clean_p.append(txt)
         if len(clean_p) >= 2:
-            full_text = "\n".join(clean_p)[:3500]
+            full_text = "\n".join(clean_p)[:8000]
     except Exception:
         pass
 
@@ -249,7 +249,7 @@ def download_article_content(item):
         try:
             jina_txt = http_get("https://r.jina.ai/" + url, timeout=8)
             if len(jina_txt) > 250:
-                full_text = jina_txt[:3500]
+                full_text = jina_txt[:8000]
         except Exception:
             pass
 
@@ -266,7 +266,7 @@ def call_gemini(prompt, models):
         endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json"}
+            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 8192}
         }
         data = json.dumps(payload).encode("utf-8")
         for attempt in range(2):
@@ -342,7 +342,7 @@ def filter_and_summarize_news(raw_items):
             it = raw_items[i]
             articles_block.append(
                 f"СТАТЬЯ source_idx={i} | Источник: {it['source']} | Дата: {it['date']}\n"
-                f"Заголовок: {it['title']}\nТекст: {it.get('full_text', it['snippet'])[:2200]}"
+                f"Заголовок: {it['title']}\nТекст: {it.get('full_text', it['snippet'])[:6000]}"
             )
 
     prompt_stage2 = (
@@ -351,8 +351,8 @@ def filter_and_summarize_news(raw_items):
         "- Никаких пустых оценок ('революционный', 'открывает новые возможности'). Только факты, цифры, параметры, цены, версии и сроки.\n"
         "- Заголовок: точная суть события.\n"
         "- date: строго в формате ДД.ММ.ГГГГ.\n"
-        "- intro: 2 плотных предложения с главной сутью события.\n"
-        "- bullets: от 2 до 4 тематических пунктов. Каждый пункт в массиве bullets ДОЛЖЕН быть JSON-объектом вида {\"title\": \"...\", \"text\": \"...\", \"source_idx\": 0}. Заголовок пункта (title) должен отражать конкретную тему (например: 'Технические характеристики', 'Производительность и тесты', 'Интеграция и API', 'Условия и сроки'). ЗАПРЕЩЕНО использовать слова 'Детали', 'Основное', 'Суть', 'Подробности'.\n"
+        "- intro: 4-5 плотных предложений: главная суть события, контекст, почему это важно, ключевые цифры и даты.\n"
+        "- bullets: от 3 до 5 тематических пунктов. Каждый пункт в массиве bullets ДОЛЖЕН быть JSON-объектом вида {\"title\": \"...\", \"text\": \"...\", \"source_idx\": 0}. Текст каждого пункта — 3-4 развёрнутых предложения: конкретные параметры, цифры, версии, сроки, цены, сравнение с предыдущими версиями и практические последствия, всё из текста статьи, без воды. Заголовок пункта (title) должен отражать конкретную тему (например: 'Технические характеристики', 'Производительность и тесты', 'Интеграция и API', 'Условия и сроки'). ЗАПРЕЩЕНО использовать слова 'Детали', 'Основное', 'Суть', 'Подробности'.\n"
         "- Для intro и каждого пункта укажи точный номер source_idx статьи, откуда взят факт.\n"
         "Верни строго JSON:\n"
         '{"cards": [{"title": "...", "date": "02.12.2026", "category": "ai", "intro": "...", "intro_source_idx": 0, "bullets": [{"title": "...", "text": "...", "source_idx": 0}]}]}\n\n'
@@ -761,15 +761,20 @@ def main():
 
     fresh_yt_ids = {v["videoId"] for v in yt_cards if v.get("videoId")}
     preserved_yt = []
-    for it in existing_items:
-        if it.get("type") == "youtube" and it.get("yadisk_url"):
-            vid = extract_video_id(it)
-            if vid and vid not in fresh_yt_ids:
-                copy_it = dict(it)
-                copy_it["videoId"] = vid
-                preserved_yt.append(copy_it)
-                if len(preserved_yt) >= 20:
-                    break
+    seen_preserved = set()
+    old_yt = [it for it in existing_items if it.get("type") == "youtube"]
+    # Сначала ролики, уже загруженные на Яндекс Диск, затем остальные
+    old_yt.sort(key=lambda it: 0 if it.get("yadisk_url") else 1)
+    for it in old_yt:
+        vid = extract_video_id(it)
+        if not vid or vid in fresh_yt_ids or vid in seen_preserved:
+            continue
+        copy_it = dict(it)
+        copy_it["videoId"] = vid
+        preserved_yt.append(copy_it)
+        seen_preserved.add(vid)
+        if len(preserved_yt) >= 40:
+            break
 
     all_items = news_cards + yt_cards + preserved_yt
     updated_at = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
