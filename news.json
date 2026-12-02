@@ -1,6 +1,46 @@
 [
   {
     "title": "...",
+    "summary": "First thesis: ...\nSecond thesis: ...\nThird thesis: ...",
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.1",
+    "source": "ComfyUI (GitHub Releases)",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-12-02 00:58"
+  },
+  {
+    "title": "GitHub прекращает поддержку правил выбора моделей для Copilot",
+    "summary": "GitHub закрывает превью-версию правил таргетирования моделей для Copilot Business и Enterprise. Поддержка функции будет полностью прекращена 12 января 2027 года. Администраторам рекомендуется настроить доступ к моделям вручную до указанной даты во избежание сбоев.",
+    "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+    "source": "GitHub Changelog",
+    "category": "Инструменты, 3D и разработка",
+    "published": "2026-12-01 22:10"
+  },
+  {
+    "title": "Short title < 75 chars",
+    "summary": "Point 1: main fact.\nPoint 2: details/numbers.\nPoint 3: practical conclusion.",
+    "url": "https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/",
+    "source": "Android Blog",
+    "category": "ИТ-гиганты и медиа",
+    "published": "2026-12-01 19:00"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://www.securitylab.ru/news/584955.php",
+    "source": "SecurityLab.ru",
+    "category": "Российские медиа и финансы",
+    "published": "2026-12-01 19:04"
+  },
+  {
+    "title": "...",
+    "summary": "...",
+    "url": "https://www.youtube.com/watch?v=OMJP67YRNXc",
+    "source": "Google DeepMind (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-01 17:05"
+  },
+  {
+    "title": "...",
     "summary": "Thesis 1\nThesis 2\nThesis 3",
     "url": "https://openai.com/index/openai-aws-reinvent-2026",
     "source": "OpenAI / ChatGPT",
