@@ -1,24 +1,33 @@
 {
-  "updated_at": "02.12.2026 19:18 UTC",
+  "updated_at": "03.12.2026 00:03 МСК",
   "items": [
     {
-      "id": "news_3554388813634839362",
-      "type": "ai",
-      "category": "ai",
-      "title": "Nvidia представила Nemotron 4 — открытые LLM для корпоративных агентов и программирования",
-      "date": "01.12.2026",
-      "intro": "Nvidia анонсировала семейство открытых языковых моделей Nemotron 4 для автоматизации и корпоративных ИИ-агентов. Первая модель серии, Nemotron 4 Super, выйдет в начале 2027 года.",
-      "source_name": "3DNews",
-      "source_url": "https://3dnews.ru/1152039",
-      "image": "",
-      "bullets": [
-        {
-          "heading": "Производительность и обучение",
-          "text": "Пропускная способность Nemotron 4 Super в отдельных тестах превышает стандартные показатели до пяти раз. Данные для обучения моделей предоставили партнеры Mistral, Perplexity и Cognition, а дообучение проводится клиентами на собственных данных.",
-          "source_name": "3DNews",
-          "source_url": "https://3dnews.ru/1152039"
-        }
-      ]
+      "id": "yt_nac6j7kbu9Q",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "nac6j7kbu9Q",
+      "title": "Шальная императрица 40qwerty",
+      "channel": "Екатерина Кочетова",
+      "date": "21.10.2023",
+      "url": "https://www.youtube.com/watch?v=nac6j7kbu9Q",
+      "thumbnail": "https://i.ytimg.com/vi/nac6j7kbu9Q/hqdefault.jpg",
+      "summary": "",
+      "bullets": [],
+      "yadisk_url": ""
+    },
+    {
+      "id": "yt_h3Bh7m46PqU",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "h3Bh7m46PqU",
+      "title": "Terrion 7360",
+      "channel": "Екатерина Кочетова",
+      "date": "17.06.2022",
+      "url": "https://www.youtube.com/watch?v=h3Bh7m46PqU",
+      "thumbnail": "https://i.ytimg.com/vi/h3Bh7m46PqU/hqdefault.jpg",
+      "summary": "",
+      "bullets": [],
+      "yadisk_url": ""
     },
     {
       "id": "yt_cLHTaaHDwLs",
@@ -35,38 +44,92 @@
         "Интеграция инструментов автоматической транскрибации и генерации субтитров",
         "Удаление пауз и повторяющихся фрагментов в автоматическом режиме",
         "Использование репозиториев с GitHub для сборки единой студии"
-      ]
+      ],
+      "videoId": "cLHTaaHDwLs"
     },
     {
-      "id": "news_7985361096963814742",
-      "type": "ai",
-      "category": "ai",
-      "title": "Amazon Ergo: 1.1 трлн параметров, открытые веса и до 2200 токенов в секунду",
-      "date": "02.12.2026",
-      "intro": "Подразделение Amazon Frontier Model Research представило большую языковую модель Ergo с открытыми весами. Модель оптимизирована для разработки ПО, создания ИИ-агентов и выполнения многоэтапных задач.",
-      "source_name": "Habr (ИИ и разработка)",
-      "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss",
-      "image": "https://habr.com/share/publication/1115208/233868ecac1a3c62e75a90ecb7fcf333/",
+      "id": "yt_qp4nIBmkGaQ",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "qp4nIBmkGaQ",
+      "title": "Повторяем тренд: Как я встретил Вашу Маму",
+      "channel": "SeTka Project | AI и Технологии",
+      "date": "27.11.2026",
+      "url": "https://www.youtube.com/watch?v=qp4nIBmkGaQ",
+      "thumbnail": "https://i.ytimg.com/vi/qp4nIBmkGaQ/hqdefault.jpg",
+      "summary": "Видеоинструкция по созданию популярных трендовых AI-видео со своим участием с помощью нейросетей.",
       "bullets": [
-        {
-          "heading": "Архитектурные параметры",
-          "text": "Модель использует архитектуру Mixture-of-Experts с общим числом параметров 1.1 трлн, из которых 55 млрд активируются на каждый токен. Контекстное окно модели составляет 1 млн токенов.",
-          "source_name": "Habr (ИИ и разработка)",
-          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
-        },
-        {
-          "heading": "Производительность инференса",
-          "text": "В стандартном режиме через Amazon Bedrock скорость генерации превышает 400 выходных токенов в секунду на ускорителях AWS Trainium3. В режиме Turbo на базе Trainium3SR производительность достигает 2200 токенов в секунду.",
-          "source_name": "Habr (ИИ и разработка)",
-          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
-        },
-        {
-          "heading": "Интеграция и ограничения",
-          "text": "Заявлена совместимость с Claude Code через LiteLLM, Codex, Kiro и OpenCode, а веса опубликованы в трех форматах точности. Текущая версия работает исключительно с текстом без поддержки мультимодальности и использует фиксированный режим рассуждения.",
-          "source_name": "Habr (ИИ и разработка)",
-          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
-        }
-      ]
+        "Используется нейросеть Seedance 2.5 для генерации роликов.",
+        "Разбирается процесс создания двух трендов: «Как я встретил свою жену» и кинематографичного предупреждения.",
+        "Показывается подготовка фотографий, промптов, локаций через GPT Image 2.6 и настройка параметров генерации."
+      ],
+      "yadisk_url": ""
+    },
+    {
+      "id": "yt_Iq9_ehnb-BE",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "Iq9_ehnb-BE",
+      "title": "Смена на грузовом курьере — сколько вышло за день?",
+      "channel": "Курьер Скромный Дядя",
+      "date": "08.10.2026",
+      "url": "https://www.youtube.com/watch?v=Iq9_ehnb-BE",
+      "thumbnail": "https://i.ytimg.com/vi/Iq9_ehnb-BE/hqdefault.jpg",
+      "summary": "Отчетный видеоролик о рабочей смене автора в качестве грузового курьера в сервисе Яндекс Доставка.",
+      "bullets": [
+        "Показывается полный процесс рабочего дня с разбором специфики заказов.",
+        "Оценивается заработок за смену и затраты на ее проведение.",
+        "Упоминаются заказы через Авито и факторы, влияющие на потерю времени."
+      ],
+      "yadisk_url": ""
+    },
+    {
+      "id": "yt_pSh0AniIo-U",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "pSh0AniIo-U",
+      "title": "Прямая трансляция пользователя Скромный Дядя",
+      "channel": "Курьер Скромный Дядя",
+      "date": "28.09.2026",
+      "url": "https://www.youtube.com/watch?v=pSh0AniIo-U",
+      "thumbnail": "https://i.ytimg.com/vi/pSh0AniIo-U/hqdefault.jpg",
+      "summary": "",
+      "bullets": [],
+      "yadisk_url": ""
+    },
+    {
+      "id": "yt_1c4D4mf2llw",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "1c4D4mf2llw",
+      "title": "Understanding Data Types in Verse",
+      "channel": "Unreal Engine",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=1c4D4mf2llw",
+      "thumbnail": "https://i.ytimg.com/vi/1c4D4mf2llw/hqdefault.jpg",
+      "summary": "Разбор пяти базовых типов данных в языке программирования Verse для UEFN.",
+      "bullets": [
+        "Изучение типов int, float, string, char и logic",
+        "Применение типов данных в экосистеме Fortnite Creative"
+      ],
+      "videoId": "1c4D4mf2llw"
+    },
+    {
+      "id": "yt_8xf5Cvgs0W0",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "8xf5Cvgs0W0",
+      "title": "Parameters & Return Values · How to Write Functions in Verse",
+      "channel": "Unreal Engine",
+      "date": "02.12.2026",
+      "url": "https://www.youtube.com/watch?v=8xf5Cvgs0W0",
+      "thumbnail": "https://i.ytimg.com/vi/8xf5Cvgs0W0/hqdefault.jpg",
+      "summary": "Руководство по созданию и использованию функций в языке Verse.",
+      "bullets": [
+        "Передача параметров и обработка возвращаемых значений",
+        "Использование методов расширения в коде"
+      ],
+      "videoId": "8xf5Cvgs0W0"
     },
     {
       "id": "yt_rIw2VZ9dxRo",
@@ -83,26 +146,8 @@
         "Сравнение традиционной репликации персонажей с системой Mass Entity",
         "Бенчмаркинг клиентского FPS, серверной нагрузки и сетевого трафика при спавне тысяч NPC",
         "Анализ применимости технологии для масштабных открытых миров и MMO"
-      ]
-    },
-    {
-      "id": "news_1278199612466389752",
-      "type": "misc",
-      "category": "misc",
-      "title": "Путин: цифровым рублем пользуются 290 000 россиян",
-      "date": "01.12.2026",
-      "intro": "Президент РФ озвучил актуальные показатели использования цифрового рубля. Полномасштабный запуск данного финансового инструмента был назван безусловным шагом вперед.",
-      "source_name": "Ведомости",
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSlM1dHhCWTZKeXpuMUlYbVZJN25KZzNDaklZUWlxbUFKd0ZsZWhuWC15dGhQcFYwczhIOEg1R1ZkY0thckVfOHl2OXJxbEI0bWRVRUJZaUV3ZENNakdZc1YxczBEcmh1RlliRTdTWnpWSWs5d0tfSmJRcGs0d05IR0FtdkhPQXh1MlJtWVN3?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "heading": "Статистика использования",
-          "text": "По состоянию на 1 декабря 2026 года регулярными пользователями цифрового рубля являются 290 000 граждан России. Инструмент оценивается как востребованный элемент национальной экономики.",
-          "source_name": "Ведомости",
-          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSlM1dHhCWTZKeXpuMUlYbVZJN25KZzNDaklZUWlxbUFKd0ZsZWhuWC15dGhQcFYwczhIOEg1R1ZkY0thckVfOHl2OXJxbEI0bWRVRUJZaUV3ZENNakdZc1YxczBEcmh1RlliRTdTWnpWSWs5d0tfSmJRcGs0d05IR0FtdkhPQXh1MlJtWVN3?oc=5"
-        }
-      ]
+      ],
+      "videoId": "rIw2VZ9dxRo"
     },
     {
       "id": "yt_Bwe3pzgVMGE",
@@ -118,32 +163,8 @@
       "bullets": [
         "Принцип работы сети камер для автоматического поиска угнанных машин и подозреваемых",
         "Проблемы конфиденциальности данных и расширения функционала слежки за гражданами"
-      ]
-    },
-    {
-      "id": "news_5001901591812763664",
-      "type": "misc",
-      "category": "misc",
-      "title": "Мурманск вышел в финал конкурса «Молодежная столица России — 2027» и встретил полярную ночь",
-      "date": "02.12.2026",
-      "intro": "Мурманск вышел в финал федерального конкурса на статус молодежной столицы России 2027 года. Параллельно на широте города официально началась полярная ночь.",
-      "source_name": "www.mvestnik.ru",
-      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSW1CZk9LdXdrUUpKbVB0TFRxc1ctcXRheHhEVjAzYjRxRTRGOG16eEVuaEdfV1h4cmRLUGQ2N0NpWHhJSVhwQ09LSGNJTU1qZEwwdGZUMTd2S3B5ZEpYbzNhT3FlYlJzeGg2Mk41SXZRbHRnRmtzQ1ZsLTE1NWZJVHNUSlpYVTZGM0lkV3o5QkF3ckYzWjAxNUZZRTladGhC?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "heading": "Конкурсные показатели",
-          "text": "Город успешно преодолел отборочные этапы и вошел в финальную часть конкурса «Молодежная столица России — 2027».",
-          "source_name": "www.mvestnik.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSW1CZk9LdXdrUUpKbVB0TFRxc1ctcXRheHhEVjAzYjRxRTRGOG16eEVuaEdfV1h4cmRLUGQ2N0NpWHhJSVhwQ09LSGNJTU1qZEwwdGZUMTd2S3B5ZEpYbzNhT3FlYlJzeGg2Mk41SXZRbHRnRmtzQ1ZsLTE1NWZJVHNUSlpYVTZGM0lkV3o5QkF3ckYzWjAxNUZZRTladGhC?oc=5"
-        },
-        {
-          "heading": "Астрономические условия",
-          "text": "На широте Мурманска зафиксировано начало ежегодной полярной ночи, сопровождающейся отсутствием естественного солнечного света.",
-          "source_name": "www.mvestnik.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBONHR6T3hoQ3huZHBrX3RURHNwRUpaMDhMS09tZnlzTzdvZzhPbFpLa0pGeDRBLThob0lWbzVPajVwb1R5alROWkItUEdPYjVrYk1nZkxxNzV3eVJzeWc0U0NfUzV5VFU4d0FVV0FweTZDaVRmNi01dm5sOA?oc=5"
-        }
-      ]
+      ],
+      "videoId": "Bwe3pzgVMGE"
     },
     {
       "id": "yt_GnTzdqk0fV8",
@@ -159,7 +180,8 @@
       "bullets": [
         "Демонстрация работы механизмов открывания и закрывания дверей",
         "Анализ эргономики и электронных систем управления"
-      ]
+      ],
+      "videoId": "GnTzdqk0fV8"
     },
     {
       "id": "yt_oqDtUlBBtjM",
@@ -175,7 +197,8 @@
       "bullets": [
         "Пошаговый разбор функционала утилиты",
         "Способы активации и настройки через бота"
-      ]
+      ],
+      "videoId": "oqDtUlBBtjM"
     },
     {
       "id": "yt_bmmlLTEy8ao",
@@ -191,39 +214,8 @@
       "bullets": [
         "Аудиоформат без визуальной демонстрации техники",
         "Обсуждение текущих тем и формата звонка"
-      ]
-    },
-    {
-      "id": "yt_1c4D4mf2llw",
-      "type": "youtube",
-      "category": "youtube",
-      "video_id": "1c4D4mf2llw",
-      "title": "Understanding Data Types in Verse",
-      "channel": "Unreal Engine",
-      "date": "02.12.2026",
-      "url": "https://www.youtube.com/watch?v=1c4D4mf2llw",
-      "thumbnail": "https://i.ytimg.com/vi/1c4D4mf2llw/hqdefault.jpg",
-      "summary": "Разбор пяти базовых типов данных в языке программирования Verse для UEFN.",
-      "bullets": [
-        "Изучение типов int, float, string, char и logic",
-        "Применение типов данных в экосистеме Fortnite Creative"
-      ]
-    },
-    {
-      "id": "yt_8xf5Cvgs0W0",
-      "type": "youtube",
-      "category": "youtube",
-      "video_id": "8xf5Cvgs0W0",
-      "title": "Parameters & Return Values · How to Write Functions in Verse",
-      "channel": "Unreal Engine",
-      "date": "02.12.2026",
-      "url": "https://www.youtube.com/watch?v=8xf5Cvgs0W0",
-      "thumbnail": "https://i.ytimg.com/vi/8xf5Cvgs0W0/hqdefault.jpg",
-      "summary": "Руководство по созданию и использованию функций в языке Verse.",
-      "bullets": [
-        "Передача параметров и обработка возвращаемых значений",
-        "Использование методов расширения в коде"
-      ]
+      ],
+      "videoId": "bmmlLTEy8ao"
     },
     {
       "id": "yt_ITSJvNyFP7U",
@@ -239,7 +231,8 @@
       "bullets": [
         "Применение конструкций if, else if и else для ветвления кода",
         "Работа с условиями, которые могут завершиться успехом или неудачей"
-      ]
+      ],
+      "videoId": "ITSJvNyFP7U"
     },
     {
       "id": "yt_5f2YtyMOEQE",
@@ -255,7 +248,8 @@
       "bullets": [
         "Использование ИИ-инструментов при создании анимации",
         "Отсылка к туториалам по генерации мультсериалов"
-      ]
+      ],
+      "videoId": "5f2YtyMOEQE"
     },
     {
       "id": "yt_JvP-xWCR5a8",
@@ -271,7 +265,8 @@
       "bullets": [
         "Генерация до 30 секунд видео в Full HD со встроенным звуком и липсинком",
         "Сравнение качества русской речи и генерации сложных сцен с аналогами вроде Seedance и Kling"
-      ]
+      ],
+      "videoId": "JvP-xWCR5a8"
     },
     {
       "id": "yt_TiWUNm_N_KI",
@@ -287,7 +282,8 @@
       "bullets": [
         "Анализ аэродинамической схемы и дальности полета без силовой установки",
         "Применение систем наведения"
-      ]
+      ],
+      "videoId": "TiWUNm_N_KI"
     },
     {
       "id": "yt_5UJgm-EaUdA",
@@ -303,7 +299,8 @@
       "bullets": [
         "Статистика перехвата беспилотников",
         "Факторы, приводящие к поражению целей несмотря на работу ПВО"
-      ]
+      ],
+      "videoId": "5UJgm-EaUdA"
     },
     {
       "id": "yt_2YE8LlKZa-s",
@@ -319,7 +316,8 @@
       "bullets": [
         "Анализ соотношения затрат ракет-перехватчиков и средств нападения",
         "Логистические и производственные ограничения"
-      ]
+      ],
+      "videoId": "2YE8LlKZa-s"
     },
     {
       "id": "yt_qNFtZqIw1jU",
@@ -335,7 +333,8 @@
       "bullets": [
         "Ответы на пользовательские вопросы о работе Навигатора, Алисы, Лавки и Диска",
         "Демонстрация новых технологий в прямом эфире"
-      ]
+      ],
+      "videoId": "qNFtZqIw1jU"
     },
     {
       "id": "yt_msspaQ5Gebw",
@@ -351,7 +350,8 @@
       "bullets": [
         "Использование геометрии Лобачевского в алгоритмах машинного обучения",
         "Примеры работы математических моделей в сервисах Яндекса (Алиса AI, роботы-доставщики)"
-      ]
+      ],
+      "videoId": "msspaQ5Gebw"
     },
     {
       "id": "yt_M5SOSgl2n8U",
@@ -367,7 +367,8 @@
       "bullets": [
         "Использование геометрии Лобачевского в алгоритмах машинного обучения",
         "Примеры работы математических моделей в сервисах Яндекса (Алиса AI, роботы-доставщики)"
-      ]
+      ],
+      "videoId": "M5SOSgl2n8U"
     }
   ]
 }
