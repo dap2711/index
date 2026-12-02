@@ -8,6 +8,7 @@ import urllib.request
 import urllib.parse
 import urllib.error
 import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -120,12 +121,34 @@ def parse_date_ddmmyyyy(date_str):
     return datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y")
 
 
+def parse_pub_dt(pub_date):
+    try:
+        dt = parsedate_to_datetime(pub_date)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt
+    except Exception:
+        return None
+
+
+def is_recent_date(date_str, days):
+    try:
+        d = datetime.strptime(date_str, "%d.%m.%Y").replace(tzinfo=timezone.utc)
+        return (datetime.now(timezone.utc).date() - d.date()).days <= days
+    except Exception:
+        return False
+
+
 def fetch_rss_items(rss_feeds):
     items = []
     seen_urls = set()
     for feed in rss_feeds:
         try:
-            xml_text = http_get(feed["url"], timeout=10)
+            feed_url = feed["url"]
+            # Для Google News просим только публикации за последние 3 дня
+            if "news.google.com/rss/search" in feed_url and "when:" not in feed_url:
+                feed_url = re.sub(r"(\?q=[^&]*)", r"\1+when:3d", feed_url, count=1)
+            xml_text = http_get(feed_url, timeout=10)
             root = ET.fromstring(xml_text)
             for entry in root.findall(".//item")[:15]:
                 title = html.unescape((entry.findtext("title") or "").strip())
@@ -138,6 +161,7 @@ def fetch_rss_items(rss_feeds):
                     continue
                 seen_urls.add(link)
                 items.append({
+                    "pub_dt": parse_pub_dt(pub_date),
                     "title": title,
                     "url": link,
                     "snippet": desc[:400],
@@ -200,6 +224,7 @@ def fetch_bankinform():
                 "url": full_url,
                 "snippet": title,
                 "date": datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y"),
+                "pub_dt": datetime.now(timezone.utc),
                 "source": "БанкИнформСервис",
                 "category": "misc"
             })
@@ -221,8 +246,31 @@ def is_valid_image(img_url):
     return not any(b in low for b in bad_tokens)
 
 
+def resolve_google_news(url):
+    """Пытается получить реальный адрес статьи из страницы Google News."""
+    try:
+        req = urllib.request.Request(encode_url(url), headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        })
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            if "news.google.com" not in urllib.parse.urlsplit(resp.geturl()).netloc:
+                return resp.geturl()
+            body = resp.read().decode("utf-8", errors="replace")
+        m = re.search(r'data-n-au="(https?://[^"]+)"', body)
+        if m:
+            return html.unescape(m.group(1))
+    except Exception:
+        pass
+    return ""
+
+
 def download_article_content(item):
     url = item["url"]
+    if "news.google.com" in url:
+        real = resolve_google_news(url)
+        if real:
+            url = real
+            item["url"] = real
     full_text = item.get("snippet", "")
     image_url = ""
     try:
@@ -422,7 +470,7 @@ def filter_and_summarize_news(raw_items):
             "type": "news",
             "category": card.get("category", main_src["category"]),
             "title": str(card.get("title", main_src["title"])).strip(),
-            "date": parse_date_ddmmyyyy(card.get("date", main_src["date"])),
+            "date": main_src["date"],
             "intro": str(card.get("intro", "")).strip(),
             "source_name": main_src["source"],
             "source_url": main_src["url"],
@@ -747,14 +795,19 @@ def main():
     existing_items = load_existing_news()
     rss_feeds, yt_channels = load_sources()
 
+    MAX_NEWS_AGE_DAYS = 3
+    cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_NEWS_AGE_DAYS)
+
     raw_news = fetch_rss_items(rss_feeds)
     raw_news.extend(fetch_comfyui_wiki())
     raw_news.extend(fetch_bankinform())
     print(f"RSS raw items: {len(raw_news)}")
+    raw_news = [it for it in raw_news if it.get("pub_dt") and it["pub_dt"] >= cutoff]
+    print(f"Fresh items (last {MAX_NEWS_AGE_DAYS} days): {len(raw_news)}")
 
     news_cards = filter_and_summarize_news(raw_news)
     if not news_cards:
-        news_cards = [it for it in existing_items if it.get("type") == "news"]
+        news_cards = [it for it in existing_items if it.get("type") == "news" and is_recent_date(it.get("date", ""), MAX_NEWS_AGE_DAYS)]
         print(f"Preserved previous news cards due to temporary API issue: {len(news_cards)}")
 
     yt_cards = fetch_youtube_videos(yt_channels, existing_items)
