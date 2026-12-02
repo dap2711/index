@@ -398,7 +398,22 @@ def filter_and_summarize_news(raw_items):
     return final_cards
 
 
-# --- БЛОК YOUTUBE И ЯНДЕКС ДИСК (БЕЗ АВТОУДАЛЕНИЯ, С ПАУЗОЙ ПРИ ЗАПОЛНЕНИИ) ---
+# --- БЛОК YOUTUBE И ЯНДЕКС ДИСК (БЕЗ АВТОУДАЛЕНИЯ, С ПОДДЕРЖКОЙ ПАПКИ ПРИЛОЖЕНИЯ app:/) ---
+
+def extract_video_id(item):
+    if not isinstance(item, dict):
+        return ""
+    for key in ("videoId", "video_id", "vid"):
+        val = item.get(key)
+        if isinstance(val, str) and len(val.strip()) == 11:
+            return val.strip()
+    raw_id = str(item.get("id", ""))
+    if raw_id.startswith("yt_") and len(raw_id) == 14:
+        return raw_id[3:]
+    url = str(item.get("url", ""))
+    m = re.search(r"(?:v=|youtu\.be/)([a-zA-Z0-9_-]{11})", url)
+    return m.group(1) if m else ""
+
 
 def yadisk_request(method, endpoint, params=None, body_bytes=None, content_type=None):
     url = "https://cloud-api.yandex.net/v1/disk" + endpoint
@@ -429,10 +444,20 @@ def get_yadisk_free_bytes():
 
 
 def ensure_yadisk_folder():
+    global YANDEX_FOLDER
     try:
         yadisk_request("PUT", "/resources", params={"path": YANDEX_FOLDER})
     except urllib.error.HTTPError as e:
-        if e.code != 409:
+        if e.code == 409:
+            return
+        if e.code == 403:
+            print("Root access 403 Forbidden -> switching to app:/ folder")
+            YANDEX_FOLDER = "app:"
+            try:
+                yadisk_request("GET", "/resources", params={"path": YANDEX_FOLDER})
+            except Exception as e2:
+                print(f"Yandex app:/ folder error: {e2}")
+        else:
             print(f"Yandex folder error: {e}")
 
 
@@ -504,7 +529,7 @@ def download_and_upload_to_yadisk(video_id):
         yadisk_request("PUT", "/resources/publish", params={"path": remote_path})
         meta = yadisk_request("GET", "/resources", params={"path": remote_path})
         public_url = meta.get("public_url")
-        print(f"Uploaded {video_id}.mp4 to Yandex Disk -> {public_url}")
+        print(f"Uploaded {video_id}.mp4 to Yandex Disk ({remote_path}) -> {public_url}")
         return public_url
     except Exception as e:
         print(f"Yandex upload error for {video_id}: {e}")
@@ -537,7 +562,15 @@ def fetch_youtube_videos(yt_channels, existing_items):
         print("YOUTUBE_API_KEY is missing!")
         return []
 
-    old_yt_map = {it["videoId"]: it for it in existing_items if it.get("type") == "youtube" and it.get("videoId")}
+    old_yt_map = {}
+    for it in existing_items:
+        if it.get("type") == "youtube":
+            vid = extract_video_id(it)
+            if vid:
+                copy_it = dict(it)
+                copy_it["videoId"] = vid
+                old_yt_map[vid] = copy_it
+
     yadisk_existing = {}
     if YANDEX_DISK_TOKEN:
         ensure_yadisk_folder()
@@ -601,20 +634,25 @@ def fetch_youtube_videos(yt_channels, existing_items):
         except Exception as e:
             print(f"YouTube RSS error ({ch}): {e}")
 
-    # Добавляем старые ролики из ленты, которые не успели скачаться из-за нехватки места, чтобы докачать их после очистки диска
-    pending_old = [
-        dict(it) for it in existing_items
-        if it.get("type") == "youtube" and not it.get("yadisk_url") and it.get("videoId") not in seen_ids
-    ][:15]
+    pending_old = []
+    for it in existing_items:
+        if it.get("type") == "youtube" and not it.get("yadisk_url"):
+            vid = extract_video_id(it)
+            if vid and vid not in seen_ids:
+                copy_v = dict(it)
+                copy_v["videoId"] = vid
+                pending_old.append(copy_v)
+                seen_ids.add(vid)
+                if len(pending_old) >= 15:
+                    break
+
     for old_v in pending_old:
         if YANDEX_DISK_TOKEN and old_v["videoId"] in yadisk_existing:
             old_v["yadisk_url"] = yadisk_existing[old_v["videoId"]]
         videos.append(old_v)
-        seen_ids.add(old_v["videoId"])
 
     print(f"YouTube videos tracked: {len(videos)}")
 
-    # Скачиваем на Яндекс Диск ролики, у которых ещё нет yadisk_url (пока есть свободное место, без автоудаления)
     if YANDEX_DISK_TOKEN:
         uploads_done = 0
         for v in videos:
@@ -629,7 +667,6 @@ def fetch_youtube_videos(yt_channels, existing_items):
                     v["yadisk_url"] = pub_url
                     uploads_done += 1
 
-    # Генерируем текстовый обзор по описанию/таймкодам для роликов без summary
     need_summary = [v for v in videos if not v.get("summary") and v.get("description")][:12]
     if need_summary and GEMINI_API_KEY:
         blocks = []
@@ -667,11 +704,17 @@ def main():
     news_cards = filter_and_summarize_news(raw_news)
     yt_cards = fetch_youtube_videos(yt_channels, existing_items)
 
-    fresh_yt_ids = {v["videoId"] for v in yt_cards}
-    preserved_yt = [
-        it for it in existing_items
-        if it.get("type") == "youtube" and it.get("yadisk_url") and it.get("videoId") not in fresh_yt_ids
-    ][:20]
+    fresh_yt_ids = {v["videoId"] for v in yt_cards if v.get("videoId")}
+    preserved_yt = []
+    for it in existing_items:
+        if it.get("type") == "youtube" and it.get("yadisk_url"):
+            vid = extract_video_id(it)
+            if vid and vid not in fresh_yt_ids:
+                copy_it = dict(it)
+                copy_it["videoId"] = vid
+                preserved_yt.append(copy_it)
+                if len(preserved_yt) >= 20:
+                    break
 
     all_items = news_cards + yt_cards + preserved_yt
     updated_at = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
