@@ -4,6 +4,7 @@ import json
 import time
 import urllib.request
 import urllib.parse
+import urllib.error
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
@@ -11,114 +12,113 @@ from email.utils import parsedate_to_datetime
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 
+OUTPUT_FILE = "news2.json"
+SOURCES_FILE = "sources2.json"
+
 ALLOWED_COMPANIES = [
-    # Россия
-    "Яндекс", "Yandex", "Алиса", "YandexGPT", "YandexART",
-    "Сбер", "Sber", "SberDevices", "GigaChat", "Kandinsky",
-    "VK", "ВК", "ВКонтакте", "Маруся",
-    "Т-Банк", "Т-Технологии", "Gen-T",
-    "Лаборатория Касперского", "Kaspersky",
-    "Аквариус", "Aquarius", "Yadro", "Fplus",
-    # США
-    "Google", "Alphabet", "Gemini", "Gemma", "Android", "ChromeOS",
-    "Apple", "iOS", "macOS", "visionOS", "iPhone", "MacBook",
-    "Microsoft", "Copilot", "Windows", "Azure", "GitHub", "Phi",
-    "OpenAI", "ChatGPT", "GPT", "Sora",
-    "Meta", "Llama", "Quest", "Horizon OS",
-    "Anthropic", "Claude",
-    "Amazon", "AWS", "Alexa",
-    "NVIDIA", "Nemotron", "CUDA", "Omniverse",
-    "xAI", "Grok",
-    "HP", "Dell",
-    "Epic Games", "Unreal Engine", "Unreal", "UE5", "MetaHuman", "Fab",
-    # Китай
-    "Huawei", "Pangu", "HarmonyOS",
-    "Xiaomi", "Redmi", "POCO", "HyperOS", "MiLM",
-    "Alibaba", "Qwen",
-    "Baidu", "Ernie",
-    "ByteDance", "Doubao", "TikTok", "Seedance",
-    "Tencent", "Hunyuan",
-    "DeepSeek",
-    "Lenovo", "Motorola",
-    "Honor", "MagicOS", "MagicLM",
-    "Oppo", "ColorOS",
-    "Vivo", "OriginOS",
-    "Zhipu", "GLM",
-    "Moonshot", "Kimi"
+    "яндекс", "yandex", "сбер", "sber", "gigachat", "kandinsky", "vk", "вк", "маруся",
+    "т-банк", "t-bank", "тинькофф", "касперск", "kaspersky", "аквариус", "yadro", "fplus",
+    "google", "gemini", "gemma", "android", "pixel", "apple", "ios", "macos", "iphone",
+    "microsoft", "copilot", "windows", "openai", "gpt", "chatgpt", "sora", "meta", "llama",
+    "anthropic", "claude", "amazon", "aws", "nvidia", "cuda", "xai", "grok", "hp", "dell",
+    "huawei", "harmonyos", "xiaomi", "redmi", "poco", "hyperos", "alibaba", "qwen",
+    "baidu", "ernie", "bytedance", "doubao", "tiktok", "tencent", "hunyuan", "deepseek",
+    "lenovo", "motorola", "honor", "oppo", "vivo", "zhipu", "glm", "moonshot", "kimi",
+    "epic games", "unreal", "ue5", "metahuman"
 ]
 
-EXTRA_RSS_FEEDS = [
-    {"name": "Google News: Unreal Engine", "url": "https://news.google.com/rss/search?q=Unreal+Engine+OR+Epic+Games+3D+release&hl=en-US&gl=US&ceid=US:en"},
-    {"name": "Google News: Unreal Engine RU", "url": "https://news.google.com/rss/search?q=Unreal+Engine+релиз+OR+обновление&hl=ru&gl=RU&ceid=RU:ru"}
-]
-
-EXTRA_YOUTUBE_CHANNELS = [
-    {"name": "Unreal Engine", "handle": "@UnrealEngine", "channel_id": "UCBobmJyzsJ6Ll7UbfhI4iwQ"}
-]
-
-BANNED_HEADINGS = {
-    "детали", "основное", "суть", "подробности", "информация",
-    "описание", "характеристики", "главное", "факты", "обзор"
-}
-
-BANNED_IMAGE_PATTERNS = [
+BAD_IMAGE_PATTERNS = [
     "lh3.googleusercontent.com",
     "news.google.com",
     "gstatic.com",
     "favicon",
     "logo",
     "icon",
+    "avatar",
     "default",
     "placeholder",
-    "avatar",
-    "banner",
-    "1x1"
+    "1x1",
+    "pixel"
 ]
 
+GENERIC_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+}
 
-def encode_url(url: str) -> str:
+def encode_url(url):
     parts = urllib.parse.urlsplit(url)
-    path = urllib.parse.quote(urllib.parse.unquote(parts.path), safe="/:@!$&'()*+,;=")
-    query = urllib.parse.quote(urllib.parse.unquote(parts.query), safe="=&?:@!$'()*+,;/")
+    path = urllib.parse.quote(parts.path, safe="/%")
+    query = urllib.parse.quote(parts.query, safe="=&+%")
     return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, parts.fragment))
 
-
-def fetch_url(url: str, timeout: int = 15) -> bytes:
-    safe_url = encode_url(url)
-    req = urllib.request.Request(
-        safe_url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        },
-    )
+def http_get(url, timeout=15):
+    req = urllib.request.Request(encode_url(url), headers=GENERIC_HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+        final_url = resp.geturl()
+        raw = resp.read()
+        charset = resp.headers.get_content_charset() or "utf-8"
+        try:
+            text = raw.decode(charset, errors="replace")
+        except Exception:
+            text = raw.decode("utf-8", errors="replace")
+        return text, final_url
 
+def is_valid_image(img_url):
+    if not img_url or not img_url.startswith("http"):
+        return False
+    low = img_url.lower()
+    for bad in BAD_IMAGE_PATTERNS:
+        if bad in low:
+            return False
+    return True
 
-def clean_html(text: str) -> str:
-    if not text:
-        return ""
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = (
-        text.replace("&nbsp;", " ")
-        .replace("&amp;", "&")
-        .replace("&quot;", '"')
-        .replace("&#39;", "'")
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-    )
-    return re.sub(r"\s+", " ", text).strip()
+def extract_article_content(url):
+    text_body = ""
+    image_url = ""
+    final_url = url
+    try:
+        html, final_url = http_get(url, timeout=12)
+        m_img = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html, re.I)
+        if not m_img:
+            m_img = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', html, re.I)
+        if m_img:
+            cand = m_img.group(1).strip()
+            if is_valid_image(cand):
+                image_url = cand
 
+        clean = re.sub(r'<(script|style|nav|header|footer|aside|noscript)[^>]*>.*?</\1>', ' ', html, flags=re.I | re.S)
+        paragraphs = re.findall(r'<p[^>]*>(.*?)</p>', clean, flags=re.I | re.S)
+        cleaned_p = []
+        for p in paragraphs:
+            t = re.sub(r'<[^>]+>', ' ', p)
+            t = re.sub(r'\s+', ' ', t).strip()
+            if len(t) > 40:
+                cleaned_p.append(t)
+        text_body = "\n".join(cleaned_p)[:5500]
+    except Exception:
+        pass
 
-def parse_date(date_str: str):
+    if len(text_body) < 350:
+        try:
+            jina_url = "https://r.jina.ai/" + final_url
+            jina_text, _ = http_get(jina_url, timeout=14)
+            lines = [ln.strip() for ln in jina_text.splitlines() if len(ln.strip()) > 35 and not ln.strip().startswith(("![", "[!", "http"))]
+            joined = "\n".join(lines)[:5500]
+            if len(joined) > len(text_body):
+                text_body = joined
+        except Exception:
+            pass
+
+    return text_body, image_url, final_url
+
+def parse_date_ddmmyyyy(date_str):
     if not date_str:
-        return None
+        return datetime.now(timezone.utc).strftime("%d.%m.%Y"), datetime.now(timezone.utc)
     try:
         dt = parsedate_to_datetime(date_str)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc)
+        return dt.strftime("%d.%m.%Y"), dt
     except Exception:
         pass
     try:
@@ -126,471 +126,363 @@ def parse_date(date_str: str):
         dt = datetime.fromisoformat(clean_s)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc)
+        return dt.strftime("%d.%m.%Y"), dt
     except Exception:
-        return None
-
-
-def is_valid_image(img_url: str) -> bool:
-    if not img_url or not img_url.startswith("http"):
-        return False
-    low = img_url.lower()
-    if low.endswith(".svg") or low.endswith(".gif") or low.endswith(".ico"):
-        return False
-    for bad in BANNED_IMAGE_PATTERNS:
-        if bad in low:
-            return False
-    return True
-
-
-def extract_og_image(article_url: str) -> str:
-    if not article_url or "news.google.com" in article_url:
-        return ""
-    try:
-        raw = fetch_url(article_url, timeout=8)
-        html = raw.decode("utf-8", errors="ignore")[:150000]
-        patterns = [
-            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
-        ]
-        for pat in patterns:
-            m = re.search(pat, html, re.I)
-            if m:
-                candidate = m.group(1).strip()
-                if is_valid_image(candidate):
-                    return candidate
-    except Exception:
-        pass
-    return ""
-
+        now = datetime.now(timezone.utc)
+        return now.strftime("%d.%m.%Y"), now
 
 def load_sources():
-    rss_list = []
-    yt_list = []
-    if os.path.exists("sources2.json"):
-        with open("sources2.json", "r", encoding="utf-8") as f:
+    default_rss = [
+        {"name": "Google News AI", "url": "https://news.google.com/rss/search?q=OpenAI+OR+Gemini+OR+Claude+OR+DeepSeek+OR+Qwen+OR+NVIDIA+AI+release&hl=en-US&gl=US&ceid=US:en"},
+        {"name": "Google News Tech RU", "url": "https://news.google.com/rss/search?q=Яндекс+ИИ+OR+GigaChat+OR+нейросеть+OR+релиз&hl=ru&gl=RU&ceid=RU:ru"},
+        {"name": "Google News Unreal", "url": "https://news.google.com/rss/search?q=Unreal+Engine+5+OR+MetaHuman+release&hl=en-US&gl=US&ceid=US:en"},
+        {"name": "Habr AI", "url": "https://habr.com/ru/rss/hub/artificial_intelligence/articles/?fl=ru"},
+        {"name": "3DNews Software", "url": "https://3dnews.ru/software/rss/"}
+    ]
+    default_yt = [
+        {"name": "Unreal Engine", "handle": "@UnrealEngine"},
+        {"name": "ComfyUI Workflow Blog", "handle": "@ComfyUIworkflows"},
+        {"name": "Droider", "handle": "@DroiderRu"},
+        {"name": "Wylsacom", "handle": "@Wylsacom"},
+        {"name": "808", "handle": "@808media"},
+        {"name": "Яндекс", "handle": "@yandex"},
+        {"name": "Smart Poly", "handle": "@SmartPoly"},
+        {"name": "QWERTY", "handle": "@QWERTYchannel"}
+    ]
+    if not os.path.exists(SOURCES_FILE):
+        return default_rss, default_yt
+    try:
+        with open(SOURCES_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-        if isinstance(data, dict):
-            for key in ("rss", "rss_feeds", "feeds", "sources"):
-                if isinstance(data.get(key), list):
-                    for item in data[key]:
-                        if isinstance(item, str):
-                            rss_list.append({"name": "RSS", "url": item})
-                        elif isinstance(item, dict) and item.get("url"):
-                            rss_list.append({"name": item.get("name", "Источник"), "url": item["url"]})
-            for key in ("youtube", "youtube_channels", "channels"):
-                if isinstance(data.get(key), list):
-                    for item in data[key]:
-                        if isinstance(item, dict):
-                            yt_list.append(item)
-                        elif isinstance(item, str):
-                            yt_list.append({"name": item, "channel_id": item if item.startswith("UC") else ""})
+        rss = data.get("rss") or data.get("rss_feeds") or data.get("feeds") or data.get("sources") or default_rss
+        yt = data.get("youtube") or data.get("youtube_channels") or data.get("channels") or default_yt
+        has_ue = any("unreal" in str(x).lower() for x in yt)
+        if not has_ue:
+            yt.append({"name": "Unreal Engine", "handle": "@UnrealEngine"})
+        return rss, yt
+    except Exception:
+        return default_rss, default_yt
 
-    existing_urls = {r["url"] for r in rss_list}
-    for extra in EXTRA_RSS_FEEDS:
-        if extra["url"] not in existing_urls:
-            rss_list.append(extra)
-
-    existing_yt = {y.get("channel_id") or y.get("name") for y in yt_list}
-    for extra_y in EXTRA_YOUTUBE_CHANNELS:
-        if extra_y["channel_id"] not in existing_yt and extra_y["name"] not in existing_yt:
-            yt_list.append(extra_y)
-
-    return rss_list, yt_list
-
-
-def collect_rss(rss_list, days_back: int = 5):
-    print("1. Сбор RSS-новостей...")
-    cutoff = datetime.now(timezone.utc) - timedelta(days=days_back)
-    articles = []
-    seen_links = set()
-
+def fetch_rss_items(rss_list):
+    items = []
+    cutoff = datetime.now(timezone.utc) - timedelta(days=5)
     for feed in rss_list:
-        url = feed.get("url", "").strip()
-        feed_name = feed.get("name", "Источник").strip()
-        if not url:
-            continue
+        url = feed["url"] if isinstance(feed, dict) else str(feed)
+        feed_name = feed.get("name", "RSS") if isinstance(feed, dict) else "RSS"
         try:
-            xml_bytes = fetch_url(url, timeout=15)
-            root = ET.fromstring(xml_bytes)
-            items = root.findall(".//item")
-            if not items:
-                items = root.findall(".//{http://www.w3.org/2005/Atom}entry")
-
-            for item in items[:25]:
-                title_el = item.find("title")
-                if title_el is None:
-                    title_el = item.find("{http://www.w3.org/2005/Atom}title")
-                title = clean_html(title_el.text if title_el is not None else "")
-
-                link = ""
-                link_el = item.find("link")
-                if link_el is not None:
-                    link = (link_el.text or link_el.attrib.get("href") or "").strip()
-                if not link:
-                    atom_link = item.find("{http://www.w3.org/2005/Atom}link")
-                    if atom_link is not None:
-                        link = atom_link.attrib.get("href", "").strip()
-
-                if not title or not link or link in seen_links:
+            xml_text, _ = http_get(url, timeout=14)
+            root = ET.fromstring(xml_text)
+            for item in root.findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "").strip()
+                desc = re.sub(r'<[^>]+>', ' ', item.findtext("description") or "")
+                desc = re.sub(r'\s+', ' ', desc).strip()
+                src_el = item.find("source")
+                source_title = (src_el.text.strip() if src_el is not None and src_el.text else feed_name)
+                if " - " in title and feed_name.startswith("Google News"):
+                    parts = title.rsplit(" - ", 1)
+                    title = parts[0].strip()
+                    if not source_title or source_title == feed_name:
+                        source_title = parts[1].strip()
+                ddmmyyyy, dt = parse_date_ddmmyyyy(pub)
+                if dt < cutoff:
                     continue
-
-                pub_el = item.find("pubDate")
-                if pub_el is None:
-                    pub_el = item.find("{http://www.w3.org/2005/Atom}published")
-                if pub_el is None:
-                    pub_el = item.find("{http://www.w3.org/2005/Atom}updated")
-
-                dt = parse_date(pub_el.text if pub_el is not None else "")
-                if dt and dt < cutoff:
-                    continue
-                if dt is None:
-                    dt = datetime.now(timezone.utc)
-
-                desc_el = item.find("description")
-                if desc_el is None:
-                    desc_el = item.find("{http://www.w3.org/2005/Atom}summary")
-                desc = clean_html(desc_el.text if desc_el is not None else "")[:700]
-
-                source_el = item.find("source")
-                src_name = clean_html(source_el.text) if (source_el is not None and source_el.text) else feed_name
-
-                img = ""
-                enc = item.find("enclosure")
-                if enc is not None and "image" in enc.attrib.get("type", ""):
-                    cand = enc.attrib.get("url", "")
-                    if is_valid_image(cand):
-                        img = cand
-                if not img:
-                    for media_tag in ("{http://search.yahoo.com/mrss/}content", "{http://search.yahoo.com/mrss/}thumbnail"):
-                        m_el = item.find(media_tag)
-                        if m_el is not None:
-                            cand = m_el.attrib.get("url", "")
-                            if is_valid_image(cand):
-                                img = cand
-                                break
-
-                seen_links.add(link)
-                articles.append({
+                items.append({
+                    "idx": len(items),
                     "title": title,
                     "url": link,
-                    "source": src_name,
-                    "description": desc,
-                    "date_str": dt.strftime("%d.%m.%Y"),
-                    "timestamp": dt.isoformat(),
-                    "image": img,
+                    "source": source_title,
+                    "date": ddmmyyyy,
+                    "timestamp": dt.timestamp(),
+                    "snippet": desc[:600]
                 })
         except Exception as e:
-            print(f"   [!] Ошибка ленты {feed_name}: {e}")
+            print(f"RSS skip ({feed_name}): {e}")
+    return items
 
-    print(f"   Собрано сырых RSS-записей: {len(articles)}")
-    return articles
-
-
-def matches_allowed_company(text: str) -> bool:
-    low = text.lower()
-    for comp in ALLOWED_COMPANIES:
-        c_low = comp.lower()
-        if len(c_low) <= 3:
-            if re.search(rf"\b{re.escape(c_low)}\b", low):
-                return True
-        else:
-            if c_low in low:
-                return True
-    return False
-
-
-def call_gemini(prompt: str) -> str:
+def call_gemini(prompt, models):
     if not GEMINI_API_KEY:
-        print("   [!] GEMINI_API_KEY не задан.")
-        return ""
-
-    models = [
-        "gemini-3.1-flash-lite",
-        "gemini-2.5-flash-lite",
-        "gemini-2.5-flash",
-    ]
-    payload = json.dumps({
+        raise RuntimeError("GEMINI_API_KEY not set")
+    payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.25,
-            "responseMimeType": "application/json"
-        }
-    }).encode("utf-8")
-
+        "generationConfig": {"responseMimeType": "application/json"}
+    }
+    body = json.dumps(payload).encode("utf-8")
+    last_err = None
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-            if parts and parts[0].get("text"):
-                print(f"   Успешный ответ от модели: {model}")
-                return parts[0]["text"]
+                res = json.loads(resp.read().decode("utf-8"))
+                txt = res["candidates"][0]["content"]["parts"][0]["text"]
+                print(f"Gemini OK: {model}")
+                return json.loads(txt)
         except Exception as e:
-            print(f"   [!] Модель {model} недоступна ({e}), пробую следующую...")
+            print(f"Gemini fallback ({model}): {e}")
+            last_err = e
             time.sleep(1)
-    return ""
+    raise RuntimeError(f"All Gemini models failed: {last_err}")
 
+def clean_bullet_header(h):
+    bad = {"детали", "основное", "суть", "подробности", "информация", "характеристики"}
+    s = (h or "").strip().rstrip(":")
+    if not s or s.lower() in bad:
+        return "Технические параметры и возможности"
+    return s
 
-def process_with_gemini(articles):
-    print("2. Фильтрация и аналитика через Gemini...")
-    if not articles:
-        return []
-
-    filtered_input = [a for a in articles if matches_allowed_company(f"{a['title']} {a['description']}")]
-    print(f"   После первичного фильтра по списку компаний: {len(filtered_input)}")
-    if not filtered_input:
-        return []
-
-    items_text = []
-    for idx, art in enumerate(filtered_input[:110]):
-        items_text.append(
-            f"[{idx}] Дата: {art['date_str']} | Источник: {art['source']} | URL: {art['url']} | "
-            f"Заголовок: {art['title']} | Описание: {art['description']}"
-        )
-
-    companies_str = ", ".join([
-        "Яндекс", "Сбер (SberDevices, GigaChat, Kandinsky)", "VK", "Т-Банк (Т-Технологии)",
-        "Лаборатория Касперского", "Аквариус", "Yadro", "Fplus",
-        "Google (Gemini, Gemma, Android)", "Apple", "Microsoft", "OpenAI", "Meta (Llama)",
-        "Anthropic (Claude)", "Amazon", "NVIDIA", "xAI (Grok)", "HP", "Dell",
-        "Epic Games / Unreal Engine (UE5, MetaHuman)",
-        "Huawei", "Xiaomi (Redmi, POCO)", "Alibaba (Qwen)", "Baidu (Ernie)",
-        "ByteDance (Doubao, TikTok)", "Tencent (Hunyuan)", "DeepSeek", "Lenovo",
-        "Honor", "Oppo", "Vivo", "Zhipu AI (GLM)", "Moonshot AI (Kimi)"
-    ])
-
-    prompt = f"""Ты — технический редактор новостей. Проанализируй список публикаций и отбери ТОЛЬКО значимые технологические релизы, обновления софта, выход новых моделей ИИ, инструментов 3D/Unreal Engine и новых устройств/гаджетов, относящиеся СТРОГО к этим компаниям:
-{companies_str}.
-
-ЖЕСТКИЕ ПРАВИЛА ОТБОРА:
-1. Если новость про другую компанию (не из списка выше) — СТРОГО ИГНОРИРУЙ её.
-2. Игнорируй финансы, акции, суды, кадровые перестановки, слухи и рекламные акции.
-3. Если несколько источников пишут об одном и том же событии — ОБЪЕДИНИ их в одну подробную карточку.
-4. Весь текст пиши на русском языке.
-5. ОБЪЕМ ТЕКСТА (ВАЖНО): Сделай карточки максимально информативными и подробными (+2-3 строчки текста в каждом блоке):
-   - Вводный абзац ("intro"): 2-3 содержательных предложения с точным описанием релиза, версией продукта и контекстом (без упоминания источника внутри текста intro, источник передаётся отдельными полями).
-   - Тематические пункты ("bullets"): 3-4 подробных пункта. Каждый пункт должен состоять из 2-3 насыщенных предложений с конкретными цифрами, характеристиками, архитектурой, возможностями или примерами применения.
-6. ЗАГОЛОВКИ ПУНКТОВ ("heading"): СТРОГО ЗАПРЕЩЕНО использовать шаблонные слова вроде "Детали", "Основное", "Суть", "Подробности", "Информация", "Главное". Придумывай точные тематические подзаголовки под суть факта (например: "Техническая начинка и нейропроцессор", "Новые инструменты рендеринга и физики", "Производительность и бенчмарки", "Интеграция и доступность API", "Цена и старт продаж").
-
-Верни JSON-массив объектов строго такого формата:
-[
-  {{
-    "title": "Краткий точный заголовок релиза на русском",
-    "date": "ДД.ММ.ГГГГ",
-    "source_index": 0,
-    "intro": "Подробный вводный абзац на 2-3 предложения.",
-    "main_source_name": "Название главного источника",
-    "main_source_url": "https://...",
-    "bullets": [
-      {{
-        "heading": "Содержательный тематический подзаголовок",
-        "text": "Подробное описание на 2-3 предложения с цифрами и техническими деталями.",
-        "source_name": "Название источника",
-        "source_url": "https://..."
-      }}
-    ]
-  }}
-]
-
-Список публикаций:
-{chr(10).join(items_text)}
-"""
-
-    raw_response = call_gemini(prompt)
-    if not raw_response:
-        return []
-
-    try:
-        parsed = json.loads(raw_response)
-        if isinstance(parsed, dict) and "items" in parsed:
-            parsed = parsed["items"]
-        if not isinstance(parsed, list):
-            return []
-    except Exception as e:
-        print(f"   [!] Ошибка разбора JSON от Gemini: {e}")
-        return []
-
-    fallback_headings = [
-        "Технические особенности и возможности",
-        "Архитектура и производительность",
-        "Интеграция и практическое применение",
-        "Доступность и условия запуска"
-    ]
-
-    final_news = []
-    for item in parsed:
-        if not isinstance(item, dict):
-            continue
-        title = str(item.get("title", "")).strip()
-        intro = str(item.get("intro", "")).strip()
-        bullets = item.get("bullets", [])
-
-        full_check = f"{title} {intro} " + " ".join(str(b.get("text", "")) for b in bullets if isinstance(b, dict))
-        if not matches_allowed_company(full_check):
-            continue
-
-        src_idx = item.get("source_index", 0)
-        orig = filtered_input[src_idx] if isinstance(src_idx, int) and 0 <= src_idx < len(filtered_input) else {}
-
-        date_str = str(item.get("date", "")).strip()
-        if not re.match(r"^\d{2}\.\d{2}\.\d{4}$", date_str):
-            date_str = orig.get("date_str", datetime.now(timezone.utc).strftime("%d.%m.%Y"))
-
-        main_url = str(item.get("main_source_url") or orig.get("url") or "").strip()
-        main_name = str(item.get("main_source_name") or orig.get("source") or "Источник").strip()
-
-        clean_bullets = []
-        for b_i, b in enumerate(bullets):
-            if not isinstance(b, dict):
-                continue
-            h = str(b.get("heading", "")).strip().rstrip(":")
-            if not h or h.lower() in BANNED_HEADINGS:
-                h = fallback_headings[b_i % len(fallback_headings)]
-            t = str(b.get("text", "")).strip()
-            t = re.sub(r"\s*\(источник:[^)]+\)\.?\s*$", "", t, flags=re.I).strip()
-            s_name = str(b.get("source_name") or main_name).strip()
-            s_url = str(b.get("source_url") or main_url).strip()
-            if t:
-                clean_bullets.append({
-                    "heading": h,
-                    "text": t,
-                    "source_name": s_name,
-                    "source_url": s_url
-                })
-
-        if not title or not intro:
-            continue
-
-        img = orig.get("image", "")
-        if not is_valid_image(img) and main_url:
-            img = extract_og_image(main_url)
-        if not is_valid_image(img):
-            img = ""
-
-        final_news.append({
-            "id": f"ai_{abs(hash(title + date_str))}",
-            "type": "ai",
-            "title": title,
-            "date": date_str,
-            "timestamp": orig.get("timestamp", datetime.now(timezone.utc).isoformat()),
-            "intro": intro,
-            "source_name": main_name,
-            "source_url": main_url,
-            "bullets": clean_bullets,
-            "image": img
-        })
-
-    print(f"   Сформировано развёрнутых ИИ-карточек: {len(final_news)}")
-    return final_news
-
-
-def resolve_youtube_channel_id(channel_obj) -> str:
-    cid = str(channel_obj.get("channel_id", "")).strip()
-    if cid.startswith("UC"):
-        return cid
+def resolve_yt_channel_id(entry):
+    if isinstance(entry, dict) and entry.get("channel_id"):
+        return entry["channel_id"], entry.get("name", "YouTube")
+    q = entry.get("handle") or entry.get("name") if isinstance(entry, dict) else str(entry)
+    name = entry.get("name", q) if isinstance(entry, dict) else q
+    if q.startswith("UC") and len(q) >= 20:
+        return q, name
     if not YOUTUBE_API_KEY:
-        return ""
-    query = str(channel_obj.get("handle") or channel_obj.get("name") or "").strip()
-    if not query:
-        return ""
+        return "", name
     try:
-        q_enc = urllib.parse.quote(query)
-        url = f"https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=1&q={q_enc}&key={YOUTUBE_API_KEY}"
-        raw = fetch_url(url, timeout=10)
-        data = json.loads(raw.decode("utf-8"))
+        api_url = f"https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=1&q={urllib.parse.quote(q)}&key={YOUTUBE_API_KEY}"
+        txt, _ = http_get(api_url, timeout=10)
+        data = json.loads(txt)
         items = data.get("items", [])
         if items:
-            return items[0].get("snippet", {}).get("channelId", "")
+            cid = items[0]["snippet"]["channelId"]
+            ctitle = items[0]["snippet"]["title"]
+            return cid, name or ctitle
     except Exception:
         pass
-    return ""
+    return "", name
 
+def fetch_youtube_transcript(video_id):
+    try:
+        watch_html, _ = http_get(f"https://www.youtube.com/watch?v={video_id}", timeout=10)
+        m = re.search(r'"captionTracks":(\[.*?\])', watch_html)
+        if not m:
+            return ""
+        tracks = json.loads(m.group(1))
+        chosen = None
+        for lang in ("ru", "en"):
+            for tr in tracks:
+                if tr.get("languageCode", "").startswith(lang):
+                    chosen = tr.get("baseUrl")
+                    break
+            if chosen:
+                break
+        if not chosen and tracks:
+            chosen = tracks[0].get("baseUrl")
+        if not chosen:
+            return ""
+        xml_sub, _ = http_get(chosen, timeout=10)
+        root = ET.fromstring(xml_sub)
+        lines = []
+        for el in root.findall(".//text"):
+            t = re.sub(r'<[^>]+>', ' ', el.text or "")
+            t = re.sub(r'\s+', ' ', t).strip()
+            if t:
+                lines.append(t)
+        return " ".join(lines)[:5000]
+    except Exception:
+        return ""
 
-def collect_youtube(yt_list, days_back: int = 5):
-    print("3. Сбор роликов YouTube...")
-    cutoff = datetime.now(timezone.utc) - timedelta(days=days_back)
+def fetch_youtube_videos(yt_list):
     videos = []
+    cutoff = datetime.now(timezone.utc) - timedelta(days=5)
     seen_ids = set()
-
     for ch in yt_list:
-        cid = resolve_youtube_channel_id(ch)
+        cid, cname = resolve_yt_channel_id(ch)
         if not cid:
             continue
-        feed_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
+        rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
         try:
-            xml_bytes = fetch_url(feed_url, timeout=12)
-            root = ET.fromstring(xml_bytes)
-            ns = {
-                "atom": "http://www.w3.org/2005/Atom",
-                "yt": "http://www.youtube.com/xml/schemas/2015",
-                "media": "http://search.yahoo.com/mrss/"
-            }
-            author_el = root.find("atom:author/atom:name", ns)
-            channel_name = author_el.text.strip() if (author_el is not None and author_el.text) else ch.get("name", "YouTube")
-
-            for entry in root.findall("atom:entry", ns)[:5]:
-                vid_el = entry.find("yt:videoId", ns)
-                title_el = entry.find("atom:title", ns)
-                pub_el = entry.find("atom:published", ns)
-                link_el = entry.find("atom:link", ns)
-
-                vid = vid_el.text.strip() if (vid_el is not None and vid_el.text) else ""
+            xml_text, _ = http_get(rss_url, timeout=12)
+            root = ET.fromstring(xml_text)
+            ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+            for entry in root.findall("atom:entry", ns)[:3]:
+                vid = entry.findtext("yt:videoId", default="", namespaces=ns).strip()
                 if not vid or vid in seen_ids:
                     continue
-
-                href = link_el.attrib.get("href", "") if link_el is not None else ""
-                if "/shorts/" in href:
+                pub = entry.findtext("atom:published", default="", namespaces=ns).strip()
+                ddmmyyyy, dt = parse_date_ddmmyyyy(pub)
+                if dt < cutoff:
                     continue
-
-                dt = parse_date(pub_el.text if pub_el is not None else "")
-                if dt and dt < cutoff:
-                    continue
-                if dt is None:
-                    dt = datetime.now(timezone.utc)
-
-                title = clean_html(title_el.text if title_el is not None else "")
                 seen_ids.add(vid)
+                title = entry.findtext("atom:title", default="", namespaces=ns).strip()
+                desc = entry.findtext("media:group/media:description", default="", namespaces=ns).strip()
+                transcript = fetch_youtube_transcript(vid)
+                raw_text = transcript if len(transcript) > 150 else desc[:3000]
                 videos.append({
                     "id": f"yt_{vid}",
                     "type": "youtube",
                     "video_id": vid,
                     "title": title,
-                    "channel": channel_name,
-                    "date": dt.strftime("%d.%m.%Y"),
-                    "timestamp": dt.isoformat(),
+                    "channel": cname,
+                    "date": ddmmyyyy,
+                    "timestamp": dt.timestamp(),
                     "url": f"https://www.youtube.com/watch?v={vid}",
-                    "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+                    "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                    "raw_text": raw_text,
+                    "intro": "",
+                    "bullets": []
                 })
         except Exception as e:
-            print(f"   [!] Ошибка YouTube-канала {ch.get('name', cid)}: {e}")
-
-    print(f"   Собрано видео YouTube: {len(videos)}")
+            print(f"YT skip ({cname}): {e}")
     return videos
-
 
 def main():
     rss_list, yt_list = load_sources()
-    articles = collect_rss(rss_list, days_back=5)
-    ai_news = process_with_gemini(articles)
-    yt_videos = collect_youtube(yt_list, days_back=5)
+    rss_items = fetch_rss_items(rss_list)
+    print(f"RSS raw items: {len(rss_items)}")
 
-    all_items = ai_news + yt_videos
-    all_items.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
+    ai_cards = []
+    if rss_items:
+        compact_list = [
+            {"idx": it["idx"], "title": it["title"], "source": it["source"], "date": it["date"], "snippet": it["snippet"][:260]}
+            for it in rss_items[:90]
+        ]
+        stage1_prompt = f"""Ты технический редактор. Отбери ТОЛЬКО реальные технологические релизы (новые ИИ-модели, обновления софта, выход устройств, обновления Unreal Engine / 3D) ТОЛЬКО по этим компаниям:
+{", ".join(ALLOWED_COMPANIES)}.
+Игнорируй акции, суды, слухи и посторонние фирмы. Объедини дубли об одном событии в одну группу.
+Верни JSON-объект вида:
+{{"groups": [{{"topic": "краткое название релиза", "indices": [0, 4]}}]}}
+Список заголовков:
+{json.dumps(compact_list, ensure_ascii=False)}"""
+
+        stage1_res = call_gemini(stage1_prompt, ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])
+        groups = stage1_res.get("groups", [])[:12]
+        print(f"Selected release groups: {len(groups)}")
+
+        enriched_groups = []
+        for g_idx, grp in enumerate(groups):
+            idxs = [i for i in grp.get("indices", []) if isinstance(i, int) and 0 <= i < len(rss_items)][:3]
+            if not idxs:
+                continue
+            articles_data = []
+            best_image = ""
+            newest_ts = 0
+            newest_date = ""
+            for i in idxs:
+                art = rss_items[i]
+                full_text, img_url, final_url = extract_article_content(art["url"])
+                if not best_image and img_url:
+                    best_image = img_url
+                if art["timestamp"] >= newest_ts:
+                    newest_ts = art["timestamp"]
+                    newest_date = art["date"]
+                articles_data.append({
+                    "source_idx": i,
+                    "source_name": art["source"],
+                    "url": final_url,
+                    "date": art["date"],
+                    "text": full_text if len(full_text) > 120 else art["snippet"]
+                })
+            enriched_groups.append({
+                "group_id": g_idx,
+                "date": newest_date,
+                "timestamp": newest_ts,
+                "image": best_image,
+                "articles": articles_data
+            })
+
+        if enriched_groups:
+            stage2_prompt = f"""На основе скачанных полных текстов статей составь сухой инженерный разбор каждого релиза на русском языке.
+ПРАВИЛА:
+1. Никакой маркетинговой воды, оценочных прилагательных и фраз "по заявлению разработчиков". Только конкретные цифры, версии, параметры, цены и технические факты.
+2. Заголовок новости (title) пиши без даты в конце.
+3. Вводный абзац (intro) — 2-3 плотных предложения о сути релиза с указанием source_idx главного источника.
+4. От 2 до 4 тематических пунктов (bullets). ЗАПРЕЩЕНО называть пункты словами "Детали", "Суть", "Основное", "Подробности". Придумывай конкретные подзаголовки ("Технические характеристики", "Архитектура и производительность", "Интеграция и API", "Цена и доступность"). Каждый пункт — 2-3 предложения с цифрами и source_idx.
+5. Не пиши "(источник: ...)" внутри текста — ссылки подставит программа по source_idx.
+
+Верни строго JSON:
+{{"news": [{{
+  "group_id": 0,
+  "title": "Заголовок релиза",
+  "intro": "Вводный текст без упоминания источника в скобках",
+  "intro_source_idx": 0,
+  "bullets": [
+    {{"header": "Тематический подзаголовок", "text": "2-3 предложения с точными фактами", "source_idx": 0}}
+  ]
+}}]}}
+
+Данные статей:
+{json.dumps(enriched_groups, ensure_ascii=False)}"""
+
+            stage2_res = call_gemini(stage2_prompt, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite"])
+            grp_map = {g["group_id"]: g for g in enriched_groups}
+            for n_item in stage2_res.get("news", []):
+                gid = n_item.get("group_id")
+                g_info = grp_map.get(gid)
+                if not g_info:
+                    continue
+                s_idx = n_item.get("intro_source_idx")
+                src_obj = rss_items[s_idx] if isinstance(s_idx, int) and 0 <= s_idx < len(rss_items) else rss_items[g_info["articles"][0]["source_idx"]]
+                clean_bullets = []
+                for b in n_item.get("bullets", []):
+                    b_idx = b.get("source_idx")
+                    b_src = rss_items[b_idx] if isinstance(b_idx, int) and 0 <= b_idx < len(rss_items) else src_obj
+                    b_text = re.sub(r'\(источник:.*?\)', '', b.get("text", ""), flags=re.I).strip()
+                    clean_bullets.append({
+                        "header": clean_bullet_header(b.get("header")),
+                        "text": b_text,
+                        "source_name": b_src["source"],
+                        "source_url": b_src["url"]
+                    })
+                intro_clean = re.sub(r'\(источник:.*?\)', '', n_item.get("intro", ""), flags=re.I).strip()
+                ai_cards.append({
+                    "id": f"ai_{gid}_{int(g_info['timestamp'])}",
+                    "type": "ai",
+                    "title": n_item.get("title", "").strip(),
+                    "date": g_info["date"],
+                    "timestamp": g_info["timestamp"],
+                    "image": g_info["image"],
+                    "intro": intro_clean,
+                    "source_name": src_obj["source"],
+                    "source_url": src_obj["url"],
+                    "bullets": clean_bullets
+                })
+
+    yt_videos = fetch_youtube_videos(yt_list)
+    print(f"YouTube videos fetched: {len(yt_videos)}")
+
+    if yt_videos:
+        yt_payload = [
+            {"id": v["id"], "title": v["title"], "channel": v["channel"], "text": v["raw_text"][:2200]}
+            for v in yt_videos[:15]
+        ]
+        yt_prompt = f"""На основе субтитров или описания каждого YouTube-ролика сделай краткий технический обзор на русском языке (без воды, только конкретные факты, инструменты, настройки и выводы из видео).
+Для каждого ролика верни вводную строку (intro — 1-2 предложения о чём ролик) и 2-3 конкретных пункта (bullets) с тематическими заголовками (без слова "Детали"). Если текста в ролике мало, сделай 1-2 точных пункта по теме.
+Верни строго JSON:
+{{"videos": [{{"id": "yt_...", "intro": "Краткая суть видео", "bullets": [{{"header": "Ключевая тема", "text": "Конкретные факты из ролика"}}]}}]}}
+
+Ролики:
+{json.dumps(yt_payload, ensure_ascii=False)}"""
+        try:
+            yt_res = call_gemini(yt_prompt, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"])
+            yt_map = {item["id"]: item for item in yt_res.get("videos", [])}
+            for v in yt_videos:
+                parsed = yt_map.get(v["id"])
+                if parsed:
+                    v["intro"] = parsed.get("intro", "").strip()
+                    v["bullets"] = [
+                        {"header": clean_bullet_header(b.get("header")), "text": b.get("text", "").strip()}
+                        for b in parsed.get("bullets", []) if b.get("text")
+                    ]
+                v.pop("raw_text", None)
+        except Exception as e:
+            print(f"YT summary fallback: {e}")
+            for v in yt_videos:
+                v.pop("raw_text", None)
+
+    all_items = ai_cards + yt_videos
+    all_items.sort(key=lambda x: x.get("timestamp", 0), reverse=True)
 
     output = {
         "updated_at": datetime.now(timezone.utc).strftime("%d.%m.%Y %H:%M UTC"),
         "items": all_items
     }
-
-    with open("news2.json", "w", encoding="utf-8") as f:
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-
-    print(f"Готово! Всего записей в news2.json: {len(all_items)}")
-
+    print(f"Done! Saved {len(all_items)} items to {OUTPUT_FILE}")
 
 if __name__ == "__main__":
     main()
