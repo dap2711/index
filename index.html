@@ -1072,40 +1072,47 @@ document.addEventListener('click',e=>{
  const nd=(r.nd||[]).slice();while(nd.length<=i)nd.push(false);
  nd[i]=!nd[i];r.nd=nd;r.u=Date.now();save();render();
 },true);
-/* рецепты в «Готовке»: к каждому блюду можно добавить текст, фото и видео YouTube (поиск «рецепт <блюдо>») */
+/* рецепты в «Готовке»: материалы к блюду (текст, фото, видео YouTube) пишутся под рецептом, страница прокручивается вниз */
 function menuExtraInit_(f){
  const d=f.contentDocument;if(!d||d.__mx)return;d.__mx=true;
  const getX=()=>{try{return JSON.parse(localStorage.getItem('menuExtra')||'{}')||{}}catch(e){return {}}};
  const saveX=(m)=>{localStorage.setItem('menuExtra',JSON.stringify(m));localStorage.setItem('menuxts',String(Date.now()));if(window.tblTouch_)tblTouch_()};
  const e2=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const st=d.createElement('style');
- st.textContent='#mxp{position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:#fff;border-top:1px solid #d9e2dc;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.18);padding:12px 14px 20px;display:none;font:15px/1.5 system-ui,sans-serif;color:#1b1f1c;z-index:50}#mxp h3{margin:0 0 8px;font-size:17px;padding-right:30px}#mxp .mxb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}#mxp button{padding:7px 12px;border-radius:999px;border:1px solid #cfd8d3;background:#f6f9f7;font:inherit;font-size:14px;color:#1b1f1c}#mxp .mx{margin:10px 0;padding:10px;border-radius:12px;background:#f1f5f2}#mxp img{max-width:100%;border-radius:10px;display:block}#mxp iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}#mxp textarea{width:100%;min-height:90px;box-sizing:border-box;padding:8px;font:inherit;border:1px solid #cfd8d3;border-radius:10px}#mxp .mxx{position:absolute;right:12px;top:10px;background:none;border:0;font-size:18px}';
+ st.textContent='#mxb{margin:18px 0 8px;padding-top:14px;border-top:1px solid #d9e2dc}#mxb h3{margin:0 0 8px;font-size:17px}#mxb .mxr{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}#mxb button{padding:7px 12px;border-radius:999px;border:1px solid #cfd8d3;background:#f6f9f7;font:inherit;font-size:14px;color:#1b1f1c}#mxb .mx{margin:10px 0;padding:10px;border-radius:12px;background:#f1f5f2}#mxb img{max-width:100%;border-radius:10px;display:block}#mxb iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}#mxb textarea{width:100%;min-height:90px;box-sizing:border-box;padding:8px;font:inherit;border:1px solid #cfd8d3;border-radius:10px}#mxb input[type=text]{width:100%;box-sizing:border-box;padding:8px;font:inherit;border:1px solid #cfd8d3;border-radius:10px}';
  d.head.appendChild(st);
- const p=d.createElement('div');p.id='mxp';d.body.appendChild(p);
  let cur=null,curName='';
  const cfg=()=>{try{return JSON.parse(localStorage.getItem('nap_mailcfg'))}catch(e){return null}};
  const items=()=>(getX()[cur]||[]);
  const setItems=(arr)=>{const x=getX();x[cur]=arr;saveX(x)};
- function render(){
+ function block(){
+  let b=d.getElementById('mxb');
+  if(!b){b=d.createElement('div');b.id='mxb'}
+  const app=d.getElementById('app');if(app&&b.parentNode!==app)app.appendChild(b);
+  return b;
+ }
+ function render(keepBox){
+  const b=block();
   const its=items();
-  p.innerHTML='<button class="mxx" data-mx="close">✕</button><h3>'+e2(curName)+'</h3>'
-   +'<div class="mxb"><button data-mx="txt">📝 Текст</button><button data-mx="img">🖼 Фото</button><button data-mx="yt">▶ Видео по ссылке</button><button data-mx="find">🔎 Найти видео «рецепт»</button></div>'
-   +'<div id="mxa"></div>'
+  const bx=keepBox?b.querySelector('#mxa'):null;
+  const saved=bx?bx.innerHTML:'';
+  b.innerHTML='<h3>Материалы: '+e2(curName)+'</h3>'
+   +'<div class="mxr"><button data-mx="txt">📝 Текст</button><button data-mx="img">🖼 Фото</button><button data-mx="yt">▶ Видео по ссылке</button><button data-mx="find">🔎 Найти видео «рецепт»</button></div>'
+   +'<div id="mxa">'+saved+'</div>'
    +its.map((x,j)=>'<div class="mx">'+(x.t==='txt'?'<div style="white-space:pre-wrap">'+e2(x.s)+'</div>':x.t==='img'?'<img src="'+x.d+'" alt="">':'<iframe src="https://www.youtube-nocookie.com/embed/'+x.id+'" allowfullscreen loading="lazy"></iframe>')+'<button data-mx="del" data-j="'+j+'" style="margin-top:6px">✕ удалить</button></div>').join('');
  }
  d.addEventListener('click',e=>{
   const dish=e.target.closest&&e.target.closest('.dish[data-r]');
-  if(dish){cur=dish.dataset.r;curName=dish.textContent.trim();p.style.display='block';render();return}
-  const b=e.target.closest&&e.target.closest('#mxp [data-mx]');if(!b)return;
+  if(dish){cur=dish.dataset.r;curName=dish.textContent.trim();setTimeout(()=>{render(false);const b=d.getElementById('mxb');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})},0);return}
+  const b=e.target.closest&&e.target.closest('#mxb [data-mx]');if(!b)return;
   const a=b.dataset.mx;
-  if(a==='close'){p.style.display='none';return}
-  if(a==='del'){const arr=items();arr.splice(+b.dataset.j,1);setItems(arr);render();return}
-  const box=p.querySelector('#mxa');
+  if(a==='del'){const arr=items();arr.splice(+b.dataset.j,1);setItems(arr);render(false);return}
+  const box=d.getElementById('mxa');
   if(a==='txt'){box.innerHTML='<textarea id="mxt" placeholder="Текст рецепта"></textarea><button data-mx="savetxt" style="margin-top:6px">Сохранить</button>';return}
-  if(a==='savetxt'){const v=p.querySelector('#mxt').value.trim();if(!v)return;const arr=items();arr.push({t:'txt',s:v});setItems(arr);render();return}
-  if(a==='img'){const inp=d.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f2=inp.files&&inp.files[0];if(!f2)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height));const c=d.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const arr=items();arr.push({t:'img',d:c.toDataURL('image/jpeg',0.75)});setItems(arr);render()};im.src=fr.result};fr.readAsDataURL(f2)};inp.click();return}
-  if(a==='yt'){box.innerHTML='<input id="mxu" placeholder="Ссылка на видео YouTube" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cfd8d3;border-radius:10px"><button data-mx="saveyt" style="margin-top:6px">Добавить</button>';return}
-  if(a==='saveyt'){const v=p.querySelector('#mxu').value.trim();const m=v.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/);if(!m){alert('Не нашёл код видео в ссылке');return}const arr=items();arr.push({t:'yt',id:m[1]});setItems(arr);render();return}
+  if(a==='savetxt'){const v=d.getElementById('mxt').value.trim();if(!v)return;const arr=items();arr.push({t:'txt',s:v});setItems(arr);render(false);return}
+  if(a==='img'){const inp=d.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f2=inp.files&&inp.files[0];if(!f2)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height));const c=d.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const arr=items();arr.push({t:'img',d:c.toDataURL('image/jpeg',0.75)});setItems(arr);render(false)};im.src=fr.result};fr.readAsDataURL(f2)};inp.click();return}
+  if(a==='yt'){box.innerHTML='<input type="text" id="mxu" placeholder="Ссылка на видео YouTube"><button data-mx="saveyt" style="margin-top:6px">Добавить</button>';return}
+  if(a==='saveyt'){const v=d.getElementById('mxu').value.trim();const m=v.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/);if(!m){alert('Не нашёл код видео в ссылке');return}const arr=items();arr.push({t:'yt',id:m[1]});setItems(arr);render(false);return}
   if(a==='find'){const c=cfg();if(!c||!c.url||!c.secret){alert('Сначала укажите адрес писем в настройках напоминалки');return}
    box.innerHTML='<div>Ищу видео…</div>';
    fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'videos',secret:c.secret,q:'рецепт '+curName})})
@@ -1113,7 +1120,7 @@ function menuExtraInit_(f){
      box.innerHTML=L.slice(0,5).map(v=>{const m=String(v.url).match(/[?&]v=([\w-]+)/);return '<div class="mx" style="background:#fff;border:1px solid #cfd8d3"><div style="font-weight:600;margin-bottom:6px">'+e2(v.title)+'</div>'+(m?'<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'" allowfullscreen loading="lazy"></iframe>':'')+'<button data-mx="pick" data-id="'+(m?m[1]:'')+'" style="margin-top:6px">＋ Добавить в рецепт</button></div>'}).join('')})
     .catch(err=>{box.innerHTML='<div>Не получилось: '+e2(err.message)+'</div>'});
    return}
-  if(a==='pick'){const arr=items();arr.push({t:'yt',id:b.dataset.id});setItems(arr);render();return}
+  if(a==='pick'){const arr=items();arr.push({t:'yt',id:b.dataset.id});setItems(arr);render(false);return}
  });
 }
 function catUI(){const live=items.filter(r=>!r.done),c=n=>live.filter(r=>r.cat===n).length;
