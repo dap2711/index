@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.error
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+from zoneinfo import ZoneInfo
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -840,6 +841,10 @@ def fetch_youtube_videos(yt_channels, existing_items):
 # --- ОТСЛЕЖИВАНИЕ МОДЕЛЕЙ И ПРОВЕРКИ (хранится в news2.json, ключ reviews) ---
 
 TRACK_DAYS = 28
+RUN_MODE = os.environ.get("RUN_MODE", "news").strip()  # news | archive
+ARCHIVE_NIGHT_CALLS = int(os.environ.get("ARCHIVE_CALLS", "50") or 50)
+ARCHIVE_PAUSE_SEC = 5
+PT = ZoneInfo("America/Los_Angeles")  # Google сбрасывает суточные квоты в полночь по Тихоокеанскому времени
 YOUTUBE_ENABLED = False  # раздел YouTube и загрузка на Яндекс Диск выключены
 GEMINI_MODEL_LIMITS = {"gemini-3.8-flash": 20, "gemini-3.6-flash": 20, "gemini-3.5-flash-lite": 500, "gemini-3.1-flash-lite": 500}
 DEFAULT_MODEL_LIMIT = 20
@@ -888,7 +893,7 @@ def load_gemini_budget():
 
 
 def _reset_budget_if_new_day():
-    today = datetime.now(MSK).strftime("%d.%m.%Y")
+    today = datetime.now(PT).strftime("%d.%m.%Y")
     if _gemini_state["date"] != today:
         _gemini_state["date"] = today
         _gemini_state["used"] = {}
@@ -1034,11 +1039,15 @@ def review_candidate(model, item, models=None):
     }
 
 
-def update_reviews(reviews):
+def update_reviews(reviews, only_archive=False, max_calls=None, max_candidates=None):
     now = datetime.now(MSK)
     calls = 0
     processed_total = 0
+    calls_cap = max_calls or MAX_REVIEW_CALLS_PER_RUN
+    cand_cap = max_candidates or MAX_REVIEW_CANDIDATES_PER_RUN
     for r in reviews:
+        if (r.get("source") == "archive") != only_archive:
+            continue
         r["id"] = review_id(r["model"])
         r.setdefault("checks", [])
         r.setdefault("pending", [])
@@ -1077,7 +1086,7 @@ def update_reviews(reviews):
 
         left = []
         for c in pending:
-            if processed_total >= MAX_REVIEW_CANDIDATES_PER_RUN or calls >= MAX_REVIEW_CALLS_PER_RUN or not budget_left(ARCHIVE_MODELS if is_archive else REVIEW_MODELS):
+            if processed_total >= cand_cap or calls >= calls_cap or not budget_left(ARCHIVE_MODELS if is_archive else REVIEW_MODELS):
                 left.append(c)
                 continue
             try:
@@ -1088,6 +1097,8 @@ def update_reviews(reviews):
                 if len(text) < 800 or not HANDS_ON_RE.search(text):
                     continue
                 calls += 1
+                if only_archive:
+                    time.sleep(ARCHIVE_PAUSE_SEC)
                 check = review_candidate(r["model"], c, ARCHIVE_MODELS if is_archive else REVIEW_MODELS)
                 if check:
                     r["checks"].insert(0, check)
@@ -1099,7 +1110,55 @@ def update_reviews(reviews):
         r["seen_urls"] = list(seen)[-300:]
 
 
+def run_archive_only():
+    print("Режим: только архив тестов")
+    load_gemini_budget()
+    sync = load_sync_state()
+    DELETED_IDS.update(sync["deleted_ids"])
+    DELETED_URLS.update(sync["deleted_urls"])
+    existing_items = load_existing_news()
+
+    reviews = [r for r in load_reviews() if review_id(r.get("model", "")) not in DELETED_IDS]
+    archive_models = sync["archive_models"]
+    archive_ids = {m["id"] for m in archive_models}
+    reviews = [r for r in reviews if r.get("source") != "archive" or r.get("model_id") in archive_ids]
+    have = {r.get("model_id") for r in reviews if r.get("source") == "archive"}
+    for m in archive_models:
+        name = str(m.get("name", "")).strip()
+        version = str(m.get("version", "")).strip()
+        display = f"{name} {version}".strip()
+        if not name or m["id"] in have or review_id(display) in DELETED_IDS:
+            continue
+        reviews.append({
+            "id": review_id(display), "model": display, "search": name, "source": "archive",
+            "model_id": m["id"], "announce_url": "", "announce_title": "", "announce_date": "",
+            "observe_until": "", "status": "архив", "last_checked": None,
+            "seen_urls": [], "pending": [], "checks": [],
+        })
+        print(f"Archive model added: {display}")
+
+    try:
+        update_reviews(reviews, only_archive=True, max_calls=ARCHIVE_NIGHT_CALLS, max_candidates=150)
+    except Exception as e:
+        print(f"Archive step failed: {e}")
+    reviews = [r for r in reviews if review_id(r.get("model", "")) not in DELETED_IDS]
+
+    items = [it for it in existing_items if it.get("type") != "youtube" and it.get("id") not in DELETED_IDS]
+    output = {
+        "updated_at": datetime.now(MSK).strftime("%d.%m.%Y %H:%M МСК"),
+        "items": items,
+        "reviews": reviews,
+        "gemini_budget": {"date": _gemini_state["date"], "used": _gemini_state["used"], "limits": GEMINI_MODEL_LIMITS}
+    }
+    with open(NEWS_FILE, "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"Archive run done, calls spent today: {_gemini_state['used']}")
+
+
 def main():
+    if RUN_MODE == "archive":
+        run_archive_only()
+        return
     existing_items = load_existing_news()
     load_gemini_budget()
     rss_feeds, yt_channels = load_sources()
