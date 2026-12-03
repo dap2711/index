@@ -845,6 +845,7 @@ GEMINI_MODEL_LIMITS = {"gemini-3.8-flash": 20, "gemini-3.6-flash": 20, "gemini-3
 DEFAULT_MODEL_LIMIT = 20
 ARCHIVE_YEARS = 3
 REVIEW_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+ARCHIVE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"]
 NEWS_LOOKBACK_DAYS = 30
 _gemini_state = {"date": "", "used": {}}
 REVIEW_CHECK_INTERVAL_DAYS = 1
@@ -993,7 +994,7 @@ def search_candidates(model, days=None, after=None):
     return found
 
 
-def review_candidate(model, item):
+def review_candidate(model, item, models=None):
     text = item.get("full_text", "")
     prompt = (
         f"Ты аналитик. Ниже полный текст материала о модели ИИ «{model}». "
@@ -1009,7 +1010,7 @@ def review_candidate(model, item):
         "- is_hands_on = false, если нет конкретного примера работы модели.\n\n"
         f"Заголовок: {item.get('title', '')}\nТекст:\n{text[:8000]}"
     )
-    res = call_gemini(prompt, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"])
+    res = call_gemini(prompt, models or REVIEW_MODELS)
     if not isinstance(res, dict) or not res.get("is_hands_on"):
         return None
     verdict = res.get("verdict")
@@ -1076,7 +1077,7 @@ def update_reviews(reviews):
 
         left = []
         for c in pending:
-            if processed_total >= MAX_REVIEW_CANDIDATES_PER_RUN or calls >= MAX_REVIEW_CALLS_PER_RUN or not budget_left(REVIEW_MODELS):
+            if processed_total >= MAX_REVIEW_CANDIDATES_PER_RUN or calls >= MAX_REVIEW_CALLS_PER_RUN or not budget_left(ARCHIVE_MODELS if is_archive else REVIEW_MODELS):
                 left.append(c)
                 continue
             try:
@@ -1087,7 +1088,7 @@ def update_reviews(reviews):
                 if len(text) < 800 or not HANDS_ON_RE.search(text):
                     continue
                 calls += 1
-                check = review_candidate(r["model"], c)
+                check = review_candidate(r["model"], c, ARCHIVE_MODELS if is_archive else REVIEW_MODELS)
                 if check:
                     r["checks"].insert(0, check)
                     print(f"  + check: {check['url']}")
