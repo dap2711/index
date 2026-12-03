@@ -2,6 +2,7 @@ import os
 import re
 import json
 import html
+import hashlib
 import time
 import subprocess
 import urllib.request
@@ -173,7 +174,7 @@ def fetch_rss_items(rss_feeds):
             feed_url = feed["url"]
             # Для Google News просим только публикации за последние 3 дня
             if "news.google.com/rss/search" in feed_url and "when:" not in feed_url:
-                feed_url = re.sub(r"(\?q=[^&]*)", r"\1+when:3d", feed_url, count=1)
+                feed_url = re.sub(r"(\?q=[^&]*)", r"\1+when:30d", feed_url, count=1)
             xml_text = http_get(feed_url, timeout=10)
             root = ET.fromstring(xml_text)
             for entry in root.findall(".//item")[:15]:
@@ -344,6 +345,10 @@ def call_gemini(prompt, models):
         }
         data = json.dumps(payload).encode("utf-8")
         for attempt in range(2):
+            if not gemini_budget_ok():
+                print("Gemini daily limit reached, skipping call")
+                return None
+            _gemini_state["used"] += 1
             req = urllib.request.Request(endpoint, data=data, headers={"Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=75) as resp:
@@ -834,6 +839,9 @@ def fetch_youtube_videos(yt_channels, existing_items):
 # --- ОТСЛЕЖИВАНИЕ МОДЕЛЕЙ И ПРОВЕРКИ (хранится в news2.json, ключ reviews) ---
 
 TRACK_DAYS = 28
+GEMINI_DAILY_LIMIT = 20
+NEWS_LOOKBACK_DAYS = 30
+_gemini_state = {"date": "", "used": 0}
 REVIEW_CHECK_INTERVAL_DAYS = 1
 MAX_REVIEW_CANDIDATES_PER_RUN = 8
 MAX_REVIEW_CALLS_PER_RUN = 6
@@ -856,11 +864,36 @@ def load_reviews():
     return []
 
 
+def review_id(model):
+    return "rev_" + hashlib.md5(str(model).lower().encode("utf-8")).hexdigest()[:12]
+
+
+def load_gemini_budget():
+    if os.path.exists(NEWS_FILE):
+        try:
+            with open(NEWS_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            b = data.get("gemini_budget") if isinstance(data, dict) else None
+            if isinstance(b, dict):
+                _gemini_state["date"] = str(b.get("date", ""))
+                _gemini_state["used"] = int(b.get("used", 0))
+        except Exception as e:
+            print(f"Warning reading budget: {e}")
+
+
+def gemini_budget_ok():
+    today = datetime.now(MSK).strftime("%d.%m.%Y")
+    if _gemini_state["date"] != today:
+        _gemini_state["date"] = today
+        _gemini_state["used"] = 0
+    return _gemini_state["used"] < GEMINI_DAILY_LIMIT
+
+
 def add_tracked_models(news_cards, reviews):
     known = {r["model"].lower() for r in reviews}
     for card in news_cards:
         name = str(card.get("model_name") or "").strip()
-        if not name or card.get("category") != "ai" or name.lower() in known:
+        if not name or card.get("category") != "ai" or name.lower() in known or review_id(name) in DELETED_IDS:
             continue
         try:
             announce = datetime.strptime(card.get("date", ""), "%d.%m.%Y").replace(tzinfo=MSK)
@@ -868,6 +901,7 @@ def add_tracked_models(news_cards, reviews):
             announce = datetime.now(MSK)
         until = announce + timedelta(days=TRACK_DAYS)
         reviews.append({
+            "id": review_id(name),
             "model": name,
             "announce_url": card.get("source_url", ""),
             "announce_title": card.get("title", ""),
@@ -876,6 +910,7 @@ def add_tracked_models(news_cards, reviews):
             "status": "наблюдение",
             "last_checked": None,
             "seen_urls": [],
+            "pending": [],
             "checks": [],
         })
         known.add(name.lower())
@@ -970,28 +1005,50 @@ def review_candidate(model, item):
 def update_reviews(reviews):
     now = datetime.now(MSK)
     calls = 0
+    processed_total = 0
     for r in reviews:
+        r["id"] = review_id(r["model"])
+        r.setdefault("checks", [])
+        r.setdefault("pending", [])
+        r.setdefault("seen_urls", [])
+        try:
+            announce = datetime.strptime(r["announce_date"], "%d.%m.%Y").replace(tzinfo=MSK)
+        except Exception:
+            announce = now - timedelta(days=30)
         until = datetime.strptime(r["observe_until"], "%d.%m.%Y").replace(tzinfo=MSK) + timedelta(days=1)
-        if now >= until:
-            r["status"] = "архив"
-            continue
         last = datetime.fromisoformat(r["last_checked"]) if r.get("last_checked") else None
-        if last and (now - last).days < REVIEW_CHECK_INTERVAL_DAYS:
-            continue
-        window = 7 if last is None else max(1, min(7, (now - last).days + 1))
-        seen = set(r.get("seen_urls", []))
-        picked = []
-        for c in search_candidates(r["model"], window):
-            if c["url"] in seen or c["url"] == r.get("announce_url") or any(p["url"] == c["url"] for p in picked):
+        r["status"] = "наблюдение" if now < until else "наблюдение завершено"
+        seen = set(r["seen_urls"])
+        pending = r["pending"]
+
+        if not pending:
+            if now < until and last and (now - last).days < REVIEW_CHECK_INTERVAL_DAYS:
                 continue
-            picked.append(c)
-        print(f"Reviews {r['model']}: new candidates {len(picked)}")
-        for c in picked[:MAX_REVIEW_CANDIDATES_PER_RUN]:
-            if calls >= MAX_REVIEW_CALLS_PER_RUN:
-                break
+            if now >= until and last is not None:
+                continue
+            if last is None:
+                end = min(now, until)
+                window = min(30, max(1, (end - announce).days + 1))
+            else:
+                window = min(7, max(1, (now - last).days + 1))
+            queue = []
+            for c in search_candidates(r["model"], window):
+                if c["url"] in seen or c["url"] == r.get("announce_url") or any(q["url"] == c["url"] for q in queue):
+                    continue
+                queue.append({k: v for k, v in c.items() if k != "pub_dt"})
+            pending = queue
+            r["last_checked"] = now.isoformat()
+            print(f"Reviews {r['model']}: window {window} days, candidates {len(queue)}")
+
+        left = []
+        for c in pending:
+            if processed_total >= MAX_REVIEW_CANDIDATES_PER_RUN or calls >= MAX_REVIEW_CALLS_PER_RUN or not gemini_budget_ok():
+                left.append(c)
+                continue
             try:
                 c = download_article_content(c)
                 seen.add(c["url"])
+                processed_total += 1
                 text = c.get("full_text", "")
                 if len(text) < 800 or not HANDS_ON_RE.search(text):
                     continue
@@ -1002,14 +1059,14 @@ def update_reviews(reviews):
                     print(f"  + check: {check['url']}")
             except Exception as e:
                 print(f"  candidate error {c.get('url')}: {e}")
+        r["pending"] = left
         r["checks"] = r["checks"][:30]
         r["seen_urls"] = list(seen)[-300:]
-        r["last_checked"] = now.isoformat()
-        r["status"] = "наблюдение"
 
 
 def main():
     existing_items = load_existing_news()
+    load_gemini_budget()
     rss_feeds, yt_channels = load_sources()
     sync = load_sync_state()
     DELETED_IDS.update(sync["deleted_ids"])
@@ -1019,9 +1076,9 @@ def main():
     # Лента ведётся с сегодняшнего дня (03.12.2026). Старые записи отбрасываются,
     # а каждый запуск (07:00 и 15:00 МСК) добавляет только новые новости.
     MSK = timezone(timedelta(hours=3))
-    FEED_START_DT = datetime(2026, 12, 3, tzinfo=MSK)
+    FEED_START_DT = datetime(2026, 11, 3, tzinfo=MSK)
     MAX_NEWS_AGE_DAYS = 3
-    cutoff = max(FEED_START_DT, datetime.now(timezone.utc) - timedelta(days=MAX_NEWS_AGE_DAYS))
+    cutoff = max(FEED_START_DT, datetime.now(timezone.utc) - timedelta(days=NEWS_LOOKBACK_DAYS))
 
     def is_from_feed_start(date_str):
         try:
@@ -1098,17 +1155,19 @@ def main():
     all_items.sort(key=date_sort_key, reverse=True)
     updated_at = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
 
-    reviews = load_reviews()
+    reviews = [r for r in load_reviews() if review_id(r.get("model", "")) not in DELETED_IDS]
     add_tracked_models(news_cards, reviews)
     try:
         update_reviews(reviews)
     except Exception as e:
         print(f"Reviews step failed: {e}")
+    reviews = [r for r in reviews if review_id(r.get("model", "")) not in DELETED_IDS]
 
     output = {
         "updated_at": updated_at,
         "items": all_items,
-        "reviews": reviews
+        "reviews": reviews,
+        "gemini_budget": {"date": _gemini_state["date"], "used": _gemini_state["used"]}
     }
     with open(NEWS_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)

@@ -326,7 +326,7 @@
     let allItems = [];
     let allReviews = [];
     let currentTab = "all";
-    const SYNC_URL = "https://script.google.com/macros/s/AKfycbwBUTYbeU8n_LOpA5jZvEaSauczE310sbvPRhAzli9-lb6j1A8DWPRLlwZIErpKkms9UQ/exec";
+    const SYNC_URL = "PASTE_APPS_SCRIPT_URL_HERE";
     const deletedIds = new Set(JSON.parse(localStorage.getItem("news2_deleted") || "[]"));
     const deletedUrls = JSON.parse(localStorage.getItem("news2_deleted_urls") || "{}");
     const favMap = JSON.parse(localStorage.getItem("news2_favs") || "{}");
@@ -452,16 +452,27 @@
       </div>`;
     }
 
+    function hideReview(id) {
+      deletedIds.add(id);
+      saveState();
+      syncSend({ action: "delete", id, source_url: "" });
+      render();
+    }
+
     function renderReviews() {
-      if (!allReviews.length) return `<div class="empty">Отслеживаемых моделей пока нет.</div>`;
-      return allReviews.map(r => {
-        const status = r.status === "архив" ? "наблюдение завершено" : `наблюдение до ${r.observe_until}`;
+      const list = allReviews.filter(r => !deletedIds.has(r.id));
+      if (!list.length) return `<div class="empty">Отслеживаемых моделей пока нет.</div>`;
+      return list.map(r => {
+        const status = r.status === "наблюдение" ? `наблюдение до ${r.observe_until}` : "наблюдение завершено";
         const checks = r.checks || [];
         const body = checks.length
           ? checks.map(checkBlock).join("")
           : `<div class="b-text" style="color:var(--muted);">Независимых проверок пока нет.</div>`;
         return `<article class="card">
-          <h2 class="card-title">${escapeHtml(r.model)}</h2>
+          <div class="card-top">
+            <div class="actions"><button class="icon-btn" title="Скрыть блок" onclick="hideReview('${escapeHtml(r.id)}')">✓</button></div>
+            <h2 class="card-title">${escapeHtml(r.model)}</h2>
+          </div>
           <div class="card-meta">Анонс: ${escapeHtml(r.announce_date || "")} · ${escapeHtml(status)}</div>
           ${body}
         </article>`;
