@@ -1,26 +1,6 @@
 {
-  "updated_at": "03.12.2026 13:42 МСК",
+  "updated_at": "03.12.2026 14:56 МСК",
   "items": [
-    {
-      "id": "news_hiRUZyV3drMzl4dzd6elEoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Qwen-Audio-3.1-Live: тарифы и сетевые ограничения",
-      "date": "03.12.2026",
-      "intro": "Ресурс shattered.io представил параметры модели Qwen-Audio-3.1-Live, ориентированной на аудиостриминг. Объявлена стоимость обработки данных, составившая $0.000710 за секунду работы. Система поддерживает ограничение в пять веб-сокетов для стабильного соединения. Новая конфигурация позиционируется как решение для систем голосовой связи в реальном времени.",
-      "source_name": "shattered.io",
-      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVTBLTGVIeU03VS1yLUhZMDZkd3BOSHhVemdiUm5zZHRyYjFmVEktWWRZbWlwYlc1a0NRM0R1S0hPRWhBeFBlT3FfMkVmcUlHZVNqdXZMcERIYnBQOVBmXzhXcHpyZW1QX2xoLUc4T05scW1tRlBhcktOYnBwVHFpUDcxelhhYXRfeGhtRjU3M0hiRUZyV3drMzl4dzd6elE?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Стоимость и доступ",
-          "text": "Тарификация сервиса установлена на уровне $0.000710 за одну секунду обработки аудиопотока. Подключение к модели осуществляется через стандартизированные веб-сокеты с ограничением в пять параллельных сокетов на сессию. Интеграторы могут использовать эти параметры для расчета затрат на голосовые сервисы.",
-          "source_name": "shattered.io",
-          "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVTBLTGVIeU03VS1yLUhZMDZkd3BOSHhVemdiUm5zZHRyYjFmVEktWWRZbWlwYlc1a0NRM0R1S0hPRWhBeFBlT3FfMkVmcUlHZVNqdXZMcERIYnBQOVBmXzhXcHpyZW1QX2xoLUc4T05scW1tRlBhcktOYnBwVHFpUDcxelhhYXRfeGhtRjU3M0hiRUZyV3drMzl4dzd6elE?oc=5"
-        }
-      ],
-      "model_name": "Qwen-Audio-3.1-Live"
-    },
     {
       "id": "news_1VPTXY1bXM2NWlnOXhYdwoc5",
       "type": "news",
@@ -60,92 +40,6 @@
         }
       ],
       "model_name": ""
-    },
-    {
-      "id": "news_psbankinformrunews143964",
-      "type": "news",
-      "category": "misc",
-      "title": "Россельхозбанк провел лизинговую сделку с использованием цифрового рубля",
-      "date": "03.12.2026",
-      "intro": "Россельхозбанк впервые в практике коммерческих банков провел промышленную лизинговую сделку с расчетами в цифровых рублях. Пилотный проект реализован в Чувашии совместно с региональным правительством при покупке трактора «Беларус 1222.3» компанией «Мега ЮРМА». Сделка объединила бюджетные субсидии, смарт-контракты и цифровую маркировку техники через платформу «Агронавигатор». Технологическое решение обеспечивает полную прозрачность целевого расходования средств.",
-      "source_name": "БанкИнформСервис",
-      "source_url": "https://bankinform.ru/news/143964",
-      "image": "https://bankinform.ru/images/share/news/143964",
-      "bullets": [
-        {
-          "title": "Условия и участники",
-          "text": "Предприятие получило субсидию в размере почти 1 млн рублей из бюджета Чувашии, переведя ее в цифровые рубли для первого взноса в Росагролизинг. Для участия в программе техника должна относиться к приоритетным направлениям сельского хозяйства и состоять на учете в республике. Обязательным условием является заключение пятилетнего договора технического обслуживания.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/143964"
-        },
-        {
-          "title": "Технологическая реализация",
-          "text": "Объектом сделки стал цифровой двойник трактора, маркированный DataMatrix-кодом по стандарту GS1 через компанию «Центр Трейс Солюшенс». Данные о договоре, участниках и транзакциях зафиксированы на блокчейн-платформе для автоматического контроля смарт-контрактами. Платформа «Агронавигатор» используется аграриями для подбора техники под условия господдержки и прохождения этапов сделки.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/143964"
-        }
-      ],
-      "model_name": ""
-    },
-    {
-      "id": "news_TVBbWJfSnlLMUdZVjQydwoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "«СберМобайл» добавил оплату мобильной связи цифровыми рублями",
-      "date": "03.12.2026",
-      "intro": "Оператор «СберМобайл» объявил о внедрении возможности оплаты услуг мобильной связи с помощью цифровых рублей. Опция стала доступна абонентам в рамках расширения сценариев использования государственной цифровой валюты. Интеграция позволяет проводить транзакции напрямую через платежные инструменты экосистемы. Решение направлено на популяризацию нового финансового инструмента среди массовой аудитории.",
-      "source_name": "iXBT.com",
-      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWkJpd2NQcHJVWGVwcHA5MmhWM2ZEVUw4RFhRQkIxTjI5RGVTVXZ1MVdac0FUOUNiSU4zWXBfNml5SXMteWFFQmlQX0xFZE5mWE51OXp4MWZkTlhLYVZRVG93TFQ2WURtdmNyTzdOZlhsTFlCQ0VFLWNMX1VJOW9sQjlfS1BiVDZxSGRUYWFhODNYVUlpSWdHOHZUenZQaTBWZE5NbNIBqgFBVV95cUxOWjRMbmZuQWlzYWphQXlkQU82c01WeDdkcE5ZVEQxcVZ6SmZsWDg1TjFhV2JMYmptejV4Sl9GRTlXRXRsRHdpM0Jlc1FUaHJfb1pBX2NzaWJaOW1xSkxvTDBmV1VnTk9POFg4azB5MGFkWGJJblFPbXNYWHo4UzFYWlhXLTMxQklDb1lmbTIxRG5UV0V0UzBYMGY1ZTVBbWJfSnlLMUdZVjQydw?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Как провести оплату",
-          "text": "Абоненты могут использовать цифровые рубли из своего цифрового кошелька для пополнения баланса лицевого счета мобильного телефона. Процедура проводится через интерфейс приложения оператора или банка. Деньги зачисляются на счет в режиме реального времени после подтверждения транзакции.",
-          "source_name": "iXBT.com",
-          "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWkJpd2NQcHJVWGVwcHA5MmhWM2ZEVUw4RFhRQkIxTjI5RGVTVXZ1MVdac0FUOUNiSU4zWXBfNml5SXMteWFFQmlQX0xFZE5mWE51OXp4MWZkTlhLYVZRVG93TFQ2WURtdmNyTzdOZlhsTFlCQ0VFLWNMX1VJOW9sQjlfS1BiVDZxSGRUYWFhODNYVUlpSWdHOHZUenZQaTBWZE5NbNIBqgFBVV95cUxOWjRMbmZuQWlzYWphQXlkQU82c01WeDdkcE5ZVEQxcVZ6SmZsWDg1TjFhV2JMYmptejV4Sl9GRTlXRXRsRHdpM0Jlc1FUaHJfb1pBX2NzaWJaOW1xSkxvTDBmV1VnTk9POFg4azB5MGFkWGJJblFPbXNYWHo4UzFYWlhXLTMxQklDb1lmbTIxRG5UV0V0UzBYMGY1ZTVBbWJfSnlLMUdZVjQydw?oc=5"
-        }
-      ],
-      "model_name": ""
-    },
-    {
-      "id": "news_HQWYxSjV3Q0NDQkhtQzBRoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "В Мурманской области разрешили присутствие двух сопровождающих на родах",
-      "date": "03.12.2026",
-      "intro": "В медицинских учреждениях Мурманской области официально разрешили партнерские роды с участием сразу двух сопровождающих лиц. Нововведение направлено на улучшение психологического климата и поддержку рожениц близкими людьми. Изменения уже вступили в силу в региональной системе родовспоможения. Регламент определяет порядок допуска родственников или доверенных лиц в родильные отделения.",
-      "source_name": "Newsroom24",
-      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1PTkZMU2FOZ0NiMm9xWnNmTDIxM21VZ1Vld0MzcmYxNUJnOV9PYkkzbFQwRjB6Q0tGbHBuX0J1dDlDbkZCdnc4TTFJcnJRcU45eUdGdkozck9lYU0zWXlHQWYxSjV3Q0NDQkhtQzBR?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Условия допуска",
-          "text": "Пациентки могут пригласить в родильный зал двух близких людей одновременно вместо одного ранее разрешенного участника. Сопровождающим необходимо заранее предоставить результаты необходимых медицинских анализов и соблюдать санитарные требования медучреждения. Услуга предоставляется бесплатно в рамках программы государственных гарантий.",
-          "source_name": "Newsroom24",
-          "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1PTkZMU2FOZ0NiMm9xWnNmTDIxM21VZ1Vld0MzcmYxNUJnOV9PYkkzbFQwRjB6Q0tGbHBuX0J1dDlDbkZCdnc4TTFJcnJRcU45eUdGdkozck9lYU0zWXlHQWYxSjV3Q0NDQkhtQzBR?oc=5"
-        }
-      ],
-      "model_name": ""
-    },
-    {
-      "id": "news_x1OGt6NUtJcEtBY0M3Q0Uoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Gemini 4 Live: цены, голоса и первые бенчмарки",
-      "date": "02.12.2026",
-      "intro": "Платформа OrcaRouter опубликовала первые бенчмарки и ценовые параметры для новой языковой модели Gemini 4 Live. Релиз затрагивает конфигурации голосового взаимодействия и лимиты одновременных сетевых подключений. Данные помогают разработчикам оценить экономику интеграции речевых агентов в реальном времени. Сравнение с аналогами показывает технические особенности новой версии.",
-      "source_name": "OrcaRouter",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUjhIRWFlcVNVc1NqQ0l4XzVmcFczaEVxMHlZNDR5VEpCRkdhcFNZN21VMUtEZU9vMGwxTTFRWHZZZ3Uwbl9qTk1RVV8xNkFKZ1RCSXBuLW1lX0QwWXVqYmhyanl1TmMyZkNDcVJ5MmVpOEJFZUR1Zkx1OGt6NUtJcEtBY0M3Q0U?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Условия и лимиты",
-          "text": "Модель поддерживает работу через сетевые интерфейсы с ограничением до пяти веб-сокетов одновременно. Такая архитектура определяет максимальное число параллельных голосовых сессий для одного подключения. Разработчикам необходимо учитывать этот лимит при проектировании распределенных нагрузок.",
-          "source_name": "OrcaRouter",
-          "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5PaFZJUW1LOGdHRDVsb3hVY2p0ZzdsSzhqVmFZUXFBRm1wcms3U0FOTFRYcFYzVWVIb254aFlLdHBqalJxTzEwNDdVa25hVUZ2WmhCM2Z1c3p3X1NYall2U2pnbVhfX3hHYzBjSlNxMGRIR0liNmc?oc=5"
-        }
-      ],
-      "model_name": "Gemini 4 Live"
     },
     {
       "id": "yt_cLHTaaHDwLs",
@@ -440,6 +334,38 @@
       "yadisk_url": ""
     },
     {
+      "id": "news_NnbnpmbWl0MjVPZjNaNm8oc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Google выпустил флагманскую ИИ-модель Gemini 4 Carbon",
+      "date": "11.11.2026",
+      "intro": "Google DeepMind представила флагманскую ИИ-модель Gemini 4 Carbon, ориентированную на сложные агентные задачи, кибербезопасность и научные исследования. Широкий доступ к модели открылся 10 ноября 2026 года через платный уровень Gemini API в AI Studio, Android Studio и корпоративные сервисы. Новинка демонстрирует высокую эффективность в бенчмарках при стоимости выполнения задач в 2-6 раз ниже основных конкурентов. Модель поддерживает контекстное окно в 1 048 576 токенов и работает в режимах рассуждений LOW, MEDIUM и HIGH.",
+      "source_name": "Хабр",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9OR2xRQWZMQ2RwckdTemZMTVpmdHBudlJ2ZWV6RzMtREZDTHFfbFU5WGVFbWxHZkVEejBjeWYwWDZhU0xUOTJQXzZ1WEhMV2tsWmx1b1YyWDNnbnpmbWl0MjVPZjNaNm8?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как получить доступ",
+          "text": "Модель доступна разработчикам и компаниям через платный уровень Gemini API в AI Studio и Android Studio. Подписчики Google AI Ultra получают доступ к приложению Gemini, AI Mode в поиске и платформе Antigravity. Также 10 000 ученых получили полугодовой бесплатный грант на использование моделей Argon и Carbon в Antigravity.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9OR2xRQWZMQ2RwckdTemZMTVpmdHBudlJ2ZWV6RzMtREZDTHFfbFU5WGVFbWxHZkVEejBjeWYwWDZhU0xUOTJQXzZ1WEhMV2tsWmx1b1YyWDNnbnpmbWl0MjVPZjNaNm8?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Архитектура оптимизирована для многошаговой отладки крупных кодовых баз, архитектурного проектирования и открытых научных изысканий. Модель показывает лучшие результаты в прикладных агентных тестах, таких как CursorBench 4.0, Perplexity WANDR и Zapier AutomationBench. Поддерживается прямая обработка файлов Office, OpenDocument и видеофайлов в промптах.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9OR2xRQWZMQ2RwckdTemZMTVpmdHBudlJ2ZWV6RzMtREZDTHFfbFU5WGVFbWxHZkVEejBjeWYwWDZhU0xUOTJQXzZ1WEhMV2tsWmx1b1YyWDNnbnpmbWl0MjVPZjNaNm8?oc=5"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "При программном вызове модели через API полностью игнорируются стандартные параметры temperature, top_p и top_k. Работа с моделью требует больших затрат вычислительных ресурсов на внутренние размышления, что увеличивает потребление thinking-токенов по сравнению с базовой версией Argon. Расширенный ранний доступ к системе изначально предоставлялся только участникам программы кибербезопасности Fairwind Program.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9OR2xRQWZMQ2RwckdTemZMTVpmdHBudlJ2ZWV6RzMtREZDTHFfbFU5WGVFbWxHZkVEejBjeWYwWDZhU0xUOTJQXzZ1WEhMV2tsWmx1b1YyWDNnbnpmbWl0MjVPZjNaNm8?oc=5"
+        }
+      ],
+      "model_name": "Gemini 4 Carbon"
+    },
+    {
       "id": "yt_Iq9_ehnb-BE",
       "type": "youtube",
       "category": "youtube",
@@ -510,7 +436,9 @@
       "status": "наблюдение",
       "last_checked": "2026-12-03T13:42:35.170423+03:00",
       "seen_urls": [],
-      "checks": []
+      "checks": [],
+      "id": "rev_30f724dade4e",
+      "pending": []
     },
     {
       "model": "Qwen-Audio-3.1-Live",
@@ -521,7 +449,26 @@
       "status": "наблюдение",
       "last_checked": "2026-12-03T13:42:35.170423+03:00",
       "seen_urls": [],
+      "checks": [],
+      "id": "rev_b73317f2239e",
+      "pending": []
+    },
+    {
+      "id": "rev_3fa89a8de12e",
+      "model": "Gemini 4 Carbon",
+      "announce_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9OR2xRQWZMQ2RwckdTemZMTVpmdHBudlJ2ZWV6RzMtREZDTHFfbFU5WGVFbWxHZkVEejBjeWYwWDZhU0xUOTJQXzZ1WEhMV2tsWmx1b1YyWDNnbnpmbWl0MjVPZjNaNm8?oc=5",
+      "announce_title": "Google выпустил флагманскую ИИ-модель Gemini 4 Carbon",
+      "announce_date": "11.11.2026",
+      "observe_until": "09.12.2026",
+      "status": "наблюдение",
+      "last_checked": "2026-12-03T14:56:49.941440+03:00",
+      "seen_urls": [],
+      "pending": [],
       "checks": []
     }
-  ]
+  ],
+  "gemini_budget": {
+    "date": "03.12.2026",
+    "used": 6
+  }
 }
