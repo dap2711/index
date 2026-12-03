@@ -320,6 +320,11 @@
         <button class="tab-btn" data-tab="misc">Разное</button>
         <button class="tab-btn" data-tab="tests">Тесты</button>
         <button class="tab-btn" data-tab="archive">Архив тестов</button>
+        <button class="tab-btn" data-tab="dev">Разработка</button>
+        <button class="tab-btn" data-tab="books">Книги</button>
+        <button class="tab-btn" data-tab="films_world">Фильмы (мир)</button>
+        <button class="tab-btn" data-tab="films_ru">Фильмы (Россия)</button>
+        <button class="tab-btn" data-tab="comfy">ComfyUI</button>
         <button class="tab-btn" data-tab="fav">Избранное ★</button>
       </div>
     </header>
@@ -335,7 +340,7 @@
     let allReviews = [];
     let archiveModels = [];
     let currentTab = "all";
-    const SYNC_URL = "https://script.google.com/macros/s/AKfycbwnB0zxPxCDjA9ewRV-KCi_QgPKZ4R1d3-4_6AWMoD5Sitd1dzwz8l6RdWxenBLqriKKA/exec";
+    const SYNC_URL = "PASTE_APPS_SCRIPT_URL_HERE";
     const deletedIds = new Set(JSON.parse(localStorage.getItem("news2_deleted") || "[]"));
     const deletedUrls = JSON.parse(localStorage.getItem("news2_deleted_urls") || "{}");
     const favMap = JSON.parse(localStorage.getItem("news2_favs") || "{}");
@@ -535,8 +540,10 @@
     }
 
     function metaLine(item, isYt) {
-      const label = isYt ? "YouTube" : (item.category === "misc" ? "Разное" : "Отчёты ИИ");
-      return `<div class="card-meta">${escapeHtml(item.date)} · ${label}</div>`;
+      const catLabels = { misc: "Разное", dev: "Разработка", books: "Книги", films_world: "Фильмы (мир)", films_ru: "Фильмы (Россия)", comfy: "ComfyUI" };
+      const label = isYt ? "YouTube" : (catLabels[item.category] || "Отчёты ИИ");
+      const extra = item.category === "dev" ? [item.stars ? "★ " + item.stars : "", item.language || ""].filter(Boolean).map(x => " · " + escapeHtml(String(x))).join("") : "";
+      return `<div class="card-meta">${escapeHtml(item.date)} · ${label}${extra}</div>`;
     }
 
     function render() {
@@ -556,6 +563,8 @@
           if (currentTab === "ai") return cat === "ai" || cat === "news";
           if (currentTab === "youtube") return cat === "youtube" || item.type === "youtube";
           if (currentTab === "misc") return cat === "misc";
+          if (currentTab === "dev") return cat === "dev";
+          if (["books", "films_world", "films_ru", "comfy"].includes(currentTab)) return cat === currentTab;
           return true;
         });
       }

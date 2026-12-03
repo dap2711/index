@@ -1110,6 +1110,126 @@ def update_reviews(reviews, only_archive=False, max_calls=None, max_candidates=N
         r["seen_urls"] = list(seen)[-300:]
 
 
+def fetch_github_dev(existing_items):
+    kept = [it for it in existing_items if it.get("category") == "dev" and is_recent_date(it.get("date", ""), 30)]
+    seen = {it["id"] for it in kept}
+    since = (datetime.now(MSK) - timedelta(days=7)).strftime("%Y-%m-%d")
+    url = ("https://api.github.com/search/repositories?q="
+           + urllib.parse.quote_plus(f"topic:ai created:>{since}")
+           + "&sort=stars&order=desc&per_page=10")
+    try:
+        data = json.loads(http_get(url, timeout=15))
+    except Exception as e:
+        print(f"GitHub search error: {e}")
+        return kept
+    for repo in data.get("items", []):
+        rid = "dev_" + str(repo.get("id"))
+        if rid in seen or rid in DELETED_IDS:
+            continue
+        seen.add(rid)
+        try:
+            date = datetime.strptime(str(repo.get("created_at", ""))[:10], "%Y-%m-%d").strftime("%d.%m.%Y")
+        except Exception:
+            date = datetime.now(MSK).strftime("%d.%m.%Y")
+        kept.append({
+            "id": rid, "type": "dev", "category": "dev",
+            "title": repo.get("full_name", ""),
+            "date": date,
+            "intro": repo.get("description") or "Описание в репозитории не указано.",
+            "bullets": [],
+            "source_url": repo.get("html_url", ""),
+            "source_name": "GitHub",
+            "stars": repo.get("stargazers_count", 0),
+            "language": repo.get("language") or "",
+        })
+    print(f"Dev items: {len(kept)}")
+    return kept
+
+
+LITE_CATEGORIES = {
+    "books": {"label": "Книги", "queries": [("новые книги OR новинки книг", "ru", "RU", "RU:ru"), ("new book release novel", "en-US", "US", "US:en")]},
+    "films_world": {"label": "Фильмы (мир)", "queries": [("new movie release OR new film premiere", "en-US", "US", "US:en")]},
+    "films_ru": {"label": "Фильмы (Россия)", "queries": [("российский фильм премьера", "ru", "RU", "RU:ru")]},
+    "comfy": {"label": "Воркфлоу ComfyUI", "queries": [("ComfyUI workflow", "en-US", "US", "US:en")]},
+}
+LITE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+LITE_MAX_PER_RUN = 8
+
+
+def lite_describe(item):
+    text = item.get("full_text", "")
+    label = LITE_CATEGORIES[item["category"]]["label"]
+    prompt = (
+        f"Ты пишешь карточку для раздела «{label}» на русском языке. Ниже текст статьи. "
+        "Если материал про политику, верни строго JSON {\"skip\": true}. "
+        "Иначе верни строго JSON: {\"skip\": false, \"title\": \"название\", "
+        "\"description\": \"5-10 коротких предложений о том, что это, о чём и чем интересно\"}.\n"
+        "Правила:\n"
+        "- Пересказывай своими словами. Не копируй фразы из текста и не цитируй.\n"
+        "- Не выдумывай факты: если чего-то нет в тексте, не пиши об этом.\n"
+        "- Названия фильмов и книг оставляй как в источнике.\n\n"
+        f"Заголовок: {item.get('title', '')}\nТекст:\n{text[:6000]}"
+    )
+    res = call_gemini(prompt, LITE_MODELS)
+    if not isinstance(res, dict) or res.get("skip"):
+        return None
+    desc = str(res.get("description") or "").strip()
+    if len(desc) < 150:
+        return None
+    return {
+        "id": "lite_" + hashlib.md5(item["url"].encode("utf-8")).hexdigest()[:12],
+        "type": "lite", "category": item["category"],
+        "title": str(res.get("title") or item.get("title", "")).strip(),
+        "date": item["date"], "intro": desc, "bullets": [],
+        "source_url": item["url"], "source_name": item.get("source", ""),
+    }
+
+
+def fetch_lite_items(existing_items):
+    kept = [it for it in existing_items if it.get("category") in LITE_CATEGORIES and is_recent_date(it.get("date", ""), 30)]
+    known = {it.get("source_url") for it in kept}
+    cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+    fresh = []
+    for cat, cfg in LITE_CATEGORIES.items():
+        for q, hl, gl, ceid in cfg["queries"]:
+            url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote_plus(f"{q} when:7d")
+                   + f"&hl={hl}&gl={gl}&ceid={ceid}")
+            try:
+                root = ET.fromstring(http_get(url, timeout=12))
+            except Exception as e:
+                print(f"Lite feed error {cat}: {e}")
+                continue
+            for it in root.findall(".//item"):
+                link = (it.findtext("link") or "").strip()
+                pub = parse_pub_dt(it.findtext("pubDate") or "")
+                if not link or not pub or pub < cutoff or link in known:
+                    continue
+                known.add(link)
+                fresh.append({
+                    "url": link, "title": (it.findtext("title") or "").strip(), "snippet": "",
+                    "source": (it.findtext("source") or "Google News").strip(), "category": cat,
+                    "date": pub.astimezone(MSK).strftime("%d.%m.%Y"),
+                })
+    print(f"Lite fresh candidates: {len(fresh)}")
+    calls = 0
+    for c in fresh:
+        if calls >= LITE_MAX_PER_RUN or not budget_left(LITE_MODELS):
+            break
+        try:
+            c = download_article_content(c)
+        except Exception as e:
+            print(f"  lite download error: {e}")
+            continue
+        if len(c.get("full_text", "")) < 400:
+            continue
+        calls += 1
+        res = lite_describe(c)
+        if res and res["id"] not in DELETED_IDS:
+            kept.append(res)
+    print(f"Lite items: {len(kept)}")
+    return kept
+
+
 def run_archive_only():
     print("Режим: только архив тестов")
     load_gemini_budget()
@@ -1227,7 +1347,9 @@ def main():
         if len(preserved_yt) >= 40:
             break
 
-    all_items = news_cards + yt_cards + preserved_yt
+    dev_items = fetch_github_dev(existing_items)
+    lite_items = fetch_lite_items(existing_items)
+    all_items = news_cards + yt_cards + preserved_yt + dev_items + lite_items
 
     # ✓ удаляет запись полностью; ★ (избранное) сохраняется
     kept = []
