@@ -18,6 +18,10 @@ YANDEX_DISK_TOKEN = os.environ.get("YANDEX_DISK_TOKEN", "").strip()
 
 NEWS_FILE = "news2.json"
 SOURCES_FILE = "sources2.json"
+SYNC_URL = os.environ.get("SYNC_URL", "").strip()  # Apps Script /exec из Google Таблицы
+DELETE_YADISK_ON_HIDE = True  # при ✓ удалять ролик и с Яндекс Диска
+DELETED_IDS = set()   # id скрытых/удалённых записей (из таблицы)
+DELETED_URLS = set()  # source_url скрытых новостей (чтобы не собрать их заново)
 YANDEX_FOLDER = "/news2_video"
 MIN_FREE_BYTES = 250 * 1024 * 1024  # 250 МБ резерв свободного места на Яндекс Диске
 
@@ -52,6 +56,28 @@ def http_get(url, timeout=12, headers=None):
     req = urllib.request.Request(encode_url(url), headers=req_headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
+
+
+def load_sync_state():
+    empty = {"deleted_ids": set(), "deleted_urls": set(), "fav_ids": set()}
+    if not SYNC_URL:
+        print("SYNC_URL не задан: синхронизация с Google Таблицей пропущена")
+        return empty
+    try:
+        sep = "&" if "?" in SYNC_URL else "?"
+        data = json.loads(http_get(SYNC_URL + sep + "action=list", timeout=20))
+        deleted = [d for d in data.get("deleted", []) if isinstance(d, dict)]
+        favs = [f for f in data.get("favs", []) if isinstance(f, dict)]
+        state = {
+            "deleted_ids": {d.get("id", "") for d in deleted if d.get("id")},
+            "deleted_urls": {d.get("source_url", "") for d in deleted if d.get("source_url")},
+            "fav_ids": {f.get("id", "") for f in favs if f.get("id")},
+        }
+        print(f"Sync: скрыто {len(state['deleted_ids'])}, избранное {len(state['fav_ids'])}")
+        return state
+    except Exception as e:
+        print(f"Sync read error: {e}")
+        return empty
 
 
 def load_existing_news():
@@ -241,7 +267,7 @@ def is_valid_image(img_url):
     low = img_url.lower()
     bad_tokens = [
         "lh3.googleusercontent.com", "news.google.com", "gstatic.com", "favicon",
-        "logo", "icon", "avatar", "sprite", "banner", "1x1", "pixel", "svg"
+        "logo", "icon", "avatar", "sprite", "banner", "1x1", "pixel", "svg", "share/publication", "habr.com/share"
     ]
     return not any(b in low for b in bad_tokens)
 
@@ -400,10 +426,11 @@ def filter_and_summarize_news(raw_items):
         "- Заголовок: точная суть события.\n"
         "- date: строго в формате ДД.ММ.ГГГГ.\n"
         "- intro: 4-5 плотных предложений: главная суть события, контекст, почему это важно, ключевые цифры и даты.\n"
-        "- bullets: от 3 до 5 тематических пунктов. Каждый пункт в массиве bullets ДОЛЖЕН быть JSON-объектом вида {\"title\": \"...\", \"text\": \"...\", \"source_idx\": 0}. Текст каждого пункта — 3-4 развёрнутых предложения: конкретные параметры, цифры, версии, сроки, цены, сравнение с предыдущими версиями и практические последствия, всё из текста статьи, без воды. Заголовок пункта (title) должен отражать конкретную тему (например: 'Технические характеристики', 'Производительность и тесты', 'Интеграция и API', 'Условия и сроки'). ЗАПРЕЩЕНО использовать слова 'Детали', 'Основное', 'Суть', 'Подробности'.\n"
+        "- bullets: от 3 до 5 тематических пунктов. Каждый пункт в массиве bullets ДОЛЖЕН быть JSON-объектом вида {\"title\": \"...\", \"text\": \"...\", \"source_idx\": 0}. Пункты рассказывают о применении, а не о спецификациях: как получить доступ и запустить, какие задачи решает, как выглядит работа (пример запроса или сценария), какие ограничения и условия использования. Текст каждого пункта — 2-4 предложения. Сухие цифры (параметры, токены, скорость, версии) упоминай только тогда, когда без них нельзя объяснить применение. Заголовки, например: 'Как запустить', 'Что можно поручить', 'Пример запроса', 'Ограничения и лицензия'. ЗАПРЕЩЕНО использовать слова 'Детали', 'Основное', 'Суть', 'Подробности'.\n"
         "- Для intro и каждого пункта укажи точный номер source_idx статьи, откуда взят факт.\n"
+        "- model_name: если событие — выпуск или анонс конкретной ИИ-модели, укажи её название как в статье (например, Ergo 1.1T), иначе пустая строка.\n"
         "Верни строго JSON:\n"
-        '{"cards": [{"title": "...", "date": "02.12.2026", "category": "ai", "intro": "...", "intro_source_idx": 0, "bullets": [{"title": "...", "text": "...", "source_idx": 0}]}]}\n\n'
+        '{"cards": [{"title": "...", "date": "02.12.2026", "category": "ai", "model_name": "...", "intro": "...", "intro_source_idx": 0, "bullets": [{"title": "...", "text": "...", "source_idx": 0}]}]}\n\n'
         + "\n\n".join(articles_block)
     )
 
@@ -437,7 +464,7 @@ def filter_and_summarize_news(raw_items):
 
                 b_title = str(b.get("title", "Технический обзор")).strip().rstrip(":")
                 if b_title.lower() in BANNED_BULLET_TITLES or not b_title:
-                    b_title = "Технические параметры"
+                    b_title = "Как использовать"
                 b_text = str(b.get("text", "")).strip()
             elif isinstance(b, str) and b.strip():
                 b_src = main_src
@@ -447,10 +474,10 @@ def filter_and_summarize_news(raw_items):
                     b_title = t_part.strip().lstrip("-•* ")
                     b_text = txt_part.strip()
                 else:
-                    b_title = "Технические параметры"
+                    b_title = "Как использовать"
                     b_text = raw_s.lstrip("-•* ")
                 if b_title.lower() in BANNED_BULLET_TITLES or not b_title:
-                    b_title = "Технические параметры"
+                    b_title = "Как использовать"
             else:
                 continue
 
@@ -475,7 +502,8 @@ def filter_and_summarize_news(raw_items):
             "source_name": main_src["source"],
             "source_url": main_src["url"],
             "image": card_img,
-            "bullets": bullets_clean
+            "bullets": bullets_clean,
+            "model_name": str(card.get("model_name", "") or "").strip()
         })
 
     return final_cards
@@ -547,6 +575,16 @@ def ensure_yadisk_folder():
                 print(f"Yandex app: folder error: {e2}")
         else:
             print(f"Yandex folder error: {e}")
+
+
+def delete_yadisk_video(video_id):
+    if not YANDEX_DISK_TOKEN or not video_id:
+        return
+    try:
+        yadisk_request("DELETE", "/resources", params={"path": f"{YANDEX_FOLDER}/{video_id}.mp4", "permanently": "true"})
+        print(f"Deleted from Yandex Disk: {video_id}.mp4")
+    except Exception as e:
+        print(f"Yandex delete error for {video_id}: {e}")
 
 
 def list_existing_yadisk_videos():
@@ -691,6 +729,8 @@ def fetch_youtube_videos(yt_channels, existing_items):
                 if vid_el is None or not vid_el.text:
                     continue
                 vid = vid_el.text.strip()
+                if f"yt_{vid}" in DELETED_IDS:
+                    continue
                 if vid in seen_ids:
                     continue
                 seen_ids.add(vid)
@@ -730,7 +770,7 @@ def fetch_youtube_videos(yt_channels, existing_items):
 
     pending_old = []
     for it in existing_items:
-        if it.get("type") == "youtube" and not it.get("yadisk_url"):
+        if it.get("type") == "youtube" and not it.get("yadisk_url") and it.get("id") not in DELETED_IDS:
             vid = extract_video_id(it)
             if vid and vid not in seen_ids:
                 copy_v = dict(it)
@@ -791,24 +831,231 @@ def fetch_youtube_videos(yt_channels, existing_items):
     return videos
 
 
+# --- ОТСЛЕЖИВАНИЕ МОДЕЛЕЙ И ПРОВЕРКИ (хранится в news2.json, ключ reviews) ---
+
+TRACK_DAYS = 28
+REVIEW_CHECK_INTERVAL_DAYS = 1
+MAX_REVIEW_CANDIDATES_PER_RUN = 8
+MAX_REVIEW_CALLS_PER_RUN = 6
+MSK = timezone(timedelta(hours=3))
+HANDS_ON_RE = re.compile(
+    r"```|\bdef |\bimport |\bprompt\b|промпт|tokens?/s|токен[а-я]*/с|\d\s?(ms|мс|%|GB|ГБ)\b|error|failed|ошибк|не смог|галлюцин|hallucinat|wrong answer|неправильн",
+    re.I,
+)
+
+
+def load_reviews():
+    if os.path.exists(NEWS_FILE):
+        try:
+            with open(NEWS_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict) and isinstance(data.get("reviews"), list):
+                return data["reviews"]
+        except Exception as e:
+            print(f"Warning reading reviews: {e}")
+    return []
+
+
+def add_tracked_models(news_cards, reviews):
+    known = {r["model"].lower() for r in reviews}
+    for card in news_cards:
+        name = str(card.get("model_name") or "").strip()
+        if not name or card.get("category") != "ai" or name.lower() in known:
+            continue
+        try:
+            announce = datetime.strptime(card.get("date", ""), "%d.%m.%Y").replace(tzinfo=MSK)
+        except Exception:
+            announce = datetime.now(MSK)
+        until = announce + timedelta(days=TRACK_DAYS)
+        reviews.append({
+            "model": name,
+            "announce_url": card.get("source_url", ""),
+            "announce_title": card.get("title", ""),
+            "announce_date": card.get("date", ""),
+            "observe_until": until.strftime("%d.%m.%Y"),
+            "status": "наблюдение",
+            "last_checked": None,
+            "seen_urls": [],
+            "checks": [],
+        })
+        known.add(name.lower())
+        print(f"Tracking model: {name} until {until:%d.%m.%Y}")
+
+
+def search_candidates(model, days):
+    queries = [f'"{model}" review OR benchmark OR tutorial', f'"{model}" problems OR limitations OR bug OR fails']
+    found = []
+    for q in queries:
+        url = "https://news.google.com/rss/search?q=" + urllib.parse.quote_plus(f"{q} when:{days}d") + "&hl=en-US&gl=US&ceid=US:en"
+        try:
+            root = ET.fromstring(http_get(url, timeout=12))
+            for it in root.findall(".//item"):
+                link = (it.findtext("link") or "").strip()
+                pub_dt = parse_pub_dt(it.findtext("pubDate") or "")
+                if not link or not pub_dt:
+                    continue
+                found.append({
+                    "url": link,
+                    "title": (it.findtext("title") or "").strip(),
+                    "snippet": "",
+                    "source": (it.findtext("source") or "Google News").strip(),
+                    "date": pub_dt.astimezone(MSK).strftime("%d.%m.%Y"),
+                    "pub_dt": pub_dt,
+                })
+        except Exception as e:
+            print(f"Review search error (Google News): {e}")
+    try:
+        since = int((datetime.now(timezone.utc) - timedelta(days=days)).timestamp())
+        url = ("https://hn.algolia.com/api/v1/search_by_date?query=" + urllib.parse.quote_plus(model)
+               + "&tags=story&numericFilters=" + urllib.parse.quote_plus(f"created_at_i>{since}"))
+        for h in json.loads(http_get(url, timeout=12)).get("hits", []):
+            link = h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}"
+            try:
+                pub_dt = datetime.fromisoformat(str(h.get("created_at", "")).replace("Z", "+00:00"))
+            except Exception:
+                continue
+            found.append({
+                "url": link,
+                "title": h.get("title") or "",
+                "snippet": "",
+                "source": "Hacker News",
+                "date": pub_dt.astimezone(MSK).strftime("%d.%m.%Y"),
+                "pub_dt": pub_dt,
+            })
+    except Exception as e:
+        print(f"Review search error (HN): {e}")
+    return found
+
+
+def review_candidate(model, item):
+    text = item.get("full_text", "")
+    prompt = (
+        f"Ты аналитик. Ниже полный текст материала о модели ИИ «{model}». "
+        "Определи, описан ли в нём реальный запуск или использование модели, а не пересказ анонса. "
+        "Верни строго JSON: "
+        '{"is_hands_on": true или false, "verdict": "independent" или "user" или "vendor", '
+        '"task": "...", "result": "...", "failures": "...", "conditions": "...", "quote": "..."}.\n'
+        "Правила:\n"
+        "- Ничего не выдумывай. Если в тексте нет сведений для поля, напиши: в источнике не указано.\n"
+        "- quote: точная дословная цитата из текста, 8-30 слов, подтверждающая результат. Не перефразируй.\n"
+        "- verdict: vendor, если материал написан производителем или пересказывает его анонс; "
+        "independent, если автор сам тестировал модель; user, если описан опыт пользователя.\n"
+        "- is_hands_on = false, если нет конкретного примера работы модели.\n\n"
+        f"Заголовок: {item.get('title', '')}\nТекст:\n{text[:8000]}"
+    )
+    res = call_gemini(prompt, ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"])
+    if not isinstance(res, dict) or not res.get("is_hands_on"):
+        return None
+    verdict = res.get("verdict")
+    if verdict not in ("independent", "user"):
+        return None
+    quote = " ".join(str(res.get("quote", "")).split())
+    if len(quote.split()) < 4 or quote not in " ".join(text.split()):
+        print(f"  quote not found in source text, skipped: {item['url']}")
+        return None
+    return {
+        "title": item.get("title", ""),
+        "url": item["url"],
+        "source_name": item.get("source", ""),
+        "date": item.get("date", ""),
+        "verdict": verdict,
+        "task": str(res.get("task") or "в источнике не указано"),
+        "result": str(res.get("result") or "в источнике не указано"),
+        "failures": str(res.get("failures") or "в источнике не указано"),
+        "conditions": str(res.get("conditions") or "в источнике не указано"),
+        "quote": quote,
+    }
+
+
+def update_reviews(reviews):
+    now = datetime.now(MSK)
+    calls = 0
+    for r in reviews:
+        until = datetime.strptime(r["observe_until"], "%d.%m.%Y").replace(tzinfo=MSK) + timedelta(days=1)
+        if now >= until:
+            r["status"] = "архив"
+            continue
+        last = datetime.fromisoformat(r["last_checked"]) if r.get("last_checked") else None
+        if last and (now - last).days < REVIEW_CHECK_INTERVAL_DAYS:
+            continue
+        window = 7 if last is None else max(1, min(7, (now - last).days + 1))
+        seen = set(r.get("seen_urls", []))
+        picked = []
+        for c in search_candidates(r["model"], window):
+            if c["url"] in seen or c["url"] == r.get("announce_url") or any(p["url"] == c["url"] for p in picked):
+                continue
+            picked.append(c)
+        print(f"Reviews {r['model']}: new candidates {len(picked)}")
+        for c in picked[:MAX_REVIEW_CANDIDATES_PER_RUN]:
+            if calls >= MAX_REVIEW_CALLS_PER_RUN:
+                break
+            try:
+                c = download_article_content(c)
+                seen.add(c["url"])
+                text = c.get("full_text", "")
+                if len(text) < 800 or not HANDS_ON_RE.search(text):
+                    continue
+                calls += 1
+                check = review_candidate(r["model"], c)
+                if check:
+                    r["checks"].insert(0, check)
+                    print(f"  + check: {check['url']}")
+            except Exception as e:
+                print(f"  candidate error {c.get('url')}: {e}")
+        r["checks"] = r["checks"][:30]
+        r["seen_urls"] = list(seen)[-300:]
+        r["last_checked"] = now.isoformat()
+        r["status"] = "наблюдение"
+
+
 def main():
     existing_items = load_existing_news()
     rss_feeds, yt_channels = load_sources()
+    sync = load_sync_state()
+    DELETED_IDS.update(sync["deleted_ids"])
+    DELETED_URLS.update(sync["deleted_urls"])
+    fav_ids = sync["fav_ids"]
 
+    # Лента ведётся с сегодняшнего дня (03.12.2026). Старые записи отбрасываются,
+    # а каждый запуск (07:00 и 15:00 МСК) добавляет только новые новости.
+    MSK = timezone(timedelta(hours=3))
+    FEED_START_DT = datetime(2026, 12, 3, tzinfo=MSK)
     MAX_NEWS_AGE_DAYS = 3
-    cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_NEWS_AGE_DAYS)
+    cutoff = max(FEED_START_DT, datetime.now(timezone.utc) - timedelta(days=MAX_NEWS_AGE_DAYS))
+
+    def is_from_feed_start(date_str):
+        try:
+            return datetime.strptime(date_str, "%d.%m.%Y").replace(tzinfo=MSK) >= FEED_START_DT
+        except Exception:
+            return False
+
+    # Уже собранные новости сохраняем и не пересобираем
+    existing_news = [it for it in existing_items if it.get("type") == "news" and it.get("id") not in DELETED_IDS and (it.get("id") in fav_ids or is_from_feed_start(it.get("date", "")))]
+    known_urls = set()
+    for it in existing_news:
+        known_urls.add(it.get("source_url", ""))
+        for b in it.get("bullets", []):
+            known_urls.add(b.get("source_url", ""))
 
     raw_news = fetch_rss_items(rss_feeds)
     raw_news.extend(fetch_comfyui_wiki())
     raw_news.extend(fetch_bankinform())
     print(f"RSS raw items: {len(raw_news)}")
-    raw_news = [it for it in raw_news if it.get("pub_dt") and it["pub_dt"] >= cutoff]
-    print(f"Fresh items (last {MAX_NEWS_AGE_DAYS} days): {len(raw_news)}")
+    raw_news = [it for it in raw_news if it.get("pub_dt") and it["pub_dt"] >= cutoff and it["url"] not in known_urls and it["url"] not in DELETED_URLS]
+    print(f"New items to summarize: {len(raw_news)}")
 
-    news_cards = filter_and_summarize_news(raw_news)
-    if not news_cards:
-        news_cards = [it for it in existing_items if it.get("type") == "news" and is_recent_date(it.get("date", ""), MAX_NEWS_AGE_DAYS)]
-        print(f"Preserved previous news cards due to temporary API issue: {len(news_cards)}")
+    new_cards = filter_and_summarize_news(raw_news) if raw_news else []
+    print(f"New cards: {len(new_cards)}")
+
+    news_cards = []
+    seen_src = set()
+    for c in [x for x in existing_news + new_cards if x.get("id") not in DELETED_IDS or x.get("id") in fav_ids]:
+        key = c.get("source_url", "")
+        if key and key in seen_src:
+            continue
+        seen_src.add(key)
+        news_cards.append(c)
+    print(f"News cards total: {len(news_cards)}")
 
     yt_cards = fetch_youtube_videos(yt_channels, existing_items)
 
@@ -830,11 +1077,38 @@ def main():
             break
 
     all_items = news_cards + yt_cards + preserved_yt
+
+    # ✓ удаляет запись полностью; ★ (избранное) сохраняется
+    kept = []
+    for it in all_items:
+        if it.get("id") in DELETED_IDS and it.get("id") not in fav_ids:
+            if it.get("type") == "youtube" and it.get("yadisk_url") and DELETE_YADISK_ON_HIDE:
+                delete_yadisk_video(extract_video_id(it))
+            continue
+        kept.append(it)
+    all_items = kept
+
+    def date_sort_key(it):
+        try:
+            return datetime.strptime(it.get("date", ""), "%d.%m.%Y")
+        except Exception:
+            return datetime.min
+
+    # Хронологический порядок: от сегодняшних записей к более ранним
+    all_items.sort(key=date_sort_key, reverse=True)
     updated_at = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
+
+    reviews = load_reviews()
+    add_tracked_models(news_cards, reviews)
+    try:
+        update_reviews(reviews)
+    except Exception as e:
+        print(f"Reviews step failed: {e}")
 
     output = {
         "updated_at": updated_at,
-        "items": all_items
+        "items": all_items,
+        "reviews": reviews
     }
     with open(NEWS_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)

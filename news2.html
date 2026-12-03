@@ -133,8 +133,9 @@
     }
     .news-text { flex: 1; min-width: 0; }
     .intro {
-      margin: 0 0 10px;
-      font-size: 15px;
+      margin: 0 0 22px;
+      font-size: 16px;
+      line-height: 1.7;
       color: #1f2937;
     }
     .bullets {
@@ -252,6 +253,23 @@
       color: var(--muted);
       margin-bottom: 4px;
     }
+    .b-block { margin-bottom: 16px; }
+    .b-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .b-text { font-size: 16px; line-height: 1.7; color: #1f2937; }
+    .more-btn {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 2px 0 12px;
+    }
+    .more-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .card-meta { font-size: 12.5px; color: var(--muted); margin: 0 0 8px 0; }
+    .src-line { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
     .empty {
       background: var(--card);
       border: 1px solid var(--border);
@@ -277,8 +295,7 @@
       border-radius: 10px;
     }
     @media (max-width: 600px) {
-      .news-body { flex-direction: column-reverse; }
-      .thumb { width: 100%; height: 160px; }
+      .thumb { display: none; }
     }
   </style>
 </head>
@@ -294,6 +311,7 @@
         <button class="tab-btn" data-tab="ai">Отчёты ИИ</button>
         <button class="tab-btn" data-tab="youtube">YouTube</button>
         <button class="tab-btn" data-tab="misc">Разное</button>
+        <button class="tab-btn" data-tab="tests">Тесты</button>
         <button class="tab-btn" data-tab="fav">Избранное ★</button>
       </div>
     </header>
@@ -306,13 +324,62 @@
 
   <script>
     let allItems = [];
+    let allReviews = [];
     let currentTab = "all";
+    const SYNC_URL = "https://script.google.com/macros/s/AKfycbwBUTYbeU8n_LOpA5jZvEaSauczE310sbvPRhAzli9-lb6j1A8DWPRLlwZIErpKkms9UQ/exec";
     const deletedIds = new Set(JSON.parse(localStorage.getItem("news2_deleted") || "[]"));
+    const deletedUrls = JSON.parse(localStorage.getItem("news2_deleted_urls") || "{}");
     const favMap = JSON.parse(localStorage.getItem("news2_favs") || "{}");
 
     function saveState() {
       localStorage.setItem("news2_deleted", JSON.stringify([...deletedIds]));
+      localStorage.setItem("news2_deleted_urls", JSON.stringify(deletedUrls));
       localStorage.setItem("news2_favs", JSON.stringify(favMap));
+    }
+
+    function syncEnabled() {
+      return Boolean(SYNC_URL) && !SYNC_URL.startsWith("PASTE");
+    }
+
+    function syncSend(payload) {
+      if (!syncEnabled()) return;
+      fetch(SYNC_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    async function loadSync() {
+      if (!syncEnabled()) return;
+      try {
+        const r = await fetch(SYNC_URL + "?action=list&t=" + Date.now());
+        const data = await r.json();
+
+        const serverDeleted = new Set();
+        (data.deleted || []).forEach(d => {
+          if (!d.id) return;
+          serverDeleted.add(d.id);
+          deletedIds.add(d.id);
+          if (d.source_url) deletedUrls[d.id] = d.source_url;
+        });
+        // Скрытое на этом устройстве, но ещё не дошедшее до таблицы
+        deletedIds.forEach(id => {
+          if (!serverDeleted.has(id)) syncSend({ action: "delete", id, source_url: deletedUrls[id] || "" });
+        });
+
+        // Избранное: таблица — основной источник (чтобы снятая на другом устройстве ★ не возвращалась)
+        const serverFavs = {};
+        (data.favs || []).forEach(f => { if (f && f.id) serverFavs[f.id] = f; });
+        Object.keys(favMap).forEach(id => delete favMap[id]);
+        Object.assign(favMap, serverFavs);
+
+        saveState();
+        render();
+      } catch (err) {
+        console.warn("Синхронизация недоступна, показываю локальные данные", err);
+      }
     }
 
     function escapeHtml(str) {
@@ -329,17 +396,24 @@
     }
 
     function hideItem(id) {
+      const item = allItems.find(x => x.id === id);
       deletedIds.add(id);
+      if (item && item.source_url) deletedUrls[id] = item.source_url;
       saveState();
+      syncSend({ action: "delete", id, source_url: deletedUrls[id] || "" });
       render();
     }
 
     function toggleFav(id) {
       if (favMap[id]) {
         delete favMap[id];
+        syncSend({ action: "unfav", id });
       } else {
         const found = allItems.find(x => x.id === id);
-        if (found) favMap[id] = found;
+        if (found) {
+          favMap[id] = found;
+          syncSend({ action: "fav", id, item: found });
+        }
       }
       saveState();
       render();
@@ -349,8 +423,62 @@
       el.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     }
 
+    const expanded = new Set();
+
+    function toggleExpand(id) {
+      if (expanded.has(id)) expanded.delete(id);
+      else expanded.add(id);
+      render();
+    }
+
+    function verdictLabel(v) {
+      return v === "user" ? "Опыт пользователя" : "Независимая проверка";
+    }
+
+    function checkBlock(c) {
+      const rows = [
+        ["Задача", c.task],
+        ["Результат", c.result],
+        ["Где сломалось", c.failures],
+        ["Условия", c.conditions]
+      ];
+      const rowsHtml = rows.map(r => `<div class="b-block"><div class="b-title">${r[0]}</div><div class="b-text">${escapeHtml(r[1] || "в источнике не указано")}</div></div>`).join("");
+      return `<div style="padding-top:14px;margin-top:14px;border-top:1px solid var(--border);">
+        <div class="card-meta">${verdictLabel(c.verdict)} · ${escapeHtml(c.date || "")} · ${escapeHtml(c.source_name || "")}</div>
+        <div class="b-title"><a class="src-link" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">${escapeHtml(c.title)}</a></div>
+        <div style="height:10px"></div>
+        ${rowsHtml}
+        <div class="b-text" style="font-style:italic;color:var(--muted);">«${escapeHtml(c.quote)}»</div>
+      </div>`;
+    }
+
+    function renderReviews() {
+      if (!allReviews.length) return `<div class="empty">Отслеживаемых моделей пока нет.</div>`;
+      return allReviews.map(r => {
+        const status = r.status === "архив" ? "наблюдение завершено" : `наблюдение до ${r.observe_until}`;
+        const checks = r.checks || [];
+        const body = checks.length
+          ? checks.map(checkBlock).join("")
+          : `<div class="b-text" style="color:var(--muted);">Независимых проверок пока нет.</div>`;
+        return `<article class="card">
+          <h2 class="card-title">${escapeHtml(r.model)}</h2>
+          <div class="card-meta">Анонс: ${escapeHtml(r.announce_date || "")} · ${escapeHtml(status)}</div>
+          ${body}
+        </article>`;
+      }).join("");
+    }
+
+    function metaLine(item, isYt) {
+      const label = isYt ? "YouTube" : (item.category === "misc" ? "Разное" : "Отчёты ИИ");
+      return `<div class="card-meta">${escapeHtml(item.date)} · ${label}</div>`;
+    }
+
     function render() {
       const feed = document.getElementById("feed");
+      if (currentTab === "tests") {
+        feed.innerHTML = renderReviews();
+        return;
+      }
       let list = [];
       if (currentTab === "fav") {
         list = Object.values(favMap);
@@ -382,8 +510,10 @@
         `;
 
         if (isYt) {
-          const ydBtn = item.yandex_url
-            ? `<a class="btn-yd" href="${escapeHtml(item.yandex_url)}" target="_blank" rel="noopener">▶ Смотреть на Яндекс Диске (без VPN, 720p)</a>`
+          const vid = item.video_id || item.videoId || "";
+          const ydUrl = item.yadisk_url || item.yandex_url || "";
+          const ydBtn = ydUrl
+            ? `<a class="btn-yd" href="${escapeHtml(ydUrl)}" target="_blank" rel="noopener">▶ Смотреть на Яндекс Диске (без VPN, 720p)</a>`
             : "";
           const ytExt = item.url
             ? `<a class="btn-yt-ext" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Открыть на YouTube</a>`
@@ -400,12 +530,13 @@
               <div class="card-top">
                 ${actionsHtml}
                 <div>
-                  <h2 class="card-title">${escapeHtml(item.title)} <span class="card-date">(${escapeHtml(item.date)})</span></h2>
+                  <h2 class="card-title">${escapeHtml(item.title)}</h2>
+                  ${metaLine(item, true)}
                   <div class="yt-meta">Канал: ${escapeHtml(item.channel || "")}</div>
                 </div>
               </div>
-              <div class="yt-player-wrap" onclick="playYoutube(this, '${escapeHtml(item.video_id)}')">
-                <img src="${escapeHtml(item.thumbnail || `https://i.ytimg.com/vi/${item.video_id}/hqdefault.jpg`)}" alt="" loading="lazy" />
+              <div class="yt-player-wrap" onclick="playYoutube(this, '${escapeHtml(vid)}')">
+                <img src="${escapeHtml(item.thumbnail || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`)}" alt="" loading="lazy" />
                 <div class="yt-play-badge"></div>
               </div>
               <div class="yt-buttons">${ydBtn}${ytExt}</div>
@@ -414,15 +545,18 @@
           `;
         }
 
-        const srcHtml = item.source_url
-          ? ` <span style="color:#6b7280;">(источник: <a class="src-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener">${escapeHtml(item.source_name || "источник")}</a>)</span>`
+        const srcLine = item.source_url
+          ? `<div class="src-line">Источник: <a class="src-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener">${escapeHtml(item.source_name || "источник")}</a></div>`
           : "";
-        const bulletsHtml = (item.bullets || []).map(b => {
-          const bSrc = b.source_url
-            ? ` <span style="color:#6b7280;">(источник: <a class="src-link" href="${escapeHtml(b.source_url)}" target="_blank" rel="noopener">${escapeHtml(b.source_name || "источник")}</a>)</span>`
-            : "";
-          return `<li><strong>${escapeHtml(b.heading)}:</strong> ${escapeHtml(b.text)}${bSrc}</li>`;
-        }).join("");
+        const allBullets = item.bullets || [];
+        const isOpen = expanded.has(item.id);
+        const shownBullets = isOpen ? allBullets : allBullets.slice(0, 2);
+        const bulletsHtml = shownBullets.map(b =>
+          `<div class="b-block"><div class="b-title">${escapeHtml(b.title)}</div><div class="b-text">${escapeHtml(b.text)}</div></div>`
+        ).join("");
+        const moreBtn = allBullets.length > 2
+          ? `<button class="more-btn" onclick="toggleExpand('${escapeHtml(item.id)}')">${isOpen ? "Свернуть" : "Подробнее"}</button>`
+          : "";
 
         const imgHtml = item.image
           ? `<img class="thumb" src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.style.display='none'" onclick="openImage('${escapeHtml(item.image)}')" />`
@@ -432,12 +566,15 @@
           <article class="card">
             <div class="card-top">
               ${actionsHtml}
-              <h2 class="card-title">${escapeHtml(item.title)} <span class="card-date">(${escapeHtml(item.date)})</span></h2>
+              <h2 class="card-title">${escapeHtml(item.title)}</h2>
             </div>
+            ${metaLine(item, false)}
             <div class="news-body">
               <div class="news-text">
-                <p class="intro">${escapeHtml(item.intro || item.summary || "")}${srcHtml}</p>
-                ${bulletsHtml ? `<ul class="bullets">${bulletsHtml}</ul>` : ""}
+                <p class="intro">${escapeHtml(item.intro || item.summary || "")}</p>
+                ${bulletsHtml}
+                ${moreBtn}
+                ${srcLine}
               </div>
               ${imgHtml}
             </div>
@@ -463,6 +600,7 @@
           document.getElementById("updatedAt").textContent = "Обновлено недавно";
         } else {
           allItems = data.items || [];
+          allReviews = data.reviews || [];
           document.getElementById("updatedAt").textContent = "Обновлено: " + (data.updated_at || "недавно");
         }
         render();
@@ -471,6 +609,7 @@
         document.getElementById("updatedAt").textContent = "Ошибка загрузки news2.json";
         document.getElementById("feed").innerHTML = `<div class="empty">Не удалось загрузить news2.json: ${escapeHtml(err.message)}</div>`;
       });
+    loadSync();
   </script>
 </body>
 </html>
