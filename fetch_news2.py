@@ -60,7 +60,7 @@ def http_get(url, timeout=12, headers=None):
 
 
 def load_sync_state():
-    empty = {"deleted_ids": set(), "deleted_urls": set(), "fav_ids": set()}
+    empty = {"deleted_ids": set(), "deleted_urls": set(), "fav_ids": set(), "archive_models": []}
     if not SYNC_URL:
         print("SYNC_URL не задан: синхронизация с Google Таблицей пропущена")
         return empty
@@ -73,6 +73,7 @@ def load_sync_state():
             "deleted_ids": {d.get("id", "") for d in deleted if d.get("id")},
             "deleted_urls": {d.get("source_url", "") for d in deleted if d.get("source_url")},
             "fav_ids": {f.get("id", "") for f in favs if f.get("id")},
+            "archive_models": [m for m in data.get("models", []) if isinstance(m, dict) and m.get("id")],
         }
         print(f"Sync: скрыто {len(state['deleted_ids'])}, избранное {len(state['fav_ids'])}")
         return state
@@ -345,10 +346,10 @@ def call_gemini(prompt, models):
         }
         data = json.dumps(payload).encode("utf-8")
         for attempt in range(2):
-            if not gemini_budget_ok():
-                print("Gemini daily limit reached, skipping call")
-                return None
-            _gemini_state["used"] += 1
+            if not model_budget_ok(model):
+                print(f"Daily limit reached for {model}, trying next model")
+                break
+            spend_model(model)
             req = urllib.request.Request(endpoint, data=data, headers={"Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=75) as resp:
@@ -839,9 +840,13 @@ def fetch_youtube_videos(yt_channels, existing_items):
 # --- ОТСЛЕЖИВАНИЕ МОДЕЛЕЙ И ПРОВЕРКИ (хранится в news2.json, ключ reviews) ---
 
 TRACK_DAYS = 28
-GEMINI_DAILY_LIMIT = 20
+YOUTUBE_ENABLED = False  # раздел YouTube и загрузка на Яндекс Диск выключены
+GEMINI_MODEL_LIMITS = {"gemini-3.8-flash": 20, "gemini-3.6-flash": 20, "gemini-3.5-flash-lite": 500, "gemini-3.1-flash-lite": 500}
+DEFAULT_MODEL_LIMIT = 20
+ARCHIVE_YEARS = 3
+REVIEW_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
 NEWS_LOOKBACK_DAYS = 30
-_gemini_state = {"date": "", "used": 0}
+_gemini_state = {"date": "", "used": {}}
 REVIEW_CHECK_INTERVAL_DAYS = 1
 MAX_REVIEW_CANDIDATES_PER_RUN = 8
 MAX_REVIEW_CALLS_PER_RUN = 6
@@ -874,19 +879,41 @@ def load_gemini_budget():
             with open(NEWS_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
             b = data.get("gemini_budget") if isinstance(data, dict) else None
-            if isinstance(b, dict):
+            if isinstance(b, dict) and isinstance(b.get("used"), dict):
                 _gemini_state["date"] = str(b.get("date", ""))
-                _gemini_state["used"] = int(b.get("used", 0))
+                _gemini_state["used"] = {k: int(v) for k, v in b["used"].items()}
         except Exception as e:
             print(f"Warning reading budget: {e}")
 
 
-def gemini_budget_ok():
+def _reset_budget_if_new_day():
     today = datetime.now(MSK).strftime("%d.%m.%Y")
     if _gemini_state["date"] != today:
         _gemini_state["date"] = today
-        _gemini_state["used"] = 0
-    return _gemini_state["used"] < GEMINI_DAILY_LIMIT
+        _gemini_state["used"] = {}
+
+
+def model_budget_ok(model):
+    _reset_budget_if_new_day()
+    return _gemini_state["used"].get(model, 0) < GEMINI_MODEL_LIMITS.get(model, DEFAULT_MODEL_LIMIT)
+
+
+def spend_model(model):
+    _reset_budget_if_new_day()
+    _gemini_state["used"][model] = _gemini_state["used"].get(model, 0) + 1
+
+
+def budget_left(models):
+    return any(model_budget_ok(m) for m in models)
+
+
+def _queue_new(cands, seen, r):
+    queue = []
+    for c in cands:
+        if c["url"] in seen or c["url"] == r.get("announce_url") or any(q["url"] == c["url"] for q in queue):
+            continue
+        queue.append({k: v for k, v in c.items() if k != "pub_dt"})
+    return queue
 
 
 def add_tracked_models(news_cards, reviews):
@@ -917,11 +944,12 @@ def add_tracked_models(news_cards, reviews):
         print(f"Tracking model: {name} until {until:%d.%m.%Y}")
 
 
-def search_candidates(model, days):
+def search_candidates(model, days=None, after=None):
     queries = [f'"{model}" review OR benchmark OR tutorial', f'"{model}" problems OR limitations OR bug OR fails']
+    period = f"after:{after}" if after else f"when:{days}d"
     found = []
     for q in queries:
-        url = "https://news.google.com/rss/search?q=" + urllib.parse.quote_plus(f"{q} when:{days}d") + "&hl=en-US&gl=US&ceid=US:en"
+        url = "https://news.google.com/rss/search?q=" + urllib.parse.quote_plus(f"{q} {period}") + "&hl=en-US&gl=US&ceid=US:en"
         try:
             root = ET.fromstring(http_get(url, timeout=12))
             for it in root.findall(".//item"):
@@ -940,9 +968,12 @@ def search_candidates(model, days):
         except Exception as e:
             print(f"Review search error (Google News): {e}")
     try:
-        since = int((datetime.now(timezone.utc) - timedelta(days=days)).timestamp())
+        if after:
+            since_dt = datetime.strptime(after, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        else:
+            since_dt = datetime.now(timezone.utc) - timedelta(days=days)
         url = ("https://hn.algolia.com/api/v1/search_by_date?query=" + urllib.parse.quote_plus(model)
-               + "&tags=story&numericFilters=" + urllib.parse.quote_plus(f"created_at_i>{since}"))
+               + "&tags=story&numericFilters=" + urllib.parse.quote_plus(f"created_at_i>{int(since_dt.timestamp())}"))
         for h in json.loads(http_get(url, timeout=12)).get("hits", []):
             link = h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}"
             try:
@@ -1011,38 +1042,41 @@ def update_reviews(reviews):
         r.setdefault("checks", [])
         r.setdefault("pending", [])
         r.setdefault("seen_urls", [])
-        try:
-            announce = datetime.strptime(r["announce_date"], "%d.%m.%Y").replace(tzinfo=MSK)
-        except Exception:
-            announce = now - timedelta(days=30)
-        until = datetime.strptime(r["observe_until"], "%d.%m.%Y").replace(tzinfo=MSK) + timedelta(days=1)
+        is_archive = r.get("source") == "archive"
         last = datetime.fromisoformat(r["last_checked"]) if r.get("last_checked") else None
-        r["status"] = "наблюдение" if now < until else "наблюдение завершено"
         seen = set(r["seen_urls"])
         pending = r["pending"]
 
-        if not pending:
-            if now < until and last and (now - last).days < REVIEW_CHECK_INTERVAL_DAYS:
-                continue
-            if now >= until and last is not None:
-                continue
-            if last is None:
-                end = min(now, until)
-                window = min(30, max(1, (end - announce).days + 1))
-            else:
-                window = min(7, max(1, (now - last).days + 1))
-            queue = []
-            for c in search_candidates(r["model"], window):
-                if c["url"] in seen or c["url"] == r.get("announce_url") or any(q["url"] == c["url"] for q in queue):
+        if is_archive:
+            r["status"] = "архив"
+            if not pending and last is None:
+                after = (now - timedelta(days=ARCHIVE_YEARS * 365)).strftime("%Y-%m-%d")
+                pending = _queue_new(search_candidates(r.get("search") or r["model"], after=after), seen, r)
+                r["last_checked"] = now.isoformat()
+                print(f"Archive {r['model']}: candidates {len(pending)}")
+        else:
+            try:
+                announce = datetime.strptime(r["announce_date"], "%d.%m.%Y").replace(tzinfo=MSK)
+            except Exception:
+                announce = now - timedelta(days=30)
+            until = datetime.strptime(r["observe_until"], "%d.%m.%Y").replace(tzinfo=MSK) + timedelta(days=1)
+            r["status"] = "наблюдение" if now < until else "наблюдение завершено"
+            if not pending:
+                if now < until and last and (now - last).days < REVIEW_CHECK_INTERVAL_DAYS:
                     continue
-                queue.append({k: v for k, v in c.items() if k != "pub_dt"})
-            pending = queue
-            r["last_checked"] = now.isoformat()
-            print(f"Reviews {r['model']}: window {window} days, candidates {len(queue)}")
+                if now >= until and last is not None:
+                    continue
+                if last is None:
+                    window = min(30, max(1, (min(now, until) - announce).days + 1))
+                else:
+                    window = min(7, max(1, (now - last).days + 1))
+                pending = _queue_new(search_candidates(r["model"], days=window), seen, r)
+                r["last_checked"] = now.isoformat()
+                print(f"Reviews {r['model']}: window {window} days, candidates {len(pending)}")
 
         left = []
         for c in pending:
-            if processed_total >= MAX_REVIEW_CANDIDATES_PER_RUN or calls >= MAX_REVIEW_CALLS_PER_RUN or not gemini_budget_ok():
+            if processed_total >= MAX_REVIEW_CANDIDATES_PER_RUN or calls >= MAX_REVIEW_CALLS_PER_RUN or not budget_left(REVIEW_MODELS):
                 left.append(c)
                 continue
             try:
@@ -1114,12 +1148,12 @@ def main():
         news_cards.append(c)
     print(f"News cards total: {len(news_cards)}")
 
-    yt_cards = fetch_youtube_videos(yt_channels, existing_items)
+    yt_cards = fetch_youtube_videos(yt_channels, existing_items) if YOUTUBE_ENABLED else []
 
     fresh_yt_ids = {v["videoId"] for v in yt_cards if v.get("videoId")}
     preserved_yt = []
     seen_preserved = set()
-    old_yt = [it for it in existing_items if it.get("type") == "youtube"]
+    old_yt = [it for it in existing_items if it.get("type") == "youtube"] if YOUTUBE_ENABLED else []
     # Сначала ролики, уже загруженные на Яндекс Диск, затем остальные
     old_yt.sort(key=lambda it: 0 if it.get("yadisk_url") else 1)
     for it in old_yt:
@@ -1157,6 +1191,25 @@ def main():
 
     reviews = [r for r in load_reviews() if review_id(r.get("model", "")) not in DELETED_IDS]
     add_tracked_models(news_cards, reviews)
+
+    archive_models = sync["archive_models"]
+    archive_ids = {m["id"] for m in archive_models}
+    reviews = [r for r in reviews if r.get("source") != "archive" or r.get("model_id") in archive_ids]
+    have = {r.get("model_id") for r in reviews if r.get("source") == "archive"}
+    for m in archive_models:
+        name = str(m.get("name", "")).strip()
+        version = str(m.get("version", "")).strip()
+        display = f"{name} {version}".strip()
+        if not name or m["id"] in have or review_id(display) in DELETED_IDS:
+            continue
+        reviews.append({
+            "id": review_id(display), "model": display, "search": name, "source": "archive",
+            "model_id": m["id"], "announce_url": "", "announce_title": "", "announce_date": "",
+            "observe_until": "", "status": "архив", "last_checked": None,
+            "seen_urls": [], "pending": [], "checks": [],
+        })
+        print(f"Archive model added: {display}")
+
     try:
         update_reviews(reviews)
     except Exception as e:
@@ -1167,7 +1220,7 @@ def main():
         "updated_at": updated_at,
         "items": all_items,
         "reviews": reviews,
-        "gemini_budget": {"date": _gemini_state["date"], "used": _gemini_state["used"]}
+        "gemini_budget": {"date": _gemini_state["date"], "used": _gemini_state["used"], "limits": GEMINI_MODEL_LIMITS}
     }
     with open(NEWS_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)

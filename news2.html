@@ -270,6 +270,13 @@
     .more-btn:hover { border-color: var(--accent); color: var(--accent); }
     .card-meta { font-size: 12.5px; color: var(--muted); margin: 0 0 8px 0; }
     .src-line { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    details.arch-menu { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; }
+    details.arch-menu summary { cursor: pointer; font-weight: 600; }
+    .arch-form { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .arch-form input { padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    .model-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .model-chip { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; font-size: 13px; }
+    .chip-x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 13px; margin-left: 4px; }
     .empty {
       background: var(--card);
       border: 1px solid var(--border);
@@ -305,13 +312,14 @@
       <div class="title-block">
         <h1>Техно-лента и YouTube</h1>
         <div class="updated" id="updatedAt">Загрузка...</div>
+        <div class="updated" id="budgetInfo"></div>
       </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="all">Все</button>
         <button class="tab-btn" data-tab="ai">Отчёты ИИ</button>
-        <button class="tab-btn" data-tab="youtube">YouTube</button>
         <button class="tab-btn" data-tab="misc">Разное</button>
         <button class="tab-btn" data-tab="tests">Тесты</button>
+        <button class="tab-btn" data-tab="archive">Архив тестов</button>
         <button class="tab-btn" data-tab="fav">Избранное ★</button>
       </div>
     </header>
@@ -325,6 +333,7 @@
   <script>
     let allItems = [];
     let allReviews = [];
+    let archiveModels = [];
     let currentTab = "all";
     const SYNC_URL = "PASTE_APPS_SCRIPT_URL_HERE";
     const deletedIds = new Set(JSON.parse(localStorage.getItem("news2_deleted") || "[]"));
@@ -375,6 +384,7 @@
         Object.keys(favMap).forEach(id => delete favMap[id]);
         Object.assign(favMap, serverFavs);
 
+        archiveModels = data.models || [];
         saveState();
         render();
       } catch (err) {
@@ -452,6 +462,50 @@
       </div>`;
     }
 
+    function renderBudget(b) {
+      const el = document.getElementById("budgetInfo");
+      if (!b || !b.limits) { el.textContent = ""; return; }
+      const names = {
+        "gemini-3.8-flash": "3.8 Flash",
+        "gemini-3.6-flash": "3.6 Flash",
+        "gemini-3.5-flash-lite": "3.5 Flash-Lite",
+        "gemini-3.1-flash-lite": "3.1 Flash-Lite"
+      };
+      const parts = Object.keys(b.limits).map(m => `${names[m] || m} ${(b.used && b.used[m]) || 0}/${b.limits[m]}`);
+      el.textContent = "Запросы Gemini сегодня: " + parts.join(" · ");
+    }
+
+    function renderArchive() {
+      const chips = archiveModels.map(m =>
+        `<span class="model-chip">${escapeHtml(m.name)}${m.version ? " " + escapeHtml(m.version) : ""}<button class="chip-x" title="Убрать из списка" onclick="removeArchiveModel('${escapeHtml(m.id)}')">✕</button></span>`
+      ).join("");
+      return `
+        <details class="arch-menu">
+          <summary>Добавить модель в архив</summary>
+          <div class="arch-form">
+            <input id="archName" placeholder="Название модели" />
+            <input id="archVersion" placeholder="Версия" />
+            <button class="more-btn" onclick="addArchiveModel()">Добавить</button>
+          </div>
+        </details>
+        <div class="model-list">${chips || '<span class="card-meta">Моделей в архиве пока нет.</span>'}</div>
+        ${renderReviews()}`;
+    }
+
+    function addArchiveModel() {
+      const name = document.getElementById("archName").value.trim();
+      const version = document.getElementById("archVersion").value.trim();
+      if (!name) return;
+      syncSend({ action: "addModel", name, version });
+      setTimeout(loadSync, 1500);
+    }
+
+    function removeArchiveModel(id) {
+      archiveModels = archiveModels.filter(m => m.id !== id);
+      syncSend({ action: "removeModel", id });
+      render();
+    }
+
     function hideReview(id) {
       deletedIds.add(id);
       saveState();
@@ -460,10 +514,11 @@
     }
 
     function renderReviews() {
-      const list = allReviews.filter(r => !deletedIds.has(r.id));
+      const isArch = currentTab === "archive";
+      const list = allReviews.filter(r => !deletedIds.has(r.id) && ((r.source === "archive") === isArch));
       if (!list.length) return `<div class="empty">Отслеживаемых моделей пока нет.</div>`;
       return list.map(r => {
-        const status = r.status === "наблюдение" ? `наблюдение до ${r.observe_until}` : "наблюдение завершено";
+        const status = r.source === "archive" ? "архивный поиск за 3 года" : (r.status === "наблюдение" ? `наблюдение до ${r.observe_until}` : "наблюдение завершено");
         const checks = r.checks || [];
         const body = checks.length
           ? checks.map(checkBlock).join("")
@@ -473,7 +528,7 @@
             <div class="actions"><button class="icon-btn" title="Скрыть блок" onclick="hideReview('${escapeHtml(r.id)}')">✓</button></div>
             <h2 class="card-title">${escapeHtml(r.model)}</h2>
           </div>
-          <div class="card-meta">Анонс: ${escapeHtml(r.announce_date || "")} · ${escapeHtml(status)}</div>
+          <div class="card-meta">${r.announce_date ? "Анонс: " + escapeHtml(r.announce_date) + " · " : ""}${escapeHtml(status)}</div>
           ${body}
         </article>`;
       }).join("");
@@ -486,8 +541,8 @@
 
     function render() {
       const feed = document.getElementById("feed");
-      if (currentTab === "tests") {
-        feed.innerHTML = renderReviews();
+      if (currentTab === "tests" || currentTab === "archive") {
+        feed.innerHTML = currentTab === "archive" ? renderArchive() : renderReviews();
         return;
       }
       let list = [];
@@ -612,6 +667,7 @@
         } else {
           allItems = data.items || [];
           allReviews = data.reviews || [];
+          renderBudget(data.gemini_budget);
           document.getElementById("updatedAt").textContent = "Обновлено: " + (data.updated_at || "недавно");
         }
         render();
