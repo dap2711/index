@@ -1,6 +1,14 @@
 [
   {
     "title": "...",
+    "summary": "...",
+    "url": "https://www.youtube.com/watch?v=RF7Tv4AF4tU",
+    "source": "OpenAI (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-03 01:06"
+  },
+  {
+    "title": "...",
     "summary": "Thesis 1\nThesis 2\nThesis 3",
     "url": "https://openai.com/index/expanding-our-salesforce-partnership",
     "source": "OpenAI / ChatGPT",
@@ -630,13 +638,5 @@
     "source": "Код.ру",
     "category": "Российские медиа и финансы",
     "published": "2026-11-30 07:12"
-  },
-  {
-    "title": "...",
-    "summary": "Thesis 1\nThesis 2\nThesis 3",
-    "url": "https://www.securitylab.ru/news/584837.php",
-    "source": "SecurityLab.ru",
-    "category": "Российские медиа и финансы",
-    "published": "2026-11-30 05:45"
   }
 ]
