@@ -1,42 +1,114 @@
-name: Update News 2
+/**
+ * Синхронизация для news2.html:
+ *  - ✓ (скрыто/удалено): type "deleted"
+ *  - ★ (избранное): type "fav"
+ *  - модели для архива тестов: type "model" (payload = JSON {name, version})
+ *
+ * Развёртывание: Расширения → Apps Script → Развернуть → Веб-приложение →
+ * Выполнять: Я → Доступ: Все. Ссылка /exec → в news2.html (SYNC_URL) и в GitHub Secret SYNC_URL.
+ * После изменения кода делайте «Управление развертываниями → Изменить → Новая версия».
+ */
 
-on:
-  schedule:
-    - cron: '0 4,12 * * *'
-  workflow_dispatch:
+const SHEET_NAME = "state";
 
-permissions:
-  contents: write
+function sheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME);
+    sh.appendRow(["type", "id", "payload", "updated"]);
+  }
+  return sh;
+}
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+function rows_() {
+  const values = sheet_().getDataRange().getValues();
+  return values.slice(1).map((r, i) => ({
+    row: i + 2,
+    type: String(r[0]),
+    id: String(r[1]),
+    payload: String(r[2])
+  }));
+}
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+function setFlag_(type, id, payload, on) {
+  const sh = sheet_();
+  const found = rows_().filter(r => r.type === type && r.id === id);
+  if (on) {
+    if (found.length) {
+      sh.getRange(found[0].row, 3).setValue(payload);
+      sh.getRange(found[0].row, 4).setValue(new Date());
+    } else {
+      sh.appendRow([type, id, payload, new Date()]);
+    }
+  } else {
+    found.sort((a, b) => b.row - a.row).forEach(r => sh.deleteRow(r.row));
+  }
+}
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+function json_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
-      - name: Install yt-dlp and ffmpeg
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          python -m pip install --upgrade pip yt-dlp
+// Чтение: GET ?action=list
+function doGet(e) {
+  const action = (e && e.parameter && e.parameter.action) || "list";
+  if (action === "list") {
+    const deleted = [];
+    const favs = [];
+    const models = [];
+    rows_().forEach(r => {
+      if (r.type === "deleted") deleted.push({ id: r.id, source_url: r.payload });
+      if (r.type === "fav") {
+        try { favs.push(JSON.parse(r.payload)); } catch (err) {}
+      }
+      if (r.type === "model") {
+        try {
+          const m = JSON.parse(r.payload);
+          models.push({ id: r.id, name: m.name, version: m.version || "" });
+        } catch (err) {}
+      }
+    });
+    return json_({ deleted: deleted, favs: favs, models: models });
+  }
+  return json_({ error: "unknown action" });
+}
 
-      - name: Run fetch_news2.py
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          YANDEX_DISK_TOKEN: ${{ secrets.YANDEX_DISK_TOKEN }}
-          SYNC_URL: ${{ secrets.SYNC_URL }}
-        run: python fetch_news2.py
+// Запись: POST с телом JSON
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    const id = String(body.id || "");
 
-      - name: Commit and push updated news2
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add news2.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update news2.json" && git push)
+    if (body.action === "addModel") {
+      const name = String(body.name || "").trim();
+      if (!name) return json_({ error: "no name" });
+      const mid = Utilities.getUuid();
+      setFlag_("model", mid, JSON.stringify({ name: name, version: String(body.version || "").trim() }), true);
+      return json_({ ok: true, id: mid });
+    }
+
+    if (!id) return json_({ error: "no id" });
+
+    if (body.action === "delete") {
+      setFlag_("deleted", id, String(body.source_url || ""), true);
+    } else if (body.action === "fav") {
+      setFlag_("fav", id, JSON.stringify(body.item || {}), true);
+    } else if (body.action === "unfav") {
+      setFlag_("fav", id, "", false);
+    } else if (body.action === "removeModel") {
+      setFlag_("model", id, "", false);
+    } else {
+      return json_({ error: "unknown action" });
+    }
+    return json_({ ok: true });
+  } catch (err) {
+    return json_({ error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
