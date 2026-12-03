@@ -1,5 +1,5 @@
 {
-  "updated_at": "04.12.2026 00:53 МСК",
+  "updated_at": "04.12.2026 00:59 МСК",
   "items": [
     {
       "id": "news_psbankinformrunews143982",
@@ -592,7 +592,7 @@
       "announce_date": "",
       "observe_until": "",
       "status": "архив",
-      "last_checked": null,
+      "last_checked": "2026-12-04T00:59:27.704407+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -608,7 +608,7 @@
       "announce_date": "",
       "observe_until": "",
       "status": "архив",
-      "last_checked": null,
+      "last_checked": "2026-12-04T00:59:27.704407+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -624,7 +624,7 @@
       "announce_date": "",
       "observe_until": "",
       "status": "архив",
-      "last_checked": null,
+      "last_checked": "2026-12-04T00:59:27.704407+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
