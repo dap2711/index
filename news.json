@@ -2,6 +2,22 @@
   {
     "title": "...",
     "summary": "...",
+    "url": "https://habr.com/ru/companies/yandex/articles/1114438/",
+    "source": "Яндекс (Хабр)",
+    "category": "ИТ-гиганты и медиа",
+    "published": "2026-12-02 07:01"
+  },
+  {
+    "title": "Short title < 75 chars",
+    "summary": "Thesis 1: main fact.\nThesis 2: details/numbers.\nThesis 3: practical conclusion.",
+    "url": "https://www.youtube.com/watch?v=SSHSg_Qvd3s",
+    "source": "ComfyUI (YouTube)",
+    "category": "Официальные YouTube-каналы",
+    "published": "2026-12-02 22:09"
+  },
+  {
+    "title": "...",
+    "summary": "...",
     "url": "https://www.youtube.com/watch?v=RF7Tv4AF4tU",
     "source": "OpenAI (YouTube)",
     "category": "Официальные YouTube-каналы",
@@ -622,21 +638,5 @@
     "source": "Windows Latest",
     "category": "ИТ-гиганты и медиа",
     "published": "2026-11-30 05:03"
-  },
-  {
-    "title": "Short accurate title < 75 chars",
-    "summary": "Thesis 1: main fact.\nThesis 2: details/numbers.\nThesis 3: practical conclusion.",
-    "url": "https://www.securitylab.ru/news/584889.php",
-    "source": "SecurityLab.ru",
-    "category": "Российские медиа и финансы",
-    "published": "2026-11-30 08:58"
-  },
-  {
-    "title": "Рост кибератак на телеком-отрасль: отчет Positive Technologies",
-    "summary": "Количество успешных кибератак на операторов связи в России выросло на 86%, сделав отрасль третьей по популярности целью для хакеров. Основным инструментом злоумышленников стал DDoS-трафик, от которого чаще всего страдают региональные провайдеры с ограниченными ресурсами защиты. Эксперты прогнозируют дальнейший рост угроз и рекомендуют создание общих центров кибербезопасности для защиты малых сетей.",
-    "url": "https://kod.ru/telekom-ataki-5g-sklony",
-    "source": "Код.ру",
-    "category": "Российские медиа и финансы",
-    "published": "2026-11-30 07:12"
   }
 ]
