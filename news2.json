@@ -1,49 +1,151 @@
 {
-  "updated_at": "03.12.2026 01:13 МСК",
+  "updated_at": "03.12.2026 13:42 МСК",
   "items": [
     {
-      "id": "news_rcehabrahabrutmmediumrss",
+      "id": "news_hiRUZyV3drMzl4dzd6elEoc5",
       "type": "news",
       "category": "ai",
-      "title": "Amazon представила открытую языковую модель Ergo на 1,1 трлн параметров",
-      "date": "02.12.2026",
-      "intro": "Amazon выпустила большую языковую модель Ergo с открытыми весами и архитектурой Mixture-of-Experts, содержащую 1,1 трлн параметров, из которых 55 млрд активны на токен. Релиз состоялся 1 декабря 2026 года на конференции AWS re:Invent в рамках подразделения Amazon Frontier Model Research. Модель ориентирована на разработку ПО и агентные рабочие процессы с контекстным окном в 1 млн токенов. Доступны облачный инференс через Amazon Bedrock и локальное развёртывание под лицензией Amazon Ergo Open-Weights License.",
-      "source_name": "Habr (ИИ и разработка)",
-      "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss",
-      "image": "https://habr.com/share/publication/1115208/233868ecac1a3c62e75a90ecb7fcf333/",
-      "bullets": [
-        {
-          "title": "Архитектура и производительность",
-          "text": "Модель использует архитектуру Mixture-of-Experts с 1,1 трлн общих и 55 млрд активных параметров на токен при объёме контекстного окна 1 млн токенов. В стандартном режиме через Amazon Bedrock скорость генерации превышает 400 выходных токенов в секунду на ускорителях AWS Trainium3. В Turbo-режиме с использованием Trainium3SR производительность достигает 2200 выходных токенов в секунду. Текущая версия работает исключительно с текстом без поддержки мультимодальности и использует фиксированный режим рассуждения.",
-          "source_name": "Habr (ИИ и разработка)",
-          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
-        },
-        {
-          "title": "Лицензионные ограничения и коммерческие условия",
-          "text": "Модель распространяется под специальной лицензией Amazon Ergo Open-Weights License. Если совокупная валовая выручка компании и аффилированных лиц превышает $20 млн за 12 месяцев, для предоставления модели в рамках Model-as-a-Service (MaaS) требуется отдельное письменное соглашение. Ограничение не затрагивает внутреннее использование, исследования и коммерческие продукты вне MaaS-бизнеса. Также запрещены попытки реконструкции обучающих данных и обход механизмов безопасности.",
-          "source_name": "Habr (ИИ и разработка)",
-          "source_url": "https://habr.com/ru/articles/1115208/?utm_campaign=1115208&utm_source=habrahabr&utm_medium=rss"
-        }
-      ]
-    },
-    {
-      "id": "news_XhCU2ZhTDREOElDdlVEQQoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Anthropic отложила релиз новой модели для усиления безопасности",
-      "date": "01.12.2026",
-      "intro": "Компания Anthropic приняла решение приостановить обучение и отложить выпуск своей следующей передовой ИИ-модели минимум на полтора месяца. Перенос релиза на январь 2027 года связан с необходимостью дополнительной проработки мер безопасности и киберзащиты. На фоне новостей о замедлении темпов выпуска акции компании продемонстрировали рост.",
-      "source_name": "dev.by",
-      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbFNJQUVJLWYtQzExcktONUtCOEZUWmVoZjZDQ3dWeDJIX29yRExuS0lsX0RDVTlmb3duY0FVQ1A0aUd4SWZoX1c4NDVtMVlMcWVDX0ozb2pmQlFRZ0VMX1p0NWlpaURrbjVCeDRxNjQtXzhtRDE2SWJESF9QbmVuWlNaMXNxdzJSX3JSTzkzNXhCU2ZhTDREOElDdlVEQQ?oc=5",
+      "title": "Qwen-Audio-3.1-Live: тарифы и сетевые ограничения",
+      "date": "03.12.2026",
+      "intro": "Ресурс shattered.io представил параметры модели Qwen-Audio-3.1-Live, ориентированной на аудиостриминг. Объявлена стоимость обработки данных, составившая $0.000710 за секунду работы. Система поддерживает ограничение в пять веб-сокетов для стабильного соединения. Новая конфигурация позиционируется как решение для систем голосовой связи в реальном времени.",
+      "source_name": "shattered.io",
+      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVTBLTGVIeU03VS1yLUhZMDZkd3BOSHhVemdiUm5zZHRyYjFmVEktWWRZbWlwYlc1a0NRM0R1S0hPRWhBeFBlT3FfMkVmcUlHZVNqdXZMcERIYnBQOVBmXzhXcHpyZW1QX2xoLUc4T05scW1tRlBhcktOYnBwVHFpUDcxelhhYXRfeGhtRjU3M0hiRUZyV3drMzl4dzd6elE?oc=5",
       "image": "",
       "bullets": [
         {
-          "title": "Сроки и причины задержки",
-          "text": "Релиз новой версии Claude перенесён на январь 2027 года, а пауза в обучении составит не менее полутора месяцев. Руководство разработки приняло решение притормозить внедрение передовых технологий ради улучшения стандартов безопасности и систем контроля. Шаг направлен на предотвращение потенциальных рисков при масштабном развёртывании систем нового поколения.",
-          "source_name": "dev.by",
-          "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbFNJQUVJLWYtQzExcktONUtCOEZUWmVoZjZDQ3dWeDJIX29yRExuS0lsX0RDVTlmb3duY0FVQ1A0aUd4SWZoX1c4NDVtMVlMcWVDX0ozb2pmQlFRZ0VMX1p0NWlpaURrbjVCeDRxNjQtXzhtRDE2SWJESF9QbmVuWlNaMXNxdzJSX3JSTzkzNXhCU2ZhTDREOElDdlVEQQ?oc=5"
+          "title": "Стоимость и доступ",
+          "text": "Тарификация сервиса установлена на уровне $0.000710 за одну секунду обработки аудиопотока. Подключение к модели осуществляется через стандартизированные веб-сокеты с ограничением в пять параллельных сокетов на сессию. Интеграторы могут использовать эти параметры для расчета затрат на голосовые сервисы.",
+          "source_name": "shattered.io",
+          "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVTBLTGVIeU03VS1yLUhZMDZkd3BOSHhVemdiUm5zZHRyYjFmVEktWWRZbWlwYlc1a0NRM0R1S0hPRWhBeFBlT3FfMkVmcUlHZVNqdXZMcERIYnBQOVBmXzhXcHpyZW1QX2xoLUc4T05scW1tRlBhcktOYnBwVHFpUDcxelhhYXRfeGhtRjU3M0hiRUZyV3drMzl4dzd6elE?oc=5"
         }
-      ]
+      ],
+      "model_name": "Qwen-Audio-3.1-Live"
+    },
+    {
+      "id": "news_1VPTXY1bXM2NWlnOXhYdwoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Apple готовит онлайн-магазин к сторонним ИИ-агентам",
+      "date": "03.12.2026",
+      "intro": "Компания Apple начала техническую подготовку своего онлайн-магазина к интеграции сторонних ИИ-агентов для совершения покупок. Стратегия компании отличается от подхода Amazon, развивающего закрытые экосистемы для автоматизированной торговли. Новые изменения направлены на предоставление пользователям альтернативных инструментов поиска и приобретения товаров. Инициатива затрагивает архитектуру взаимодействия маркетплейса с внешними интеллектуальными системами.",
+      "source_name": "Andro-News",
+      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPd0dnWXNVVWFCSUdKMzR0NzQ3eS1Hck5Pck1aYjFKX0JYZHpDRHJKMVhvYnVIR3NUcm1GeDc5Q3BETmVoOHB5Qko3bTJ3VVZfVjV6VjFZZFRyZVFvV0FDN25ERXFPUzVob0JsWE1OOXFLV0I3TXRFaGczNmdvRmMzVXY1OW10eW13VjRZWmNwa1VPTXY1bXM2NWlnOXhYdw?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Сценарий интеграции",
+          "text": "Сторонние ИИ-агенты смогут взаимодействовать с каталогом продукции Apple для автоматизации пользовательских сценариев покупки. Инструменты позволяют внешним алгоритмам подбирать товары и оформлять заказы от имени клиента. Такой подход создает открытую среду для использования автономных программных помощников в электронной коммерции.",
+          "source_name": "Andro-News",
+          "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPd0dnWXNVVWFCSUdKMzR0NzQ3eS1Hck5Pck1aYjFKX0JYZHpDRHJKMVhvYnVIR3NUcm1GeDc5Q3BETmVoOHB5Qko3bTJ3VVZfVjV6VjFZZFRyZVFvV0FDN25ERXFPUzVob0JsWE1OOXFLV0I3TXRFaGczNmdvRmMzVXY1OW10eW13VjRZWmNwa1VPTXY1bXM2NWlnOXhYdw?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_3dkSE90VTc2SkhsSTVVSAoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Возобновление движения туристического поезда «Лыжная стрела» в Мурманской области",
+      "date": "03.12.2026",
+      "intro": "В Мурманской области возобновляется движение специализированного поезда «Лыжная стрела». Проект обеспечивает прямую транспортную связь между Мурманском и горнолыжными курортами в Хибинах. Запуск направлен на развитие регионального туризма и обеспечение комфортной логистики для любителей зимних видов спорта. Расписание и условия поездок адаптированы под график работы курортов.",
+      "source_name": "Вечерний Мурманск",
+      "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOb3ZPd2J0bVBjQS1Zb1JQNUJHSVA0WHdjZFhFYW1UZmV1SVNnRkZhQkJzUmhDRjZSNTc4Um5WRDZBUGtZbVpkeUJZT08wN1lPTTlCdEpNMHo3X3hZNzBWTld1YWJvRkVHWk5JZmtGaVB0cHE3Q1RpMWg3M09maDlMOFUwekZIOS1vck1wZ1pCOE5JdjFON0d1dU9TUFp4eWZCM3lzSDRLZGlCNTVlUEpDcHpFeDY2ZjA0dkx6QlNwb0V3a3VJNUZ6RmVfU1dEQkpiODIxRWZQUHZ2aFhWZ3dkSE90VTc2SkhsSTVVSA?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Маршрут и назначение",
+          "text": "Поезд связывает областной центр с горнолыжными центрами в районе Хибин. Сервис предназначен для доставки туристов и их спортивного инвентаря непосредственно к местам катания. Расписание движения согласовалось с потребностями пассажиров выходного дня.",
+          "source_name": "Вечерний Мурманск",
+          "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOb3ZPd2J0bVBjQS1Zb1JQNUJHSVA0WHdjZFhFYW1UZmV1SVNnRkZhQkJzUmhDRjZSNTc4Um5WRDZBUGtZbVpkeUJZT08wN1lPTTlCdEpNMHo3X3hZNzBWTld1YWJvRkVHWk5JZmtGaVB0cHE3Q1RpMWg3M09maDlMOFUwekZIOS1vck1wZ1pCOE5JdjFON0d1dU9TUFp4eWZCM3lzSDRLZGlCNTVlUEpDcHpFeDY2ZjA0dkx6QlNwb0V3a3VJNUZ6RmVfU1dEQkpiODIxRWZQUHZ2aFhWZ3dkSE90VTc2SkhsSTVVSA?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_psbankinformrunews143964",
+      "type": "news",
+      "category": "misc",
+      "title": "Россельхозбанк провел лизинговую сделку с использованием цифрового рубля",
+      "date": "03.12.2026",
+      "intro": "Россельхозбанк впервые в практике коммерческих банков провел промышленную лизинговую сделку с расчетами в цифровых рублях. Пилотный проект реализован в Чувашии совместно с региональным правительством при покупке трактора «Беларус 1222.3» компанией «Мега ЮРМА». Сделка объединила бюджетные субсидии, смарт-контракты и цифровую маркировку техники через платформу «Агронавигатор». Технологическое решение обеспечивает полную прозрачность целевого расходования средств.",
+      "source_name": "БанкИнформСервис",
+      "source_url": "https://bankinform.ru/news/143964",
+      "image": "https://bankinform.ru/images/share/news/143964",
+      "bullets": [
+        {
+          "title": "Условия и участники",
+          "text": "Предприятие получило субсидию в размере почти 1 млн рублей из бюджета Чувашии, переведя ее в цифровые рубли для первого взноса в Росагролизинг. Для участия в программе техника должна относиться к приоритетным направлениям сельского хозяйства и состоять на учете в республике. Обязательным условием является заключение пятилетнего договора технического обслуживания.",
+          "source_name": "БанкИнформСервис",
+          "source_url": "https://bankinform.ru/news/143964"
+        },
+        {
+          "title": "Технологическая реализация",
+          "text": "Объектом сделки стал цифровой двойник трактора, маркированный DataMatrix-кодом по стандарту GS1 через компанию «Центр Трейс Солюшенс». Данные о договоре, участниках и транзакциях зафиксированы на блокчейн-платформе для автоматического контроля смарт-контрактами. Платформа «Агронавигатор» используется аграриями для подбора техники под условия господдержки и прохождения этапов сделки.",
+          "source_name": "БанкИнформСервис",
+          "source_url": "https://bankinform.ru/news/143964"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_TVBbWJfSnlLMUdZVjQydwoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "«СберМобайл» добавил оплату мобильной связи цифровыми рублями",
+      "date": "03.12.2026",
+      "intro": "Оператор «СберМобайл» объявил о внедрении возможности оплаты услуг мобильной связи с помощью цифровых рублей. Опция стала доступна абонентам в рамках расширения сценариев использования государственной цифровой валюты. Интеграция позволяет проводить транзакции напрямую через платежные инструменты экосистемы. Решение направлено на популяризацию нового финансового инструмента среди массовой аудитории.",
+      "source_name": "iXBT.com",
+      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWkJpd2NQcHJVWGVwcHA5MmhWM2ZEVUw4RFhRQkIxTjI5RGVTVXZ1MVdac0FUOUNiSU4zWXBfNml5SXMteWFFQmlQX0xFZE5mWE51OXp4MWZkTlhLYVZRVG93TFQ2WURtdmNyTzdOZlhsTFlCQ0VFLWNMX1VJOW9sQjlfS1BiVDZxSGRUYWFhODNYVUlpSWdHOHZUenZQaTBWZE5NbNIBqgFBVV95cUxOWjRMbmZuQWlzYWphQXlkQU82c01WeDdkcE5ZVEQxcVZ6SmZsWDg1TjFhV2JMYmptejV4Sl9GRTlXRXRsRHdpM0Jlc1FUaHJfb1pBX2NzaWJaOW1xSkxvTDBmV1VnTk9POFg4azB5MGFkWGJJblFPbXNYWHo4UzFYWlhXLTMxQklDb1lmbTIxRG5UV0V0UzBYMGY1ZTVBbWJfSnlLMUdZVjQydw?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как провести оплату",
+          "text": "Абоненты могут использовать цифровые рубли из своего цифрового кошелька для пополнения баланса лицевого счета мобильного телефона. Процедура проводится через интерфейс приложения оператора или банка. Деньги зачисляются на счет в режиме реального времени после подтверждения транзакции.",
+          "source_name": "iXBT.com",
+          "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWkJpd2NQcHJVWGVwcHA5MmhWM2ZEVUw4RFhRQkIxTjI5RGVTVXZ1MVdac0FUOUNiSU4zWXBfNml5SXMteWFFQmlQX0xFZE5mWE51OXp4MWZkTlhLYVZRVG93TFQ2WURtdmNyTzdOZlhsTFlCQ0VFLWNMX1VJOW9sQjlfS1BiVDZxSGRUYWFhODNYVUlpSWdHOHZUenZQaTBWZE5NbNIBqgFBVV95cUxOWjRMbmZuQWlzYWphQXlkQU82c01WeDdkcE5ZVEQxcVZ6SmZsWDg1TjFhV2JMYmptejV4Sl9GRTlXRXRsRHdpM0Jlc1FUaHJfb1pBX2NzaWJaOW1xSkxvTDBmV1VnTk9POFg4azB5MGFkWGJJblFPbXNYWHo4UzFYWlhXLTMxQklDb1lmbTIxRG5UV0V0UzBYMGY1ZTVBbWJfSnlLMUdZVjQydw?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_HQWYxSjV3Q0NDQkhtQzBRoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "В Мурманской области разрешили присутствие двух сопровождающих на родах",
+      "date": "03.12.2026",
+      "intro": "В медицинских учреждениях Мурманской области официально разрешили партнерские роды с участием сразу двух сопровождающих лиц. Нововведение направлено на улучшение психологического климата и поддержку рожениц близкими людьми. Изменения уже вступили в силу в региональной системе родовспоможения. Регламент определяет порядок допуска родственников или доверенных лиц в родильные отделения.",
+      "source_name": "Newsroom24",
+      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1PTkZMU2FOZ0NiMm9xWnNmTDIxM21VZ1Vld0MzcmYxNUJnOV9PYkkzbFQwRjB6Q0tGbHBuX0J1dDlDbkZCdnc4TTFJcnJRcU45eUdGdkozck9lYU0zWXlHQWYxSjV3Q0NDQkhtQzBR?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Условия допуска",
+          "text": "Пациентки могут пригласить в родильный зал двух близких людей одновременно вместо одного ранее разрешенного участника. Сопровождающим необходимо заранее предоставить результаты необходимых медицинских анализов и соблюдать санитарные требования медучреждения. Услуга предоставляется бесплатно в рамках программы государственных гарантий.",
+          "source_name": "Newsroom24",
+          "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1PTkZMU2FOZ0NiMm9xWnNmTDIxM21VZ1Vld0MzcmYxNUJnOV9PYkkzbFQwRjB6Q0tGbHBuX0J1dDlDbkZCdnc4TTFJcnJRcU45eUdGdkozck9lYU0zWXlHQWYxSjV3Q0NDQkhtQzBR?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_x1OGt6NUtJcEtBY0M3Q0Uoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Gemini 4 Live: цены, голоса и первые бенчмарки",
+      "date": "02.12.2026",
+      "intro": "Платформа OrcaRouter опубликовала первые бенчмарки и ценовые параметры для новой языковой модели Gemini 4 Live. Релиз затрагивает конфигурации голосового взаимодействия и лимиты одновременных сетевых подключений. Данные помогают разработчикам оценить экономику интеграции речевых агентов в реальном времени. Сравнение с аналогами показывает технические особенности новой версии.",
+      "source_name": "OrcaRouter",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUjhIRWFlcVNVc1NqQ0l4XzVmcFczaEVxMHlZNDR5VEpCRkdhcFNZN21VMUtEZU9vMGwxTTFRWHZZZ3Uwbl9qTk1RVV8xNkFKZ1RCSXBuLW1lX0QwWXVqYmhyanl1TmMyZkNDcVJ5MmVpOEJFZUR1Zkx1OGt6NUtJcEtBY0M3Q0U?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Условия и лимиты",
+          "text": "Модель поддерживает работу через сетевые интерфейсы с ограничением до пяти веб-сокетов одновременно. Такая архитектура определяет максимальное число параллельных голосовых сессий для одного подключения. Разработчикам необходимо учитывать этот лимит при проектировании распределенных нагрузок.",
+          "source_name": "OrcaRouter",
+          "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5PaFZJUW1LOGdHRDVsb3hVY2p0ZzdsSzhqVmFZUXFBRm1wcms3U0FOTFRYcFYzVWVIb254aFlLdHBqalJxTzEwNDdVa25hVUZ2WmhCM2Z1c3p3X1NYall2U2pnbVhfX3hHYzBjSlNxMGRIR0liNmc?oc=5"
+        }
+      ],
+      "model_name": "Gemini 4 Live"
     },
     {
       "id": "yt_cLHTaaHDwLs",
@@ -62,24 +164,6 @@
         "Использование репозиториев с GitHub для сборки единой студии"
       ],
       "videoId": "cLHTaaHDwLs"
-    },
-    {
-      "id": "yt_qp4nIBmkGaQ",
-      "type": "youtube",
-      "category": "youtube",
-      "videoId": "qp4nIBmkGaQ",
-      "title": "Повторяем тренд: Как я встретил Вашу Маму",
-      "channel": "SeTka Project | AI и Технологии",
-      "date": "27.11.2026",
-      "url": "https://www.youtube.com/watch?v=qp4nIBmkGaQ",
-      "thumbnail": "https://i.ytimg.com/vi/qp4nIBmkGaQ/hqdefault.jpg",
-      "summary": "Видеоинструкция по созданию популярных трендовых AI-видео со своим участием с помощью нейросетей.",
-      "bullets": [
-        "Используется нейросеть Seedance 2.5 для генерации роликов.",
-        "Разбирается процесс создания двух трендов: «Как я встретил свою жену» и кинематографичного предупреждения.",
-        "Показывается подготовка фотографий, промптов, локаций через GPT Image 2.6 и настройка параметров генерации."
-      ],
-      "yadisk_url": ""
     },
     {
       "id": "yt_1c4D4mf2llw",
@@ -114,101 +198,6 @@
         "Использование методов расширения в коде"
       ],
       "videoId": "8xf5Cvgs0W0"
-    },
-    {
-      "id": "yt_nac6j7kbu9Q",
-      "type": "youtube",
-      "category": "youtube",
-      "videoId": "nac6j7kbu9Q",
-      "title": "Шальная императрица 40qwerty",
-      "channel": "Екатерина Кочетова",
-      "date": "21.10.2023",
-      "url": "https://www.youtube.com/watch?v=nac6j7kbu9Q",
-      "thumbnail": "https://i.ytimg.com/vi/nac6j7kbu9Q/hqdefault.jpg",
-      "summary": "",
-      "bullets": [],
-      "yadisk_url": ""
-    },
-    {
-      "id": "yt_h3Bh7m46PqU",
-      "type": "youtube",
-      "category": "youtube",
-      "videoId": "h3Bh7m46PqU",
-      "title": "Terrion 7360",
-      "channel": "Екатерина Кочетова",
-      "date": "17.06.2022",
-      "url": "https://www.youtube.com/watch?v=h3Bh7m46PqU",
-      "thumbnail": "https://i.ytimg.com/vi/h3Bh7m46PqU/hqdefault.jpg",
-      "summary": "",
-      "bullets": [],
-      "yadisk_url": ""
-    },
-    {
-      "id": "yt_Iq9_ehnb-BE",
-      "type": "youtube",
-      "category": "youtube",
-      "videoId": "Iq9_ehnb-BE",
-      "title": "Смена на грузовом курьере — сколько вышло за день?",
-      "channel": "Курьер Скромный Дядя",
-      "date": "08.10.2026",
-      "url": "https://www.youtube.com/watch?v=Iq9_ehnb-BE",
-      "thumbnail": "https://i.ytimg.com/vi/Iq9_ehnb-BE/hqdefault.jpg",
-      "summary": "Отчетный видеоролик о рабочей смене автора в качестве грузового курьера в сервисе Яндекс Доставка.",
-      "bullets": [
-        "Показывается полный процесс рабочего дня с разбором специфики заказов.",
-        "Оценивается заработок за смену и затраты на ее проведение.",
-        "Упоминаются заказы через Авито и факторы, влияющие на потерю времени."
-      ],
-      "yadisk_url": ""
-    },
-    {
-      "id": "yt_pSh0AniIo-U",
-      "type": "youtube",
-      "category": "youtube",
-      "videoId": "pSh0AniIo-U",
-      "title": "Прямая трансляция пользователя Скромный Дядя",
-      "channel": "Курьер Скромный Дядя",
-      "date": "28.09.2026",
-      "url": "https://www.youtube.com/watch?v=pSh0AniIo-U",
-      "thumbnail": "https://i.ytimg.com/vi/pSh0AniIo-U/hqdefault.jpg",
-      "summary": "",
-      "bullets": [],
-      "yadisk_url": ""
-    },
-    {
-      "id": "yt_rIw2VZ9dxRo",
-      "type": "youtube",
-      "category": "youtube",
-      "video_id": "rIw2VZ9dxRo",
-      "title": "Unreal Engine 5.9's New Multiplayer System Is INSANE!",
-      "channel": "Smart Poly",
-      "date": "30.11.2026",
-      "url": "https://www.youtube.com/watch?v=rIw2VZ9dxRo",
-      "thumbnail": "https://i.ytimg.com/vi/rIw2VZ9dxRo/hqdefault.jpg",
-      "summary": "Тестирование новой мультиплеерной системы Mass Characters в Unreal Engine 5.9.",
-      "bullets": [
-        "Сравнение традиционной репликации персонажей с системой Mass Entity",
-        "Бенчмаркинг клиентского FPS, серверной нагрузки и сетевого трафика при спавне тысяч NPC",
-        "Анализ применимости технологии для масштабных открытых миров и MMO"
-      ],
-      "videoId": "rIw2VZ9dxRo"
-    },
-    {
-      "id": "yt_Bwe3pzgVMGE",
-      "type": "youtube",
-      "category": "youtube",
-      "video_id": "Bwe3pzgVMGE",
-      "title": "FLOCK – Большой Брат XXI века",
-      "channel": "Droider",
-      "date": "29.11.2026",
-      "url": "https://www.youtube.com/watch?v=Bwe3pzgVMGE",
-      "thumbnail": "https://i.ytimg.com/vi/Bwe3pzgVMGE/hqdefault.jpg",
-      "summary": "Обзор деятельности американской частной системы видеонаблюдения и распознавания Flock Safety.",
-      "bullets": [
-        "Принцип работы сети камер для автоматического поиска угнанных машин и подозреваемых",
-        "Проблемы конфиденциальности данных и расширения функционала слежки за гражданами"
-      ],
-      "videoId": "Bwe3pzgVMGE"
     },
     {
       "id": "yt_GnTzdqk0fV8",
@@ -347,23 +336,6 @@
       "videoId": "5UJgm-EaUdA"
     },
     {
-      "id": "yt_2YE8LlKZa-s",
-      "type": "youtube",
-      "category": "youtube",
-      "video_id": "2YE8LlKZa-s",
-      "title": "Почему у Патриота кончаются ракеты",
-      "channel": "Волк Текнолоджи",
-      "date": "30.11.2026",
-      "url": "https://www.youtube.com/watch?v=2YE8LlKZa-s",
-      "thumbnail": "https://i.ytimg.com/vi/2YE8LlKZa-s/hqdefault.jpg",
-      "summary": "Разбор факторов, влияющих на истощение боекомплекта зенитно-ракетных комплексов Patriot.",
-      "bullets": [
-        "Анализ соотношения затрат ракет-перехватчиков и средств нападения",
-        "Логистические и производственные ограничения"
-      ],
-      "videoId": "2YE8LlKZa-s"
-    },
-    {
       "id": "yt_qNFtZqIw1jU",
       "type": "youtube",
       "category": "youtube",
@@ -396,6 +368,160 @@
         "Примеры работы математических моделей в сервисах Яндекса (Алиса AI, роботы-доставщики)"
       ],
       "videoId": "msspaQ5Gebw"
+    },
+    {
+      "id": "yt_rIw2VZ9dxRo",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "rIw2VZ9dxRo",
+      "title": "Unreal Engine 5.9's New Multiplayer System Is INSANE!",
+      "channel": "Smart Poly",
+      "date": "30.11.2026",
+      "url": "https://www.youtube.com/watch?v=rIw2VZ9dxRo",
+      "thumbnail": "https://i.ytimg.com/vi/rIw2VZ9dxRo/hqdefault.jpg",
+      "summary": "Тестирование новой мультиплеерной системы Mass Characters в Unreal Engine 5.9.",
+      "bullets": [
+        "Сравнение традиционной репликации персонажей с системой Mass Entity",
+        "Бенчмаркинг клиентского FPS, серверной нагрузки и сетевого трафика при спавне тысяч NPC",
+        "Анализ применимости технологии для масштабных открытых миров и MMO"
+      ],
+      "videoId": "rIw2VZ9dxRo"
+    },
+    {
+      "id": "yt_2YE8LlKZa-s",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "2YE8LlKZa-s",
+      "title": "Почему у Патриота кончаются ракеты",
+      "channel": "Волк Текнолоджи",
+      "date": "30.11.2026",
+      "url": "https://www.youtube.com/watch?v=2YE8LlKZa-s",
+      "thumbnail": "https://i.ytimg.com/vi/2YE8LlKZa-s/hqdefault.jpg",
+      "summary": "Разбор факторов, влияющих на истощение боекомплекта зенитно-ракетных комплексов Patriot.",
+      "bullets": [
+        "Анализ соотношения затрат ракет-перехватчиков и средств нападения",
+        "Логистические и производственные ограничения"
+      ],
+      "videoId": "2YE8LlKZa-s"
+    },
+    {
+      "id": "yt_Bwe3pzgVMGE",
+      "type": "youtube",
+      "category": "youtube",
+      "video_id": "Bwe3pzgVMGE",
+      "title": "FLOCK – Большой Брат XXI века",
+      "channel": "Droider",
+      "date": "29.11.2026",
+      "url": "https://www.youtube.com/watch?v=Bwe3pzgVMGE",
+      "thumbnail": "https://i.ytimg.com/vi/Bwe3pzgVMGE/hqdefault.jpg",
+      "summary": "Обзор деятельности американской частной системы видеонаблюдения и распознавания Flock Safety.",
+      "bullets": [
+        "Принцип работы сети камер для автоматического поиска угнанных машин и подозреваемых",
+        "Проблемы конфиденциальности данных и расширения функционала слежки за гражданами"
+      ],
+      "videoId": "Bwe3pzgVMGE"
+    },
+    {
+      "id": "yt_qp4nIBmkGaQ",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "qp4nIBmkGaQ",
+      "title": "Повторяем тренд: Как я встретил Вашу Маму",
+      "channel": "SeTka Project | AI и Технологии",
+      "date": "27.11.2026",
+      "url": "https://www.youtube.com/watch?v=qp4nIBmkGaQ",
+      "thumbnail": "https://i.ytimg.com/vi/qp4nIBmkGaQ/hqdefault.jpg",
+      "summary": "Видеоинструкция по созданию популярных трендовых AI-видео со своим участием с помощью нейросетей.",
+      "bullets": [
+        "Используется нейросеть Seedance 2.5 для генерации роликов.",
+        "Разбирается процесс создания двух трендов: «Как я встретил свою жену» и кинематографичного предупреждения.",
+        "Показывается подготовка фотографий, промптов, локаций через GPT Image 2.6 и настройка параметров генерации."
+      ],
+      "yadisk_url": ""
+    },
+    {
+      "id": "yt_Iq9_ehnb-BE",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "Iq9_ehnb-BE",
+      "title": "Смена на грузовом курьере — сколько вышло за день?",
+      "channel": "Курьер Скромный Дядя",
+      "date": "08.10.2026",
+      "url": "https://www.youtube.com/watch?v=Iq9_ehnb-BE",
+      "thumbnail": "https://i.ytimg.com/vi/Iq9_ehnb-BE/hqdefault.jpg",
+      "summary": "Отчетный видеоролик о рабочей смене автора в качестве грузового курьера в сервисе Яндекс Доставка.",
+      "bullets": [
+        "Показывается полный процесс рабочего дня с разбором специфики заказов.",
+        "Оценивается заработок за смену и затраты на ее проведение.",
+        "Упоминаются заказы через Авито и факторы, влияющие на потерю времени."
+      ],
+      "yadisk_url": ""
+    },
+    {
+      "id": "yt_pSh0AniIo-U",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "pSh0AniIo-U",
+      "title": "Прямая трансляция пользователя Скромный Дядя",
+      "channel": "Курьер Скромный Дядя",
+      "date": "28.09.2026",
+      "url": "https://www.youtube.com/watch?v=pSh0AniIo-U",
+      "thumbnail": "https://i.ytimg.com/vi/pSh0AniIo-U/hqdefault.jpg",
+      "summary": "",
+      "bullets": [],
+      "yadisk_url": ""
+    },
+    {
+      "id": "yt_nac6j7kbu9Q",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "nac6j7kbu9Q",
+      "title": "Шальная императрица 40qwerty",
+      "channel": "Екатерина Кочетова",
+      "date": "21.10.2023",
+      "url": "https://www.youtube.com/watch?v=nac6j7kbu9Q",
+      "thumbnail": "https://i.ytimg.com/vi/nac6j7kbu9Q/hqdefault.jpg",
+      "summary": "",
+      "bullets": [],
+      "yadisk_url": ""
+    },
+    {
+      "id": "yt_h3Bh7m46PqU",
+      "type": "youtube",
+      "category": "youtube",
+      "videoId": "h3Bh7m46PqU",
+      "title": "Terrion 7360",
+      "channel": "Екатерина Кочетова",
+      "date": "17.06.2022",
+      "url": "https://www.youtube.com/watch?v=h3Bh7m46PqU",
+      "thumbnail": "https://i.ytimg.com/vi/h3Bh7m46PqU/hqdefault.jpg",
+      "summary": "",
+      "bullets": [],
+      "yadisk_url": ""
+    }
+  ],
+  "reviews": [
+    {
+      "model": "Gemini 4 Live",
+      "announce_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUjhIRWFlcVNVc1NqQ0l4XzVmcFczaEVxMHlZNDR5VEpCRkdhcFNZN21VMUtEZU9vMGwxTTFRWHZZZ3Uwbl9qTk1RVV8xNkFKZ1RCSXBuLW1lX0QwWXVqYmhyanl1TmMyZkNDcVJ5MmVpOEJFZUR1Zkx1OGt6NUtJcEtBY0M3Q0U?oc=5",
+      "announce_title": "Gemini 4 Live: цены, голоса и первые бенчмарки",
+      "announce_date": "02.12.2026",
+      "observe_until": "30.12.2026",
+      "status": "наблюдение",
+      "last_checked": "2026-12-03T13:42:35.170423+03:00",
+      "seen_urls": [],
+      "checks": []
+    },
+    {
+      "model": "Qwen-Audio-3.1-Live",
+      "announce_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVTBLTGVIeU03VS1yLUhZMDZkd3BOSHhVemdiUm5zZHRyYjFmVEktWWRZbWlwYlc1a0NRM0R1S0hPRWhBeFBlT3FfMkVmcUlHZVNqdXZMcERIYnBQOVBmXzhXcHpyZW1QX2xoLUc4T05scW1tRlBhcktOYnBwVHFpUDcxelhhYXRfeGhtRjU3M0hiRUZyV3drMzl4dzd6elE?oc=5",
+      "announce_title": "Qwen-Audio-3.1-Live: тарифы и сетевые ограничения",
+      "announce_date": "03.12.2026",
+      "observe_until": "31.12.2026",
+      "status": "наблюдение",
+      "last_checked": "2026-12-03T13:42:35.170423+03:00",
+      "seen_urls": [],
+      "checks": []
     }
   ]
 }
