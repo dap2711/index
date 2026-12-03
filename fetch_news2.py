@@ -848,8 +848,8 @@ REVIEW_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"
 NEWS_LOOKBACK_DAYS = 30
 _gemini_state = {"date": "", "used": {}}
 REVIEW_CHECK_INTERVAL_DAYS = 1
-MAX_REVIEW_CANDIDATES_PER_RUN = 8
-MAX_REVIEW_CALLS_PER_RUN = 6
+MAX_REVIEW_CANDIDATES_PER_RUN = 25
+MAX_REVIEW_CALLS_PER_RUN = 15
 MSK = timezone(timedelta(hours=3))
 HANDS_ON_RE = re.compile(
     r"```|\bdef |\bimport |\bprompt\b|промпт|tokens?/s|токен[а-я]*/с|\d\s?(ms|мс|%|GB|ГБ)\b|error|failed|ошибк|не смог|галлюцин|hallucinat|wrong answer|неправильн",
