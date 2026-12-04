@@ -1,258 +1,184 @@
 {
-  "updated_at": "04.12.2026 00:59 МСК",
+  "updated_at": "04.12.2026 10:34 МСК",
   "items": [
     {
-      "id": "news_psbankinformrunews143982",
+      "id": "news_rcehabrahabrutmmediumrss",
       "type": "news",
-      "category": "misc",
-      "title": "Яндекс Банк повысил ставку по накопительному счету «Сейв»",
+      "category": "ai",
+      "title": "Выпуск модели Qwen 4–35B–A3B с окном в 1 млн токенов",
       "date": "04.12.2026",
-      "intro": "Яндекс Банк объявил о повышении промоставки по накопительному счету «Сейв» с 4 декабря 2026 года. Приветственная ставка для новых клиентов увеличена с 15% до 15,5% годовых сроком на первые 62 дня. Базовые условия обслуживания счета и лимиты по суммам вложений остались без изменений. Средства клиентов защищены государственной системой страхования вкладов.",
-      "source_name": "БанкИнформСервис",
-      "source_url": "https://bankinform.ru/news/143982",
-      "image": "https://bankinform.ru/images/share/news/143982",
+      "intro": "Команда Qwen представила открытую модель Qwen 4–35B–A3B с нативной мультимодальностью и контекстным окном более миллиона токенов. Релиз состоялся 4 декабря 2026 года под лицензией Apache 2.0. Архитектура объединяет линейный механизм внимания Gated DeltaNet и разреженное внимание QSA, снижая вычислительные затраты. Тариф в Alibaba Cloud Model Studio составляет около $0.0096 за обработку 100 тысяч входных и 10 тысяч выходных токенов.",
+      "source_name": "Habr (ИИ и разработка)",
+      "source_url": "https://habr.com/ru/articles/1115760/?utm_campaign=1115760&utm_source=habrahabr&utm_medium=rss",
+      "image": "",
       "bullets": [
         {
-          "title": "Условия приветственной ставки",
-          "text": "Повышенная ставка 15,5% годовых действует однократно на первые 62 дня при открытии первого накопительного счета в банке. Наличие платной подписки Яндекс Плюс для получения этой ставки не требуется. Предложение распространяется на все счета общим количеством до 10 штук, открытые в течение промопериода.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/143982"
+          "title": "Архитектурные особенности",
+          "text": "Модель использует чередование слоев Gated DeltaNet и Qwen Sparse Attention для работы с длинными контекстами без плотного пересчета всей последовательности. Дополнительная таблица эмбеддингов размером 20,5 млрд параметров хранит частые сочетания токенов для быстрой выборки. Это позволяет эффективно анализировать огромные массивы текста без критического падения скорости.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/articles/1115760/?utm_campaign=1115760&utm_source=habrahabr&utm_medium=rss"
         },
         {
-          "title": "Базовые параметры счета",
-          "text": "Базовая ставка сохраняется на уровне 13% годовых при условии совершения ежедневных покупок, либо 10% без покупок. Проценты по счету начисляются и выплачиваются ежедневно. Минимальная сумма открытия и пополнения составляет от 100 до 10 миллионов рублей.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/143982"
+          "title": "Лицензия и развертывание",
+          "text": "Модель распространяется с открытыми весами под лицензией Apache 2.0, разрешая развертывание в корпоративных инфраструктурах. Облачный доступ доступен через конфигурацию Alibaba Cloud Model Studio по фиксированным тарифам. Открытый код позволяет проводить дообучение под специфические задачи обработки больших документов.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/articles/1115760/?utm_campaign=1115760&utm_source=habrahabr&utm_medium=rss"
+        }
+      ],
+      "model_name": "Qwen 4–35B–A3B"
+    },
+    {
+      "id": "news_2c4LUtKLVJaNUVFT1owUQoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "MWS Cloud запустила ИИ-модель Clef-flash",
+      "date": "03.12.2026",
+      "intro": "Компания MWS Cloud официально запустила новую ИИ-модель Clef-flash, предназначенную для автоматизации процессов принятия решений. Релиз состоялся 3 декабря 2026 года и ориентирован на корпоративный сектор. Модель призвана ускорить обработку аналитических данных внутри облачной инфраструктуры провайдера. Технические параметры и условия тарификации пока находятся в стадии развертывания.",
+      "source_name": "Ведомости",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYVFqdVdSc2V2YUFUT2Fab1VlUkFxZVRiWkVxT3JkWGRSdGVUZzdRRFNkUThBTy1Ib3V2SmZRQWVLMmZrcUc0RkVPQVYtd1J1a0luNUFva3RtcTFkbVZ2cVVxSHllU19MRTY4d2JJbEduSkJsUFlpX1Rza1NyMlFJc2g3OGpMeXRpU0FuZGdTV0x2cE9jNWc0M2c4LUtKLVJaNUVFT1owUQ?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Назначение модели",
+          "text": "Инструмент разработан для интеграции в корпоративные системы поддержки принятия решений. Модель обрабатывает массивы структурированных данных для формирования аналитических рекомендаций. Основной упор сделан на скорость отклика в контуре облачных сервисов MWS.",
+          "source_name": "Ведомости",
+          "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYVFqdVdSc2V2YUFUT2Fab1VlUkFxZVRiWkVxT3JkWGRSdGVUZzdRRFNkUThBTy1Ib3V2SmZRQWVLMmZrcUc0RkVPQVYtd1J1a0luNUFva3RtcTFkbVZ2cVVxSHllU19MRTY4d2JJbEduSkJsUFlpX1Rza1NyMlFJc2g3OGpMeXRpU0FuZGdTV0x2cE9jNWc0M2c4LUtKLVJaNUVFT1owUQ?oc=5"
         },
         {
-          "title": "Безопасность и гарантии",
-          "text": "Все размещенные на счете «Сейв» денежные средства застрахованы в системе Агентства по страхованию вкладов (АСВ) на сумму до 1,4 миллиона рублей. Открыть и пополнить счет можно в любой день через мобильное приложение банка. Доступ к управлению финансами осуществляется круглосуточно.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/143982"
+          "title": "Доступ и запуск",
+          "text": "Запуск модели осуществляется через облачную инфраструктуру MWS Cloud. Пользователи могут подключать инструмент к собственным корпоративным контурам через API-интерфейсы провайдера. Условия подключения и лимиты запросов запрашиваются через техническую поддержку платформы.",
+          "source_name": "Ведомости",
+          "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYVFqdVdSc2V2YUFUT2Fab1VlUkFxZVRiWkVxT3JkWGRSdGVUZzdRRFNkUThBTy1Ib3V2SmZRQWVLMmZrcUc0RkVPQVYtd1J1a0luNUFva3RtcTFkbVZ2cVVxSHllU19MRTY4d2JJbEduSkJsUFlpX1Rza1NyMlFJc2g3OGpMeXRpU0FuZGdTV0x2cE9jNWc0M2c4LUtKLVJaNUVFT1owUQ?oc=5"
+        }
+      ],
+      "model_name": "Clef-flash"
+    },
+    {
+      "id": "news_IX1FiS196VUNzNmlFVzFBoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Выход китайской ИИ-модели MiniMax M4 на 2,74 трлн параметров",
+      "date": "03.12.2026",
+      "intro": "Китайская компания MiniMax представила флагманскую ИИ-модель M4 с общим объемом 2,74 триллиона параметров. Релиз состоялся 3 декабря 2026 года в условиях технологических ограничений США на поставку полупроводников. Модель оптимизирована под работу на отечественном оборудовании, включая ускорители Huawei Ascend 950DT, обходясь без чипов Nvidia. Стоимость использования составляет $0,80 за один миллион токенов.",
+      "source_name": "OrcaRouter",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ib3Q3VDFpQ2VCblRPd1FzbGlqcUR0eHV6UUhUSmZkd1psRmlaUW5ZUVZRX0ltTmMzVlNQdERRVXpsX0VTYlRaWUY1XzBWS3cycTlIX1FiS196VUNzNmlFVzFB?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Аппаратная оптимизация",
+          "text": "Архитектура модели позволяет эффективно функционировать на китайских ускорителях вычислений вроде Huawei Ascend 950DT. Разработчики заявляют о превосходстве производительности M4 над системами, использующими чипсеты Nvidia GB300. Это снижает зависимость инфраструктуры от американской компонентной базы.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152156"
+        },
+        {
+          "title": "Прикладные задачи",
+          "text": "Модель обладает расширенными способностями к генерации игрового контента и созданию интерактивных сред. Высокая емкость в 2,74 трлн параметров позволяет решать сложные задачи программирования и комплексного логического анализа. Обработка запросов тарифицируется по фиксированной ставке $0,80 за миллион токенов.",
+          "source_name": "OrcaRouter",
+          "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ib3Q3VDFpQ2VCblRPd1FzbGlqcUR0eHV6UUhUSmZkd1psRmlaUW5ZUVZRX0ltTmMzVlNQdERRVXpsX0VTYlRaWUY1XzBWS3cycTlIX1FiS196VUNzNmlFVzFB?oc=5"
+        }
+      ],
+      "model_name": "MiniMax M4"
+    },
+    {
+      "id": "news_https3dnewsru1152146",
+      "type": "news",
+      "category": "ai",
+      "title": "Anthropic и AWS договорились о локальном запуске моделей Claude",
+      "date": "03.12.2026",
+      "intro": "Компания Anthropic и облачная платформа Amazon Web Services заключили соглашение о локальном развертывании ИИ-моделей Claude. Анонс был опубликован 3 декабря 2026 года. Корпоративные клиенты получили возможность запускать закрытые модели непосредственно в собственных центрах обработки данных. Решение реализуется через инфраструктурные сервисы AWS AI Factories и платформу управления Bedrock.",
+      "source_name": "3DNews",
+      "source_url": "https://3dnews.ru/1152146",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Условия и инфраструктура",
+          "text": "Развертывание моделей внутри корпоративных ЦОДов выполняется с использованием экосистемы AWS AI Factories. Инструментом управления выступает платформа Bedrock, обеспечивающая мониторинг и оркестрацию запросов. Продукт ориентирован на компании с жесткими требованиями к локальному хранению и обработке конфиденциальных данных.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152146"
+        },
+        {
+          "title": "Задачи и безопасность",
+          "text": "Локальный запуск позволяет использовать закрытые алгоритмические решения Claude без отправки трафика в публичные облака Anthropic. Интеграция гарантирует соответствие корпоративным стандартам безопасности и нормативным требованиям регуляторов. Клиенты получают полный контроль над вычислительными ресурсами при выполнении инференса.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152146"
+        }
+      ],
+      "model_name": "Claude"
+    },
+    {
+      "id": "news_BadmNDRFZKblExTWZ1UVMoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Мурманск вышел в финал премии «Молодежная столица России — 2027»",
+      "date": "02.12.2026",
+      "intro": "Город Мурманск вошел в шорт-лист финалистов специальной номинации «Молодежная столица России — 2027». Информация об этом появилась 2 декабря 2026 года в рамках Всероссийской премии молодежных достижений «Время молодых». Город претендует на победу в престижной категории, соревнуясь с другими российскими центрами притяжения молодежи. Итоги голосования определят статус города на следующий год.",
+      "source_name": "Арктик-ТВ",
+      "source_url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPQ1VKT09DbEF6enJYOGxJYzduYXpkODBHTmNQT1RVeEtEWlppdm5IbTZ4bHlhQkRVeVlUWjFVR2s5U09hUXN6MmlJVGs4TmVUU0dpU1NGQk5xMnFfNUxaOG9kVHU2WUhMX2doc2RXUVJNUmF2bWhBQzJ0VktRaVR2NjRWUDF2eVU3c29nQ3hkN1FzUkFHSWlCRnB1cTR6SWdmaUZZYjQtTTloTDFJZGx1c3dpTENoSUdvX3pyWW9odTZ1M09OZkFUY0hLMHBCNl9VRHJaWUpvWlRpSldVLWowLXJEZFZ4RXZIbW14eE5GRXgxSC1vbDhUemtsS3hGNzN1Z0RPMHlZV3lKX1c3Wk1jS25ieGRWUmVZTl9xTWhNR2tqZTVfVF95VmN6Skl1QjE4OWpjUjBadmNDRFZKblExTWZ1UVM?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Статус финалиста",
+          "text": "Мурманск официально попал в пятерку лучших претендентов специальной номинации премии. Отбор проводился экспертным жюри Всероссийской премии «Время молодых». Выход в финал подтверждает высокий уровень развития молодежной политики в регионе.",
+          "source_name": "Арктик-ТВ",
+          "source_url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPQ1VKT09DbEF6enJYOGxJYzduYXpkODBHTmNQT1RVeEtEWlppdm5IbTZ4bHlhQkRVeVlUWjFVR2s5U09hUXN6MmlJVGs4TmVUU0dpU1NGQk5xMnFfNUxaOG9kVHU2WUhMX2doc2RXUVJNUmF2bWhBQzJ0VktRaVR2NjRWUDF2eVU3c29nQ3hkN1FzUkFHSWlCRnB1cTR6SWdmaUZZYjQtTTloTDFJZGx1c3dpTENoSUdvX3pyWW9odTZ1M09OZkFUY0hLMHBCNl9VRHJaWUpvWlRpSldVLWowLXJEZFZ4RXZIbW14eE5GRXgxSC1vbDhUemtsS3hGNzN1Z0RPMHlZV3lKX1c3Wk1jS25ieGRWUmVZTl9xTWhNR2tqZTVfVF95VmN6Skl1QjE4OWpjUjBadmNDRFZKblExTWZ1UVM?oc=5"
+        },
+        {
+          "title": "Значение события",
+          "text": "Получение статуса молодежной столицы позволяет привлечь федеральные ресурсы на развитие городской инфраструктуры. Программа включает проведение масштабных молодежных мероприятий федерального масштаба в 2027 году. Городские власти рассчитывают на активную поддержку жителей в финальном этапе конкурса.",
+          "source_name": "Kn51",
+          "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQN0F4dTQ1WXA4MTdIREhYNlZTa05jLU9IMVhTTWs0a3pEUWpUS094VE1MaV9xc19JdGNIZXVZQzM1UVFnUXo0eXd2Ql96X2JheC1fOEZqSTRVRFluQmJZWjZjUWpyd0JyS2l6dldGZll2dGpvU3hmbHhsSWlUbFlDNl9kd3F0N3BkLURPVnRlMnQ?oc=5"
         }
       ],
       "model_name": ""
     },
     {
-      "id": "news_sxYXVsVTByQ09iWlNhMVEoc5",
+      "id": "news_kNaZFBBbUxPY1JYUnR3UQoc5",
       "type": "news",
       "category": "ai",
-      "title": "Анонс голосовых моделей Gemini 4 Live и Live Translate",
-      "date": "02.12.2026",
-      "intro": "Компания Google представила новые голосовые ИИ-решения Gemini 4 Live и Live Translate 2 декабря 2026 года. Новые продукты обеспечивают синхронный перевод и интерактивное голосовое общение в режиме реального времени. Согласно заявлению разработчиков, стоимость сервиса оказалась в три раза ниже цен аналогичных решений от ElevenLabs и флагманских голосовых моделей OpenAI. Релиз направлен на усиление позиций Google на рынке речевых технологий.",
-      "source_name": "VentureBeat",
-      "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMkl4TzdtS2ViT21YSVpqaXV5UmlJbTFfZ05EaE51WUEyZXdfSU5zRGE4MFJYeGZUSUowMjlhQ0E2ckdmQVFCb1BVdVMyaEJSUnRtUWFhdFBoSHIwR0ktV0VZRjU4ZnJUYWFCdUFYaHNFSHpGSWdzZlljbndPT2tQNmYtdU9seThldlYyc2ZQTE1ic3M5dzI4Yjk0Z0JpNlo3bmNBeUNTUk54LUo5T2hxRnl1bXVmNGtlZUtBaXd5Um95WnpTQTBraG9JQ21UTksxYXVsVTByQ09iWlNhMVE?oc=5",
+      "title": "Anthropic приостановила релизы продвинутых ИИ-моделей ради безопасности",
+      "date": "30.11.2026",
+      "intro": "Компания Anthropic объявила о временной паузе в выпуске новых передовых моделей искусственного интеллекта. Решение было обнародовано 30 ноября 2026 года на фоне необходимости усиления мер безопасности и контроля. Новость вызвала положительную реакцию инвесторов, на фоне чего акции компании продемонстрировали рост. Ограничения затронут график запланированных релизов до завершения аудита безопасности.",
+      "source_name": "CNN",
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxObEhXU0xtYXBLWWdOLVlSbjVLdDFMNGljNDNISVhtNlhNcHhqRXVQa2Rpd1oyUmlpVG5HY1hyOWVleDdoZlMxdnlObFRfMjZvLTFSMERaOU96UVdiNVpycmhuOVlXRnBwbnQxajNvanlTUGZ4VkNaZFBBbUxPY1JYUnR3UQ?oc=5",
       "image": "",
       "bullets": [
         {
-          "title": "Как получить доступ",
-          "text": "Доступ к функциям Gemini 4 Live и Live Translate реализован через мобильные приложения Google и профильные интерфейсы API для разработчиков. Интеграция в стороннее программное обеспечение осуществляется посредством облачных ключей авторизации. Подключение сервиса не требует сложной предварительной настройки голосовых профилей.",
-          "source_name": "VentureBeat",
-          "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMkl4TzdtS2ViT21YSVpqaXV5UmlJbTFfZ05EaE51WUEyZXdfSU5zRGE4MFJYeGZUSUowMjlhQ0E2ckdmQVFCb1BVdVMyaEJSUnRtUWFhdFBoSHIwR0ktV0VZRjU4ZnJUYWFCdUFYaHNFSHpGSWdzZlljbndPT2tQNmYtdU9seThldlYyc2ZQTE1ic3M5dzI4Yjk0Z0JpNlo3bmNBeUNTUk54LUo5T2hxRnl1bXVmNGtlZUtBaXd5Um95WnpTQTBraG9JQ21UTksxYXVsVTByQ09iWlNhMVE?oc=5"
+          "title": "Причины паузы",
+          "text": "Руководство приняло решение заморозить масштабные релизы для проведения дополнительных тестов на безопасность и устойчивость систем. Компания намерена минимизировать риски непредвиденного поведения продвинутых нейросетей. Аудит охватывает внутренние протоколы защиты данных и алгоритмы фильтрации контента.",
+          "source_name": "AppleInsider",
+          "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNG1GdDM5SEZ0ZXJwQ0EyTVNVcDE1T1NWTjBObDhaRnVzc3JfSVI0QWUtUkVWbEZ5RFFHUWdQQkRyUWZfLTlqYVNsdDlzNHYtYUNfeFRGeHNBNjJxbWVZUDRtc1JuTGV2dVM4a1VMbFA2V05RT3hsMkpTT2NHSC1jSkc5U2pMMkR2UWtWeDY4dkR5UFpMcDhWQ2lFS0J2VmItY0JCbW5vN18wSU8yVV94LUhR?oc=5"
         },
         {
-          "title": "Сценарии применения",
-          "text": "Инструменты используются для организации синхронного перевода речи во время международных звонков, конференций и стримов. Голосовой интерфейс позволяет вести естественный диалог с ИИ-ассистентом с минимальной задержкой отклика. Решение применяется в колл-центрах, образовательных платформах и приложениях для путешествий.",
-          "source_name": "VentureBeat",
-          "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMkl4TzdtS2ViT21YSVpqaXV5UmlJbTFfZ05EaE51WUEyZXdfSU5zRGE4MFJYeGZUSUowMjlhQ0E2ckdmQVFCb1BVdVMyaEJSUnRtUWFhdFBoSHIwR0ktV0VZRjU4ZnJUYWFCdUFYaHNFSHpGSWdzZlljbndPT2tQNmYtdU9seThldlYyc2ZQTE1ic3M5dzI4Yjk0Z0JpNlo3bmNBeUNTUk54LUo5T2hxRnl1bXVmNGtlZUtBaXd5Um95WnpTQTBraG9JQ21UTksxYXVsVTByQ09iWlNhMVE?oc=5"
-        },
-        {
-          "title": "Ограничения и лицензия",
-          "text": "Использование сервиса тарифицируется по объему обработанных голосовых данных и минут звучания. Поддерживается ограниченный на этапе запуска набор языков для синхронного перевода. Качество работы зависит от стабильности интернет-соединения и наличия фоновых шумов на линии.",
-          "source_name": "VentureBeat",
-          "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMkl4TzdtS2ViT21YSVpqaXV5UmlJbTFfZ05EaE51WUEyZXdfSU5zRGE4MFJYeGZUSUowMjlhQ0E2ckdmQVFCb1BVdVMyaEJSUnRtUWFhdFBoSHIwR0ktV0VZRjU4ZnJUYWFCdUFYaHNFSHpGSWdzZlljbndPT2tQNmYtdU9seThldlYyc2ZQTE1ic3M5dzI4Yjk0Z0JpNlo3bmNBeUNTUk54LUo5T2hxRnl1bXVmNGtlZUtBaXd5Um95WnpTQTBraG9JQ21UTksxYXVsVTByQ09iWlNhMVE?oc=5"
-        }
-      ],
-      "model_name": "Gemini 4 Live"
-    },
-    {
-      "id": "news_hOLUdNeTNQYlljdkhwMFgoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Антропик приостановила релиз продвинутых ИИ-моделей ради безопасности",
-      "date": "01.12.2026",
-      "intro": "Компания Anthropic объявила о временной приостановке выпуска новых передовых моделей искусственного интеллекта в период с 30 ноября по 1 декабря 2026 года. Основной целью паузы заявлено усиление мер безопасности и технологической защиты систем перед их масштабным внедрением. На фоне этих новостей акции компании продемонстрировали рост на биржевых торгах. Решение вызвало широкое обсуждение в профильных СМИ и среди экспертов рынка.",
-      "source_name": "Al Jazeera",
-      "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaVBXR1lVNWwxLVBxYWd1RzJVdVotanlncHA3SXVtZlh6akdGWmhCZkxTaTVFS0ZSR1NES0YtekN6ZlJyU3VVMWFmVXhlT2g3aGpzQ1VBQkM2TlZCdmZHVzVsaVh2SV8xenBWdGdjRUlPLWhKMFVBUFNRWV9GcGpTUWo3U0ZyaUVOeXpfRE85Nk9wUUp2YkFqSXBQWE1DeUZSR0hMemdHbXZpRHPSAbABQVVfeXFMTXNlRE9oanJPX0lTRU8wbzJxTkQ1cjhYb3VvZGtMUGdudGhySmhKUURPbmI0X2o4X3g4dS15RlpweWtDYU1mbDMxWUpKV1VXVU9FWW00YllySEZrMTltQk1RZFFWM2NZaTBENl9QSGozSHlQUkttWjdDMkJ6YU03SFByeUNtdkdrM2ZyYmZLYXRzREtYX3FWMThXT25CUXJiVGhOLUdNeTNQYlljdkhwMFg?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Причины и контекст",
-          "text": "Руководство компании приняло решение сместить фокус с немедленного коммерческого релиза на дополнительное тестирование алгоритмов безопасности. Шаг направлен на предотвращение потенциальных рисков, связанных с автономностью и возможностями будущих поколений ИИ. Отраслевые аналитики отмечают положительную реакцию инвесторов на приоритет стабильности над скоростью выхода на рынок.",
+          "title": "Влияние на рынок",
+          "text": "Заявление о приостановке разработок не ухудшило финансовые показатели, биржевые котировки компании выросли сразу после публикации новости. Текущие коммерческие версии продуктов продолжают функционировать в штатном режиме для существующих клиентов. Сроки завершения паузы и возобновления релизов пока не уточняются.",
           "source_name": "Fortune",
           "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOV0ZJby13QTR0T0JNTTlxdHc5dTdVTVo5czF4Um9jSDBObTlhNmtKdlRzYnY4LURCbjE3SnFneDlkLXhXSWtJUU0yaDFYZ3RXOWs3SEFjd0dJVEJycW5ZTHdvZUNkVnNRazBBWU5nbUhrckhFUDl1am9IaHJuQ0NIbi15WmM3R2x4Q0xwNG9PSkpVOXg0T3JRSWdR?oc=5"
-        },
-        {
-          "title": "Влияние на экосистему",
-          "text": "Заморозка затронула график выхода запланированных обновлений флагманских линеек продуктов Anthropic. Партнеры и разработчики, использующие инфраструктуру компании, временно лишены доступа к новым поколениям архитектур. Компания перенаправляет ресурсы внутренних команд на аудит уже существующих моделей.",
-          "source_name": "WORLD News Group",
-          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUmZ4YlhCN0tMdk1fSkx5NGowNzQxN08ya3JHTFN6ZjZZTnc3NjNYdmg1dFFjbl9UYnFtZU94dFVXRXQtTkFQSTJSLXJyNjZWdUpLUTNWMF9WamgzZjdQY0NuTk5ZQkdxYmpjZmFNRl9ISzdJN1VaQkZsR0FRV2VzbFFXZHlfVGxndHZUSHBFSWdkT3R4N0E?oc=5"
-        },
-        {
-          "title": "Сроки и условия",
-          "text": "Точные сроки завершения паузы и возобновления релизов разработчик пока не раскрывает. Доступ к действующим коммерческим продуктам компании сохраняется на прежних условиях без изменений в текущих контрактах. Процедуры верификации безопасности будут проводиться с привлечением независимых экспертных групп.",
-          "source_name": "CNN",
-          "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxObEhXU0xtYXBLWWdOLVlSbjVLdDFMNGljNDNISVhtNlhNcHhqRXVQa2Rpd1oyUmlpVG5HY1hyOWVleDdoZlMxdnlObFRfMjZvLTFSMERaOU96UVdiNVpycmhuOVlXRnBwbnQxajNvanlTUGZ4VkNaZFBBbUxPY1JYUnR3UQ?oc=5"
         }
       ],
       "model_name": ""
     },
     {
-      "id": "news_tUkpDNm5HWWtUNHdMUjB3oc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Amazon представила открытую модель и специализированный чип",
-      "date": "01.12.2026",
-      "intro": "Компания Amazon на ежегодной конференции 1 декабря 2026 года представила новую языковую модель с открытыми весами (open-weight) и более производительный фирменный процессор. Данный шаг предпринят на фоне потенциального ужесточения регуляторных мер в отношении технологического сектора Китая. Новая стратегия корпорации объединяет аппаратные и программные решения для независимого запуска ИИ-нагрузок. Анонс вызвал значительный интерес участников рынка и профильных аналитиков.",
-      "source_name": "Reuters",
-      "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSTA1VDkyWkIyNExZTjVoaGNHVWhuT2EzMUFfdU1ybHFiU19tNEltR1p4MG45RW5oU1VoSFlaSDFOTzZhVE5xTXEtbE0tek9QSFFuUlF0XzN4N1FIV2VSZEstUVJUa2RFN201aE1hT0RZa0FBN1lJRHlJNFZfaDBaVEIxSXFuOWE1cGtESTVvdlByWjVYMnFUX09ITWpDSTBIcXBLZmdjTlE5NlA0aDRidXNxTS03blhTajYtUkpDNm5HWWtUNHdMUjB3?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Как получить доступ",
-          "text": "Модель с открытыми весами доступна для скачивания и локального развертывания через облачную платформу AWS и профильные репозитории. Для максимальной производительности рекомендуется использовать новые фирменные чипы Amazon, представленные на конференции. Доступ к аппаратной части предоставляется по модели облачной аренды.",
-          "source_name": "Reuters",
-          "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSTA1VDkyWkIyNExZTjVoaGNHVWhuT2EzMUFfdU1ybHFiU19tNEltR1p4MG45RW5oU1VoSFlaSDFOTzZhVE5xTXEtbE0tek9QSFFuUlF0XzN4N1FIV2VSZEstUVJUa2RFN201aE1hT0RZa0FBN1lJRHlJNFZfaDBaVEIxSXFuOWE1cGtESTVvdlByWjVYMnFUX09ITWpDSTBIcXBLZmdjTlE5NlA0aDRidXNxTS03blhTajYtUkpDNm5HWWtUNHdMUjB3?oc=5"
-        },
-        {
-          "title": "Что можно поручить",
-          "text": "Связка открытой модели и специализированного процессора оптимизирована для обучения и инференса крупномасштабных нейросетей. Решение позволяет компаниям развертывать защищенные локальные ИИ-системы без отправки данных сторонним провайдерам. Набор инструментов применяется для автоматизации облачных вычислений и корпоративной аналитики.",
-          "source_name": "WSJ",
-          "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbUJwenQzYnVLaE4xQ1lMRDBxOGtvSmF1Ml9yanlkVngyTHhCS1Flb1BxamF6eFVxNFYtOTdZMUpxYWk5YjA3aFFBSDQxMl9sX0NaZmtuSmZfVWJaY1RnNXlYcTAzNkxzMl9OVnhpQ3ZZdjE0b29CNU9uQzBrYldrU1Itb1d1NzI3dWVwRm1WcEpxeldKLW9HT2ZGejA4MlAxelBORFdCOA?oc=5"
-        },
-        {
-          "title": "Ограничения и лицензия",
-          "text": "Распространение модели регулируется открытой лицензией Amazon с определенными ограничениями на коммерческое перераспределение весов. Использование аппаратных ускорителей ограничено физическими квотами дата-центров AWS. Применение решения подпадает под экспортный контроль и действующие геополитические регуляции.",
-          "source_name": "CNBC",
-          "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE84V0RSemFkNk5DLWszNEo5eDN5Y19SV1dxdExhUG9pcXhNUFFhZ0NzWHhiNE5COHpSaG1TbGFHZlRFal9wWldqcXZjaVNRbE9KT3N6TlAtSC1obGVnVjBDaG5XckRKRHBmNmNhUy1PdThzQjkt0gF6QVVfeXFMTnR5SEZQRTJCdXFLMXN0Qm5zSWJ1dENOajczbGZaRkZqaEJKeURvb0xuTm9SNktrcnNxWmhLaTdNYTRmT2w2UF92eXo2NzlpZXduLWJBdjI5TnVhODVNZ1pHMC1GVEVnRno2RUtKQ1RJaFVtZ1ZFY3prcVE?oc=5"
-        }
-      ],
-      "model_name": ""
-    },
-    {
-      "id": "news_W1YX2dLUlBZeDVRc0tJRQoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Выпуск флагманской ИИ-модели GigaChat 4",
-      "date": "26.11.2026",
-      "intro": "Сбер выпустил флагманскую языковую модель GigaChat 4, ориентированную на решение агентных и многошаговых задач. Релиз состоялся 26 ноября 2026 года и направлен на усиление позиций компании в корпоративном сегменте автоматизации. Новая версия архитектуры позволяет эффективнее строить цепочки рассуждений и управлять автономными цифровыми агентами. Модель доступна российским пользователям и бизнесу через привычные каналы интеграции.",
-      "source_name": "Т—Ж",
-      "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9YY1hCNlJtWWxTbkRlRnN2bk90SjhveEppRjdCVjdyTFFPaE1oc3dmekdDQ1lHSXVhaW1RNW1YX2dLUlBZeDVRc0tJRQ?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Как запустить",
-          "text": "Запуск и интеграция GigaChat 4 осуществляются через официальные корпоративные шлюзы Сбера и платформы для разработчиков. Пользователи могут подключать модель посредством API для встраивания в сторонние информационные системы. Для работы с агентными сценариями требуется предварительная настройка параметров многошагового вызова.",
-          "source_name": "Т—Ж",
-          "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9YY1hCNlJtWWxTbkRlRnN2bk90SjhveEppRjdCVjdyTFFPaE1oc3dmekdDQ1lHSXVhaW1RNW1YX2dLUlBZeDVRc0tJRQ?oc=5"
-        },
-        {
-          "title": "Пример сценария",
-          "text": "Модель применяется для построения автономных агентов, способных самостоятельно планировать и выполнять многоэтапные бизнес-процессы. Типичным сценарием является автоматизированная обработка клиентских запросов с обращением к нескольким базам данных и формированием итогового отчета. Система самостоятельно разбивает сложную задачу на подзадачи и последовательно их реализует.",
-          "source_name": "Т—Ж",
-          "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9YY1hCNlJtWWxTbkRlRnN2bk90SjhveEppRjdCVjdyTFFPaE1oc3dmekdDQ1lHSXVhaW1RNW1YX2dLUlBZeDVRc0tJRQ?oc=5"
-        },
-        {
-          "title": "Ограничения и лицензия",
-          "text": "Использование GigaChat 4 регламентируется условиями коммерческих лицензий Сбера для юридических лиц и разработчиков. Лимиты на количество запросов и скорость обработки зависят от выбранного тарифного пакета. Доступ к расширенным функциям агентного управления может потребовать прохождения дополнительной верификации.",
-          "source_name": "Т—Ж",
-          "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9YY1hCNlJtWWxTbkRlRnN2bk90SjhveEppRjdCVjdyTFFPaE1oc3dmekdDQ1lHSXVhaW1RNW1YX2dLUlBZeDVRc0tJRQ?oc=5"
-        }
-      ],
-      "model_name": "GigaChat 4"
-    },
-    {
-      "id": "news_WdoeWVtcFhTd3dHWTVBQQoc5",
+      "id": "news_UtrT2U3MmNqemRvZDlOVQoc5",
       "type": "news",
       "category": "misc",
-      "title": "Смена руководства Мурманской области после отстранения Андрея Чибиса",
-      "date": "24.11.2026",
-      "intro": "Глава Мурманской области Андрей Чибис стал подозреваемым по уголовному делу о хищении и выводе за рубеж суммы в размере одного миллиарда рублей 24 ноября 2026 года. По сообщениям СМИ, он признал вину и подал прошение об отправке на военную службу. На фоне этого 26 ноября 2026 года временно исполняющим обязанности главы региона был назначен заместитель губернатора Панычев. Ситуация находится на контроле федеральных органов власти.",
-      "source_name": "Meduza",
-      "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOQmhMTFRSVkpQUFY0RkdEalpZTExWWDZhRng1WkpnUVBJeUtjLU5IVk1UNFV3Z0haaHFTdGlweDNWaFNUUlprMVhSTlpjQVZERDJSMmJCdzhZdDYwa1hmOVVzYXp0WGdMNkVQUlllWXFNMnVsbVgxcnluWGFlZXEwcEtxOVJ1Qk0xN2J6Wm1MTFY3VV9CLW8wWHFBNk16ZUFGeVJjSHlMaWdrTEtuM21DckxTb2FfRklPOXVkNklyVU8xVDVhbnppWkxiWVY4aWg4M1ExTGNDVDl6TnhfZW1ULVBkWkp6NlJlNmJERVphcmlEM2VJX1FJOGhqeFJkQXZ1dzJnT3I3UWVXN2RLY2Fhdkp0Tk1MMTVvc3hKZ1MyMm5uMW5JcXh4OWE4RHQyUHNFc1liU9IBugJBVV95cUxNQ2hJbEdYSVBoVkw1S1htUUlHUmNtVXktbk14ZHMyOWprNnoxOWdzd2dxd3VsTGlRRmNiZUJYLWpRZjhpVkt0dVpWTnJKcHktbHFJVmg4a0RSbF9VZTN5RUNRLURYZGxRVzBuWGxNSjdmaDdZTWxiSkJmNmY4MGNWa0RFVFdPa1NSWlhBaEljSlFrVEZGcWdkZ1ROS29hR2pRU2lBc2t3bGhRelZJZ05lZXZNelVaNDAxb3VxMGoyeWlYTzNrbFBCTWk0bVVlWnRUUWtUelJZQ28zUFZkZHVfY2VxcGUzUUlmaWZOb2RDSllCdW9vY1N4ak1rZ1pqeHhmaFJvcHVaVlRibm83UGpkQ1dXQmVqT3RackVlNVRyOXRNckNpanBaYWttMWdoeWVtcFhTd3dHWTVBQQ?oc=5",
+      "title": "Низкий интерес россиян к использованию цифрового рубля",
+      "date": "26.11.2026",
+      "intro": "Граждане России демонстрируют низкий уровень интереса к переходу на новую форму национальной валюты — цифровой рубль. Согласно аналитическим материалам за ноябрь 2026 года, большинство населения и сотрудников отказываются получать заработную плату в цифровых рублях. Новая финансовая технология пока не нашла массового применения в повседневных расчетах. Эксперты связывают это с недостатком стимулов и привычкой к традиционным безналичным расчетам.",
+      "source_name": "Банки.ру",
+      "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1SNFlGNy1mUENsYzQybUFXdlpQM1ZKTU53ZFMyMG5BOTY1Nk94dWVTMWd2RlBNbkJFYmRBbUZIVEtDdWY0YkxUbUtrT2U3MmNqemRvZDlOVQ?oc=5",
       "image": "",
       "bullets": [
         {
-          "title": "Суть расследования",
-          "text": "Правоохранительные органы предъявили губернатору обвинения в масштабных финансовых махинациях и незаконном выводе бюджетных средств за границу. Финансовая документация проверяется следственной группой на предмет причастности других должностных лиц регионального правительства. Сумма ущерба по делу оценивается в один миллиард рублей.",
-          "source_name": "Meduza",
-          "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOQmhMTFRSVkpQUFY0RkdEalpZTExWWDZhRng1WkpnUVBJeUtjLU5IVk1UNFV3Z0haaHFTdGlweDNWaFNUUlprMVhSTlpjQVZERDJSMmJCdzhZdDYwa1hmOVVzYXp0WGdMNkVQUlllWXFNMnVsbVgxcnluWGFlZXEwcEtxOVJ1Qk0xN2J6Wm1MTFY3VV9CLW8wWHFBNk16ZUFGeVJjSHlMaWdrTEtuM21DckxTb2FfRklPOXVkNklyVU8xVDVhbnppWkxiWVY4aWg4M1ExTGNDVDl6TnhfZW1ULVBkWkp6NlJlNmJERVphcmlEM2VJX1FJOGhqeFJkQXZ1dzJnT3I3UWVXN2RLY2Fhdkp0Tk1MMTVvc3hKZ1MyMm5uMW5JcXh4OWE4RHQyUHNFc1liU9IBugJBVV95cUxNQ2hJbEdYSVBoVkw1S1htUUlHUmNtVXktbk14ZHMyOWprNnoxOWdzd2dxd3VsTGlRRmNiZUJYLWpRZjhpVkt0dVpWTnJKcHktbHFJVmg4a0RSbF9VZTN5RUNRLURYZGxRVzBuWGxNSjdmaDdZTWxiSkJmNmY4MGNWa0RFVFdPa1NSWlhBaEljSlFrVEZGcWdkZ1ROS29hR2pRU2lBc2t3bGhRelZJZ05lZXZNelVaNDAxb3VxMGoyeWlYTzNrbFBCTWk0bVVlWnRUUWtUelJZQ28zUFZkZHVfY2VxcGUzUUlmaWZOb2RDSllCdW9vY1N4ak1rZ1pqeHhmaFJvcHVaVlRibm83UGpkQ1dXQmVqT3RackVlNVRyOXRNckNpanBaYWttMWdoeWVtcFhTd3dHWTVBQQ?oc=5"
+          "title": "Отказ от зарплат",
+          "text": "Россияне массово отказываются переводить выплату заработной платы в цифровые рубли. Банковская статистика фиксирует минимальное количество добровольных заявок на открытие таких счетов для трудовых доходов. Пользователи предпочитают стандартные банковские карты и счета.",
+          "source_name": "Банки.ру",
+          "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1SNFlGNy1mUENsYzQybUFXdlpQM1ZKTU53ZFMyMG5BOTY1Nk94dWVTMWd2RlBNbkJFYmRBbUZIVEtDdWY0YkxUbUtrT2U3MmNqemRvZDlOVQ?oc=5"
         },
         {
-          "title": "Кадровые перестановки",
-          "text": "В связи с отстранением руководителя региона исполнение обязанностей главы Мурманской области было возложено на заместителя губернатора Панычева. Новый временный руководитель приступил к оперативному управлению региональным хозяйством 26 ноября 2026 года. Правительство области продолжает работу в штатном режиме под новым временным руководством.",
-          "source_name": "Интерфакс",
-          "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1lM0ZwWEF4WHR6Y2RBbjZTNG9qRld5OFRRT0FBZ3pqTmJCcGdhbXFZemZNdUhpUkpINi1ZZk5BaXJPcFh2UmszUU9EdE1xZFHSAUtBVV95cUxNclVrRnkyU2JFOUEyXzNVZ0pZZEkzdnpYYUt6RGtjMC1TRFc4OFBsLVBXMk44aG5mcGNsVklwUnozOV95aUJHWjMteE0?oc=5"
-        },
-        {
-          "title": "Правовые последствия",
-          "text": "Заявление подозреваемого о желании отправиться на фронт рассматривается в рамках действующего процессуального законодательства. Расследование уголовного дела о хищении средств продолжается с проведением необходимых судебных экспертиз. Дальнейшая судьба регионального руководства будет решена после завершения следственных действий.",
-          "source_name": "Meduza",
-          "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOQmhMTFRSVkpQUFY0RkdEalpZTExWWDZhRng1WkpnUVBJeUtjLU5IVk1UNFV3Z0haaHFTdGlweDNWaFNUUlprMVhSTlpjQVZERDJSMmJCdzhZdDYwa1hmOVVzYXp0WGdMNkVQUlllWXFNMnVsbVgxcnluWGFlZXEwcEtxOVJ1Qk0xN2J6Wm1MTFY3VV9CLW8wWHFBNk16ZUFGeVJjSHlMaWdrTEtuM21DckxTb2FfRklPOXVkNklyVU8xVDVhbnppWkxiWVY4aWg4M1ExTGNDVDl6TnhfZW1ULVBkWkp6NlJlNmJERVphcmlEM2VJX1FJOGhqeFJkQXZ1dzJnT3I3UWVXN2RLY2Fhdkp0Tk1MMTVvc3hKZ1MyMm5uMW5JcXh4OWE4RHQyUHNFc1liU9IBugJBVV95cUxNQ2hJbEdYSVBoVkw1S1htUUlHUmNtVXktbk14ZHMyOWprNnoxOWdzd2dxd3VsTGlRRmNiZUJYLWpRZjhpVkt0dVpWTnJKcHktbHFJVmg4a0RSbF9VZTN5RUNRLURYZGxRVzBuWGxNSjdmaDdZTWxiSkJmNmY4MGNWa0RFVFdPa1NSWlhBaEljSlFrVEZGcWdkZ1ROS29hR2pRU2lBc2t3bGhRelZJZ05lZXZNelVaNDAxb3VxMGoyeWlYTzNrbFBCTWk0bVVlWnRUUWtUelJZQ28zUFZkZHVfY2VxcGUzUUlmaWZOb2RDSllCdW9vY1N4ak1rZ1pqeHhmaFJvcHVaVlRibm83UGpkQ1dXQmVqT3RackVlNVRyOXRNckNpanBaYWttMWdoeWVtcFhTd3dHWTVBQQ?oc=5"
-        }
-      ],
-      "model_name": ""
-    },
-    {
-      "id": "news_ZTOEE1RXNTLXhQWDJNSEwoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Релиз линейки моделей Gemini 4",
-      "date": "21.11.2026",
-      "intro": "Компания Google расширила линейку языковых моделей, представив версии Gemini 4 Hydrogen, Carbon и Neon в период с 10 по 21 ноября 2026 года. Модель Gemini 4 Neon по своим техническим характеристикам и производительности достигла уровня конкурента Opus 5.5. Данные релизы направлены на укрепление позиций экосистемы Google в сегменте генеративного искусственного интеллекта. Несмотря на технологические достижения, выход Gemini 4 Neon прошел практически незамеченным на рынке.",
-      "source_name": "Хабр",
-      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBKTkRsSV9EQnBhNzhGQlFzTGlHNkxNd1VQS0VhMG5TZ0d1aG5uWVRHYzBEX3NtVFFBa2pVdFZwREpDM1NwZFBjdlI2SGVYUdIBWEFVX3lxTE1ZY0otcE9IT1g2WGNvaXA0ZHJkNk9nekY4SDdsQTlHclRCazNFa1N2Ym9PSGVscldXVG5NSXVGbjRYZHRldm93b3ZTOEE1RXNTLXhQWDJNSEw?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Как получить доступ",
-          "text": "Модели линейки Gemini 4 доступны разработчикам и пользователям через официальные облачные сервисы Google и профильные API-интерфейсы. Доступ к функционалу ИИ также обеспечивается на территории России при использовании специализированных инструментов обхода ограничений. Интеграция поддерживается в стандартных средах разработки и клиентских приложениях компании.",
-          "source_name": "Хабр",
-          "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05UkpuNS10b3h5UjR1VUY2TlR3NHBtV1YxckUtWTl4ZU1yUGQxQ1dGMG9CZ3RvajF3LVd2V3FGVjJQSkxPXzNFY2ZZLTFZdHFQOXdvLUtVMGcyc2VtQmw5Sm82OWLSAVhBVV95cUxOYW1TakJZMHhUY2JwNHBpVzFuX0F5Sk5vZURiWGd6cDZ1LXdpOHFYb0JSUTgycXpfWGs3Ull1ZUtjSUpvTVpOOWIydU9JR05yazZWMFlzUnQ4?oc=5"
-        },
-        {
-          "title": "Что можно поручить",
-          "text": "Архитектура моделей оптимизирована под сложные текстовые задачи, генерацию контента, аналитику данных и программный код. Версия Neon демонстрирует высокую точность в логических рассуждениях, сравнимую с флагманскими решениями конкурентов. Инструмент применяется для автоматизации рутинных корпоративных процессов и обработки больших массивов информации.",
-          "source_name": "Хабр",
-          "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBKTkRsSV9EQnBhNzhGQlFzTGlHNkxNd1VQS0VhMG5TZ0d1aG5uWVRHYzBEX3NtVFFBa2pVdFZwREpDM1NwZFBjdlI2SGVYUdIBWEFVX3lxTE1ZY0otcE9IT1g2WGNvaXA0ZHJkNk9nekY4SDdsQTlHclRCazNFa1N2Ym9PSGVscldXVG5NSXVGbjRYZHRldm93b3ZTOEE1RXNTLXhQWDJNSEw?oc=5"
-        },
-        {
-          "title": "Ограничения и лицензия",
-          "text": "Использование моделей регулируется стандартной лицензионной политикой Google Cloud и условиями предоставления услуг API. Доступ к ряду функций может быть ограничен региональными настройками или санкционными требованиями. Для коммерческого применения требуется выбор соответствующих тарифных планов и лимитов на количество токенов.",
-          "source_name": "Хабр",
-          "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05UkpuNS10b3h5UjR1VUY2TlR3NHBtV1YxckUtWTl4ZU1yUGQxQ1dGMG9CZ3RvajF3LVd2V3FGVjJQSkxPXzNFY2ZZLTFZdHFQOXdvLUtVMGcyc2VtQmw5Sm82OWLSAVhBVV95cUxOYW1TakJZMHhUY2JwNHBpVzFuX0F5Sk5vZURiWGd6cDZ1LXdpOHFYb0JSUTgycXpfWGs3Ull1ZUtjSUpvTVpOOWIydU9JR05yazZWMFlzUnQ4?oc=5"
-        }
-      ],
-      "model_name": "Gemini 4 Neon"
-    },
-    {
-      "id": "news_NLdlNMbFkxRkxHaHh6QjEoc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Применение моделей OpenAI для оптимизации дизайна чипов AMD",
-      "date": "18.11.2026",
-      "intro": "Компания OpenAI объявила 18–20 ноября 2026 года о результатах применения своих ИИ-моделей в сфере аппаратной инженерии. Использование нейросетей позволило улучшить архитектурный дизайн флагманских графических процессоров (GPU) компании AMD на показатель до 14%. Данный проект демонстрирует практическую применимость языковых и вычислительных моделей в проектировании полупроводников. Достижение было официально подтверждено публикацией отчета 20 ноября 2026 года.",
-      "source_name": "OpenAI",
-      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1RejBWQml3ekRqeU9ieU5OdmN6ZGNMNHd6UkZhcWMzYlRfbEV1Uk1fRlVNZ2pkNXhlR2dJZTVfUEdoSzVaV2ZNQ2JZX05PRnppRm9BY3lYOG1YSTVBYll2bWNLdlNMbFkxRkxHaHh6QjE?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Практическое применение",
-          "text": "Модели OpenAI задействовались инженерами AMD для автоматизации поиска оптимальных компоновочных решений на кремниевом кристалле. Искусственный анализ позволил сократить количество логических ошибок при разводке транзисторных сетей. Алгоритмы просчитывали варианты теплоотвода и энергопотребления на этапе раннего проектирования.",
-          "source_name": "Forbes",
-          "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNc3dzUU9tYy0ySmVBVElNcVR5SlBBNDVaNWVhVUZGclFZWF9IZURzQ1ZZSnFEZ2ZmUmFLZzZnUF9SMkhic2NVZTV6U0kzakJxODhhWnVTNjlkV1kzbWhZOWRGOS1WdGU3d2E5cnJQSXh0SXY2eHR1UG1RTExSb2RGdjhYbDZuN3BvLVhrOGhYczJ4d1JDOWhUblhjMU94Q0U4LTA0d2YxVGpteVNCV1NDZXNBbi1ILURQaW9IYUhIV00?oc=5"
-        },
-        {
-          "title": "Ключевые показатели",
-          "text": "Итоговая производительность и эффективность флагманских GPU выросли на 14% по сравнению с традиционными методами проектирования без привлечения ИИ. Сократились временные затраты инженерных команд на проведение симуляций и итераций физических тестов. Проект подтвердил жизнеспособность интеграции генеративных систем в электронное проектирование (EDA).",
-          "source_name": "Forbes",
-          "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNc3dzUU9tYy0ySmVBVElNcVR5SlBBNDVaNWVhVUZGclFZWF9IZURzQ1ZZSnFEZ2ZmUmFLZzZnUF9SMkhic2NVZTV6U0kzakJxODhhWnVTNjlkV1kzbWhZOWRGOS1WdGU3d2E5cnJQSXh0SXY2eHR1UG1RTExSb2RGdjhYbDZuN3BvLVhrOGhYczJ4d1JDOWhUblhjMU94Q0U4LTA0d2YxVGpteVNCV1NDZXNBbi1ILURQaW9IYUhIV00?oc=5"
-        },
-        {
-          "title": "Условия и ограничения",
-          "text": "Процесс интеграции требует тесного технологического партнерства между разработчиком чипов и поставщиком ИИ-моделей. Использование алгоритмов ограничено соглашениями о неразглашении конфиденциальной интеллектуальной собственности в сфере микроэлектроники. Доступ к специализированным инженерным агентам предоставляется на закрытой основе.",
-          "source_name": "OpenAI",
-          "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1RejBWQml3ekRqeU9ieU5OdmN6ZGNMNHd6UkZhcWMzYlRfbEV1Uk1fRlVNZ2pkNXhlR2dJZTVfUEdoSzVaV2ZNQ2JZX05PRnppRm9BY3lYOG1YSTVBYll2bWNLdlNMbFkxRkxHaHh6QjE?oc=5"
+          "title": "Причины непопулярности",
+          "text": "Основным барьером выступает отсутствие наглядных преимуществ для конечного потребителя по сравнению с обычными безналичными деньгами. Отсутствие механизма начисления процентов на остаток средств снижает привлекательность цифрового кошелька как средства сбережения. Граждане не видят необходимости менять привычные платежные сценарии.",
+          "source_name": "Банки Юга.ру",
+          "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5uQmNuNWlBc1IwRFFPbFBfSnpBMHUtc2xxZHh2MjZfZ0x3d1MwQVdNWURXVFo3bW5xdE5EaXktRXA5YTFCNlluUnNPQkfSAVJBVV95cUxQY2N3ZXktRlE0TE9maGNsVmdqbVIxMkdQRjBPS2tjSXpJdHhUbk51ZFVKUEl2THQyZVdIbnRVX0ZraWQ4VGp1ekJjQnpqWnAyM1Nn?oc=5"
         }
       ],
       "model_name": ""
@@ -290,6 +216,32 @@
       "model_name": "Astra"
     },
     {
+      "id": "news_0tPYi1XaVNhQ1dONENPaQoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Выпуск официального плагина AMD FSR 4.1.2 для Unreal Engine 5",
+      "date": "17.11.2026",
+      "intro": "Компания AMD выпустила официальный плагин технологии масштабирования FSR 4.1.2 для игрового движка Unreal Engine 5. Релиз состоялся 17 ноября 2026 года и расширил аппаратную поддержку на видеокарты серии Radeon RX 6000, а также портативные консоли на базе процессоров Ryzen. Обновление позволяет разработчикам внедрять алгоритмы апскейлинга на более широкий парк устройств. Плагин доступен для интеграции в проекты на базе актуальных версий движка.",
+      "source_name": "OC3D",
+      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVWd2cXQ0bFVfV2VJNDNTaWxTdF9RcDl0dXVpTmFvM0ZDMXpMX0FPMGMwUll4ZEI1MWdqTHFrYi1YR1BZek1GMTdxRmVzejMzdjJWTW4yajBFNWFLSWlySl9XVTFQaU9VZ0lqdWRfTWJubmhreGxHVEZ5Z0NveDhsOVFMMzY2cXM1b1Iyb2dueGpJN1FSY0tPYi1XaVNhQ1dONENPaQ?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Аппаратная поддержка",
+          "text": "Интеграция FSR 4.1.2 теперь официально охватывает графические ускорители линейки Radeon RX 6000. Поддержка также распространяется на портативные игровые устройства с процессорами Ryzen. Это обеспечивает повышенную производительность в играх на UE5 без необходимости апгрейда GPU.",
+          "source_name": "VideoCardz.com",
+          "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNU3g0TE1fbGpYZHE0UDFobmhRbnU1NWdBeEFrWExjYm45MjlrejdKb3Vvc084QlFEUm42OWNEdE1CSFF0RHcySmk5enN0SDVIMlhGQVFGX05Wd1U0dkZiUk96WmNtSy1udnc5WWRrblZzdlJwM0l2THh5WVF6TmUxTWlDZmpJMmZCdHJOc3RmLTRpT0FRbEJUSE5RelFXRkRMRG5QelV1S3hhM0tvMi0xYjgtcEM5c1FJOVlYSw?oc=5"
+        },
+        {
+          "title": "Как подключить",
+          "text": "Разработчики могут загрузить официальный плагин через ресурсы AMD и интегрировать его в проект на Unreal Engine 5. Настройка параметров масштабирования производится через стандартные графические пресеты движка. Технология задействует алгоритмы для повышения частоты кадров при сохранении детализации изображения.",
+          "source_name": "OC3D",
+          "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVWd2cXQ0bFVfV2VJNDNTaWxTdF9RcDl0dXVpTmFvM0ZDMXpMX0FPMGMwUll4ZEI1MWdqTHFrYi1YR1BZek1GMTdxRmVzejMzdjJWTW4yajBFNWFLSWlySl9XVTFQaU9VZ0lqdWRfTWJubmhreGxHVEZ5Z0NveDhsOVFMMzY2cXM1b1Iyb2dueGpJN1FSY0tPYi1XaVNhQ1dONENPaQ?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
       "id": "news_2TnBteGhHZDNDRGNrNnpkoc5",
       "type": "news",
       "category": "ai",
@@ -320,6 +272,32 @@
         }
       ],
       "model_name": "Qwen4-Max"
+    },
+    {
+      "id": "news_5YcTNFVGZjZ0NMX1NtelUoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Введение беспилотной опасности и режима повышенной готовности в Мурманской области",
+      "date": "12.11.2026",
+      "intro": "На территории Мурманской области в ноябре 2026 года введен официальный режим повышенной готовности. Решение принято для защиты населения и критически важной инфраструктуры на фоне объявленной беспилотной опасности. Региональные ведомства переведены на усиленный режим работы. Ограничения затронули ряд оперативных процедур в регионе.",
+      "source_name": "Интерфакс",
+      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kUkg3b3dfWDZJYzBQd2tLaGU1M1N1VHlPVHJPOW8zTGFzRVA1cGFNMXE3QUR6aDVsa3FJZEF1ZnV5MURsUldXWUJRcEpFSkHSAUtBVV95cUxQeTVpNkJHZXNJNnlHV2FGV0JMU05mYk5HdlZMWU95MkxObFp4M2p2TlNiWHg1TmR2RXdQek5YcTNFVGZjZ0NMX1NtelU?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Меры безопасности",
+          "text": "Режим повышенной готовности предусматривает мобилизацию экстренных служб и усиление контроля за воздушным пространством. Силовые ведомства и оперативные штабы координируют действия по защите промышленных объектов. Жителям рекомендуется соблюдать инструкции уполномоченных органов.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kUkg3b3dfWDZJYzBQd2tLaGU1M1N1VHlPVHJPOW8zTGFzRVA1cGFNMXE3QUR6aDVsa3FJZEF1ZnV5MURsUldXWUJRcEpFSkHSAUtBVV95cUxQeTVpNkJHZXNJNnlHV2FGV0JMU05mYk5HdlZMWU95MkxObFp4M2p2TlNiWHg1TmR2RXdQek5YcTNFVGZjZ0NMX1NtelU?oc=5"
+        },
+        {
+          "title": "Условия и ограничения",
+          "text": "Объявление беспилотной опасности влечет за собой временные ограничения на использование воздушного пространства региона. Все городские службы функционируют в экстренном режиме реагирования на потенциальные угрозы. Информация об отмене ограничений публикуется региональными оперативным штабом.",
+          "source_name": "ГТРК «Мурман",
+          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOTF2Wm02TEVtRm5nem83T1F3dXg5STVyT0tCTzhUd2FWRkJpNkpITWRqOTk2TnQybHVXZFloVkFkR0tyeFNWZC00UC0yRjJfaXlFSkd1MEc5UHpyRXk0V0V0S1FldlRNSjhLSDctVFlMei1ad1JZZXNPVlpvZ2dYSGpJbWI5eFhXam1aaERn?oc=5"
+        }
+      ],
+      "model_name": ""
     },
     {
       "id": "news_5sMTJDZUtFX2hQbjdSeVEoc5",
@@ -354,68 +332,56 @@
       "model_name": "Claude Fable 5.2"
     },
     {
-      "id": "news_dTa2gwTElfYTBFWWpCd0Uoc5",
+      "id": "news_ydU9JR05yazZWMFlzUnQ4oc5",
       "type": "news",
-      "category": "misc",
-      "title": "Введение режима беспилотной опасности и повышенной готовности в Мурманской области",
-      "date": "11.11.2026",
-      "intro": "В Мурманской области в период с 11 по 12 ноября 2026 года был официально объявлен режим беспилотной опасности. Вслед за этим власти региона ввели режим повышенной готовности для обеспечения безопасности граждан и защиты критической инфраструктуры. Данные меры приняты в ответ на возникающие внешние угрозы безопасности в регионе. Силовые ведомства и оперативные службы переведены на усиленный режим работы.",
-      "source_name": "Интерфакс",
-      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1RcVNiSmsySlZIYjBWZzhDSl9qUUY4bDU0Tm9JY0NOVm4tSG15a2J6REdqMnpaTkQ2QU1iQmRYb2JiaHpYTXVId0pWVzVYWG_SAUtBVV95cUxQdWJQNTJoQTRBOUVQX0JIUTlvZUdLazNORTl4VXBFZVFFLVhtdFZEYkFhdGNpU2hwWmJ6aXdTa2gwTElfYTBFWWpCd0U?oc=5",
+      "category": "ai",
+      "title": "Релизы линейки ИИ-моделей Gemini 4 от Google",
+      "date": "10.11.2026",
+      "intro": "Компания Google выпустила серию языковых моделей четвертого поколения Gemini 4, включая версии Carbon, Hydrogen и Neon. Развертывание линейки происходило в течение ноября 2026 года с интерпунктом релизов 10, 13 и 19 ноября. Новые версии оптимизированы под специализированные задачи, включая автономных агентов и расширенные мультимодальные сценарии. Обновления призваны укрепить позиции экосистемы Google в сегменте высокопроизводительных нейросетей.",
+      "source_name": "Хабр",
+      "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05UkpuNS10b3h5UjR1VUY2TlR3NHBtV1YxckUtWTl4ZU1yUGQxQ1dGMG9CZ3RvajF3LVd2V3FGVjJQSkxPXzNFY2ZZLTFZdHFQOXdvLUtVMGcyc2VtQmw5Sm82OWLSAVhBVV95cUxOYW1TakJZMHhUY2JwNHBpVzFuX0F5Sk5vZURiWGd6cDZ1LXdpOHFYb0JSUTgycXpfWGs3Ull1ZUtjSUpvTVpOOWIydU9JR05yazZWMFlzUnQ4?oc=5",
       "image": "",
       "bullets": [
         {
-          "title": "Причины введения режима",
-          "text": "Официальным поводом для объявления тревоги стала угроза атаки беспилотных летательных аппаратов на территорию региона. Режим повышенной готовности направлен на пресечение возможных чрезвычайных ситуаций техногенного характера. Системы противовоздушной обороны и мониторинга воздушного пространства приведены в состояние полной боевой готовности.",
-          "source_name": "Интерфакс",
-          "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kUkg3b3dfWDZJYzBQd2tLaGU1M1N1VHlPVHJPOW8zTGFzRVA1cGFNMXE3QUR6aDVsa3FJZEF1ZnV5MURsUldXWUJRcEpFSkHSAUtBVV95cUxQeTVpNkJHZXNJNnlHV2FGV0JMU05mYk5HdlZMWU95MkxObFp4M2p2TlNiWHg1TmR2RXdQek5YcTNFVGZjZ0NMX1NtelU?oc=5"
+          "title": "Специализация версий",
+          "text": "Модификация Hydrogen создана специально для автономных ИИ-агентов, в то время как версии Carbon и Neon расширяют общие возможности генерации и анализа данных. Линейка обеспечивает ускоренную обработку запросов различной сложности. Архитектурные изменения направлены на снижение задержек при работе в реальном времени.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE96VUQ4N21IQnE4bWRack9BMXBCZGd2c25PczhnY3ZLZjU0dThrUlgyeUxEcGhQenJMZWhrSkk5UDF2U1RQRDRHUm51emlaMl9ucEp1eXhKMWh5M3dZREVNczU5Z2ZGVjDSAVhBVV95cUxPRTFJR3ZtWFJZYWF4S3hwMUVVeWg0NUhaVXpsSkpBenhYVzVCUjMxcEQxLXYzSFhyaUxSRDhPVUJRajJBVF9CQzBoTzM1WC1YR0hwWUl2N2Z0?oc=5"
         },
         {
-          "title": "Меры безопасности",
-          "text": "Оперативные штабы координируют действия экстренных служб, спасателей и подразделений МВД. Объекты транспортной инфраструктуры, энергетики и ЖКХ взяты под дополнительную физическую охрану. Населению региона рекомендовано соблюдать базовые меры предосторожности при появлении сигналов тревоги.",
+          "title": "Как получить доступ",
+          "text": "Доступ к моделям предоставляется через официальные облачные интерфейсы Google и партнерские платформы. Для разработчиков доступны API-ключи с поддержкой новых версий. Пользователи на территории РФ могут использовать сервисы с учетом актуальных сетевых ограничений.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05UkpuNS10b3h5UjR1VUY2TlR3NHBtV1YxckUtWTl4ZU1yUGQxQ1dGMG9CZ3RvajF3LVd2V3FGVjJQSkxPXzNFY2ZZLTFZdHFQOXdvLUtVMGcyc2VtQmw5Sm82OWLSAVhBVV95cUxOYW1TakJZMHhUY2JwNHBpVzFuX0F5Sk5vZURiWGd6cDZ1LXdpOHFYb0JSUTgycXpfWGs3Ull1ZUtjSUpvTVpOOWIydU9JR05yazZWMFlzUnQ4?oc=5"
+        }
+      ],
+      "model_name": "Gemini 4 Carbon"
+    },
+    {
+      "id": "news_l9iTXE0NUV6d1VNcnM0RQoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "ЦБ РФ допустил начисление процентов на счета в цифровых рублях",
+      "date": "10.11.2026",
+      "intro": "Центральный банк Российской Федерации рассматривает возможность внедрения процентной ставки на остаток средств в цифровых рублях. Заявление об этом прозвучало 10 ноября 2026 года на фоне низкой популярности новой формы валюты среди населения. Инициатива призвана повысить привлекательность цифровых кошельков для граждан и бизнеса. Окончательные параметры и условия начисления процентов находятся в разработке.",
+      "source_name": "Банки.ру",
+      "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE16dzhRMDBiWmRjdk1kN19EeEZpMkoyLVhzem1nUjRxVi1FM1dfS0tFZ0p5dmZDTnNUcjF0eWcybENfYVNmeEh4Nl9iTXE0NUV6d1VNcnM0RQ?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Суть инициативы",
+          "text": "Регулятор допустил пересмотр базовых условий функционирования цифрового рубля для стимулирования его использования. Начисление процентов приблизит цифровые кошельки по функционалу к традиционным банковским вкладам. Это должно мотивировать граждан хранить средства в новой валюте.",
           "source_name": "Интерфакс",
-          "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kUkg3b3dfWDZJYzBQd2tLaGU1M1N1VHlPVHJPOW8zTGFzRVA1cGFNMXE3QUR6aDVsa3FJZEF1ZnV5MURsUldXWUJRcEpFSkHSAUtBVV95cUxQeTVpNkJHZXNJNnlHV2FGV0JMU05mYk5HdlZMWU95MkxObFp4M2p2TlNiWHg1TmR2RXdQek5YcTNFVGZjZ0NMX1NtelU?oc=5"
+          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5jU3ZrM21MTG83S3NtbHhjay1iZGJrVlpiYXV2c3hydWtiUnF5YW83RnVXYlc1RF9CRG1yMFo4ejM5QmVyMjdQYzljcFkxbUdINWfSAUtBVV95cUxQZ2NGanpVLWI5ZjVKOUhtZlNGTUdMWDdTWWN0UkYwTEpJV1Z0Zjd2M3JaOFQ5RDZqU0ZuOF8xWHNkZGFvVWNFSnVuS3M?oc=5"
         },
         {
-          "title": "Условия и сроки",
-          "text": "Сроки действия введенного режима повышенной готовности зависят от текущей оперативной обстановки и прогнозов профильных ведомств. Ограничения могут затрагивать работу некоторых гражданских служб и передвижение транспорта в зоне действия угрозы. Официальные сообщения о снятии опасности публикуются региональными властями через СМИ.",
-          "source_name": "Интерфакс",
-          "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kUkg3b3dfWDZJYzBQd2tLaGU1M1N1VHlPVHJPOW8zTGFzRVA1cGFNMXE3QUR6aDVsa3FJZEF1ZnV5MURsUldXWUJRcEpFSkHSAUtBVV95cUxQeTVpNkJHZXNJNnlHV2FGV0JMU05mYk5HdlZMWU95MkxObFp4M2p2TlNiWHg1TmR2RXdQek5YcTNFVGZjZ0NMX1NtelU?oc=5"
+          "title": "Перспективы внедрения",
+          "text": "Обсуждение меры инициировано из-за слабого интереса россиян к переходу на цифровые деньги. Введение доходности по счетам потребует доработки технической инфраструктуры платформы ЦБ. Сроки реализации возможных изменений пока не объявлены регулятором.",
+          "source_name": "Банки.ру",
+          "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE16dzhRMDBiWmRjdk1kN19EeEZpMkoyLVhzem1nUjRxVi1FM1dfS0tFZ0p5dmZDTnNUcjF0eWcybENfYVNmeEh4Nl9iTXE0NUV6d1VNcnM0RQ?oc=5"
         }
       ],
       "model_name": ""
-    },
-    {
-      "id": "news_VZ3RTdU1jdFdiUmw2ZlB3oc5",
-      "type": "news",
-      "category": "ai",
-      "title": "Релиз предварительной версии Unreal Engine 5.9 с ИИ-агентами",
-      "date": "10.11.2026",
-      "intro": "Компания Epic Games выпустила предварительную версию игрового движка Unreal Engine 5.9 в период с 9 по 16 ноября 2026 года. Главной особенностью обновления стало то, что значительная часть кода и инструментов была создана с использованием автономных ИИ-агентов. Релиз вызвал активные дискуссии среди игровых разработчиков из-за глубокой интеграции алгоритмов генеративного интеллекта в среду разработки. Обновление также включает новые интерфейсы Canvas и инструменты оптимизации рабочего процесса.",
-      "source_name": "80 Level",
-      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNcUU4cEk0NWZqWDhCMTB4UXhZX2RpbDdFTjBWWUxoUG9CVnNMaFpGeVNySThaZTJkRDJhZUlCeE1kZVNUdExyaWQyMDl6alpfVzRnc3RaMjd0bXVKeDFRYmhlMVp2b3hzR1lSVmdzZGxmd1JVZ3RTdU1jdFdiUmw2ZlB3?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Как запустить",
-          "text": "Предварительная версия Unreal Engine 5.9 Preview доступна для скачивания через официальный лаунчер Epic Games для зарегистрированных разработчиков. Для активации инструментов на базе ИИ требуется подключение к облачным сервисам платформы. Установка производится поверх существующих рабочих сред с возможностью импорта старых проектов.",
-          "source_name": "80 Level",
-          "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNcUU4cEk0NWZqWDhCMTB4UXhZX2RpbDdFTjBWWUxoUG9CVnNMaFpGeVNySThaZTJkRDJhZUlCeE1kZVNUdExyaWQyMDl6alpfVzRnc3RaMjd0bXVKeDFRYmhlMVp2b3hzR1lSVmdzZGxmd1JVZ3RTdU1jdFdiUmw2ZlB3?oc=5"
-        },
-        {
-          "title": "Что можно поручить",
-          "text": "Встроенные ИИ-агенты автоматизируют рутинные задачи по написанию базового кода, генерации прототипов сцен и первичной отладке графических элементов. Инструменты Canvas позволяют визуально управлять сложными уровнями с помощью текстовых или графических запросов. Система ускоряет сборку игровых прототипов и снижает нагрузку на программистов.",
-          "source_name": "Digital Production",
-          "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbTluX29RYlNzWmdpRWZaeDYtdXZZQTFSMU5KRmY0NEtCMnotLU5hY09jNDh6Ui1OWXhyeXNPWmV2SW9OTU5lUmtldUpGTkhDSkZsTjJFZVNjNFMyUXhWYV9YRWh4ZWtqUGR5OERIQk5JNm9IOUt6MkgyRzVPM2FsVUg3Z2dObmxpX0tENGVOVUY5UHB2NEZUMmttSXZMNUllUU9KTzJyY3VERkYya1A0?oc=5"
-        },
-        {
-          "title": "Ограничения и лицензия",
-          "text": "Поскольку сборка является предварительной (Preview), в ней возможны нестабильная работа и баги при компиляции крупных проектов. Использование движка регламентируется стандартной лицензией Epic Games с условиями отчислений роялти при коммерческом релизе игр. Применение сгенерированного ИИ кода требует ручного аудита на предмет возможных ошибок совместимости.",
-          "source_name": "Creative Bloq",
-          "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVUpSSl9Pc3RGREplUFM3ZENfb3RsYXVrWHQ0cTBNbXM0UmFUVHpIMmR0bi1zZmRfb3BzVkl4X1dRMjlWN2dlZnBnMnpKWFBSVUJhd1RDb2MydlFudDRoRF9PS3B6cG85dk85cHhqYXNneFY4LXcyVXg2UXdyMnAxYXNILUZqdjNQZmFKcUpCdk9fOUNpcDY3Xw?oc=5"
-        }
-      ],
-      "model_name": "Unreal Engine 5.9 Preview"
     },
     {
       "id": "news_mQ0U4eXVqbkF3WUtDN1JRoc5",
@@ -448,6 +414,32 @@
         }
       ],
       "model_name": "Muse Ember"
+    },
+    {
+      "id": "news_RjclB1QWVoakJMWG9fNDQoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Анонс Unreal Engine 5.9 с интеграцией ИИ-агентов",
+      "date": "09.11.2026",
+      "intro": "Epic Games представила предварительную версию движка Unreal Engine 5.9, созданную при активном участии автономных ИИ-агентов. Анонс состоялся в ноябре 2026 года и вызвал дискуссии среди разработчиков игр из-за масштабного внедрения нейросетей. Руководство компании подтвердило неизменный курс на глубокую автоматизацию разработки в будущих версиях движка. Обновление затронуло архитектуру инструментов Canvas и рабочие процессы создания контента.",
+      "source_name": "Inven Global",
+      "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU3hVc0RIdWtVYlg4Q0dBQWNGS0V5YTFGT2laNEYxVklXSFIxSUw5aWg3QmhJalNMVDRydjB6N05fY1FqTW5DT3JOZnFsd1ZTNVZFQ2FfVXpFVE9mLVBLMzlTWTVPR1pPcG1fUjlJZS10bFJ3VDFQeS1yOEh6Rk51c1JLOGJIbmpKYUxjdU5udUoxbEZ0SmVRV0dMUXRjclB1QWVoakJMWG9fNDQ?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Участие ИИ в разработке",
+          "text": "Значительная часть кода и компонентов в Unreal Engine 5.9 Preview была сгенерирована с помощью специализированных агентов. Такой подход ускоряет сборку функциональных модулей, но вызывает споры в профессиональном сообществе из-за контроля качества. Компания заявляет, что отказ от подобных методов в дальнейших релизах не планируется.",
+          "source_name": "Inven Global",
+          "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU3hVc0RIdWtVYlg4Q0dBQWNGS0V5YTFGT2laNEYxVklXSFIxSUw5aWg3QmhJalNMVDRydjB6N05fY1FqTW5DT3JOZnFsd1ZTNVZFQ2FfVXpFVE9mLVBLMzlTWTVPR1pPcG1fUjlJZS10bFJ3VDFQeS1yOEh6Rk51c1JLOGJIbmpKYUxjdU5udUoxbEZ0SmVRV0dMUXRjclB1QWVoakJMWG9fNDQ?oc=5"
+        },
+        {
+          "title": "Сценарии использования",
+          "text": "Инструменты движка используют ИИ-модули для автоматизации рутинных задач при проектировании уровней и оптимизации графики. Разработчики получают доступ к новым интерфейсам Canvas для быстрой компоновки сцен. Обновление закладывает фундамент для интеграции ИИ-функций в следующую мажорную версию Unreal Engine 6.",
+          "source_name": "Digital Production",
+          "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbTluX29RYlNzWmdpRWZaeDYtdXZZQTFSMU5KRmY0NEtCMnotLU5hY09jNDh6Ui1OWXhyeXNPWmV2SW9OTU5lUmtldUpGTkhDSkZsTjJFZVNjNFMyUXhWYV9YRWh4ZWtqUGR5OERIQk5JNm9IOUt6MkgyRzVPM2FsVUg3Z2dObmxpX0tENGVOVUY5UHB2NEZUMmttSXZMNUllUU9KTzJyY3VERkYya1A0?oc=5"
+        }
+      ],
+      "model_name": ""
     }
   ],
   "reviews": [
@@ -628,15 +620,67 @@
       "seen_urls": [],
       "pending": [],
       "checks": []
+    },
+    {
+      "id": "rev_611f1459ff7b",
+      "model": "Clef-flash",
+      "announce_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYVFqdVdSc2V2YUFUT2Fab1VlUkFxZVRiWkVxT3JkWGRSdGVUZzdRRFNkUThBTy1Ib3V2SmZRQWVLMmZrcUc0RkVPQVYtd1J1a0luNUFva3RtcTFkbVZ2cVVxSHllU19MRTY4d2JJbEduSkJsUFlpX1Rza1NyMlFJc2g3OGpMeXRpU0FuZGdTV0x2cE9jNWc0M2c4LUtKLVJaNUVFT1owUQ?oc=5",
+      "announce_title": "MWS Cloud запустила ИИ-модель Clef-flash",
+      "announce_date": "03.12.2026",
+      "observe_until": "31.12.2026",
+      "status": "наблюдение",
+      "last_checked": "2026-12-04T10:34:03.685181+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    },
+    {
+      "id": "rev_06a32390fe7d",
+      "model": "MiniMax M4",
+      "announce_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ib3Q3VDFpQ2VCblRPd1FzbGlqcUR0eHV6UUhUSmZkd1psRmlaUW5ZUVZRX0ltTmMzVlNQdERRVXpsX0VTYlRaWUY1XzBWS3cycTlIX1FiS196VUNzNmlFVzFB?oc=5",
+      "announce_title": "Выход китайской ИИ-модели MiniMax M4 на 2,74 трлн параметров",
+      "announce_date": "03.12.2026",
+      "observe_until": "31.12.2026",
+      "status": "наблюдение",
+      "last_checked": "2026-12-04T10:34:03.685181+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    },
+    {
+      "id": "rev_39a28f8173ab",
+      "model": "Qwen 4–35B–A3B",
+      "announce_url": "https://habr.com/ru/articles/1115760/?utm_campaign=1115760&utm_source=habrahabr&utm_medium=rss",
+      "announce_title": "Выпуск модели Qwen 4–35B–A3B с окном в 1 млн токенов",
+      "announce_date": "04.12.2026",
+      "observe_until": "01.01.2027",
+      "status": "наблюдение",
+      "last_checked": "2026-12-04T10:34:03.685181+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    },
+    {
+      "id": "rev_8bb75b301568",
+      "model": "Claude",
+      "announce_url": "https://3dnews.ru/1152146",
+      "announce_title": "Anthropic и AWS договорились о локальном запуске моделей Claude",
+      "announce_date": "03.12.2026",
+      "observe_until": "31.12.2026",
+      "status": "наблюдение",
+      "last_checked": "2026-12-04T10:34:03.685181+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
     }
   ],
   "gemini_budget": {
     "date": "03.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 6,
+      "gemini-3.5-flash-lite": 8,
       "gemini-3.1-flash-lite": 2,
-      "gemini-3.8-flash": 2,
-      "gemini-3.6-flash": 1
+      "gemini-3.8-flash": 4,
+      "gemini-3.6-flash": 2
     },
     "limits": {
       "gemini-3.8-flash": 20,
