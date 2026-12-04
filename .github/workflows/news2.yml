@@ -25,11 +25,6 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install yt-dlp and ffmpeg
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          python -m pip install --upgrade pip yt-dlp
-
       - name: Run fetch_news2.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
