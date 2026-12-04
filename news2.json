@@ -1,5 +1,5 @@
 {
-  "updated_at": "04.12.2026 20:42 МСК",
+  "updated_at": "05.12.2026 02:00 МСК",
   "items": [
     {
       "id": "news_rcehabrahabrutmmediumrss",
@@ -164,6 +164,17 @@
       "model_name": "Мира"
     },
     {
+      "id": "lite_648fb2263069",
+      "type": "lite",
+      "category": "comfy",
+      "title": "Comfy Agent теперь доступен в версии Desktop",
+      "date": "04.12.2026",
+      "intro": "Инструмент Comfy Agent стал доступен в десктопном приложении ComfyUI. Агент помогает создавать рабочие процессы прямо на вашем холсте на основе текстовых запросов. Он учитывает характеристики вашего оборудования, установленные модели и компоненты. Агент умеет писать кастомные ноды, устанавливать их и подключать к графу. Система способна самостоятельно предлагать недостающие файлы для загрузки. Вы можете обучать агента собственным навыкам работы для оптимизации процессов. Появилась возможность отправлять ошибки прямо агенту для получения помощи в один клик. Новые функции делают взаимодействие с платформой еще более удобным и быстрым.",
+      "bullets": [],
+      "source_url": "https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop",
+      "source_name": "comfy"
+    },
+    {
       "id": "news_2c4LUtKLVJaNUVFT1owUQoc5",
       "type": "news",
       "category": "ai",
@@ -318,6 +329,17 @@
         }
       ],
       "model_name": ""
+    },
+    {
+      "id": "lite_be70c18ddd0e",
+      "type": "lite",
+      "category": "comfy",
+      "title": "Полезные ноябрьские обновления в ComfyUI",
+      "date": "02.12.2026",
+      "intro": "Ноябрь выдался насыщенным на различные улучшения для пользователей платформы. Разработчики представили множество полезных мелочей для удобства работы на холсте. В этот список вошли инструменты для подавления мерцания на видео и работа с моделями. Обновления призваны сделать процесс создания контента еще более гладким. Изменения затронули как облачную версию, так и локальные сборки редактора.",
+      "bullets": [],
+      "source_url": "https://blog.comfy.org/p/the-little-things-that-shipped-in-8a1",
+      "source_name": "comfy"
     },
     {
       "id": "news_tKQ1RJaFVtZ1ZFY3prcVEoc5",
@@ -526,6 +548,38 @@
       "model_name": ""
     },
     {
+      "id": "news_zk1Sy0zcHFxcElncXlsZwoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Заместитель губернатора Панычев временно возглавил Мурманскую область",
+      "date": "26.11.2026",
+      "intro": "Заместитель губернатора Мурманской области Панычев 26 ноября 2026 года временно возглавил регион. Решение о назначении нового врио губернатора было официально принято правительством Мурманской области. Кадровое решение призвано обеспечить непрерывность оперативного управления исполнительной властью региона. Информацию о назначении временно исполняющего обязанности подтвердили региональные и федеральные СМИ.",
+      "source_name": "Эксперт Северо-Запад",
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWmRTeDNFYlRmYVprUHQzM1B5a0owOWs0RUhTRElQNTVfcW9EOTlpR2pZb0gtN1cwbjRVcEFrZUFoXzNlRHF6akk0bHJfanVYRmJweVQ3T04zQkw0ekZFeDNMSmN4akRPX3VMODkzdlltM1lUTWVySTRCRE9TcFdBSnNfYzk1Sy0zcHFxcElncXlsZw?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Назначение временно исполняющего обязанности",
+          "text": "Правительство Мурманской области утвердило заместителя губернатора Панычева в качестве нового врио главы региона. Кадровое решение вступило в силу 26 ноября 2026 года. Назначение обеспечивает функционирование органов исполнительной власти области.",
+          "source_name": "Эксперт",
+          "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNlIyUVl6Rlo3Q2swU0ZUVkZHZVk2c2xJaXZxdEQzYjI0ZXJyT2I5QUk4clV6Z29sa1pxXzE4Z3R3RUNyNndaYzdVS01kZ0x6QWRhZml6Ym52dUVIOUhDa19EY2ZHZTBWVFBlNUliTXdzbmVCUHhFRnBuR2pEME5OUTZWU3pXclRraUkyQjlyelRqcXM?oc=5"
+        },
+        {
+          "title": "Передача полномочий руководства",
+          "text": "Панычев принял на себя руководство администрацией Мурманской области на период до проведения официальных процедур. Назначенный замгубернатора курирует текущие региональные проекты и оперативную деятельность правительства. Изменения зафиксированы в сообщениях от 26.11.2026.",
+          "source_name": "Эксперт Северо-Запад",
+          "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWmRTeDNFYlRmYVprUHQzM1B5a0owOWs0RUhTRElQNTVfcW9EOTlpR2pZb0gtN1cwbjRVcEFrZUFoXzNlRHF6akk0bHJfanVYRmJweVQ3T04zQkw0ekZFeDNMSmN4akRPX3VMODkzdlltM1lUTWVySTRCRE9TcFdBSnNfYzk1Sy0zcHFxcElncXlsZw?oc=5"
+        },
+        {
+          "title": "Официальное подтверждение назначения",
+          "text": "Информационные агентства Эксперт и Интерфакс подтвердили факт вступления Панычева в должность врио губернатора 26 ноября 2026 года. Публикация решений прошла через каналы правительства Мурманской области.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1lM0ZwWEF4WHR6Y2RBbjZTNG9qRld5OFRRT0FBZ3pqTmJCcGdhbXFZemZNdUhpUkpINi1ZZk5BaXJPcFh2UmszUU9EdE1xZFHSAUtBVV95cUxNclVrRnkyU2JFOUEyXzNVZ0pZZEkzdnpYYUt6RGtjMC1TRFc4OFBsLVBXMk44aG5mcGNsVklwUnozOV95aUJHWjMteE0?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
       "id": "news_9HaGlaZVBVZmxYS2JnU0Yoc5",
       "type": "news",
       "category": "ai",
@@ -585,6 +639,38 @@
           "text": "Любые комментарии по существу дела строго ограничены требованиями тайны следствия. Меры пресечения в отношении задержанного избираются судом на основании ходатайств следственных органов. Дальнейшие кадровые решения в регионе принимаются уполномоченными федеральными структурами.",
           "source_name": "МВД Медиа",
           "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNSUJZdmpaQzFRaS1wcWU3dzduX1VaX1BBVVR3V1luaGFTd0FGWUpIZXNxYjZQUGwtNzVHN3dsRzMwdWxOQ2FGTmY3UE93T00tbC1jbHVRUnh5bFRFYUpIV2VITVB6TkxVNzJGaW1vOTJLbHBmTWNzb3Z6THRNeGJoeW9peDdmOUZ0Z2RGMkVOMDgzd3BOQzhhQ19UM1VmM3R5V0VQWUV5VGEySWwzeFZ5WTR3bkhzMDRVcXVmeE5QdWRLeVRnNGlkaUg1dnMtVm1kamJ6UE9B?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_uR01XUjRDeHllV1pxOS1Boc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Задержание губернатора Мурманской области Андрея Чибиса в Москве",
+      "date": "23.11.2026",
+      "intro": "23 ноября 2026 года МВД России сообщило о задержании губернатора Мурманской области Андрея Чибиса. Чиновник подозревается в совершении хищений на сумму свыше 39 миллионов рублей. После проведения первичных мероприятий главу региона доставили в Москву для дачи показаний. Задержание главы субъекта РФ стало основанием для проведения комплексных следственных действий.",
+      "source_name": "Арктический обозреватель",
+      "source_url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE5MekQ1ZVdfR0s1RUYySEVPUFMxaUlUcVpaMnF2Q01HcmU1N3p2NDFuR01XUjRDeHllV1pxOS1B?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Основания для задержания и сумма ущерба",
+          "text": "Правоохранительные органы инкриминируют Андрею Чибису хищение бюджетных средств на сумму более 39 млн рублей. Задержание было произведено сотрудниками МВД России 23 ноября 2026 года. Расследование касается финансовых нарушениях в руководстве региона.",
+          "source_name": "Арктический обозреватель",
+          "source_url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE5MekQ1ZVdfR0s1RUYySEVPUFMxaUlUcVpaMnF2Q01HcmU1N3p2NDFuR01XUjRDeHllV1pxOS1B?oc=5"
+        },
+        {
+          "title": "Следственные процедуры в Москве",
+          "text": "Губернатор Мурманской области Андрей Чибис дает показания в столице в рамках уголовного дела. Следственные мероприятия проводят федеральные службы. Процессуальный статус и мера пресечения определяются правоохранительными органами.",
+          "source_name": "Ведомости",
+          "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZzNOcEtteUIyLVhFVDhqU3JRVENXM0lhSmF6X2pzc0JsM0lDWWRGY2JjZmF3LUd5VTU0cldhbi1SSUR4bW53TXF0aWxXaWxUei16a3VyckZFT1FrZmpXcXRoNzc1UW56LXZTTmpNQldRZlE5Y0VHa19WUFgzRmhhdnQwR20zVUVQWFJFUg?oc=5"
+        },
+        {
+          "title": "Официальное сообщение МВД России",
+          "text": "Министерство внутренних дел Российской Федерации выпустило подтверждение о факте задержания Чибиса 23 ноября 2026 года. Пресс-служба ведомства подтвердила проведение юридических процедур в отношении чиновника.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5LaHo3YU1LZzlHajJpVHpRTDlISGdCdU93MWp5OGp6dHlVY3RETXJyYTdwcERXSmZLTnFrS0xQX2prczg4Y25RQUtCc2xDbjDSAUtBVV95cUxPeFFLWVRhV3lveGNyUjEzbjRnOXFGNHljMFUzbDJyb0ctUkQ1YkdjQUVxWWxyS01vOG03aEZfb0pMcVZmdm1mUl84S1U?oc=5"
         }
       ],
       "model_name": ""
@@ -1130,6 +1216,271 @@
       "model_name": ""
     }
   ],
+  "run_history": [
+    {
+      "sources": [
+        {
+          "name": "Google News (ИИ и нейросети)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Tech & AI)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Unreal Engine)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Habr (ИИ и разработка)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Мурманск)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Цифровой рубль)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News AI & Tech RU",
+          "kind": "rss",
+          "status": "ok",
+          "got": 11,
+          "err": ""
+        },
+        {
+          "name": "Google News Tech EN",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Unreal Engine",
+          "kind": "rss",
+          "status": "ok",
+          "got": 5,
+          "err": ""
+        },
+        {
+          "name": "Habr AI & Dev",
+          "kind": "rss",
+          "status": "ok",
+          "got": 12,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Google News Мурманск",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Цифровой рубль",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "GitHub: topic:ai",
+          "kind": "dev",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "books: https://www.publishersweekly.com/pw/feeds/section/authors/index.xml",
+          "kind": "lite",
+          "status": "error",
+          "got": 0,
+          "err": "not well-formed (invalid token): line 1, column 0"
+        },
+        {
+          "name": "comfy: https://blog.comfy.org/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        }
+      ],
+      "gemini": {
+        "gemini-3.5-flash-lite": {
+          "calls": 3,
+          "ok": 3,
+          "err": 0,
+          "last_err": ""
+        },
+        "gemini-3.8-flash": {
+          "calls": 2,
+          "ok": 0,
+          "err": 2,
+          "last_err": "HTTP Error 503: Service Unavailable"
+        },
+        "gemini-3.6-flash": {
+          "calls": 1,
+          "ok": 1,
+          "err": 0,
+          "last_err": ""
+        }
+      },
+      "reviews": [
+        {
+          "model": "Gemini 4 Neon",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "GigaChat 4",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen4-Max",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Claude Fable 5.2",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Astra",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Unreal Engine 5.9 Preview",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Muse Ember",
+          "pending_left": 0,
+          "checks_now": 0
+        }
+      ],
+      "lite": {
+        "comfy": {
+          "fresh": 2,
+          "short": 0,
+          "rejected": 0,
+          "ok": 2
+        }
+      },
+      "news": {
+        "raw": 185,
+        "new_by_source": {
+          "Sostav.ru": 2,
+          "Content-Review.com": 1,
+          "iXBT.com": 2,
+          "Обозреватель.Врн": 1,
+          "OrcaRouter": 2,
+          "OpenAI": 1,
+          "Axios": 1,
+          "WSJ": 1,
+          "Fujitsu Global": 1,
+          "shattered.io": 2,
+          "Forbes": 1,
+          "Geopolitechs": 1,
+          "NVIDIA Developer": 1,
+          "Game World Observer": 1,
+          "Wccftech": 1,
+          "Game Informer": 1,
+          "Bandai Namco Entertainment America": 1,
+          "WN Hub": 1,
+          "Kotaku": 1,
+          "Habr (ИИ и разработка)": 15,
+          "3DNews": 13,
+          "Телекомпания ТВ-21": 5,
+          "www.mvestnik.ru": 2,
+          "Вечерний Мурманск": 3,
+          "Портньюс": 1,
+          "Newsroom24": 1,
+          "ГТРК «Мурман": 2,
+          "Банки Юга.ру": 1,
+          "Администрация и Дума города Новороссийска": 1,
+          "Газпромбанк": 1,
+          "Финансы Mail": 1,
+          "Интерфакс": 4,
+          "Банки.ру": 1,
+          "Альфа-Банк": 2,
+          "Metronews.ru": 1,
+          "Московская биржа": 1,
+          "ОДК - Объединённая двигателестроительная корпорация": 1,
+          "DGL.RU": 1,
+          "Интерфакс Россия": 1,
+          "App2Top.ru": 1,
+          "Хабр": 1,
+          "South China Morning Post": 1,
+          "PYMNTS.com": 1,
+          "www.trendingtopics.eu": 1,
+          "Reuters": 1,
+          "DesignWanted": 1,
+          "The Register": 1,
+          "MacDailyNews": 1,
+          "The Defiant": 1,
+          "Nacionale": 1,
+          "BigGo Finance": 1,
+          "explainx.ai": 1,
+          "Fello AI": 1,
+          "Saiga NAK": 1,
+          "Mobidictum": 1,
+          "Softonic": 1,
+          "Foro3D": 1,
+          "Habr AI & Dev": 12,
+          "Эксперт Северо-Запад": 1,
+          "Эксперт": 1,
+          "МВД Медиа": 1,
+          "Генеральная прокуратура": 1,
+          "Ведомости": 1,
+          "Kn51": 1,
+          "СеверПост.ru": 1,
+          "Арктический обозреватель": 1,
+          "БанкИнформСервис": 11
+        },
+        "cards": 2
+      },
+      "finished": "05.12.2026 02:00 МСК",
+      "mode": "news"
+    }
+  ],
   "reviews": [
     {
       "model": "Gemini 4 Live",
@@ -1178,7 +1529,7 @@
       "announce_date": "21.11.2026",
       "observe_until": "19.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T00:53:19.758199+03:00",
+      "last_checked": "2026-12-05T02:00:38.491966+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -1191,7 +1542,7 @@
       "announce_date": "26.11.2026",
       "observe_until": "24.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T00:53:19.758199+03:00",
+      "last_checked": "2026-12-05T02:00:38.491966+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -1204,7 +1555,7 @@
       "announce_date": "16.11.2026",
       "observe_until": "14.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T00:53:19.758199+03:00",
+      "last_checked": "2026-12-05T02:00:38.491966+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -1217,7 +1568,7 @@
       "announce_date": "11.11.2026",
       "observe_until": "09.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T00:53:19.758199+03:00",
+      "last_checked": "2026-12-05T02:00:38.491966+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -1230,7 +1581,7 @@
       "announce_date": "17.11.2026",
       "observe_until": "15.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T00:53:19.758199+03:00",
+      "last_checked": "2026-12-05T02:00:38.491966+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -1243,7 +1594,7 @@
       "announce_date": "10.11.2026",
       "observe_until": "08.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T00:53:19.758199+03:00",
+      "last_checked": "2026-12-05T02:00:38.491966+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -1256,55 +1607,7 @@
       "announce_date": "09.11.2026",
       "observe_until": "07.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T00:53:19.758199+03:00",
-      "seen_urls": [],
-      "pending": [],
-      "checks": []
-    },
-    {
-      "id": "rev_97f8b70c9aa0",
-      "model": "Krea 2",
-      "search": "Krea",
-      "source": "archive",
-      "model_id": "a2878699-b9ee-41ba-97d4-c82b1bd77f3b",
-      "announce_url": "",
-      "announce_title": "",
-      "announce_date": "",
-      "observe_until": "",
-      "status": "архив",
-      "last_checked": "2026-12-04T00:59:27.704407+03:00",
-      "seen_urls": [],
-      "pending": [],
-      "checks": []
-    },
-    {
-      "id": "rev_665e3a9bacc7",
-      "model": "qwen image 2.1",
-      "search": "qwen image",
-      "source": "archive",
-      "model_id": "42d6599d-20ac-4172-9d0c-cce89d7e2bc2",
-      "announce_url": "",
-      "announce_title": "",
-      "announce_date": "",
-      "observe_until": "",
-      "status": "архив",
-      "last_checked": "2026-12-04T00:59:27.704407+03:00",
-      "seen_urls": [],
-      "pending": [],
-      "checks": []
-    },
-    {
-      "id": "rev_53beb5b0013e",
-      "model": "z image",
-      "search": "z image",
-      "source": "archive",
-      "model_id": "1fcaa790-89f5-4433-8e8f-ef42dd252589",
-      "announce_url": "",
-      "announce_title": "",
-      "announce_date": "",
-      "observe_until": "",
-      "status": "архив",
-      "last_checked": "2026-12-04T00:59:27.704407+03:00",
+      "last_checked": "2026-12-05T02:00:38.491966+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -1435,9 +1738,9 @@
   "gemini_budget": {
     "date": "04.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 4,
-      "gemini-3.8-flash": 8,
-      "gemini-3.6-flash": 6
+      "gemini-3.5-flash-lite": 7,
+      "gemini-3.8-flash": 10,
+      "gemini-3.6-flash": 7
     },
     "limits": {
       "gemini-3.8-flash": 20,
