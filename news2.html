@@ -313,6 +313,7 @@
         <h1>Техно-лента и YouTube</h1>
         <div class="updated" id="updatedAt">Загрузка...</div>
         <div class="updated" id="budgetInfo"></div>
+        <details class="updated" style="margin-top:4px;"><summary>Статистика последнего запуска</summary><div id="runTable" style="margin-top:8px;"></div></details>
       </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="all">Все</button>
@@ -320,7 +321,7 @@
         <button class="tab-btn" data-tab="misc">Разное</button>
         <button class="tab-btn" data-tab="tests">Тесты</button>
         <button class="tab-btn" data-tab="archive">Архив тестов</button>
-        <button class="tab-btn" data-tab="dev">Разработка</button>
+        <button class="tab-btn" data-tab="dev">GitHub</button>
         <button class="tab-btn" data-tab="books">Книги</button>
         <button class="tab-btn" data-tab="films_world">Фильмы (мир)</button>
         <button class="tab-btn" data-tab="films_ru">Фильмы (Россия)</button>
@@ -339,6 +340,7 @@
     let allItems = [];
     let allReviews = [];
     let archiveModels = [];
+    let newsBudget = null;
     let currentTab = "all";
     const SYNC_URL = "PASTE_APPS_SCRIPT_URL_HERE";
     const deletedIds = new Set(JSON.parse(localStorage.getItem("news2_deleted") || "[]"));
@@ -467,6 +469,51 @@
       </div>`;
     }
 
+    function renderRun(run) {
+      const el = document.getElementById("runTable");
+      if (!run) { el.textContent = "Данных пока нет."; return; }
+      const rows = (run.sources || []).map(s =>
+        `<tr><td>${escapeHtml(s.kind)}</td><td>${escapeHtml(s.status)}</td><td style="text-align:center;">${s.got}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.err || "")}</td></tr>`
+      ).join("");
+      const gem = Object.keys(run.gemini || {}).map(m =>
+        `${escapeHtml(m)}: вызовов ${run.gemini[m].calls}, успешно ${run.gemini[m].ok}, ошибок ${run.gemini[m].err}`
+      ).join("<br>");
+      const lite = Object.keys(run.lite || {}).map(c => {
+        const d = run.lite[c];
+        return `${escapeHtml(c)}: новых ${d.fresh || 0}, короткий текст ${d.short || 0}, отклонено ${d.rejected || 0}, сохранено ${d.ok || 0}`;
+      }).join("<br>");
+      el.innerHTML = `<div class="card-meta">Запуск: ${escapeHtml(run.finished || "")} (${escapeHtml(run.mode || "news")})</div>
+        <table style="font-size:12.5px;border-collapse:collapse;width:100%;">
+          <tr><th align="left">тип</th><th align="left">статус</th><th>получено</th><th align="left">источник</th><th align="left">ошибка</th></tr>
+          ${rows}
+        </table>
+        <div style="margin-top:8px;font-size:12.5px;">${gem}</div>
+        <div style="margin-top:6px;font-size:12.5px;">${lite}</div>`;
+    }
+
+    function mergeBudget(a, b) {
+      if (!a) return b;
+      if (!b) return a;
+      const used = {};
+      [a.used || {}, b.used || {}].forEach(u => Object.keys(u).forEach(k => { used[k] = (used[k] || 0) + u[k]; }));
+      return { limits: a.limits || b.limits, used: used, date: a.date };
+    }
+
+    function loadArchive() {
+      fetch("archive.json?t=" + Date.now())
+        .then(r => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then(a => {
+          if (!a) return;
+          const byId = {};
+          allReviews.forEach(r => { byId[r.id] = r; });
+          (a.reviews || []).forEach(r => { byId[r.id] = r; });
+          allReviews = Object.values(byId);
+          renderBudget(mergeBudget(newsBudget, a.gemini_budget));
+          render();
+        });
+    }
+
     function renderBudget(b) {
       const el = document.getElementById("budgetInfo");
       if (!b || !b.limits) { el.textContent = ""; return; }
@@ -540,7 +587,7 @@
     }
 
     function metaLine(item, isYt) {
-      const catLabels = { misc: "Разное", dev: "Разработка", books: "Книги", films_world: "Фильмы (мир)", films_ru: "Фильмы (Россия)", comfy: "ComfyUI" };
+      const catLabels = { misc: "Разное", dev: "GitHub", books: "Книги", films_world: "Фильмы (мир)", films_ru: "Фильмы (Россия)", comfy: "ComfyUI" };
       const label = isYt ? "YouTube" : (catLabels[item.category] || "Отчёты ИИ");
       const extra = item.category === "dev" ? [item.stars ? "★ " + item.stars : "", item.language || ""].filter(Boolean).map(x => " · " + escapeHtml(String(x))).join("") : "";
       return `<div class="card-meta">${escapeHtml(item.date)} · ${label}${extra}</div>`;
@@ -676,7 +723,10 @@
         } else {
           allItems = data.items || [];
           allReviews = data.reviews || [];
+          newsBudget = data.gemini_budget;
           renderBudget(data.gemini_budget);
+          renderRun(data.run_history && data.run_history[0]);
+          loadArchive();
           document.getElementById("updatedAt").textContent = "Обновлено: " + (data.updated_at || "недавно");
         }
         render();

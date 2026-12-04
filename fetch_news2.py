@@ -19,6 +19,7 @@ YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 YANDEX_DISK_TOKEN = os.environ.get("YANDEX_DISK_TOKEN", "").strip()
 
 NEWS_FILE = "news2.json"
+ARCHIVE_FILE = "archive.json"
 SOURCES_FILE = "sources2.json"
 SYNC_URL = os.environ.get("SYNC_URL", "").strip()  # Apps Script /exec из Google Таблицы
 DELETE_YADISK_ON_HIDE = True  # при ✓ удалять ролик и с Яндекс Диска
@@ -172,6 +173,7 @@ def fetch_rss_items(rss_feeds):
     items = []
     seen_urls = set()
     for feed in rss_feeds:
+        before = len(items)
         try:
             feed_url = feed["url"]
             # Для Google News просим только публикации за последние 3 дня
@@ -198,7 +200,9 @@ def fetch_rss_items(rss_feeds):
                     "source": source_name,
                     "category": feed.get("category", "ai")
                 })
+            stat_src(feed["name"], "rss", "ok", got=len(items) - before)
         except Exception as e:
+            stat_src(feed["name"], "rss", "error", err=str(e)[:150])
             print(f"RSS error ({feed['name']}): {e}")
     return items
 
@@ -351,14 +355,17 @@ def call_gemini(prompt, models):
                 print(f"Daily limit reached for {model}, trying next model")
                 break
             spend_model(model)
+            gem_stat(model, "calls")
             req = urllib.request.Request(endpoint, data=data, headers={"Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=75) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
                     text = body["candidates"][0]["content"]["parts"][0]["text"]
+                    gem_stat(model, "ok")
                     print(f"Gemini OK: {model}")
                     return json.loads(text)
             except Exception as e:
+                gem_stat(model, "err", str(e))
                 print(f"Gemini fallback from {model} (try {attempt + 1}): {e}")
                 if attempt == 0 and ("503" in str(e) or "timed out" in str(e).lower() or "Unterminated" in str(e) or "Expecting" in str(e) or "Extra data" in str(e)):
                     time.sleep(3)
@@ -852,7 +859,60 @@ ARCHIVE_YEARS = 3
 REVIEW_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
 ARCHIVE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"]
 NEWS_LOOKBACK_DAYS = 30
-_gemini_state = {"date": "", "used": {}}
+_gemini_state = {"date": "", "used": {}, "other": {}}
+
+RUN_STATS = {"sources": [], "gemini": {}, "reviews": [], "lite": {}, "news": {}}
+
+
+def reset_run_stats():
+    RUN_STATS.clear()
+    RUN_STATS.update({"sources": [], "gemini": {}, "reviews": [], "lite": {}, "news": {}})
+
+
+def stat_src(name, kind, status, got=0, err=""):
+    RUN_STATS["sources"].append({"name": name, "kind": kind, "status": status, "got": got, "err": err})
+
+
+def gem_stat(model, key, err=""):
+    g = RUN_STATS["gemini"].setdefault(model, {"calls": 0, "ok": 0, "err": 0, "last_err": ""})
+    g[key] += 1
+    if key == "err":
+        g["last_err"] = err[:120]
+
+
+def lite_stat(cat, key):
+    d = RUN_STATS["lite"].setdefault(cat, {"fresh": 0, "short": 0, "rejected": 0, "ok": 0})
+    d[key] = d.get(key, 0) + 1
+
+
+def print_run_table(stats):
+    print("=== Сводка запуска ===")
+    for s_ in stats.get("sources", []):
+        print(f"  [{s_['kind']}] {s_['status']} получено={s_['got']} {s_['name']} {s_.get('err', '')}")
+    for m, g in stats.get("gemini", {}).items():
+        print(f"  gemini {m}: вызовов={g['calls']} успешно={g['ok']} ошибок={g['err']}")
+    for c, d in stats.get("lite", {}).items():
+        print(f"  lite {c}: новых={d.get('fresh', 0)} короткий_текст={d.get('short', 0)} отклонено={d.get('rejected', 0)} сохранено={d.get('ok', 0)}")
+    n = stats.get("news", {})
+    print(f"  news: сырых={n.get('raw')} карточек={n.get('cards')} по_источникам={n.get('new_by_source')}")
+
+
+def append_run_history(path):
+    hist = []
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                prev = json.load(f)
+            if isinstance(prev, dict) and isinstance(prev.get("run_history"), list):
+                hist = prev["run_history"]
+        except Exception as e:
+            print(f"Warning reading history: {e}")
+    current = dict(RUN_STATS)
+    current["finished"] = datetime.now(MSK).strftime("%d.%m.%Y %H:%M МСК")
+    current["mode"] = RUN_MODE
+    print_run_table(current)
+    return ([current] + hist)[:10]
+
 REVIEW_CHECK_INTERVAL_DAYS = 1
 MAX_REVIEW_CANDIDATES_PER_RUN = 25
 MAX_REVIEW_CALLS_PER_RUN = 15
@@ -863,15 +923,16 @@ HANDS_ON_RE = re.compile(
 )
 
 
-def load_reviews():
-    if os.path.exists(NEWS_FILE):
+def load_reviews(path=None):
+    path = path or NEWS_FILE
+    if os.path.exists(path):
         try:
-            with open(NEWS_FILE, "r", encoding="utf-8") as f:
+            with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
             if isinstance(data, dict) and isinstance(data.get("reviews"), list):
                 return data["reviews"]
         except Exception as e:
-            print(f"Warning reading reviews: {e}")
+            print(f"Warning reading reviews from {path}: {e}")
     return []
 
 
@@ -879,17 +940,20 @@ def review_id(model):
     return "rev_" + hashlib.md5(str(model).lower().encode("utf-8")).hexdigest()[:12]
 
 
-def load_gemini_budget():
-    if os.path.exists(NEWS_FILE):
+def load_gemini_budget(own_path, other_path):
+    today = datetime.now(PT).strftime("%d.%m.%Y")
+    _gemini_state["date"] = today
+    for path, key in ((own_path, "used"), (other_path, "other")):
+        if not os.path.exists(path):
+            continue
         try:
-            with open(NEWS_FILE, "r", encoding="utf-8") as f:
+            with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
             b = data.get("gemini_budget") if isinstance(data, dict) else None
-            if isinstance(b, dict) and isinstance(b.get("used"), dict):
-                _gemini_state["date"] = str(b.get("date", ""))
-                _gemini_state["used"] = {k: int(v) for k, v in b["used"].items()}
+            if isinstance(b, dict) and isinstance(b.get("used"), dict) and str(b.get("date", "")) == today:
+                _gemini_state[key] = {k: int(v) for k, v in b["used"].items()}
         except Exception as e:
-            print(f"Warning reading budget: {e}")
+            print(f"Warning reading budget from {path}: {e}")
 
 
 def _reset_budget_if_new_day():
@@ -897,11 +961,13 @@ def _reset_budget_if_new_day():
     if _gemini_state["date"] != today:
         _gemini_state["date"] = today
         _gemini_state["used"] = {}
+        _gemini_state["other"] = {}
 
 
 def model_budget_ok(model):
     _reset_budget_if_new_day()
-    return _gemini_state["used"].get(model, 0) < GEMINI_MODEL_LIMITS.get(model, DEFAULT_MODEL_LIMIT)
+    used = _gemini_state["used"].get(model, 0) + _gemini_state["other"].get(model, 0)
+    return used < GEMINI_MODEL_LIMITS.get(model, DEFAULT_MODEL_LIMIT)
 
 
 def spend_model(model):
@@ -1083,6 +1149,7 @@ def update_reviews(reviews, only_archive=False, max_calls=None, max_candidates=N
             except Exception as e:
                 print(f"  candidate error {c.get('url')}: {e}")
         r["pending"] = left
+        RUN_STATS["reviews"].append({"model": r["model"], "pending_left": len(left), "checks_now": len(r["checks"])})
         r["checks"] = r["checks"][:30]
         r["seen_urls"] = list(seen)[-300:]
 
@@ -1097,9 +1164,11 @@ def fetch_github_dev(existing_items):
     try:
         data = json.loads(http_get(url, timeout=15))
     except Exception as e:
+        stat_src("GitHub: topic:ai", "dev", "error", err=str(e)[:150])
         print(f"GitHub search error: {e}")
         return kept
     print(f"GitHub repos returned: {len(data.get('items', []))}")
+    stat_src("GitHub: topic:ai", "dev", "ok", got=len(data.get("items", [])))
     for repo in data.get("items", []):
         rid = "dev_" + str(repo.get("id"))
         if rid in seen or rid in DELETED_IDS:
@@ -1125,10 +1194,10 @@ def fetch_github_dev(existing_items):
 
 
 LITE_CATEGORIES = {
-    "books": {"label": "Книги", "queries": [("новые книги OR новинки книг", "ru", "RU", "RU:ru"), ("new book release novel", "en-US", "US", "US:en")]},
-    "films_world": {"label": "Фильмы (мир)", "queries": [("new movie release OR new film premiere", "en-US", "US", "US:en")]},
-    "films_ru": {"label": "Фильмы (Россия)", "queries": [("российский фильм премьера", "ru", "RU", "RU:ru")]},
-    "comfy": {"label": "Воркфлоу ComfyUI", "queries": [("ComfyUI workflow", "en-US", "US", "US:en")]},
+    "books": {"label": "Книги", "feeds": ["https://www.publishersweekly.com/pw/feeds/section/authors/index.xml"], "queries": []},
+    "films_world": {"label": "Фильмы (мир)", "feeds": [], "queries": []},
+    "films_ru": {"label": "Фильмы (Россия)", "feeds": [], "queries": []},
+    "comfy": {"label": "Воркфлоу ComfyUI", "feeds": ["https://blog.comfy.org/feed"], "queries": []},
 }
 LITE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 LITE_MAX_PER_RUN = 8
@@ -1169,14 +1238,18 @@ def fetch_lite_items(existing_items):
     cutoff = datetime.now(timezone.utc) - timedelta(days=7)
     fresh = []
     for cat, cfg in LITE_CATEGORIES.items():
-        for q, hl, gl, ceid in cfg["queries"]:
-            url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote_plus(f"{q} when:7d")
-                   + f"&hl={hl}&gl={gl}&ceid={ceid}")
+        urls = list(cfg.get("feeds", []))
+        for q, hl, gl, ceid in cfg.get("queries", []):
+            urls.append("https://news.google.com/rss/search?q=" + urllib.parse.quote_plus(f"{q} when:7d")
+                        + f"&hl={hl}&gl={gl}&ceid={ceid}")
+        for url in urls:
             try:
                 root = ET.fromstring(http_get(url, timeout=12))
             except Exception as e:
                 print(f"Lite feed error {cat}: {e}")
+                stat_src(f"{cat}: {url[:70]}", "lite", "error", err=str(e)[:150])
                 continue
+            stat_src(f"{cat}: {url[:70]}", "lite", "ok", got=len(root.findall(".//item")))
             for it in root.findall(".//item"):
                 link = (it.findtext("link") or "").strip()
                 pub = parse_pub_dt(it.findtext("pubDate") or "")
@@ -1185,9 +1258,11 @@ def fetch_lite_items(existing_items):
                 known.add(link)
                 fresh.append({
                     "url": link, "title": (it.findtext("title") or "").strip(), "snippet": "",
-                    "source": (it.findtext("source") or "Google News").strip(), "category": cat,
+                    "source": (it.findtext("source") or cat).strip(), "category": cat,
                     "date": pub.astimezone(MSK).strftime("%d.%m.%Y"),
                 })
+    for c_ in fresh:
+        lite_stat(c_["category"], "fresh")
     print(f"Lite fresh candidates: {len(fresh)}")
     calls = 0
     for c in fresh:
@@ -1200,35 +1275,51 @@ def fetch_lite_items(existing_items):
             continue
         text_len = len(c.get("full_text", ""))
         if text_len < 400:
+            lite_stat(c["category"], "short")
             print(f"  lite skip (короткий текст {text_len}): {c.get('url', '')[:90]}")
             continue
         calls += 1
         res = lite_describe(c)
         if not res:
+            lite_stat(c["category"], "rejected")
             print(f"  lite skip (модель: политика или короткое описание): {c.get('url', '')[:90]}")
             continue
         if res["id"] in DELETED_IDS:
             print(f"  lite skip (скрыто ✓): {c.get('url', '')[:90]}")
             continue
         print(f"  lite OK [{res['category']}]: {res['title'][:70]}")
+        lite_stat(res["category"], "ok")
         kept.append(res)
     print(f"Lite items: {len(kept)}")
     return kept
 
 
+def load_archive_reviews():
+    out, seen = [], set()
+    for path in (ARCHIVE_FILE, NEWS_FILE):
+        for r in load_reviews(path):
+            if r.get("source") != "archive":
+                continue
+            key = review_id(r.get("model", ""))
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(r)
+    return out
+
+
 def run_archive_only():
     print("Режим: только архив тестов")
-    load_gemini_budget()
+    load_gemini_budget(ARCHIVE_FILE, NEWS_FILE)
     sync = load_sync_state()
     DELETED_IDS.update(sync["deleted_ids"])
     DELETED_URLS.update(sync["deleted_urls"])
-    existing_items = load_existing_news()
 
-    reviews = [r for r in load_reviews() if review_id(r.get("model", "")) not in DELETED_IDS]
+    reviews = [r for r in load_archive_reviews() if review_id(r.get("model", "")) not in DELETED_IDS]
     archive_models = sync["archive_models"]
     archive_ids = {m["id"] for m in archive_models}
-    reviews = [r for r in reviews if r.get("source") != "archive" or r.get("model_id") in archive_ids]
-    have = {r.get("model_id") for r in reviews if r.get("source") == "archive"}
+    reviews = [r for r in reviews if r.get("model_id") in archive_ids]
+    have = {r.get("model_id") for r in reviews}
     for m in archive_models:
         name = str(m.get("name", "")).strip()
         version = str(m.get("version", "")).strip()
@@ -1249,24 +1340,25 @@ def run_archive_only():
         print(f"Archive step failed: {e}")
     reviews = [r for r in reviews if review_id(r.get("model", "")) not in DELETED_IDS]
 
-    items = [it for it in existing_items if it.get("type") != "youtube" and it.get("id") not in DELETED_IDS]
+    run_hist = append_run_history(ARCHIVE_FILE)
     output = {
         "updated_at": datetime.now(MSK).strftime("%d.%m.%Y %H:%M МСК"),
-        "items": items,
         "reviews": reviews,
-        "gemini_budget": {"date": _gemini_state["date"], "used": _gemini_state["used"], "limits": GEMINI_MODEL_LIMITS}
+        "run_history": run_hist,
+        "gemini_budget": {"date": _gemini_state["date"], "used": _gemini_state["used"], "limits": GEMINI_MODEL_LIMITS},
     }
-    with open(NEWS_FILE, "w", encoding="utf-8") as f:
+    with open(ARCHIVE_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     print(f"Archive run done, calls spent today: {_gemini_state['used']}")
 
 
 def main():
+    reset_run_stats()
     if RUN_MODE == "archive":
         run_archive_only()
         return
     existing_items = load_existing_news()
-    load_gemini_budget()
+    load_gemini_budget(NEWS_FILE, ARCHIVE_FILE)
     rss_feeds, yt_channels = load_sources()
     sync = load_sync_state()
     DELETED_IDS.update(sync["deleted_ids"])
@@ -1298,11 +1390,17 @@ def main():
     raw_news.extend(fetch_comfyui_wiki())
     raw_news.extend(fetch_bankinform())
     print(f"RSS raw items: {len(raw_news)}")
+    RUN_STATS["news"]["raw"] = len(raw_news)
     raw_news = [it for it in raw_news if it.get("pub_dt") and it["pub_dt"] >= cutoff and it["url"] not in known_urls and it["url"] not in DELETED_URLS]
     print(f"New items to summarize: {len(raw_news)}")
+    by_src = {}
+    for it_ in raw_news:
+        by_src[it_.get("source", "?")] = by_src.get(it_.get("source", "?"), 0) + 1
+    RUN_STATS["news"]["new_by_source"] = by_src
 
     new_cards = filter_and_summarize_news(raw_news) if raw_news else []
     print(f"New cards: {len(new_cards)}")
+    RUN_STATS["news"]["cards"] = len(new_cards)
 
     news_cards = []
     seen_src = set()
@@ -1357,26 +1455,10 @@ def main():
     all_items.sort(key=date_sort_key, reverse=True)
     updated_at = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
 
-    reviews = [r for r in load_reviews() if review_id(r.get("model", "")) not in DELETED_IDS]
+    keep_legacy = not os.path.exists(ARCHIVE_FILE)
+    reviews = [r for r in load_reviews(NEWS_FILE) if r.get("source") != "archive" and review_id(r.get("model", "")) not in DELETED_IDS]
+    legacy = [r for r in load_reviews(NEWS_FILE) if r.get("source") == "archive"] if keep_legacy else []
     add_tracked_models(news_cards, reviews)
-
-    archive_models = sync["archive_models"]
-    archive_ids = {m["id"] for m in archive_models}
-    reviews = [r for r in reviews if r.get("source") != "archive" or r.get("model_id") in archive_ids]
-    have = {r.get("model_id") for r in reviews if r.get("source") == "archive"}
-    for m in archive_models:
-        name = str(m.get("name", "")).strip()
-        version = str(m.get("version", "")).strip()
-        display = f"{name} {version}".strip()
-        if not name or m["id"] in have or review_id(display) in DELETED_IDS:
-            continue
-        reviews.append({
-            "id": review_id(display), "model": display, "search": name, "source": "archive",
-            "model_id": m["id"], "announce_url": "", "announce_title": "", "announce_date": "",
-            "observe_until": "", "status": "архив", "last_checked": None,
-            "seen_urls": [], "pending": [], "checks": [],
-        })
-        print(f"Archive model added: {display}")
 
     try:
         update_reviews(reviews)
@@ -1384,10 +1466,12 @@ def main():
         print(f"Reviews step failed: {e}")
     reviews = [r for r in reviews if review_id(r.get("model", "")) not in DELETED_IDS]
 
+    run_hist = append_run_history(NEWS_FILE)
     output = {
         "updated_at": updated_at,
         "items": all_items,
-        "reviews": reviews,
+        "run_history": run_hist,
+        "reviews": reviews + legacy,
         "gemini_budget": {"date": _gemini_state["date"], "used": _gemini_state["used"], "limits": GEMINI_MODEL_LIMITS}
     }
     with open(NEWS_FILE, "w", encoding="utf-8") as f:
