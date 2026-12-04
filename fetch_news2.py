@@ -973,31 +973,6 @@ def search_candidates(model, days=None, after=None):
                 })
         except Exception as e:
             print(f"Review search error (Google News): {e}")
-    try:
-        if after:
-            since_dt = datetime.strptime(after, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-        else:
-            since_dt = datetime.now(timezone.utc) - timedelta(days=days)
-        url = ("https://hn.algolia.com/api/v1/search_by_date?query=" + urllib.parse.quote_plus(model)
-               + "&tags=story&hitsPerPage=50")
-        for h in json.loads(http_get(url, timeout=12)).get("hits", []):
-            link = h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}"
-            try:
-                pub_dt = datetime.fromisoformat(str(h.get("created_at", "")).replace("Z", "+00:00"))
-            except Exception:
-                continue
-            if pub_dt < since_dt:
-                continue
-            found.append({
-                "url": link,
-                "title": h.get("title") or "",
-                "snippet": "",
-                "source": "Hacker News",
-                "date": pub_dt.astimezone(MSK).strftime("%d.%m.%Y"),
-                "pub_dt": pub_dt,
-            })
-    except Exception as e:
-        print(f"Review search error (HN): {e}")
     return found
 
 
@@ -1115,7 +1090,7 @@ def update_reviews(reviews, only_archive=False, max_calls=None, max_candidates=N
 def fetch_github_dev(existing_items):
     kept = [it for it in existing_items if it.get("category") == "dev" and is_recent_date(it.get("date", ""), 30)]
     seen = {it["id"] for it in kept}
-    since = (datetime.now(MSK) - timedelta(days=7)).strftime("%Y-%m-%d")
+    since = (datetime.now(MSK) - timedelta(days=30)).strftime("%Y-%m-%d")
     url = ("https://api.github.com/search/repositories?q="
            + urllib.parse.quote_plus(f"topic:ai created:>{since}")
            + "&sort=stars&order=desc&per_page=10")
