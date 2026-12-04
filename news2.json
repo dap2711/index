@@ -1,5 +1,5 @@
 {
-  "updated_at": "05.12.2026 02:00 МСК",
+  "updated_at": "05.12.2026 02:24 МСК",
   "items": [
     {
       "id": "news_rcehabrahabrutmmediumrss",
@@ -173,6 +173,94 @@
       "bullets": [],
       "source_url": "https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop",
       "source_name": "comfy"
+    },
+    {
+      "id": "lite_9a4c8d65305d",
+      "type": "lite",
+      "category": "books",
+      "title": "Литературный дайджест: книжные новинки и обзоры",
+      "date": "04.12.2026",
+      "intro": "Свежий обзор литературных событий предлагает читателям познакомиться с самыми обсуждаемыми произведениями недели. В центре внимания оказываются новые мемуары, исторические исследования и художественная проза. Критики выделяют книгу Колма Тойбина The Bridge, а также работы Дженни Углоу и Ольги Токарчук. Отдельный материал посвящен переводу романа Жака Абея The Statuary Gardens. Авторы подборки также затрагивают темы творчества, дружбы и сохранения литературного наследия. Читатели найдутся интересные эссе о детской литературе, классических сюжетах и неизданных рукописях. Обзор будет полезен всем, кто следит за современным книжным рынком и новыми именами.",
+      "bullets": [],
+      "source_url": "https://lithub.com/lit-hub-daily-december-4-2026/",
+      "source_name": "books"
+    },
+    {
+      "id": "lite_02fb776d88e3",
+      "type": "lite",
+      "category": "books",
+      "title": "Matthew Salesses on the Universality of Non-Universality",
+      "date": "04.12.2026",
+      "intro": "Автор рассказывает о создании своей мемуарной книги To Grieve Is to Carry Another Time. Изначально текст строился как набор отдельных эссе с идеей искупления через утрату, но попытки объединить их долго не удавались. После пребывания в психиатрической больнице писатель полностью пересмотрел структуру работы. Новая форма отражает хаос переживаний и реальный опыт проживания горя, а не линейный сюжет. Также в материале затрагиваются темы природы боли, искусственного интеллекта и особенностей лирического эссе.",
+      "bullets": [],
+      "source_url": "https://lithub.com/matthew-salesses-on-the-universality-of-non-universality/",
+      "source_name": "books"
+    },
+    {
+      "id": "lite_5fdaf80cf60b",
+      "type": "lite",
+      "category": "books",
+      "title": "10 сценок, которые было бы интересно увидеть в новой экранизации «Гордости и предубеждения»",
+      "date": "04.12.2026",
+      "intro": "Статья посвящена книге Джейн Остин и грядущему сериалу от Netflix, который продолжает традицию известных экранизаций. Автор рассуждает о том, какие именно эпизоды из литературного первоисточника незаслуженно обделяют вниманием кинематографисты. В фокусе обсуждения оказываются упущенные детали, такие как первая беседа главных героев, их прогулки и поездки. Также упоминаются второстепенные персонажи, чье отсутствие упрощает сюжет, но лишает его очарования. Материал заинтересует поклонников классического романа и любителей киноверсий. Он позволяет по-новому взглянуть на знакомую историю и ожидания зрителей.",
+      "bullets": [],
+      "source_url": "https://lithub.com/10-scenes-sadly-missing-from-the-new-pride-and-prejudice-adaptation/",
+      "source_name": "books"
+    },
+    {
+      "id": "lite_7c5fb9856dd2",
+      "type": "lite",
+      "category": "books",
+      "title": "How To Write a Book About Your Best Friend",
+      "date": "04.12.2026",
+      "intro": "Эта книга исследует темы глубокой дружбы, личных воспоминаний и тяжелых жизненных испытаний. Автор делится размышлениями о близких людях из прошлого и настоящего, таких как подруга детства Элейн и близкая знакомая Молли. Произведение затрагивает непростые эмоции, связанные с утратой, болезнью и чувством вины за отдаление от тех, кто нуждался в поддержке. На страницах также переплетаются личные переживания героини и тревожный фон меняющегося мира. Читателей ждет честный и эмоциональный рассказ о человеческих связях, боли и преодолении.",
+      "bullets": [],
+      "source_url": "https://lithub.com/how-to-write-a-book-about-your-best-friend/",
+      "source_name": "books"
+    },
+    {
+      "id": "lite_0062b0c597f6",
+      "type": "lite",
+      "category": "books",
+      "title": "Интервью с создателями серии о Мерси Уотсон",
+      "date": "04.12.2026",
+      "intro": "Писательница Кейт ДиКамилло и художник Крис Ван Дузен рассказывают о многолетнем сотрудничестве и выходе новой книги Love and Mercy. Авторы обсуждают особенности работы над книгами для детей и создание уютного книжного мира. Писательница делится воспоминаниями о собственном детстве и тем, как оно влияет на творческий процесс. Художник объясняет, как рождаются иллюстрации к популярным историям. Создатели также дают советы родителям, которые хотят привить детям любовь к чтению. В беседе упоминаются любимые детские произведения авторов и памятные отзывы юных читателей. Интервью приурочено к релизу совместной работы в издательстве Candlewick Press.",
+      "bullets": [],
+      "source_url": "https://lithub.com/the-eight-year-old-in-me-takes-over-kate-dicamillo-and-chris-van-dusen-on-creating-mercy-watson/",
+      "source_name": "books"
+    },
+    {
+      "id": "lite_2ff8c9a6ccdd",
+      "type": "lite",
+      "category": "books",
+      "title": "Лучшие книги недели по версии Book Marks",
+      "date": "04.12.2026",
+      "intro": "Обзор свежих литературных новинок представляет произведения, получившие высокие оценки критиков. В подборку вошли переиздание раннего романа Ольга Токарчук «Primeval and Other Times», а также новые книги Колма Тойбина и Дженни Углоу «A Year With Gilbert White». Читателей ждут глубокие истории о переживании утраты, мемуары и исследования природы. Каждое из представленных изданий заслуживает внимания любителей качественной современной прозы. Рецензии помогают сориентироваться в книжных новинках и выбрать историю по вкусу. Подборка охватывает самые разные жанры от художественной литературы до научно-популярных и мемуарных текстов. Поклонники литературы найдут здесь произведения для осмысленного чтения и обсуждения в книжных клубах.",
+      "bullets": [],
+      "source_url": "https://lithub.com/what-should-you-read-next-here-are-the-best-reviewed-books-of-the-week-18/",
+      "source_name": "books"
+    },
+    {
+      "id": "lite_e1237d1d3f13",
+      "type": "lite",
+      "category": "books",
+      "title": "The Nun Who Predicted the Demise of Henry VIII and Anne Boleyn’s Marriage",
+      "date": "04.12.2026",
+      "intro": "Книга рассказывает о судьбе молодой служанки по имени Элизабет Бартон, которая неожиданно для себя становится известной пророчицей. Действие разворачивается в Англии XVI века на фоне подготовки короля Генриха VIII к новому браку с Анной Болейн. Бывшая служанка попадает под опеку амбициозного монаха Эдварда Бокинга, который стремится использовать её дар в своих интересах. Постепенно вокруг юной провидицы поднимается огромный ажиотаж и всенародная слава. Изданный биографом памфлет с её предсказаниями мгновенно становится бестселлером по всей стране. Автор описывает атмосферу интриг, религиозного трепета и сомнений вокруг необычного дара главной героини. Читатели узнают, как простая девушка оказалась втянута в опасные политические и духовные игры при Тюдоровском дворе.",
+      "bullets": [],
+      "source_url": "https://lithub.com/the-nun-who-predicted-the-demise-of-henry-viii-and-anne-boleyns-marriage/",
+      "source_name": "books"
+    },
+    {
+      "id": "lite_307b325886db",
+      "type": "lite",
+      "category": "books",
+      "title": "On American Amnesia in the Wake of America 250",
+      "date": "04.12.2026",
+      "intro": "Эссе размышляет об американской идентичности, отказе от прошлого и стремлении страны начать всё с чистого листа. Автор делится личными впечатлениями от поездок по южным штатам и встреч с местными жителями. В тексте затрагиваются темы семейных трагедий, скрытых страстей и тяжести неразрешенной истории. Значительная часть размышлений связана с творчеством писателя В. С. Найпола и его рукописями. Автор рассматривает архивные материалы, хранящиеся в университете Талсы. Произведение исследует связь между личным опытом, литературой и национальной амнезией. Книга предлагает читателю глубокий взгляд на культурные особенности и историческую память Америки.",
+      "bullets": [],
+      "source_url": "https://lithub.com/on-american-amnesia-in-the-wake-of-america-250/",
+      "source_name": "books"
     },
     {
       "id": "news_2c4LUtKLVJaNUVFT1owUQoc5",
@@ -1286,6 +1374,284 @@
           "name": "Google News Unreal Engine",
           "kind": "rss",
           "status": "ok",
+          "got": 6,
+          "err": ""
+        },
+        {
+          "name": "Habr AI & Dev",
+          "kind": "rss",
+          "status": "ok",
+          "got": 12,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Google News Мурманск",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Цифровой рубль",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "GitHub: topic:ai",
+          "kind": "dev",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "books: https://lithub.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "books: https://fantlab.ru/rss/news",
+          "kind": "lite",
+          "status": "ok",
+          "got": 85,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://www.rogerebert.com/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://collider.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://screenrant.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://www.kinopoisk.ru/news.rss",
+          "kind": "lite",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://www.kinometro.ru/index/rss",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://kg-portal.ru/rss/news.rss",
+          "kind": "lite",
+          "status": "ok",
+          "got": 30,
+          "err": ""
+        },
+        {
+          "name": "comfy: https://blog.comfy.org/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        }
+      ],
+      "gemini": {
+        "gemini-3.5-flash-lite": {
+          "calls": 10,
+          "ok": 9,
+          "err": 1,
+          "last_err": "HTTP Error 503: Service Unavailable"
+        },
+        "gemini-3.8-flash": {
+          "calls": 1,
+          "ok": 1,
+          "err": 0,
+          "last_err": ""
+        }
+      },
+      "reviews": [],
+      "lite": {
+        "books": {
+          "fresh": 49,
+          "short": 0,
+          "rejected": 0,
+          "ok": 8
+        },
+        "films_world": {
+          "fresh": 30,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0
+        },
+        "films_ru": {
+          "fresh": 65,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0
+        }
+      },
+      "news": {
+        "raw": 186,
+        "new_by_source": {
+          "Sostav.ru": 2,
+          "Content-Review.com": 1,
+          "iXBT.com": 2,
+          "Обозреватель.Врн": 1,
+          "OrcaRouter": 2,
+          "OpenAI": 1,
+          "Axios": 1,
+          "WSJ": 1,
+          "Fujitsu Global": 1,
+          "shattered.io": 2,
+          "Forbes": 1,
+          "Geopolitechs": 1,
+          "NVIDIA Developer": 1,
+          "Game World Observer": 1,
+          "Wccftech": 1,
+          "Game Informer": 1,
+          "Bandai Namco Entertainment America": 1,
+          "Kotaku": 1,
+          "Habr (ИИ и разработка)": 15,
+          "3DNews": 13,
+          "Телекомпания ТВ-21": 5,
+          "www.mvestnik.ru": 2,
+          "Вечерний Мурманск": 4,
+          "Портньюс": 1,
+          "Newsroom24": 1,
+          "ГТРК «Мурман": 2,
+          "Банки Юга.ру": 1,
+          "Администрация и Дума города Новороссийска": 1,
+          "Газпромбанк": 1,
+          "Финансы Mail": 1,
+          "Интерфакс": 2,
+          "Банки.ру": 1,
+          "Альфа-Банк": 2,
+          "Metronews.ru": 1,
+          "Московская биржа": 1,
+          "ОДК - Объединённая двигателестроительная корпорация": 1,
+          "DGL.RU": 1,
+          "Интерфакс Россия": 1,
+          "App2Top.ru": 1,
+          "Хабр": 1,
+          "South China Morning Post": 1,
+          "Reuters": 1,
+          "PYMNTS.com": 1,
+          "www.trendingtopics.eu": 1,
+          "DesignWanted": 1,
+          "The Register": 1,
+          "MacDailyNews": 1,
+          "The Defiant": 1,
+          "Nacionale": 1,
+          "BigGo Finance": 1,
+          "explainx.ai": 1,
+          "Fello AI": 1,
+          "WN Hub": 1,
+          "Saiga NAK": 1,
+          "Mobidictum": 1,
+          "Softonic": 1,
+          "Foro3D": 1,
+          "Habr AI & Dev": 12,
+          "МВД Медиа": 1,
+          "Генеральная прокуратура": 1,
+          "Kn51": 1,
+          "СеверПост.ru": 1,
+          "БанкИнформСервис": 11
+        },
+        "cards": 0
+      },
+      "finished": "05.12.2026 02:24 МСК",
+      "mode": "news"
+    },
+    {
+      "sources": [
+        {
+          "name": "Google News (ИИ и нейросети)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Tech & AI)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Unreal Engine)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Habr (ИИ и разработка)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Мурманск)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Цифровой рубль)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News AI & Tech RU",
+          "kind": "rss",
+          "status": "ok",
+          "got": 11,
+          "err": ""
+        },
+        {
+          "name": "Google News Tech EN",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Unreal Engine",
+          "kind": "rss",
+          "status": "ok",
           "got": 5,
           "err": ""
         },
@@ -1738,8 +2104,8 @@
   "gemini_budget": {
     "date": "04.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 7,
-      "gemini-3.8-flash": 10,
+      "gemini-3.5-flash-lite": 17,
+      "gemini-3.8-flash": 11,
       "gemini-3.6-flash": 7
     },
     "limits": {
