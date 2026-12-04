@@ -1194,10 +1194,23 @@ def fetch_github_dev(existing_items):
 
 
 LITE_CATEGORIES = {
-    "books": {"label": "Книги", "feeds": ["https://www.publishersweekly.com/pw/feeds/section/authors/index.xml"], "queries": []},
-    "films_world": {"label": "Фильмы (мир)", "feeds": [], "queries": []},
-    "films_ru": {"label": "Фильмы (Россия)", "feeds": [], "queries": []},
-    "comfy": {"label": "Воркфлоу ComfyUI", "feeds": ["https://blog.comfy.org/feed"], "queries": []},
+    "books": {"label": "Книги", "feeds": [
+        "https://lithub.com/feed/",
+        "https://fantlab.ru/rss/news",
+    ], "queries": []},
+    "films_world": {"label": "Фильмы (мир)", "feeds": [
+        "https://www.rogerebert.com/feed",
+        "https://collider.com/feed/",
+        "https://screenrant.com/feed/",
+    ], "queries": []},
+    "films_ru": {"label": "Фильмы (Россия)", "feeds": [
+        "https://www.kinopoisk.ru/news.rss",
+        "https://www.kinometro.ru/index/rss",
+        "https://kg-portal.ru/rss/news.rss",
+    ], "queries": []},
+    "comfy": {"label": "Воркфлоу ComfyUI", "feeds": [
+        "https://blog.comfy.org/feed",
+    ], "queries": []},
 }
 LITE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 LITE_MAX_PER_RUN = 8
