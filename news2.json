@@ -1,5 +1,5 @@
 {
-  "updated_at": "04.12.2026 11:44 МСК",
+  "updated_at": "04.12.2026 16:55 МСК",
   "items": [
     {
       "id": "news_rcehabrahabrutmmediumrss",
@@ -130,6 +130,38 @@
         }
       ],
       "model_name": ""
+    },
+    {
+      "id": "news_psbankinformrunews144009",
+      "type": "news",
+      "category": "ai",
+      "title": "Сбер запустил первое в мире приложение с ИИ для перевода русского жестового языка",
+      "date": "04.12.2026",
+      "intro": "Сбер представил мобильное приложение «Мира» на основе искусственного интеллекта для двустороннего перевода русского жестового языка (РЖЯ). Релиз состоялся 4 декабря 2026 года на конференции «Сделано в Сбере». Приложение распознает непрерывную речь на РЖЯ через камеру смартфона и переводит ее в текст и голос, а также озвучивает устный ответ собеседника. Разработка призвана устранить барьеры в общении сотен тысяч глухих и слабослышащих людей.",
+      "source_name": "БанкИнформСервис",
+      "source_url": "https://bankinform.ru/news/144009",
+      "image": "https://bankinform.ru/images/share/news/144009",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Мобильное приложение «Мира» уже доступно для бесплатного скачивания на устройствах под управлением Android, а выход версии для iOS запланирован до конца года. Для начала работы достаточно запустить приложение на смартфоне и направить камеру на человека, говорящего на русском жестовом языке. Регистрация в сервисе не требует сложных настроек.",
+          "source_name": "БанкИнформСервис",
+          "source_url": "https://bankinform.ru/news/144009"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Приложение решает задачу перевода жестов в реальном времени в текст и голос, а также синтезирует ответ собеседника для глухого пользователя. Модель распознает контекст в таких сферах, как банковские услуги, кафе, рестораны, быт и медицина. В 2027 году планируется добавить функцию учета контекста предстоящего разговора и выбор голоса озвучки.",
+          "source_name": "БанкИнформСервис",
+          "source_url": "https://bankinform.ru/news/144009"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "Точность распознавания зависит от индивидуальной манеры общения, скорости жестикуляции и региональных диалектов пользователя. В будущем Сбер планирует предоставлять доступ к ИИ-модели по API для сторонних организаций. Использование приложения бесплатно для конечных пользователей на мобильных платформах.",
+          "source_name": "БанкИнформСервис",
+          "source_url": "https://bankinform.ru/news/144009"
+        }
+      ],
+      "model_name": "Мира"
     },
     {
       "id": "news_2c4LUtKLVJaNUVFT1owUQoc5",
@@ -288,6 +320,38 @@
       "model_name": ""
     },
     {
+      "id": "news_tKQ1RJaFVtZ1ZFY3prcVEoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Amazon выпустила открытую ИИ-модель и специализированные чипы",
+      "date": "01.12.2026",
+      "intro": "Компания Amazon 1 декабря 2026 года представила новую ИИ-модель с открытым весом (open-weight), а также анонсировала фирменные чипы для ее запуска. Релиз состоялся в условиях потенциального ужесточения регуляторных мер в отношении экспорта технологий в Китай. Стратегия компании объединяет аппаратные и программные компоненты для снижения зависимости от сторонних производителей. Это позволяет корпорации укрепить позиции в сфере суверенной облачной инфраструктуры.",
+      "source_name": "CNBC",
+      "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE84V0RSemFkNk5DLWszNEo5eDN5Y19SV1dxdExhUG9pcXhNUFFhZ0NzWHhiNE5COHpSaG1TbGFHZlRFal9wWldqcXZjaVNRbE9KT3N6TlAtSC1obGVnVjBDaG5XckRKRHBmNmNhUy1PdThzQjkt0gF6QVVfeXFMTnR5SEZQRTJCdXFLMXN0Qm5zSWJ1dENOajczbGZaRkZqaEJKeURvb0xuTm9SNktrcnNxWmhLaTdNYTRmT2w2UF92eXo2NzlpZXduLWJBdjI5TnVhODVNZ1pHMC1GVEVnRno2RUtKQ1RJaFVtZ1ZFY3prcVE?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Открытые веса модели доступны для скачивания через репозитории Amazon и партнерские площадки для локального или облачного развертывания. Для максимальной производительности рекомендуется использовать специализированные микросхемы разработки Amazon. Настройка окружения производится с помощью стандартных библиотек глубокого обучения.",
+          "source_name": "CNBC",
+          "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE84V0RSemFkNk5DLWszNEo5eDN5Y19SV1dxdExhUG9pcXhNUFFhZ0NzWHhiNE5COHpSaG1TbGFHZlRFal9wWldqcXZjaVNRbE9KT3N6TlAtSC1obGVnVjBDaG5XckRKRHBmNmNhUy1PdThzQjkt0gF6QVVfeXFMTnR5SEZQRTJCdXFLMXN0Qm5zSWJ1dENOajczbGZaRkZqaEJKeURvb0xuTm9SNktrcnNxWmhLaTdNYTRmT2w2UF92eXo2NzlpZXduLWJBdjI5TnVhODVNZ1pHMC1GVEVnRno2RUtKQ1RJaFVtZ1ZFY3prcVE?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Модель применяется для создания корпоративных ИИ-ассистентов, обработки текстовых массивов и автоматизации рутинных бизнес-процессов. Связка открытой модели с фирменными чипами оптимизирована для выполнения инференса на высоких скоростях. Решение подходит компаниям, которым требуется полный контроль над инфраструктурой обработки данных.",
+          "source_name": "CNBC",
+          "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE84V0RSemFkNk5DLWszNEo5eDN5Y19SV1dxdExhUG9pcXhNUFFhZ0NzWHhiNE5COHpSaG1TbGFHZlRFal9wWldqcXZjaVNRbE9KT3N6TlAtSC1obGVnVjBDaG5XckRKRHBmNmNhUy1PdThzQjkt0gF6QVVfeXFMTnR5SEZQRTJCdXFLMXN0Qm5zSWJ1dENOajczbGZaRkZqaEJKeURvb0xuTm9SNktrcnNxWmhLaTdNYTRmT2w2UF92eXo2NzlpZXduLWJBdjI5TnVhODVNZ1pHMC1GVEVnRno2RUtKQ1RJaFVtZ1ZFY3prcVE?oc=5"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "Использование модели регулируется открытой лицензией Amazon с учетом экспортных ограничений и комплаенс-требований. Применение аппаратного обеспечения привязано к облачной экосистеме провайдера. Масштабирование решений зависит от доступности специализированных чипов на рынке.",
+          "source_name": "CNBC",
+          "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE84V0RSemFkNk5DLWszNEo5eDN5Y19SV1dxdExhUG9pcXhNUFFhZ0NzWHhiNE5COHpSaG1TbGFHZlRFal9wWldqcXZjaVNRbE9KT3N6TlAtSC1obGVnVjBDaG5XckRKRHBmNmNhUy1PdThzQjkt0gF6QVVfeXFMTnR5SEZQRTJCdXFLMXN0Qm5zSWJ1dENOajczbGZaRkZqaEJKeURvb0xuTm9SNktrcnNxWmhLaTdNYTRmT2w2UF92eXo2NzlpZXduLWJBdjI5TnVhODVNZ1pHMC1GVEVnRno2RUtKQ1RJaFVtZ1ZFY3prcVE?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
       "id": "news_kNaZFBBbUxPY1JYUnR3UQoc5",
       "type": "news",
       "category": "ai",
@@ -340,6 +404,70 @@
       "model_name": ""
     },
     {
+      "id": "news_mUnlGZjZTX1B0eGc0b3U3oc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Anthropic и OpenAI приостанавливают релизы передовых ИИ-моделей из соображений безопасности",
+      "date": "30.11.2026",
+      "intro": "Компании Anthropic и OpenAI объявили о временной паузе в выпуске передовых искусственных интеллект-моделей в конце ноября 2026 года. Решение принято на фоне внутренних опасений сотрудников по поводу недостаточной безопасности невыпущенных систем. Шаг отражает нарастающее беспокойство индустрии относительно рисков неконтролируемого развития ИИ. Данная мера направлена на доработку механизмов контроля и верификации моделей.",
+      "source_name": "CNN",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdWRWWEJiNTRmVXhyY0VRUlNrcUZJZ2trY2NOQ2YyQmpPM29YbzZNbmVpZHZEMW1aMDFYRkJGc21vTEhyRXV0dE1lUjlfcW93LTF4eEZwQjREdnFydm9fbDU0NjNfcVFvSjFtOHRHT3VRQkZCNWZNM3lmUnlGZjZTX1B0eGc0b3U3?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как получить доступ",
+          "text": "Получить доступ к самым новым и передовым разработкам Anthropic и OpenAI временно невозможно из-за введенного моратория на их публичный релиз. Пользователи и корпоративные клиенты могут работать только с ранее выпущенными версиями систем. О возобновлении процесса развертывания новых моделей компании сообщат дополнительно после завершения аудита безопасности.",
+          "source_name": "CNN",
+          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdWRWWEJiNTRmVXhyY0VRUlNrcUZJZ2trY2NOQ2YyQmpPM29YbzZNbmVpZHZEMW1aMDFYRkJGc21vTEhyRXV0dE1lUjlfcW93LTF4eEZwQjREdnFydm9fbDU0NjNfcVFvSjFtOHRHT3VRQkZCNWZNM3lmUnlGZjZTX1B0eGc0b3U3?oc=5"
+        },
+        {
+          "title": "Задачи и сценарии",
+          "text": "Вместо запуска новых флагманских решений ресурсы компаний направлены на внутреннее тестирование существующих архитектур на уязвимости. Проводятся стресс-тесты систем на предмет автономного создания угроз и утечки данных. Инженеры разрабатывают дополнительные протоколы безопасности для сдерживания нежелательного поведения нейросетей.",
+          "source_name": "CNN",
+          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdWRWWEJiNTRmVXhyY0VRUlNrcUZJZ2trY2NOQ2YyQmpPM29YbzZNbmVpZHZEMW1aMDFYRkJGc21vTEhyRXV0dE1lUjlfcW93LTF4eEZwQjREdnFydm9fbDU0NjNfcVFvSjFtOHRHT3VRQkZCNWZNM3lmUnlGZjZTX1B0eGc0b3U3?oc=5"
+        },
+        {
+          "title": "Условия и ограничения",
+          "text": "Пауза в релизах замедляет внедрение передовых функций для конечных пользователей коммерческих платформ. Условия использования действующих моделей остаются прежними, однако новые технологические скачки временно заморожены. Решение действует бессрочно до полного устранения выявленных сотрудниками рисков.",
+          "source_name": "CNN",
+          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdWRWWEJiNTRmVXhyY0VRUlNrcUZJZ2trY2NOQ2YyQmpPM29YbzZNbmVpZHZEMW1aMDFYRkJGc21vTEhyRXV0dE1lUjlfcW93LTF4eEZwQjREdnFydm9fbDU0NjNfcVFvSjFtOHRHT3VRQkZCNWZNM3lmUnlGZjZTX1B0eGc0b3U3?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_xb3BxOHk0b0FySUhIQWJZoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Принятие бюджета Мурманска в первом чтении",
+      "date": "30.11.2026",
+      "intro": "Бюджет города Мурманска на следующий финансовый период успешно прошел процедуру принятия в первом чтении 30 ноября 2026 года. Документ определяет основные финансовые параметры, доходы и расходы муниципального образования. Утверждение главного финансового документа гарантирует стабильное функционирование городской инфраструктуры и социальных учреждений. Процедура прошла в рамках установленного бюджетного календаря.",
+      "source_name": "Вечерний Мурманск",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbExENm5nZUFoZkxDQ2VTSExHdTV2MkY3b2FlMjlKVXZEQ09nOW5MZXA0eXRtcEFPZE1VeG9FYk12aUFTek4tRVNqTVBPdzcyZnRXQmRYYjJUaGgyMXZmY2JESEZ1clI1eFFBeGdHTFZJbnRBRVJmbExxb3BxOHk0b0FySUhIQWJZ?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как получить доступ",
+          "text": "Официальный текст проекта бюджета и материалы к нему публикуются на сайте администрации Мурманска и в городских СМИ. Доступ к документам открыт для всех граждан и юридических лиц для ознакомления. Поправки к проекту принимаются профильным комитетом городского совета в установленные регламентом сроки.",
+          "source_name": "Вечерний Мурманск",
+          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbExENm5nZUFoZkxDQ2VTSExHdTV2MkY3b2FlMjlKVXZEQ09nOW5MZXA0eXRtcEFPZE1VeG9FYk12aUFTek4tRVNqTVBPdzcyZnRXQmRYYjJUaGgyMXZmY2JESEZ1clI1eFFBeGdHTFZJbnRBRVJmbExxb3BxOHk0b0FySUhIQWJZ?oc=5"
+        },
+        {
+          "title": "Задачи и сценарии",
+          "text": "Бюджет обеспечивает финансирование муниципальных программ, жилищно-коммунального хозяйства и социальной сферы города. В первом чтении утверждаются предельный дефицит, общий объем доходов и основные направления расходов. Дальнейшая работа предполагает постатейное обсуждение и внесение правок ко второму чтению.",
+          "source_name": "Вечерний Мурманск",
+          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbExENm5nZUFoZkxDQ2VTSExHdTV2MkY3b2FlMjlKVXZEQ09nOW5MZXA0eXRtcEFPZE1VeG9FYk12aUFTek4tRVNqTVBPdzcyZnRXQmRYYjJUaGgyMXZmY2JESEZ1clI1eFFBeGdHTFZJbnRBRVJmbExxb3BxOHk0b0FySUhIQWJZ?oc=5"
+        },
+        {
+          "title": "Условия и ограничения",
+          "text": "Распределение средств строго ограничено объемами прогнозируемых налоговых и неналоговых поступлений, а также межбюджетными трансфертами. Дефицит бюджета не должен превышать установленные Бюджетным кодексом РФ предельные значения. Все расходные обязательства подлежат обязательной привязке к муниципальным программам.",
+          "source_name": "Вечерний Мурманск",
+          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbExENm5nZUFoZkxDQ2VTSExHdTV2MkY3b2FlMjlKVXZEQ09nOW5MZXA0eXRtcEFPZE1VeG9FYk12aUFTek4tRVNqTVBPdzcyZnRXQmRYYjJUaGgyMXZmY2JESEZ1clI1eFFBeGdHTFZJbnRBRVJmbExxb3BxOHk0b0FySUhIQWJZ?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
       "id": "news_UtrT2U3MmNqemRvZDlOVQoc5",
       "type": "news",
       "category": "misc",
@@ -366,6 +494,134 @@
       "model_name": ""
     },
     {
+      "id": "news_U0QnVrNzVFQm95Nl9ZbjQoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Газпром предложил схему регуляторного контракта для газопровода до Мурманска",
+      "date": "26.11.2026",
+      "intro": "Компания «Газпром» выступила с инициативой строительства магистрального газопровода до Мурманска с использованием механизма регуляторного контракта. Предложение было озвучено 26 ноября 2026 года и направлено на оптимизацию финансирования крупного инфраструктурного проекта. Механизм призван гарантировать возврат инвестиций в условиях долгосрочного тарифного регулирования. Проект имеет стратегическое значение для газификации северо-западного региона.",
+      "source_name": "Интерфакс",
+      "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE13MzVkVllSMXBsOHRsTnpPM3BocmZqNy0xbl8tNy0zZnJoRmk4WDJsbnBPZmV5UDNJN0Y5bFZUU3RuMzFEMU11dS0tTHdUN2Z0bkHSAUtBVV95cUxNQ3pJOHdWQndWUGxfOTk2UnZLMmZsbFR1X3FjaXFKM2NvOWVLT1o0bzVlY3psWlJ4N05tNHU0QnVrNzVFQm95Nl9ZbjQ?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Реализация проекта требует подписания официального регуляторного контракта между государственными ведомствами и ПАО «Газпром». Сторонам необходимо согласовать параметры тарифного образования, объемы поставок и график строительных работ. После утверждения документов начинается детальное проектирование трассы газопровода.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE13MzVkVllSMXBsOHRsTnpPM3BocmZqNy0xbl8tNy0zZnJoRmk4WDJsbnBPZmV5UDNJN0Y5bFZUU3RuMzFEMU11dS0tTHdUN2Z0bkHSAUtBVV95cUxNQ3pJOHdWQndWUGxfOTk2UnZLMmZsbFR1X3FjaXFKM2NvOWVLT1o0bzVlY3psWlJ4N05tNHU0QnVrNzVFQm95Nl9ZbjQ?oc=5"
+        },
+        {
+          "title": "Задачи и сценарии",
+          "text": "Строительство газопровода до Мурманска решает задачу обеспечения топливом промышленных предприятий и объектов энергетики региона. Механизм регуляторного контракта распределяет финансовые риски между инвестором и государством на весь срок окупаемости. Сценарий предусматривает поэтапный ввод мощностей для газификации местных потребителей.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE13MzVkVllSMXBsOHRsTnpPM3BocmZqNy0xbl8tNy0zZnJoRmk4WDJsbnBPZmV5UDNJN0Y5bFZUU3RuMzFEMU11dS0tTHdUN2Z0bkHSAUtBVV95cUxNQ3pJOHdWQndWUGxfOTk2UnZLMmZsbFR1X3FjaXFKM2NvOWVLT1o0bzVlY3psWlJ4N05tNHU0QnVrNzVFQm95Nl9ZbjQ?oc=5"
+        },
+        {
+          "title": "Условия и ограничения",
+          "text": "Применение регуляторного контракта жестко фиксирует тарифы для конечных потребителей на долгосрочную перспективу. Проект зависит от согласования объемов финансирования в федеральном бюджете и утверждения экологической экспертизы. Сроки строительства жестко привязаны к выполнению обязательств всеми участниками соглашения.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE13MzVkVllSMXBsOHRsTnpPM3BocmZqNy0xbl8tNy0zZnJoRmk4WDJsbnBPZmV5UDNJN0Y5bFZUU3RuMzFEMU11dS0tTHdUN2Z0bkHSAUtBVV95cUxNQ3pJOHdWQndWUGxfOTk2UnZLMmZsbFR1X3FjaXFKM2NvOWVLT1o0bzVlY3psWlJ4N05tNHU0QnVrNzVFQm95Nl9ZbjQ?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_9HaGlaZVBVZmxYS2JnU0Yoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Z.ai выпустила модель GLM-5.4 с двукратным прогоном слоев",
+      "date": "24.11.2026",
+      "intro": "Компания Z.ai представила новую языковую модель GLM-5.4 24 ноября 2026 года. Главной технической особенностью релиза стал механизм, при котором одни и те же слои сети прогоняются дважды для повышения точности вычислений. На момент выхода полноценные независимые бенчмарки модели еще не опубликованы, что вызывает дискуссии в экспертном сообществе. Архитектурный подход нацелен на преодоление ограничений стандартных трансформеров.",
+      "source_name": "Хабр",
+      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE93akhoLWwwNFBvT285ZE5NakZzaUdTRVNRMUNESkY1dXh2WDJIaVEzdk1vZm4xY3B1aHNmWU85UU5ZMDUzMmpDbXpYVTNuQdIBWEFVX3lxTE5ad00yXzV2X01sdTJCczZaaUw3Wmh6NUdnT0NweUE4bUtzVFBudDVFQVAxUU5GNTVseEVNMEVZdUZBR1BtWERkTF9HaGlaZVBVZmxYS2JnU0Y?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Доступ к GLM-5.4 предоставляется через инфраструктуру разработчика Z.ai и партнерские облачные платформы. Для запуска кастомных инференсов требуется специальная программная среда, поддерживающая архитектурные особенности двукратного прогона слоев. Разработчики могут подать заявку на подключение к тестовому API.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE93akhoLWwwNFBvT285ZE5NakZzaUdTRVNRMUNESkY1dXh2WDJIaVEzdk1vZm4xY3B1aHNmWU85UU5ZMDUzMmpDbXpYVTNuQdIBWEFVX3lxTE5ad00yXzV2X01sdTJCczZaaUw3Wmh6NUdnT0NweUE4bUtzVFBudDVFQVAxUU5GNTVseEVNMEVZdUZBR1BtWERkTF9HaGlaZVBVZmxYS2JnU0Y?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Модель используется для углубленного анализа текста, генерации кода и решения сложных математических задач, требующих повышенной точности. Архитектура с двойным проходом слоев ориентирована на снижение числа логических ошибок. Инженеры применяют решение для исследовательских проектов в области эффективного инференса.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE93akhoLWwwNFBvT285ZE5NakZzaUdTRVNRMUNESkY1dXh2WDJIaVEzdk1vZm4xY3B1aHNmWU85UU5ZMDUzMmpDbXpYVTNuQdIBWEFVX3lxTE5ad00yXzV2X01sdTJCczZaaUw3Wmh6NUdnT0NweUE4bUtzVFBudDVFQVAxUU5GNTVseEVNMEVZdUZBR1BtWERkTF9HaGlaZVBVZmxYS2JnU0Y?oc=5"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "Отсутствие верифицированных бенчмарков на старте требует самостоятельного тестирования модели перед внедрением в критические системы. Двукратный прогон слоев увеличивает вычислительную нагрузку и время отклика по сравнению с классическими моделями аналогичного размера. Лицензионные условия использования определяются внутренним регламентом компании Z.ai.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE93akhoLWwwNFBvT285ZE5NakZzaUdTRVNRMUNESkY1dXh2WDJIaVEzdk1vZm4xY3B1aHNmWU85UU5ZMDUzMmpDbXpYVTNuQdIBWEFVX3lxTE5ad00yXzV2X01sdTJCczZaaUw3Wmh6NUdnT0NweUE4bUtzVFBudDVFQVAxUU5GNTVseEVNMEVZdUZBR1BtWERkTF9HaGlaZVBVZmxYS2JnU0Y?oc=5"
+        }
+      ],
+      "model_name": "GLM-5.4"
+    },
+    {
+      "id": "news_kaUg1dnMtVm1kamJ6UE9Boc5",
+      "type": "news",
+      "category": "misc",
+      "title": "МВД России задержало губернатора Мурманской области Андрея Чибиса",
+      "date": "23.11.2026",
+      "intro": "Сотрудники Министерства внутренних дел Российской Федерации задержали губернатора Мурманской области Андрея Чибиса. Официальное сообщение об этом было распространено 23 ноября 2026 года представителем ведомства Ириной Волк. Задержание резонансного регионального руководителя вызвало широкий общественный резонанс и освещалось федеральными СМИ. Следственные действия проводятся в рамках установленных законом процедур.",
+      "source_name": "МВД Медиа",
+      "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNSUJZdmpaQzFRaS1wcWU3dzduX1VaX1BBVVR3V1luaGFTd0FGWUpIZXNxYjZQUGwtNzVHN3dsRzMwdWxOQ2FGTmY3UE93T00tbC1jbHVRUnh5bFRFYUpIV2VITVB6TkxVNzJGaW1vOTJLbHBmTWNzb3Z6THRNeGJoeW9peDdmOUZ0Z2RGMkVOMDgzd3BOQzhhQ19UM1VmM3R5V0VQWUV5VGEySWwzeFZ5WTR3bkhzMDRVcXVmeE5QdWRLeVRnNGlkaUg1dnMtVm1kamJ6UE9B?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как получить доступ",
+          "text": "Официальная информация о ходе расследования и процессуальном статусе публикуется на официальных ресурсах МВД России. Доступ к материалам дела ограничен рамками предварительного следствия. Представители ведомства оперативно информируют СМИ о ключевых этапах работы правоохранительных органов.",
+          "source_name": "МВД Медиа",
+          "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNSUJZdmpaQzFRaS1wcWU3dzduX1VaX1BBVVR3V1luaGFTd0FGWUpIZXNxYjZQUGwtNzVHN3dsRzMwdWxOQ2FGTmY3UE93T00tbC1jbHVRUnh5bFRFYUpIV2VITVB6TkxVNzJGaW1vOTJLbHBmTWNzb3Z6THRNeGJoeW9peDdmOUZ0Z2RGMkVOMDgzd3BOQzhhQ19UM1VmM3R5V0VQWUV5VGEySWwzeFZ5WTR3bkhzMDRVcXVmeE5QdWRLeVRnNGlkaUg1dnMtVm1kamJ6UE9B?oc=5"
+        },
+        {
+          "title": "Задачи и сценарии",
+          "text": "Сценарий событий включает проведение оперативно-розыскных мероприятий, допросы и предъявление обвинений в рамках уголовного законодательства. Правоохранительные органы выполняют задачи по пресечению противоправной деятельности в высших эшелонах региональной власти. Следствие устанавливает все обстоятельства инкриминируемых деяний.",
+          "source_name": "МВД Медиа",
+          "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNSUJZdmpaQzFRaS1wcWU3dzduX1VaX1BBVVR3V1luaGFTd0FGWUpIZXNxYjZQUGwtNzVHN3dsRzMwdWxOQ2FGTmY3UE93T00tbC1jbHVRUnh5bFRFYUpIV2VITVB6TkxVNzJGaW1vOTJLbHBmTWNzb3Z6THRNeGJoeW9peDdmOUZ0Z2RGMkVOMDgzd3BOQzhhQ19UM1VmM3R5V0VQWUV5VGEySWwzeFZ5WTR3bkhzMDRVcXVmeE5QdWRLeVRnNGlkaUg1dnMtVm1kamJ6UE9B?oc=5"
+        },
+        {
+          "title": "Условия и ограничения",
+          "text": "Любые комментарии по существу дела строго ограничены требованиями тайны следствия. Меры пресечения в отношении задержанного избираются судом на основании ходатайств следственных органов. Дальнейшие кадровые решения в регионе принимаются уполномоченными федеральными структурами.",
+          "source_name": "МВД Медиа",
+          "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNSUJZdmpaQzFRaS1wcWU3dzduX1VaX1BBVVR3V1luaGFTd0FGWUpIZXNxYjZQUGwtNzVHN3dsRzMwdWxOQ2FGTmY3UE93T00tbC1jbHVRUnh5bFRFYUpIV2VITVB6TkxVNzJGaW1vOTJLbHBmTWNzb3Z6THRNeGJoeW9peDdmOUZ0Z2RGMkVOMDgzd3BOQzhhQ19UM1VmM3R5V0VQWUV5VGEySWwzeFZ5WTR3bkhzMDRVcXVmeE5QdWRLeVRnNGlkaUg1dnMtVm1kamJ6UE9B?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_JR0ZLaTdRZVdUeEZ3RnV3oc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Alphabet запустила новую ИИ-модель для программирования",
+      "date": "19.11.2026",
+      "intro": "Компания Alphabet осуществила запуск новой специализированной искусственной интеллект-модели, ориентированной на задачи программирования и разработки программного обеспечения. Данный релиз состоялся 19 ноября 2026 года на фоне роста котировок акций технологического гиганта. Инструмент призван автоматизировать рутинные процессы написания кода и повысить эффективность разработчиков. Выход модели укрепляет позиции компании на рынке корпоративных ИИ-решений.",
+      "source_name": "Oninvest",
+      "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR2dVRVFEdWhmTTFpM1hzTFYtRi1ITlNiN2tHX19NQ2JBbk5oWTdVUWtXanRWUnRDV0F0SDZydXVDZWlWLU9VQVJBeU9VV0NiSUlJdW1DSGN5VnlxbFJjVzJuczBJempnLWE4bTdMbjdKMy1rQnM5NTBTb0lJdk14WWE4WFNCR0x1bDYxYlVwSUFOS1pmWFFaVUhJQTJwa3JJR0ZLaTdRZVdUeEZ3RnV3?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Доступ к новой ИИ-модели предоставляется через инфраструктурные платформы и сервисы Alphabet, предназначенные для разработчиков. Пользователям необходимо авторизоваться в системе корпоративного ПО для интеграции инструментов генерации кода в привычные среды разработки. Развертывание осуществляется в облачной среде без необходимости локальной установки тяжелых компонентов.",
+          "source_name": "Oninvest",
+          "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR2dVRVFEdWhmTTFpM1hzTFYtRi1ITlNiN2tHX19NQ2JBbk5oWTdVUWtXanRWUnRDV0F0SDZydXVDZWlWLU9VQVJBeU9VV0NiSUlJdW1DSGN5VnlxbFJjVzJuczBJempnLWE4bTdMbjdKMy1rQnM5NTBTb0lJdk14WWE4WFNCR0x1bDYxYlVwSUFOS1pmWFFaVUhJQTJwa3JJR0ZLaTdRZVdUeEZ3RnV3?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Инструмент решает задачи автоматического написания программного кода, поиска логических ошибок и рефакторинга существующих скриптов. Модель помогает разработчикам ускорить создание приложений и снизить количество синтаксических дефектов. Решение эффективно справляется с генерацией стандартных алгоритмов на различных языках программирования.",
+          "source_name": "Oninvest",
+          "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR2dVRVFEdWhmTTFpM1hzTFYtRi1ITlNiN2tHX19NQ2JBbk5oWTdVUWtXanRWUnRDV0F0SDZydXVDZWlWLU9VQVJBeU9VV0NiSUlJdW1DSGN5VnlxbFJjVzJuczBJempnLWE4bTdMbjdKMy1rQnM5NTBTb0lJdk14WWE4WFNCR0x1bDYxYlVwSUFOS1pmWFFaVUhJQTJwa3JJR0ZLaTdRZVdUeEZ3RnV3?oc=5"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "Использование модели регулируется внутренними тарифными планами и политикой доступа Alphabet для разработчиков. Продуктивність генерации кода зависит от сложности поставленной архитектурной задачи и полноты контекста. Корпоративным пользователям следует учитывать требования безопасности при передаче исходного кода во внешние облачные сервисы.",
+          "source_name": "Oninvest",
+          "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR2dVRVFEdWhmTTFpM1hzTFYtRi1ITlNiN2tHX19NQ2JBbk5oWTdVUWtXanRWUnRDV0F0SDZydXVDZWlWLU9VQVJBeU9VV0NiSUlJdW1DSGN5VnlxbFJjVzJuczBJempnLWE4bTdMbjdKMy1rQnM5NTBTb0lJdk14WWE4WFNCR0x1bDYxYlVwSUFOS1pmWFFaVUhJQTJwa3JJR0ZLaTdRZVdUeEZ3RnV3?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
       "id": "news_Nwd0RzdVVQWVJXYUIweGgoc5",
       "type": "news",
       "category": "misc",
@@ -387,6 +643,70 @@
           "text": "ЦБ РФ закладывает инфраструктурную базу для использования цифрового рубля в банковских кредитах и депозитах. Разработчики бухгалтерского ПО, в частности систем 1С, адаптируют учет операций под новые требования. Банки внедряют инструкции по открытию и пополнению цифровых счетов для физических лиц.",
           "source_name": "BUH.RU",
           "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZVlEaGJPWGlBS0dRb3d6WmxCU0FsRW9UX01UaFNwRjNnQmVFbWpMOWIzMFdEeXZnVzFDRTFRSGJ4bm5nVEU3cXowRENBTDZEcXhLVWhhNEVfTm1QTWRQVG9QbEZfWnlxLXRjSHRBTlRlemI1d1NXRjJaQ0dsQ3Q0b0lR?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_WRaOEU1X1F0SWxGWGpLQQoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Центробанк установил срок открытия счетов цифрового рубля для нерезидентов",
+      "date": "18.11.2026",
+      "intro": "Центральный банк России объявил, что нерезиденты получат возможность открывать счета цифрового рубля с ноября 2027 года. Соответствующее заявление было опубликовано 18 ноября 2026 года в рамках развития национальной цифровой валютной платформы. Мемера направлена на расширение трансграничных расчетов и интеграцию финансовой системы. Сроки установлены с учетом готовности инфраструктуры и нормативной базы.",
+      "source_name": "Ведомости",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOV0JsRXkzb29lYWVCb3p6b29IZnJuRnNoR3piYmpwdHRiUERMTEVGX29pSDE0cHoxbi1ROGYtbmJxRDB0TmxPOUZpdi0xZjkxY3JHMWtYampsYXBmYmRyU0c1eU5XZU9tTFd0RWhoWlJuOWRaOEU1X1F0SWxGWGpLQQ?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как получить доступ",
+          "text": "Нерезиденты смогут получить доступ к платформе цифрового рубля через уполномоченные коммерческие банки после ноября 2027 года. Процедура открытия счетов потребует прохождения процедур идентификации согласно российскому законодательству. Подключение будет осуществляться через мобильные приложения банков-участников.",
+          "source_name": "Ведомости",
+          "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOV0JsRXkzb29lYWVCb3p6b29IZnJuRnNoR3piYmpwdHRiUERMTEVGX29pSDE0cHoxbi1ROGYtbmJxRDB0TmxPOUZpdi0xZjkxY3JHMWtYampsYXBmYmRyU0c1eU5XZU9tTFd0RWhoWlJuOWRaOEU1X1F0SWxGWGpLQQ?oc=5"
+        },
+        {
+          "title": "Задачи и сценарии",
+          "text": "Счета цифрового рубля для нерезидентов предназначены для проведения быстрых трансграничных платежей и расчетов по внешнеторговым контрактам. Сценарий использования включает хранение средств в цифровой валюте и перевод их контрагентам без комиссий за межбанковские переводы. Инструмент снижает издержки при расчетах с иностранными партнерами.",
+          "source_name": "Ведомости",
+          "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOV0JsRXkzb29lYWVCb3p6b29IZnJuRnNoR3piYmpwdHRiUERMTEVGX29pSDE0cHoxbi1ROGYtbmJxRDB0TmxPOUZpdi0xZjkxY3JHMWtYampsYXBmYmRyU0c1eU5XZU9tTFd0RWhoWlJuOWRaOEU1X1F0SWxGWGpLQQ?oc=5"
+        },
+        {
+          "title": "Условия и ограничения",
+          "text": "До ноября 2027 года любые операции нерезидентов с цифровым рублем заблокированы до завершения этапов тестирования. Операции будут регулироваться валютным законодательством РФ и правилами платформы Банка России. На объемы переводов могут накладываться лимиты в целях противодействия отмыванию средств.",
+          "source_name": "Ведомости",
+          "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOV0JsRXkzb29lYWVCb3p6b29IZnJuRnNoR3piYmpwdHRiUERMTEVGX29pSDE0cHoxbi1ROGYtbmJxRDB0TmxPOUZpdi0xZjkxY3JHMWtYampsYXBmYmRyU0c1eU5XZU9tTFd0RWhoWlJuOWRaOEU1X1F0SWxGWGpLQQ?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_Z0V1p0OEtIenhIaTlsRmsoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "ЦБ РФ запланировал тестирование офлайн-платежей цифровыми рублями на осень 2027 года",
+      "date": "18.11.2026",
+      "intro": "Центральный банк Российской Федерации назначил тестирование офлайн-платежей с использованием цифрового рубля на осень 2027 года. Об этом стало известно 18 ноября 2026 года из официальных сообщений регулятора. Функция офлайн-оплаты позволит совершать транзакции при отсутствии подключения к интернету или мобильной связи. Это повысит надежность расчетов в труднодоступных районах и при сбоях связи.",
+      "source_name": "Интерфакс",
+      "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvLXZzS1Y1cXBnMXQ3OHVuUDlMQnM0VkJLLURyQVN5NVlyM0RqeDB2M25mQ3NPd1FKV0dGWVNaeEdfeW9tQUhObk82UHo0OFBMY1HSAUtBVV95cUxQVXVUVFE1b3l1bVlOTGo1eUlaS0FkR2JzWUgzb1hqeWJiZEhXd1AzS2NycEw4akh6YmRNa1Z0V1p0OEtIenhIaTlsRms?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Для проведения офлайн-платежа пользователю потребуется зарезервировать определенную сумму цифровых рублей на специальном защищенном чипе мобильного устройства. Запуск функции будет осуществляться через обновление мобильного приложения банка-участника. Подключение к сети интернет во время совершения такой транзакции не потребуется.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvLXZzS1Y1cXBnMXQ3OHVuUDlMQnM0VkJLLURyQVN5NVlyM0RqeDB2M25mQ3NPd1FKV0dGWVNaeEdfeW9tQUhObk82UHo0OFBMY1HSAUtBVV95cUxQVXVUVFE1b3l1bVlOTGo1eUlaS0FkR2JzWUgzb1hqeWJiZEhXd1AzS2NycEw4akh6YmRNa1Z0V1p0OEtIenhIaTlsRms?oc=5"
+        },
+        {
+          "title": "Задачи и сценарии",
+          "text": "Сценарий офлайн-платежа применяется в условиях отсутствия связи, например в подземном транспорте или отдаленных населенных пунктах. Перевод средств происходит напрямую между двумя устройствами с помощью беспроводных технологий. Система решает задачу обеспечения бесперебойности розничных платежей.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvLXZzS1Y1cXBnMXQ3OHVuUDlMQnM0VkJLLURyQVN5NVlyM0RqeDB2M25mQ3NPd1FKV0dGWVNaeEdfeW9tQUhObk82UHo0OFBMY1HSAUtBVV95cUxQVXVUVFE1b3l1bVlOTGo1eUlaS0FkR2JzWUgzb1hqeWJiZEhXd1AzS2NycEw4akh6YmRNa1Z0V1p0OEtIenhIaTlsRms?oc=5"
+        },
+        {
+          "title": "Условия и ограничения",
+          "text": "Осень 2027 года является датой начала тестовых испытаний, а не массового внедрения технологии. На офлайн-транзакции будут накладываться строгие лимиты по суммам для минимизации рисков мошенничества. Безопасность переводов без сети обеспечивается аппаратными средствами шифрования смартфона.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvLXZzS1Y1cXBnMXQ3OHVuUDlMQnM0VkJLLURyQVN5NVlyM0RqeDB2M25mQ3NPd1FKV0dGWVNaeEdfeW9tQUhObk82UHo0OFBMY1HSAUtBVV95cUxQVXVUVFE1b3l1bVlOTGo1eUlaS0FkR2JzWUgzb1hqeWJiZEhXd1AzS2NycEw4akh6YmRNa1Z0V1p0OEtIenhIaTlsRms?oc=5"
         }
       ],
       "model_name": ""
@@ -482,6 +802,70 @@
       "model_name": "Qwen4-Max"
     },
     {
+      "id": "news_4WmY1UmJfS2tJeEpVNW5Boc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Центробанк планирует внедрить цифровой рубль в кредиты и депозиты",
+      "date": "15.11.2026",
+      "intro": "Банк России анонсировал расширение функционала цифрового рубля на сферу кредитования и депозитных продуктов. Информация об этом появилась 15 ноября 2026 года и знаменует собой новый этап интеграции цифровой валюты в традиционный банковский сектор. Регулятор намерен предложить гражданам и бизнесу новые финансовые продукты на базе третьей формы денег. Инициатива меняет привычную структуру банковских услуг.",
+      "source_name": "Банки Юга.ру",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBJdnhoWC1JRXYyMGppUm1ZbDltWElGUjZEVUpSLXlMNzQ2MGVTQXY1YnZfT3JOb3Uxa3lQOWhCWGkwdlBnM0tTTGJPZWzSAVJBVV95cUxPT0w5WTVjQ3I4clNFbkJmRnZacGZpVkpZWTRCcnVZVlZPb0NDNmRYOXFDRjEzNDh4eHI5Yk1HZnNkX194WmY1UmJfS2tJeEpVNW5B?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как получить доступ",
+          "text": "Доступ к кредитам и депозитам в цифровых рублях будет предоставляться через клиентские интерфейсы коммерческих банков, интегрированных с платформой ЦБ. Пользователям потребуется открыть цифровой кошелек в мобильном приложении банка. Оформление продуктов будет происходить в цифровом формате без визита в отделение.",
+          "source_name": "Банки Юга.ру",
+          "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBJdnhoWC1JRXYyMGppUm1ZbDltWElGUjZEVUpSLXlMNzQ2MGVTQXY1YnZfT3JOb3Uxa3lQOWhCWGkwdlBnM0tTTGJPZWzSAVJBVV95cUxPT0w5WTVjQ3I4clNFbkJmRnZacGZpVkpZWTRCcnVZVlZPb0NDNmRYOXFDRjEzNDh4eHI5Yk1HZnNkX194WmY1UmJfS2tJeEpVNW5B?oc=5"
+        },
+        {
+          "title": "Задачи и сценарии",
+          "text": "Интеграция цифрового рубля в кредитование позволяет автоматизировать целевое расходование заемных средств с помощью смарт-контрактов. Депозиты в цифровой валюте обеспечат гражданам альтернативный способ хранения сбережений с прямой гарантией регулятора. Сценарии включают выдачу целевых кредитов бизнесу под строгим контролем условий.",
+          "source_name": "Банки Юга.ру",
+          "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBJdnhoWC1JRXYyMGppUm1ZbDltWElGUjZEVUpSLXlMNzQ2MGVTQXY1YnZfT3JOb3Uxa3lQOWhCWGkwdlBnM0tTTGJPZWzSAVJBVV95cUxPT0w5WTVjQ3I4clNFbkJmRnZacGZpVkpZWTRCcnVZVlZPb0NDNmRYOXFDRjEzNDh4eHI5Yk1HZnNkX194WmY1UmJfS2tJeEpVNW5B?oc=5"
+        },
+        {
+          "title": "Условия и ограничения",
+          "text": "Внедрение банковских продуктов на базе цифрового рубля зависит от готовности технологической инфраструктуры кредитных организаций. Условия кредитования и начисления процентов будут регулироваться договорами с банками-участниками. Могут действовать ограничения на досрочное погашение цифровых кредитов через смарт-контракты.",
+          "source_name": "Банки Юга.ру",
+          "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBJdnhoWC1JRXYyMGppUm1ZbDltWElGUjZEVUpSLXlMNzQ2MGVTQXY1YnZfT3JOb3Uxa3lQOWhCWGkwdlBnM0tTTGJPZWzSAVJBVV95cUxPT0w5WTVjQ3I4clNFbkJmRnZacGZpVkpZWTRCcnVZVlZPb0NDNmRYOXFDRjEzNDh4eHI5Yk1HZnNkX194WmY1UmJfS2tJeEpVNW5B?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_qcThETEJPYmh3NnBPdDRRoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Google представила новую ИИ-модель Gemini 4 Hydrogen",
+      "date": "13.11.2026",
+      "intro": "Компания Google официально представила новую генеративную ИИ-модель под названием Gemini 4 Hydrogen. Анонс состоялся 13 ноября 2026 года и привлек внимание экспертного сообщества благодаря развитию линейки фирменных нейросетей. Модель призвана расширить возможности экосистемы Google в сфере обработки мультимодальных данных. Релиз отражает общую тенденцию на усложнение архитектур современных языковых систем.",
+      "source_name": "Meduza",
+      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPa0txSUQzNXpWQVFsbWdYRHJPWmRScWtNQ1BFalVuSEpXelVwbXRuSTJmVkJYWkN5YjJQdE9pZnlkR19oRjczMGxzbzZmY2laa2lfSERxaEF5Qldrc3FMdjFqTDF1cC1UUHAxMFRSWTZaUzZ3UHZ1amtPRm5mdVotNFRhQVhjR2VKems2WlVNNNIBlAFBVV95cUxNejVPS1FuMk8tVUpNNjhmdmRKMXNhcHhaYlNVX2JaYTBhQ3FZNHVaN2VjX2VMNU1OLURuSlBSbjRUdXpuTVRzOGhwbm4wMk5HZndoc01BRTl1QzYzQWw2NHJaTkJTWlp2bVJPTWpWb2x5ZXFhZXQtWkNLM0ctbjNBczg0M0xqcThETEJPYmh3NnBPdDRR?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Интеграция Gemini 4 Hydrogen реализуется через официальные интерфейсы программирования (API) и облачные сервисы Google Cloud. Инженерам доступно подключение модели к рабочим процессам посредством стандартных библиотек разработчика. Для тестирования функционала можно использовать внутренние песочницы компании.",
+          "source_name": "Meduza",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPa0txSUQzNXpWQVFsbWdYRHJPWmRScWtNQ1BFalVuSEpXelVwbXRuSTJmVkJYWkN5YjJQdE9pZnlkR19oRjczMGxzbzZmY2laa2lfSERxaEF5Qldrc3FMdjFqTDF1cC1UUHAxMFRSWTZaUzZ3UHZ1amtPRm5mdVotNFRhQVhjR2VKems2WlVNNNIBlAFBVV95cUxNejVPS1FuMk8tVUpNNjhmdmRKMXNhcHhaYlNVX2JaYTBhQ3FZNHVaN2VjX2VMNU1OLURuSlBSbjRUdXpuTVRzOGhwbm4wMk5HZndoc01BRTl1QzYzQWw2NHJaTkJTWlp2bVJPTWpWb2x5ZXFhZXQtWkNLM0ctbjNBczg0M0xqcThETEJPYmh3NnBPdDRR?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Модель ориентирована на решение широкого спектра задач по обработке текстов, анализу больших объемов информации и мультимодальному синтезу. Пользователи могут использовать нейросеть для автоматизации бизнес-процессов, аналитики данных и создания контента. Система эффективно справляется со сложными логическими цепочками и многоступенчатыми инструкциями.",
+          "source_name": "Meduza",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPa0txSUQzNXpWQVFsbWdYRHJPWmRScWtNQ1BFalVuSEpXelVwbXRuSTJmVkJYWkN5YjJQdE9pZnlkR19oRjczMGxzbzZmY2laa2lfSERxaEF5Qldrc3FMdjFqTDF1cC1UUHAxMFRSWTZaUzZ3UHZ1amtPRm5mdVotNFRhQVhjR2VKems2WlVNNNIBlAFBVV95cUxNejVPS1FuMk8tVUpNNjhmdmRKMXNhcHhaYlNVX2JaYTBhQ3FZNHVaN2VjX2VMNU1OLURuSlBSbjRUdXpuTVRzOGhwbm4wMk5HZndoc01BRTl1QzYzQWw2NHJaTkJTWlp2bVJPTWpWb2x5ZXFhZXQtWkNLM0ctbjNBczg0M0xqcThETEJPYmh3NnBPdDRR?oc=5"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "Доступ к модели предоставляется на условиях коммерческой лицензии Google с установленными лимитами на количество запросов в минуту. Параметры токенизации и стоимость использования зависят от выбранного тарифного плана в облачной консоли. Использование модели регламентируется правилами безопасности и условиями обработки данных разработчика.",
+          "source_name": "Meduza",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPa0txSUQzNXpWQVFsbWdYRHJPWmRScWtNQ1BFalVuSEpXelVwbXRuSTJmVkJYWkN5YjJQdE9pZnlkR19oRjczMGxzbzZmY2laa2lfSERxaEF5Qldrc3FMdjFqTDF1cC1UUHAxMFRSWTZaUzZ3UHZ1amtPRm5mdVotNFRhQVhjR2VKems2WlVNNNIBlAFBVV95cUxNejVPS1FuMk8tVUpNNjhmdmRKMXNhcHhaYlNVX2JaYTBhQ3FZNHVaN2VjX2VMNU1OLURuSlBSbjRUdXpuTVRzOGhwbm4wMk5HZndoc01BRTl1QzYzQWw2NHJaTkJTWlp2bVJPTWpWb2x5ZXFhZXQtWkNLM0ctbjNBczg0M0xqcThETEJPYmh3NnBPdDRR?oc=5"
+        }
+      ],
+      "model_name": "Gemini 4 Hydrogen"
+    },
+    {
       "id": "news_5YcTNFVGZjZ0NMX1NtelUoc5",
       "type": "news",
       "category": "misc",
@@ -506,6 +890,38 @@
         }
       ],
       "model_name": ""
+    },
+    {
+      "id": "news_BYzBHblVibkxmZ0t3QUZ0oc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Выход предварительной версии Qwen4-Max-Preview",
+      "date": "12.11.2026",
+      "intro": "12 ноября 2026 года состоялся релиз предварительной версии крупной языковой модели Qwen4-Max-Preview. Выход этого превью-релиза позволяет разработчикам протестировать передовые возможности архитектуры на ранних этапах. Модель позиционируется как высокопроизводительное решение для сложных аналитических задач. Появление версии расширяет выбор доступных на рынке базовых нейросетей.",
+      "source_name": "Хабр",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ZelFNaDRxY3dxQW5fa1NlcDk4MmNoVVNpOUt0dkY4YVRlMDhlSjUzM19EWEVzWS1Mcks0VmlHNDZ6OVBldFlBV0kwSVNYbEs1MkRwTzI5T2dYMzhXanVmS2RDajZSWTTSAVhBVV95cUxNSE5YYkFvUjlneU1IM0txQklZbF9nT1ZkYWNnYzY2ckNjWmRFNk55LXBwMlBacDNVWmo4elpudlA0ZVJoZ1BjUFRBYzBHblVibkxmZ0t3QUZ0?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Получить доступ к Qwen4-Max-Preview можно через специализированные платформы разработчиков и открытые репозитории, поддерживающие запуск превью-версий. Для развертывания требуется настроить окружение согласно технической документации релиза. Тестирование возможно как через облачное API, так и путем скачивания весов для локального запуска на совместимом оборудовании.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ZelFNaDRxY3dxQW5fa1NlcDk4MmNoVVNpOUt0dkY4YVRlMDhlSjUzM19EWEVzWS1Mcks0VmlHNDZ6OVBldFlBV0kwSVNYbEs1MkRwTzI5T2dYMzhXanVmS2RDajZSWTTSAVhBVV95cUxNSE5YYkFvUjlneU1IM0txQklZbF9nT1ZkYWNnYzY2ckNjWmRFNk55LXBwMlBacDNVWmo4elpudlA0ZVJoZ1BjUFRBYzBHblVibkxmZ0t3QUZ0?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Предварительная версия предназначена для оценки возможностей генерации текста, перевода и аналитической обработки данных. Модель помогает в решении исследова中ских задач, требующих глубокого понимания контекста и работы со сложными структурами. Инженеры используют превью для бенчмаркинга и проверки гипотез перед внедрением в продакшн.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ZelFNaDRxY3dxQW5fa1NlcDk4MmNoVVNpOUt0dkY4YVRlMDhlSjUzM19EWEVzWS1Mcks0VmlHNDZ6OVBldFlBV0kwSVNYbEs1MkRwTzI5T2dYMzhXanVmS2RDajZSWTTSAVhBVV95cUxNSE5YYkFvUjlneU1IM0txQklZbF9nT1ZkYWNnYzY2ckNjWmRFNk55LXBwMlBacDNVWmo4elpudlA0ZVJoZ1BjUFRBYzBHblVibkxmZ0t3QUZ0?oc=5"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "Поскольку модель выпущена в статусе Preview, ее стабильность и производительность могут варьироваться в процессе нагрузочного тестирования. Условия использования регулируются лицензионным соглашением создателей для предварительных версий ПО. Могут действовать ограничения на коммерческое применение необработанных превью-весов.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ZelFNaDRxY3dxQW5fa1NlcDk4MmNoVVNpOUt0dkY4YVRlMDhlSjUzM19EWEVzWS1Mcks0VmlHNDZ6OVBldFlBV0kwSVNYbEs1MkRwTzI5T2dYMzhXanVmS2RDajZSWTTSAVhBVV95cUxNSE5YYkFvUjlneU1IM0txQklZbF9nT1ZkYWNnYzY2ckNjWmRFNk55LXBwMlBacDNVWmo4elpudlA0ZVJoZ1BjUFRBYzBHblVibkxmZ0t3QUZ0?oc=5"
+        }
+      ],
+      "model_name": "Qwen4-Max-Preview"
     },
     {
       "id": "news_5sMTJDZUtFX2hQbjdSeVEoc5",
@@ -592,6 +1008,70 @@
       "model_name": ""
     },
     {
+      "id": "news_MakRUVGVaQVZXYnhsSk9moc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Meta адаптировала свою самую маленькую модель для ИИ-агентов",
+      "date": "10.11.2026",
+      "intro": "Компания Meta переквалифицировала свою компактную модель в универсальную рабочую лошадку для автономных ИИ-агентов. Новость была опубликована 10 ноября 2026 года и отражает тренд на оптимизацию легковесных нейросетей. Шаг позволяет эффективно запускать интеллектуальных агентов на периферийных устройствах с ограниченными ресурсами. Решение снижает вычислительные затраты на поддержание автономных систем.",
+      "source_name": "Хабр",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5IbnE3dDdrdjhZRFBHQ1dTRWgxYkdGWURZSDAxN184VTJkb0FZUlNEbFFlNWdfTzFtOV9iXzR2LWd4NmQ2T0VhbllrSmliQ3NySlNGeV95V05vWDhTVFpFdFlZWkhYa3fSAVhBVV95cUxNTUdieVJXS3F3SHJkaTJFb1M4Q1lZYkQ3bndPdzBKQ0p3OGp5UnhXbUEyVl9mRlJBR1ZlT3otLVpqRU9TTzdJX0tMakRUVGVaQVZXYnhsSk9m?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Легковесную модель можно развернуть на локальных серверах или мобильных устройствах, используя стандартные фреймворки для инференса. Для интеграции в агентские архитектуры разработчики подключают ее через легковесные API-шлюзы. Процесс установки не требует массивных кластеров графических ускорителей.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5IbnE3dDdrdjhZRFBHQ1dTRWgxYkdGWURZSDAxN184VTJkb0FZUlNEbFFlNWdfTzFtOV9iXzR2LWd4NmQ2T0VhbllrSmliQ3NySlNGeV95V05vWDhTVFpFdFlZWkhYa3fSAVhBVV95cUxNTUdieVJXS3F3SHJkaTJFb1M4Q1lZYkQ3bndPdzBKQ0p3OGp5UnhXbUEyVl9mRlJBR1ZlT3otLVpqRU9TTzdJX0tMakRUVGVaQVZXYnhsSk9m?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Модель эффективно управляет рутинными цепочками действий автономных агентов, координирует вызовы внешних инструментов и обрабатывает короткие текстовые запросы. Система подходит для построения диалоговых интерфейсов умного дома и мобильных ассистентов. Агенты на базе этой модели способны выполнять автоматизированные многошаговые задачи в реальном времени.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5IbnE3dDdrdjhZRFBHQ1dTRWgxYkdGWURZSDAxN184VTJkb0FZUlNEbFFlNWdfTzFtOV9iXzR2LWd4NmQ2T0VhbllrSmliQ3NySlNGeV95V05vWDhTVFpFdFlZWkhYa3fSAVhBVV95cUxNTUdieVJXS3F3SHJkaTJFb1M4Q1lZYkQ3bndPdzBKQ0p3OGp5UnhXbUEyVl9mRlJBR1ZlT3otLVpqRU9TTzdJX0tMakRUVGVaQVZXYnhsSk9m?oc=5"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "Малый размер модели накладывает ограничения на объем обрабатываемого за раз контекста и точность решения сложных логических задач. Применение регулируется условиями открытой лицензии Meta для исследовательских и коммерческих целей. Разработчикам необходимо учитывать риск галлюцинаций при выполнении нестандартных агентских сценариев.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5IbnE3dDdrdjhZRFBHQ1dTRWgxYkdGWURZSDAxN184VTJkb0FZUlNEbFFlNWdfTzFtOV9iXzR2LWd4NmQ2T0VhbllrSmliQ3NySlNGeV95V05vWDhTVFpFdFlZWkhYa3fSAVhBVV95cUxNTUdieVJXS3F3SHJkaTJFb1M4Q1lZYkQ3bndPdzBKQ0p3OGp5UnhXbUEyVl9mRlJBR1ZlT3otLVpqRU9TTzdJX0tMakRUVGVaQVZXYnhsSk9m?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_mFKcUpCdk9fOUNpcDY3Xwoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Релиз Unreal Engine 5.9 с интеграцией инструментов искусственного интеллекта",
+      "date": "10.11.2026",
+      "intro": "Состоялся релиз игрового движка Unreal Engine 5.9, который принес значительное количество встроенных ИИ-функций и разделил игровое сообщество. Обновление было официально представлено 10 ноября 2026 года и вызвало дискуссии среди разработчиков игр. Новые инструменты автоматизируют создание контента и оптимизируют пайплайны разработки. Апдейт знаменует собой глубокую интеграцию нейросетевых технологий в стандартные процессы создания трехмерных миров.",
+      "source_name": "Creative Bloq",
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVUpSSl9Pc3RGREplUFM3ZENfb3RsYXVrWHQ0cTBNbXM0UmFUVHpIMmR0bi1zZmRfb3BzVkl4X1dRMjlWN2dlZnBnMnpKWFBSVUJhd1RDb2MydlFudDRoRF9PS3B6cG85dk85cHhqYXNneFY4LXcyVXg2UXdyMnAxYXNILUZqdjNQZmFKcUpCdk9fOUNpcDY3Xw?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Обновление Unreal Engine 5.9 доступно для скачивания через официальный лаунчер Epic Games для зарегистрированных разработчиков. Для активации ИИ-модулей в редакторе требуется проверить системные требования и подключить необходимые плагины в настройках проекта. Установка движка производится поверх предыдущих версий с возможностью миграции проектов.",
+          "source_name": "Creative Bloq",
+          "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVUpSSl9Pc3RGREplUFM3ZENfb3RsYXVrWHQ0cTBNbXM0UmFUVHpIMmR0bi1zZmRfb3BzVkl4X1dRMjlWN2dlZnBnMnpKWFBSVUJhd1RDb2MydlFudDRoRF9PS3B6cG85dk85cHhqYXNneFY4LXcyVXg2UXdyMnAxYXNILUZqdjNQZmFKcUpCdk9fOUNpcDY3Xw?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Инструменты движка автоматизируют генерацию текстур, анимацию персонажей, создание промежуточных кадров и оптимизацию геометрии сцен. Разработчики могут использовать ИИ для ускорения рутинных задач левел-дизайна и процедурной генерации окружения. Это позволяет сократить время на прототипирование игровых уровней.",
+          "source_name": "Creative Bloq",
+          "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVUpSSl9Pc3RGREplUFM3ZENfb3RsYXVrWHQ0cTBNbXM0UmFUVHpIMmR0bi1zZmRfb3BzVkl4X1dRMjlWN2dlZnBnMnpKWFBSVUJhd1RDb2MydlFudDRoRF9PS3B6cG85dk85cHhqYXNneFY4LXcyVXg2UXdyMnAxYXNILUZqdjNQZmFKcUpCdk9fOUNpcDY3Xw?oc=5"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "Использование новых ИИ-функций требует наличия производительных видеокарт с поддержкой аппаратного ускорения нейросетей. Лицензирование движка подчиняется стандартным условиям Epic Games для коммерческой разработки видеоигр. Несогласие части разработчиков с ИИ-ориентированностью обновления связано с вопросами авторских прав на обучающие данные.",
+          "source_name": "Creative Bloq",
+          "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVUpSSl9Pc3RGREplUFM3ZENfb3RsYXVrWHQ0cTBNbXM0UmFUVHpIMmR0bi1zZmRfb3BzVkl4X1dRMjlWN2dlZnBnMnpKWFBSVUJhd1RDb2MydlFudDRoRF9PS3B6cG85dk85cHhqYXNneFY4LXcyVXg2UXdyMnAxYXNILUZqdjNQZmFKcUpCdk9fOUNpcDY3Xw?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
       "id": "news_mQ0U4eXVqbkF3WUtDN1JRoc5",
       "type": "news",
       "category": "ai",
@@ -658,7 +1138,7 @@
       "announce_date": "02.12.2026",
       "observe_until": "30.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-03T13:42:35.170423+03:00",
+      "last_checked": "2026-12-04T16:55:18.018423+03:00",
       "seen_urls": [],
       "checks": [],
       "id": "rev_30f724dade4e",
@@ -671,7 +1151,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-03T13:42:35.170423+03:00",
+      "last_checked": "2026-12-04T16:55:18.018423+03:00",
       "seen_urls": [],
       "checks": [],
       "id": "rev_b73317f2239e",
@@ -685,7 +1165,7 @@
       "announce_date": "11.11.2026",
       "observe_until": "09.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-03T14:56:49.941440+03:00",
+      "last_checked": "2026-12-04T16:55:18.018423+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -911,14 +1391,53 @@
       ],
       "pending": [],
       "checks": []
+    },
+    {
+      "id": "rev_1b6fdd8ccb39",
+      "model": "Qwen4-Max-Preview",
+      "announce_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ZelFNaDRxY3dxQW5fa1NlcDk4MmNoVVNpOUt0dkY4YVRlMDhlSjUzM19EWEVzWS1Mcks0VmlHNDZ6OVBldFlBV0kwSVNYbEs1MkRwTzI5T2dYMzhXanVmS2RDajZSWTTSAVhBVV95cUxNSE5YYkFvUjlneU1IM0txQklZbF9nT1ZkYWNnYzY2ckNjWmRFNk55LXBwMlBacDNVWmo4elpudlA0ZVJoZ1BjUFRBYzBHblVibkxmZ0t3QUZ0?oc=5",
+      "announce_title": "Выход предварительной версии Qwen4-Max-Preview",
+      "announce_date": "12.11.2026",
+      "observe_until": "10.12.2026",
+      "status": "наблюдение",
+      "last_checked": "2026-12-04T16:55:18.018423+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    },
+    {
+      "id": "rev_831dbf3565be",
+      "model": "GLM-5.4",
+      "announce_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE93akhoLWwwNFBvT285ZE5NakZzaUdTRVNRMUNESkY1dXh2WDJIaVEzdk1vZm4xY3B1aHNmWU85UU5ZMDUzMmpDbXpYVTNuQdIBWEFVX3lxTE5ad00yXzV2X01sdTJCczZaaUw3Wmh6NUdnT0NweUE4bUtzVFBudDVFQVAxUU5GNTVseEVNMEVZdUZBR1BtWERkTF9HaGlaZVBVZmxYS2JnU0Y?oc=5",
+      "announce_title": "Z.ai выпустила модель GLM-5.4 с двукратным прогоном слоев",
+      "announce_date": "24.11.2026",
+      "observe_until": "22.12.2026",
+      "status": "наблюдение",
+      "last_checked": "2026-12-04T16:55:18.018423+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    },
+    {
+      "id": "rev_018b9e476d34",
+      "model": "Мира",
+      "announce_url": "https://bankinform.ru/news/144009",
+      "announce_title": "Сбер запустил первое в мире приложение с ИИ для перевода русского жестового языка",
+      "announce_date": "04.12.2026",
+      "observe_until": "01.01.2027",
+      "status": "наблюдение",
+      "last_checked": "2026-12-04T16:55:18.018423+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
     }
   ],
   "gemini_budget": {
     "date": "04.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 2,
-      "gemini-3.8-flash": 6,
-      "gemini-3.6-flash": 4
+      "gemini-3.5-flash-lite": 4,
+      "gemini-3.8-flash": 8,
+      "gemini-3.6-flash": 6
     },
     "limits": {
       "gemini-3.8-flash": 20,
