@@ -360,7 +360,7 @@ def call_gemini(prompt, models):
                     return json.loads(text)
             except Exception as e:
                 print(f"Gemini fallback from {model} (try {attempt + 1}): {e}")
-                if attempt == 0 and ("503" in str(e) or "timed out" in str(e).lower()):
+                if attempt == 0 and ("503" in str(e) or "timed out" in str(e).lower() or "Unterminated" in str(e) or "Expecting" in str(e) or "Extra data" in str(e)):
                     time.sleep(3)
                 else:
                     break
@@ -979,12 +979,14 @@ def search_candidates(model, days=None, after=None):
         else:
             since_dt = datetime.now(timezone.utc) - timedelta(days=days)
         url = ("https://hn.algolia.com/api/v1/search_by_date?query=" + urllib.parse.quote_plus(model)
-               + "&tags=story&numericFilters=" + urllib.parse.quote_plus(f"created_at_i>{int(since_dt.timestamp())}"))
+               + "&tags=story&hitsPerPage=50")
         for h in json.loads(http_get(url, timeout=12)).get("hits", []):
             link = h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}"
             try:
                 pub_dt = datetime.fromisoformat(str(h.get("created_at", "")).replace("Z", "+00:00"))
             except Exception:
+                continue
+            if pub_dt < since_dt:
                 continue
             found.append({
                 "url": link,
@@ -1122,6 +1124,7 @@ def fetch_github_dev(existing_items):
     except Exception as e:
         print(f"GitHub search error: {e}")
         return kept
+    print(f"GitHub repos returned: {len(data.get('items', []))}")
     for repo in data.get("items", []):
         rid = "dev_" + str(repo.get("id"))
         if rid in seen or rid in DELETED_IDS:
@@ -1220,12 +1223,20 @@ def fetch_lite_items(existing_items):
         except Exception as e:
             print(f"  lite download error: {e}")
             continue
-        if len(c.get("full_text", "")) < 400:
+        text_len = len(c.get("full_text", ""))
+        if text_len < 400:
+            print(f"  lite skip (короткий текст {text_len}): {c.get('url', '')[:90]}")
             continue
         calls += 1
         res = lite_describe(c)
-        if res and res["id"] not in DELETED_IDS:
-            kept.append(res)
+        if not res:
+            print(f"  lite skip (модель: политика или короткое описание): {c.get('url', '')[:90]}")
+            continue
+        if res["id"] in DELETED_IDS:
+            print(f"  lite skip (скрыто ✓): {c.get('url', '')[:90]}")
+            continue
+        print(f"  lite OK [{res['category']}]: {res['title'][:70]}")
+        kept.append(res)
     print(f"Lite items: {len(kept)}")
     return kept
 
