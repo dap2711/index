@@ -1,5 +1,5 @@
 {
-  "updated_at": "04.12.2026 10:49 МСК",
+  "updated_at": "04.12.2026 11:44 МСК",
   "items": [
     {
       "id": "news_rcehabrahabrutmmediumrss",
@@ -26,6 +26,110 @@
         }
       ],
       "model_name": "Qwen 4–35B–A3B"
+    },
+    {
+      "id": "news_rcehabrahabrutmmediumrss",
+      "type": "news",
+      "category": "ai",
+      "title": "Alibaba выпустила MoE-модель Qwen4-35B-A3B с поддержкой миллионного контекста",
+      "date": "04.12.2026",
+      "intro": "Компания Alibaba выпустила мультимодальную ИИ-модель Qwen4-35B-A3B на архитектуре Mixture of Experts (MoE). Релиз состоялся в декабре 2026 года наряду с анонсом конкурирующей системы MiniMax M4. Главной технической особенностью модели является поддержка контекстного окна до 1 млн токенов и открытая лицензия Apache 2.0. Веса уже опубликованы на платформах Hugging Face и ModelScope для свободного использования разработчиками.",
+      "source_name": "Habr AI & Dev",
+      "source_url": "https://habr.com/ru/companies/bothub/articles/1115790/?utm_campaign=1115790&utm_source=habrahabr&utm_medium=rss",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как получить доступ",
+          "text": "Веса модели Qwen4-35B-A3B доступны для скачивания на репозиториях Hugging Face и ModelScope. Благодаря применению архитектуры MoE с небольшим числом активных параметров модель подходит для локального развёртывания на аппаратных средствах пользователя. Лицензия Apache 2.0 позволяет использовать ее в коммерческих целях.",
+          "source_name": "Habr AI & Dev",
+          "source_url": "https://habr.com/ru/companies/bothub/articles/1115790/?utm_campaign=1115790&utm_source=habrahabr&utm_medium=rss"
+        },
+        {
+          "title": "Какие задачи решает",
+          "text": "Модель обрабатывает длинные текстовые документы объемом до миллиона токенов, а также мультимодальный контент, включая изображения и видео. Архитектура поддерживает сложные агентные сценарии взаимодействия. Система эффективна при анализе больших массивов неструктурированных данных.",
+          "source_name": "Habr AI & Dev",
+          "source_url": "https://habr.com/ru/companies/bothub/articles/1115790/?utm_campaign=1115790&utm_source=habrahabr&utm_medium=rss"
+        }
+      ],
+      "model_name": "Qwen4-35B-A3B"
+    },
+    {
+      "id": "news_rcehabrahabrutmmediumrss",
+      "type": "news",
+      "category": "ai",
+      "title": "Yandex Security запустила инструмент Yandex AI Pentester для автоматического поиска уязвимостей",
+      "date": "04.12.2026",
+      "intro": "Подразделение Yandex Security выпустило решение Yandex AI Pentester для непрерывного тестирования корпоративной инфраструктуры на проникновение. Продукт представлен 4 декабря 2026 года в ответ на рост числа атак с использованием автономных ИИ-агентов. Решение автоматизирует поиск уязвимостей в веб-приложениях, API и нейросетевых функциях. В настоящее время система поставляется по лицензии для локального развертывания on-premises.",
+      "source_name": "Habr (ИИ и разработка)",
+      "source_url": "https://habr.com/ru/articles/1115786/?utm_campaign=1115786&utm_source=habrahabr&utm_medium=rss",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как развернуть систему",
+          "text": "Продукт доступен по корпоративной лицензии для установки непосредственно в инфраструктуре заказчика по модели on-premises. Запуск облачной SaaS-версии запланирован на первый квартал 2027 года. Решение поддерживает интеграцию с локальными и облачными ИИ-моделями от любых доверенных вендоров.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/articles/1115786/?utm_campaign=1115786&utm_source=habrahabr&utm_medium=rss"
+        },
+        {
+          "title": "Что проверяет пентестер",
+          "text": "Система автоматизирует тестирование веб-приложений, интерфейсов API и встроенных ИИ-функций. Сканирование выявляет классические уязвимости вроде SQL-инъекций, а также специфические угрозы для нейросетей, включая манипуляции с промптами. Четыре уровня контроля защищают клиентскую инфраструктуру от случайного удаления данных или изменения паролей со стороны ИИ-агента.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/articles/1115786/?utm_campaign=1115786&utm_source=habrahabr&utm_medium=rss"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_rcehabrahabrutmmediumrss",
+      "type": "news",
+      "category": "ai",
+      "title": "Яндекс переписал платформу агентов Алисы AI, сократив задержку ответа до 250 мс",
+      "date": "04.12.2026",
+      "intro": "Команда Яндекса завершила переработку платформы Agent Transport System (ATS), обеспечивающей взаимодействие агентов и инструментов голосового помощника Алиса. Опубликованный 4 декабря 2026 года отчет описывает переход от архитектуры на базе Temporal к прямому взаимодействию через двунаправленные gRPC-стримы и топики YDB. В результате оптимизации время ожидания простых запросов в сложных режимах вроде «Действуй!» и «Эксперт» сократилось с одной секунды до 230–250 мс.",
+      "source_name": "Habr (ИИ и разработка)",
+      "source_url": "https://habr.com/ru/companies/yandex/articles/1115528/?utm_campaign=1115528&utm_source=habrahabr&utm_medium=rss",
+      "image": "https://habrastorage.org/extt/f7/d1/85/f7d185399e7ed08111d769c6fbabb77c.png",
+      "bullets": [
+        {
+          "title": "Архитектурные изменения",
+          "text": "Разработчики убрали промежуточный движок Temporal из цепочки дочерних вызовов инструментов, устранив накладные расходы на персистентное логирование каждого шага. Передача данных между сервисами переведена на двунаправленные gRPC-стримы и топики YDB вместо связки Temporal и Redis. Это позволило снизить накладные расходы на запуск каждого дочернего вызова со 100–130 мс до минимальных значений.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/companies/yandex/articles/1115528/?utm_campaign=1115528&utm_source=habrahabr&utm_medium=rss"
+        },
+        {
+          "title": "Эффект оптимизации",
+          "text": "Бенчмарки показали сокращение общего времени ожидания ответа клиентом с 0,6–1,0 секунды до 230–250 мс в диапазоне p50–p90 для базовых сценариев. При этом код самих агентов менять не потребовалось, так как изменения затронули исключительно внутренний транспортный слой ATS. Платформа сохранила отказоустойчивость при обработке распределенных задач.",
+          "source_name": "Habr (ИИ и разработка)",
+          "source_url": "https://habr.com/ru/companies/yandex/articles/1115528/?utm_campaign=1115528&utm_source=habrahabr&utm_medium=rss"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_psbankinformrunews143999",
+      "type": "news",
+      "category": "misc",
+      "title": "Сбер вернул бесконтактную оплату на умные часы Apple Watch через технологию «Вжух»",
+      "date": "04.12.2026",
+      "intro": "ПАО «Сбербанк» возобновил сервис бесконтактной оплаты на смарт-часах Apple Watch с помощью собственной технологии «Вжух». О запуске сервиса было объявлено 4 декабря 2026 года. Решение работает без подключения к интернету и смартфону на терминалах Сбербанка и других банков, поддерживающих технологию. За девять месяцев 2026 года число пользователей «Вжуха» достигло 7,5 млн человек.",
+      "source_name": "БанкИнформСервис",
+      "source_url": "https://bankinform.ru/news/143999",
+      "image": "https://bankinform.ru/images/share/news/143999",
+      "bullets": [
+        {
+          "title": "Как настроить оплату",
+          "text": "Для подключения сервиса необходимо скачать отдельное приложение Сбера на iPhone и связать его с часами. При первой настройке пользователь выбирает банковские карты платежных систем «Мир», Visa или Mastercard для привязки. В приложении можно задать лимиты покупок без подтверждения и настроить дизайн карт.",
+          "source_name": "БанкИнформСервис",
+          "source_url": "https://bankinform.ru/news/143999"
+        },
+        {
+          "title": "Системные требования",
+          "text": "Технология поддерживается на часах Apple Watch Series 4 и новее, а также на моделях SE и Ultra всех поколений под управлением операционной системы watchOS 10 или выше. На кассе достаточно нажать на специальный виджет на циферблате часов и поднести устройство к терминалу без разблокировки.",
+          "source_name": "БанкИнформСервис",
+          "source_url": "https://bankinform.ru/news/143999"
+        }
+      ],
+      "model_name": ""
     },
     {
       "id": "news_2c4LUtKLVJaNUVFT1owUQoc5",
@@ -106,6 +210,32 @@
       "model_name": "Claude"
     },
     {
+      "id": "news_0R2JoQ2VfM3FFSGlXUHFnoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Google представила линейку ИИ-моделей Gemini 4 с поддержкой Live-перевода",
+      "date": "03.12.2026",
+      "intro": "Компания Google расширила линейку моделей четвертого поколения, выпустив версии Gemini 4 Hydrogen, Gemini 4 Neon, а также функционал Gemini 4 Live и Live Translate. Релизы состоялись в ноябре и декабре 2026 года в рамках быстрого обновления продуктовой линейки корпорации. Новые инструменты ориентированы на улучшение интерактивного взаимодействия и голосового перевода в реальном времени. Развертывание охватывает пользовательские и облачные сервисы экосистемы Google.",
+      "source_name": "Andro-News",
+      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQUVELTVac2RFcG11UGg4SmJFYUM0dFhTV05ySV8xal9vMV9sMjlVQVdhZk92Qi1iOUJuOERIY1NRNWNjOXZJZHhQb0NxYl9lTUlpTXVyOUd6blpPOGp5OTFzSEIyVVYtYjlWbF9HYzdhTTR0R2JoQ2VfM3FFSGlXUHFn?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Функции Gemini 4 Live и Live Translate доступны непосредственно в экосистеме сервисов Google. Пользователи могут активировать голосовой режим общения и синхронный перевод через интерфейс мобильных приложений и фирменных устройств. Дополнительная настройка оборудования не требуется.",
+          "source_name": "Andro-News",
+          "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQUVELTVac2RFcG11UGg4SmJFYUM0dFhTV05ySV8xal9vMV9sMjlVQVdhZk92Qi1iOUJuOERIY1NRNWNjOXZJZHhQb0NxYl9lTUlpTXVyOUd6blpPOGp5OTFzSEIyVVYtYjlWbF9HYzdhTTR0R2JoQ2VfM3FFSGlXUHFn?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Инструменты решают задачи устного синхронного перевода речи и непрерывного голосового диалога с ИИ. Модели обрабатывают аудиопотоки в реальном времени, обеспечивая низкую задержку ответа. Сценарии включают преодоление языкового барьера при живом общении и интерактивные консультации.",
+          "source_name": "Andro-News",
+          "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQUVELTVac2RFcG11UGg4SmJFYUM0dFhTV05ySV8xal9vMV9sMjlVQVdhZk92Qi1iOUJuOERIY1NRNWNjOXZJZHhQb0NxYl9lTUlpTXVyOUd6blpPOGp5OTFzSEIyVVYtYjlWbF9HYzdhTTR0R2JoQ2VfM3FFSGlXUHFn?oc=5"
+        }
+      ],
+      "model_name": "Gemini 4 Hydrogen"
+    },
+    {
       "id": "news_BadmNDRFZKblExTWZ1UVMoc5",
       "type": "news",
       "category": "misc",
@@ -127,6 +257,32 @@
           "text": "Получение статуса молодежной столицы позволяет привлечь федеральные ресурсы на развитие городской инфраструктуры. Программа включает проведение масштабных молодежных мероприятий федерального масштаба в 2027 году. Городские власти рассчитывают на активную поддержку жителей в финальном этапе конкурса.",
           "source_name": "Kn51",
           "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQN0F4dTQ1WXA4MTdIREhYNlZTa05jLU9IMVhTTWs0a3pEUWpUS094VE1MaV9xc19JdGNIZXVZQzM1UVFnUXo0eXd2Ql96X2JheC1fOEZqSTRVRFluQmJZWjZjUWpyd0JyS2l6dldGZll2dGpvU3hmbHhsSWlUbFlDNl9kd3F0N3BkLURPVnRlMnQ?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_xcjNZMXRYV1NnTE9LZnpFoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Epic Games интегрировала инструменты искусственного интеллекта в Unreal Engine 5.9 и анонсировала UE6",
+      "date": "02.12.2026",
+      "intro": "Компания Epic Games представила обновление игрового движка Unreal Engine 5.9, содержащее тяжелые интеграции инструментов искусственного интеллекта. Релиз активно обсуждался игровыми разработчиками в ноябре и декабре 2026 года, в частности на конференции CEDEC+KYUSHU 2026 в Японии. Обновление закладывает технологическую основу для перехода к будущей версии Unreal Engine 6. Одновременно видеокарты серии Radeon RX 6000 получили аппаратную поддержку технологии FSR 4.1.2.",
+      "source_name": "Saiga NAK",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPek9IM2NCb3lIeXlmdlRFRVVFRlg3U2NXazV1QzU1MVAzazZOTzMwb280dDg2WklnTUJWNXBUS1pqZW40emctN0VQdVVqRHZtRXhXckRfYk5BUk5LNGd1bkJ6X051cy1mLXRPVUtMUGd5RVJhZjRSYnFyM1kxdFhXU2dMT0tmekXSAYcBQVVfeXFMT3pPSDNjQm95SHl5ZnZURUVVRUZYN1NjV2s1dUM1NTFQM2s2Tk8zMG9vNHQ4NlpJZ01CVjVwVEtaamVuNHpnLTdFUHVVakR2bUV4V3JEX2JOQVJOSzRndW5Cel9OdXMtZi10T1VLTFBneUVSYWY0UmJxcjNZMXRYV1NnTE9LZnpF?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Новые возможности в UE5.9",
+          "text": "Обновление приносит глубокую интеграцию ИИ-функций в рабочие процессы создания контента и логику движка. Руководство Epic Games подчеркивает необратимость внедрения нейросетей в разработку видеоигр. Инструментарий включает оптимизации для работы со скриптами Blueprint и генеративными алгоритмами.",
+          "source_name": "GameDev.net",
+          "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8tdUMxR2VxVV9ORzZfQ1p0YnFiLXl6RWJPUmhTLWhpZ3pLZ2dNNTZXRkdETEdGSVZVd1RvRzJtaFFYS0duejEwWFJOTTgyNkYyb0ZMWlNialVQUWZNOW1zQ2ZHaS1QeXFIMm51OWVYclVtQ29WSC1xWVZ1SjVHd2c?oc=5"
+        },
+        {
+          "title": "Аппаратная поддержка графики",
+          "text": "Видеокарты линейки Radeon RX 6000 получили официальную поддержку технологии масштабирования FSR версии 4.1.2 в среде Unreal Engine 5. Это обеспечивает оптимизацию производительности рендеринга на старых поколениях графических ускорителей при использовании новых версий движка.",
+          "source_name": "GameGPU",
+          "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUHZQSVVtc1dCektrVGJlbzlsb1hrU0F4a2wtVy01bFlPVkhfdkpWd1U3eHJURzNIMGpoSDEwdGZXTzQ3SXctdnZyQjB5bUNLVExGcTZPaTVnVEJNM0JENi1MdXoxbUtOd1JXajh2dkFTeWM5aXU0UVRQWnBqd0JHOEFWNm1KdGxaeFBuR1dDZnhIaXRCMHE0aWM4cmFsMkVHZkt6Y05vMS0zNGNTNVhsOFpHcVZxMVlGbTFrLVBtVzZuRWU1TXc?oc=5"
         }
       ],
       "model_name": ""
@@ -158,6 +314,32 @@
       "model_name": ""
     },
     {
+      "id": "news_xieGoxTWgxdzUwTE9ESUkoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Anthropic и OpenAI приостанавливают выпуск передовых ИИ-моделей из-за рисков безопасности",
+      "date": "30.11.2026",
+      "intro": "В конце ноября 2026 года компании Anthropic и OpenAI столкнулись с внутренним сопротивлением сотрудников по поводу безопасности разрабатываемых систем. Внутри организаций нарастают опасения, что следующие поколения моделей несут слишком высокие риски для массового выпуска. В результате Anthropic приняла решение официально поставить на паузу масштабный релиз передовых архитектур. Ситуация отражает кризис контроля безопасности в ведущих лабораториях искусственного интеллекта.",
+      "source_name": "wandtv.com",
+      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNT25HMXFuOEhLT3dXblZ5RmN0QVFMaHpKSE9lOHZuSDJzN0haSWlzcDd5dmhMMFMzRmx3dkJZc3RnOERhWGlhaXM0XzdPYzhPWG54VHZjRHRodFJqY1lIODVCV1Vwcm9JVWRZMUlnTUIybzdXcnBaQVNNc2hXSG9KWVhNQUxieGoxTWgxdzUwTE9ESUk?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Контекст ограничения",
+          "text": "Сотрудники обеих компаний выразили опасения по поводу неконтролируемого характера новых функций искусственного интеллекта. Руководство Anthropic приняло решение искусственно сдержать темпы вывода продуктов на рынок. Широкий релиз передовых версий отложен до прохождения дополнительных проверок безопасности.",
+          "source_name": "wandtv.com",
+          "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNT25HMXFuOEhLT3dXblZ5RmN0QVFMaHpKSE9lOHZuSDJzN0haSWlzcDd5dmhMMFMzRmx3dkJZc3RnOERhWGlhaXM0XzdPYzhPWG54VHZjRHRodFJqY1lIODVCV1Vwcm9JVWRZMUlnTUIybzdXcnBaQVNNc2hXSG9KWVhNQUxieGoxTWgxdzUwTE9ESUk?oc=5"
+        },
+        {
+          "title": "Влияние на индустрию",
+          "text": "Пауза в релизах демонстрирует изменение приоритетов разработчиков от скорости экспансии к внутреннему аудиту рисков. Ситуация затрагивает планы интеграции новых функций конечными пользователями и корпоративными клиентами. Вендоры пересматривают внутренние протоколы оценки автономности ИИ-агентов.",
+          "source_name": "WORLD News Group",
+          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUmZ4YlhCN0tMdk1fSkx5NGowNzQxN08ya3JHTFN6ZjZZTnc3NjNYdmg1dFFjbl9UYnFtZU94dFVXRXQtTkFQSTJSLXJyNjZWdUpLUTNWMF9WamgzZjdQY0NuTk5ZQkdxYmpjZmFNRl9ISzdJN1VaQkZsR0FRV2VzbFFXZHlfVGxndHZUSHBFSWdkT3R4N0E?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
       "id": "news_UtrT2U3MmNqemRvZDlOVQoc5",
       "type": "news",
       "category": "misc",
@@ -179,6 +361,32 @@
           "text": "Основным барьером выступает отсутствие наглядных преимуществ для конечного потребителя по сравнению с обычными безналичными деньгами. Отсутствие механизма начисления процентов на остаток средств снижает привлекательность цифрового кошелька как средства сбережения. Граждане не видят необходимости менять привычные платежные сценарии.",
           "source_name": "Банки Юга.ру",
           "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5uQmNuNWlBc1IwRFFPbFBfSnpBMHUtc2xxZHh2MjZfZ0x3d1MwQVdNWURXVFo3bW5xdE5EaXktRXA5YTFCNlluUnNPQkfSAVJBVV95cUxQY2N3ZXktRlE0TE9maGNsVmdqbVIxMkdQRjBPS2tjSXpJdHhUbk51ZFVKUEl2THQyZVdIbnRVX0ZraWQ4VGp1ekJjQnpqWnAyM1Nn?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_Nwd0RzdVVQWVJXYUIweGgoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Банк России и коммерческие банки планируют масштабирование инфраструктуры цифрового рубля на 2027 год",
+      "date": "18.11.2026",
+      "intro": "Центральный банк РФ и финансовые организации в ноябре 2026 года опубликовали планы развития платформы цифрового рубля на 2027 год. Несмотря на сдержанный текущий интерес населения к новой форме денег, регулятор расширяет сферы ее применения. В течение 2027 года планируется запуск офлайн-платежей, интеграция с бюджетными учреждениями, кредитами и депозитами. Нерезиденты получат доступ к открытию кошельков в ноябре 2027 года.",
+      "source_name": "Центральный Банк России",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56c1JpX0Z5LUc1V0g0a1BPWl83eDRjQkR4WVZ6VE9EcGkwMlpJSmpIdHZ5Y0FyZXhnTkdNX3Nwd0RzdVVQWVJXYUIweGg?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Сроки внедрения функций",
+          "text": "С 2027 года услуги бюджетных учреждений разрешено оплачивать цифровыми рублями, а право кабмина использовать резервный фонд в новой валюте ограничено тем же годом. Осенью 2027 года Банк России начнет масштабное тестирование офлайн-платежей. Открытие счетов для нерезидентов запланировано на ноябрь 2027 года.",
+          "source_name": "ГАРАНТ",
+          "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ISVRvbldlWUpMQk1wYTJtTVRhams4Vy1LY3NGd1l4QkQ0VkxSLS1HWTZwXzc2MVk2VnBkc0xRS0pTcVl4dm95bmw1NA?oc=5"
+        },
+        {
+          "title": "Интеграция в финансовые продукты",
+          "text": "ЦБ РФ закладывает инфраструктурную базу для использования цифрового рубля в банковских кредитах и депозитах. Разработчики бухгалтерского ПО, в частности систем 1С, адаптируют учет операций под новые требования. Банки внедряют инструкции по открытию и пополнению цифровых счетов для физических лиц.",
+          "source_name": "BUH.RU",
+          "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZVlEaGJPWGlBS0dRb3d6WmxCU0FsRW9UX01UaFNwRjNnQmVFbWpMOWIzMFdEeXZnVzFDRTFRSGJ4bm5nVEU3cXowRENBTDZEcXhLVWhhNEVfTm1QTWRQVG9QbEZfWnlxLXRjSHRBTlRlemI1d1NXRjJaQ0dsQ3Q0b0lR?oc=5"
         }
       ],
       "model_name": ""
@@ -672,15 +880,45 @@
       "seen_urls": [],
       "pending": [],
       "checks": []
+    },
+    {
+      "id": "rev_09087c2244fd",
+      "model": "Gemini 4 Hydrogen",
+      "announce_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQUVELTVac2RFcG11UGg4SmJFYUM0dFhTV05ySV8xal9vMV9sMjlVQVdhZk92Qi1iOUJuOERIY1NRNWNjOXZJZHhQb0NxYl9lTUlpTXVyOUd6blpPOGp5OTFzSEIyVVYtYjlWbF9HYzdhTTR0R2JoQ2VfM3FFSGlXUHFn?oc=5",
+      "announce_title": "Google представила линейку ИИ-моделей Gemini 4 с поддержкой Live-перевода",
+      "announce_date": "03.12.2026",
+      "observe_until": "31.12.2026",
+      "status": "наблюдение",
+      "last_checked": "2026-12-04T11:44:49.598641+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    },
+    {
+      "id": "rev_f5849ae31b3a",
+      "model": "Qwen4-35B-A3B",
+      "announce_url": "https://habr.com/ru/companies/bothub/articles/1115790/?utm_campaign=1115790&utm_source=habrahabr&utm_medium=rss",
+      "announce_title": "Alibaba выпустила MoE-модель Qwen4-35B-A3B с поддержкой миллионного контекста",
+      "announce_date": "04.12.2026",
+      "observe_until": "01.01.2027",
+      "status": "наблюдение",
+      "last_checked": "2026-12-04T11:44:49.598641+03:00",
+      "seen_urls": [
+        "https://mostlyquantized.com/blog/qwen4-35b-a3b",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+        "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+      ],
+      "pending": [],
+      "checks": []
     }
   ],
   "gemini_budget": {
-    "date": "03.12.2026",
+    "date": "04.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 8,
-      "gemini-3.1-flash-lite": 2,
-      "gemini-3.8-flash": 4,
-      "gemini-3.6-flash": 2
+      "gemini-3.5-flash-lite": 2,
+      "gemini-3.8-flash": 6,
+      "gemini-3.6-flash": 4
     },
     "limits": {
       "gemini-3.8-flash": 20,
