@@ -855,6 +855,9 @@ PT = ZoneInfo("America/Los_Angeles")  # Google сбрасывает суточн
 YOUTUBE_ENABLED = False  # раздел YouTube и загрузка на Яндекс Диск выключены
 GEMINI_MODEL_LIMITS = {"gemini-3.8-flash": 20, "gemini-3.6-flash": 20, "gemini-3.5-flash-lite": 500, "gemini-3.1-flash-lite": 500}
 DEFAULT_MODEL_LIMIT = 20
+LITE_CAT_KEY = "lite-categories"  # книги, фильмы, ComfyUI: общий дневной лимит 50 вызовов
+GEMINI_MODEL_LIMITS[LITE_CAT_KEY] = 50
+LITE_PICK_PER_CAT = 4
 ARCHIVE_YEARS = 3
 REVIEW_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
 ARCHIVE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"]
@@ -1277,32 +1280,59 @@ def fetch_lite_items(existing_items):
     for c_ in fresh:
         lite_stat(c_["category"], "fresh")
     print(f"Lite fresh candidates: {len(fresh)}")
-    calls = 0
-    for c in fresh:
-        if calls >= LITE_MAX_PER_RUN or not budget_left(LITE_MODELS):
+    by_cat = {}
+    for c_ in fresh:
+        by_cat.setdefault(c_["category"], []).append(c_)
+    for cat, cands in by_cat.items():
+        label = LITE_CATEGORIES[cat]["label"]
+        shown = cands[:40]
+        if not model_budget_ok(LITE_CAT_KEY):
+            print(f"  lite: дневной лимит категорий исчерпан, пропуск: {label}")
             break
-        try:
-            c = download_article_content(c)
-        except Exception as e:
-            print(f"  lite download error: {e}")
-            continue
-        text_len = len(c.get("full_text", ""))
-        if text_len < 400:
-            lite_stat(c["category"], "short")
-            print(f"  lite skip (короткий текст {text_len}): {c.get('url', '')[:90]}")
-            continue
-        calls += 1
-        res = lite_describe(c)
-        if not res:
-            lite_stat(c["category"], "rejected")
-            print(f"  lite skip (модель: политика или короткое описание): {c.get('url', '')[:90]}")
-            continue
-        if res["id"] in DELETED_IDS:
-            print(f"  lite skip (скрыто ✓): {c.get('url', '')[:90]}")
-            continue
-        print(f"  lite OK [{res['category']}]: {res['title'][:70]}")
-        lite_stat(res["category"], "ok")
-        kept.append(res)
+        listing = "\n".join(f"{n}. {c_['title']} ({c_['source']})" for n, c_ in enumerate(shown))
+        prompt = (
+            f"Ты отбираешь материалы для раздела «{label}». Ниже список заголовков. "
+            "Выбери до 4 самых интересных для читателя. Пропусти политику, рекламу и материалы не по теме. "
+            "Верни строго JSON: {\"pick\": [номера]}. Если подходящих нет, верни {\"pick\": []}.\n\n" + listing
+        )
+        spend_model(LITE_CAT_KEY)
+        res = call_gemini(prompt, LITE_MODELS)
+        if isinstance(res, dict):
+            picks = []
+            for n in res.get("pick", []):
+                if isinstance(n, int) and 0 <= n < len(shown) and n not in picks:
+                    picks.append(n)
+        else:
+            picks = list(range(min(LITE_PICK_PER_CAT, len(shown))))
+            print(f"  lite: выбор не получен, беру первые по порядку [{label}]")
+        print(f"  lite pick [{label}]: {len(picks)} из {len(cands)}")
+        for n in picks[:LITE_PICK_PER_CAT]:
+            c = shown[n]
+            try:
+                c = download_article_content(c)
+            except Exception as e:
+                print(f"  lite download error: {e}")
+                continue
+            text_len = len(c.get("full_text", ""))
+            if text_len < 400:
+                lite_stat(cat, "short")
+                print(f"  lite skip (короткий текст {text_len}): {c.get('url', '')[:90]}")
+                continue
+            if not model_budget_ok(LITE_CAT_KEY):
+                print(f"  lite: дневной лимит категорий исчерпан, пропуск: {label}")
+                break
+            spend_model(LITE_CAT_KEY)
+            res_c = lite_describe(c)
+            if not res_c:
+                lite_stat(cat, "rejected")
+                print(f"  lite skip (модель: политика или короткое описание): {c.get('url', '')[:90]}")
+                continue
+            if res_c["id"] in DELETED_IDS:
+                print(f"  lite skip (скрыто ✓): {c.get('url', '')[:90]}")
+                continue
+            lite_stat(cat, "ok")
+            print(f"  lite OK [{cat}]: {res_c['title'][:70]}")
+            kept.append(res_c)
     print(f"Lite items: {len(kept)}")
     return kept
 
