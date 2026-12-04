@@ -1,0 +1,90 @@
+{
+  "updated_at": "05.12.2026 01:36 МСК",
+  "reviews": [
+    {
+      "id": "rev_97f8b70c9aa0",
+      "model": "Krea 2",
+      "search": "Krea",
+      "source": "archive",
+      "model_id": "a2878699-b9ee-41ba-97d4-c82b1bd77f3b",
+      "announce_url": "",
+      "announce_title": "",
+      "announce_date": "",
+      "observe_until": "",
+      "status": "архив",
+      "last_checked": "2026-12-04T00:59:27.704407+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    },
+    {
+      "id": "rev_665e3a9bacc7",
+      "model": "qwen image 2.1",
+      "search": "qwen image",
+      "source": "archive",
+      "model_id": "42d6599d-20ac-4172-9d0c-cce89d7e2bc2",
+      "announce_url": "",
+      "announce_title": "",
+      "announce_date": "",
+      "observe_until": "",
+      "status": "архив",
+      "last_checked": "2026-12-04T00:59:27.704407+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    },
+    {
+      "id": "rev_53beb5b0013e",
+      "model": "z image",
+      "search": "z image",
+      "source": "archive",
+      "model_id": "1fcaa790-89f5-4433-8e8f-ef42dd252589",
+      "announce_url": "",
+      "announce_title": "",
+      "announce_date": "",
+      "observe_until": "",
+      "status": "архив",
+      "last_checked": "2026-12-04T00:59:27.704407+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    }
+  ],
+  "run_history": [
+    {
+      "sources": [],
+      "gemini": {},
+      "reviews": [
+        {
+          "model": "Krea 2",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "qwen image 2.1",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "z image",
+          "pending_left": 0,
+          "checks_now": 0
+        }
+      ],
+      "lite": {},
+      "news": {},
+      "finished": "05.12.2026 01:36 МСК",
+      "mode": "archive"
+    }
+  ],
+  "gemini_budget": {
+    "date": "04.12.2026",
+    "used": {},
+    "limits": {
+      "gemini-3.8-flash": 20,
+      "gemini-3.6-flash": 20,
+      "gemini-3.5-flash-lite": 500,
+      "gemini-3.1-flash-lite": 500
+    }
+  }
+}
