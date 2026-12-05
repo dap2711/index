@@ -1215,22 +1215,32 @@ LAWS_CRITERIA = (
     "Не берём: тарифы и цены для организаций, бюджеты, отчётность и требования к юрлицам, региональные акты без влияния на граждан, "
     "упразднение населённых пунктов, регламенты госуслуг для организаций, ведомственные приказы без влияния на людей, политику. "
 )
+BOOK_CRITERIA = (
+    "Ты отбираешь только материалы о новых книгах: рецензии, обзоры, описания новинок и премьер книг. Выбери до 4 самых интересных. "
+    "Не берём: предзаказы, продажи и скидки, дайджесты и подборки «что почитать», топы продаж, премии и списки номинаций без описания книги, "
+    "новости о писателях без новой книги, интервью без новой книги, политику, рекламу. "
+)
+FILM_CRITERIA = (
+    "Ты отбираешь только материалы о новых фильмах и сериалах: рецензии, обзоры и описания премьер. Выбери до 4 самых интересных. "
+    "Не берём: продажи билетов и предварительные продажи, кассовые сборы и прокатные итоги, дайджесты и подборки, топы, "
+    "трейлеры без описания фильма, новости о звёздах без нового фильма, премии и номинации, политику, рекламу. "
+)
 LITE_CATEGORIES = {
-    "books": {"label": "Книги", "feeds": [
+    "books": {"label": "Книги", "criteria": BOOK_CRITERIA, "feeds": [
         "https://lithub.com/feed/",
         "https://fantlab.ru/rss/news",
     ], "queries": [
         ("новые книги OR новинки книг", "ru", "RU", "RU:ru"),
         ("new book release novel", "en-US", "US", "US:en"),
     ]},
-    "films_world": {"label": "Фильмы (мир)", "feeds": [
+    "films_world": {"label": "Фильмы (мир)", "criteria": FILM_CRITERIA, "wiki": [("ru", "новый иностранный фильм")], "feeds": [
         "https://www.rogerebert.com/feed",
         "https://collider.com/feed/",
         "https://screenrant.com/feed/",
     ], "queries": [
         ("new movie release OR new film premiere", "en-US", "US", "US:en"),
     ]},
-    "films_ru": {"label": "Фильмы (Россия)", "feeds": [
+    "films_ru": {"label": "Фильмы (Россия)", "criteria": "Фильмы российского производства. " + FILM_CRITERIA, "wiki": [("ru", "новые российские фильмы")], "feeds": [
         "https://www.kinopoisk.ru/news.rss",
         "https://www.kinometro.ru/index/rss",
         "https://kg-portal.ru/rss/news.rss",
@@ -1284,6 +1294,32 @@ def lite_describe(item):
     }
 
 
+def wiki_search_items(lang, query, limit=15):
+    """Поиск по статьям Википедии через официальный API MediaWiki."""
+    params = urllib.parse.urlencode({
+        "action": "query", "list": "search", "srsearch": query,
+        "srlimit": limit, "format": "json", "srprop": "snippet",
+    })
+    req = urllib.request.Request(f"https://{lang}.wikipedia.org/w/api.php?{params}", headers={
+        "User-Agent": "news2-personal-aggregator/1.0 (personal project)"
+    })
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    now = datetime.now(timezone.utc)
+    items = []
+    for h in data.get("query", {}).get("search", []):
+        title = h.get("title", "")
+        page = f"https://{lang}.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
+        snip = re.sub(r"<[^>]+>", " ", html.unescape(h.get("snippet", "")))
+        snip = re.sub(r"\s+", " ", snip).strip()
+        items.append({
+            "url": page, "title": title, "snippet": snip,
+            "source": f"Википедия ({lang})", "date": now.astimezone(MSK).strftime("%d.%m.%Y"),
+            "pub_dt": now,
+        })
+    return items
+
+
 def fetch_lite_items(existing_items):
     kept = [it for it in existing_items if it.get("category") in LITE_CATEGORIES]
     known = {it.get("source_url") for it in kept}
@@ -1315,6 +1351,22 @@ def fetch_lite_items(existing_items):
                 })
     for c_ in fresh:
         lite_stat(c_["category"], "fresh")
+    for cat_w, cfg_w in LITE_CATEGORIES.items():
+        for lang_w, query_w in cfg_w.get("wiki", []):
+            try:
+                found = wiki_search_items(lang_w, query_w)
+                added = 0
+                for w in found:
+                    if w["url"] in known:
+                        continue
+                    known.add(w["url"])
+                    w["category"] = cat_w
+                    fresh.append(w)
+                    added += 1
+                stat_src(f"{cat_w}: wiki {lang_w}: {query_w}", "wiki", "ok", got=len(found))
+            except Exception as e:
+                print(f"Wiki search error {cat_w}: {e}")
+                stat_src(f"{cat_w}: wiki {lang_w}: {query_w}", "wiki", "error", err=str(e)[:150])
     print(f"Lite fresh candidates: {len(fresh)}")
     by_cat = {}
     for c_ in fresh:
@@ -1325,7 +1377,10 @@ def fetch_lite_items(existing_items):
         if not model_budget_ok(LITE_CAT_KEY):
             print(f"  lite: дневной лимит категорий исчерпан, пропуск: {label}")
             break
-        listing = "\n".join(f"{n}. {c_['title']} ({c_['source']})" for n, c_ in enumerate(shown))
+        listing = "\n".join(
+            f"{n}. {c_['title']} ({c_['source']})" + (f" — {c_['snippet'][:160]}" if c_.get("snippet") else "")
+            for n, c_ in enumerate(shown)
+        )
         criteria = LITE_CATEGORIES[cat].get("criteria", DEFAULT_LITE_CRITERIA)
         prompt = (
             f"Ты отбираешь материалы для раздела «{label}». Ниже список заголовков. "
