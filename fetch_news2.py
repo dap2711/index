@@ -1279,6 +1279,7 @@ def lite_describe(item):
         "title": str(res.get("title") or item.get("title", "")).strip(),
         "date": item["date"], "intro": desc, "bullets": [],
         "source_url": item["url"], "source_name": item.get("source", ""),
+        "image": item.get("image", ""),
     }
 
 
