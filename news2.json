@@ -1,6 +1,44 @@
 {
-  "updated_at": "05.12.2026 03:55 МСК",
+  "updated_at": "05.12.2026 15:59 МСК",
   "items": [
+    {
+      "id": "news_https3dnewsru1152227",
+      "type": "news",
+      "category": "ai",
+      "title": "Релиз мультимодальной открытой модели Qwen4-35B-A3B от Alibaba",
+      "date": "05.12.2026",
+      "intro": "Компания Alibaba представила Qwen4-35B-A3B — первую модель семейства Qwen4 с открытыми весами. Нейросеть принимает на вход текстовые данные, изображения и видеоролики, возвращая ответы в текстовом формате. Полный набор весов содержит около 57 млрд параметров, однако языковое ядро активирует только порядка 3 млрд параметров при генерации каждого токена. Модель способна удерживать контекст объемом до 1 048 576 токенов, что позволяет единовременно анализировать целые книги или длительные видеозаписи. Разработчик предусмотрел квантованные версии для автономного запуска на потребительском оборудовании.",
+      "source_name": "3DNews",
+      "source_url": "https://3dnews.ru/1152227",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Пользователи могут загрузить открытые веса модели и выполнять запуск на локальных компьютерах стандартного уровня. За счет механизма активации всего 3 млрд параметров на токен модель не требует масштабных серверных мощностей. Квантованные сборки развертываются в типовых локальных средах исполнения открытых LLM.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152227"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Модель решает задачи обработки сверхдлинных текстовых архивов, сопоставления графиков с документами и анализа видеоконтента. Поддержка более миллиона токенов контекста позволяет загружать часовые обучающие видео или нормативную базу предприятия целиком. Итоговая выдача формируется в виде структурированных текстовых ответов, выжимок и аналитических отчетов.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152227"
+        },
+        {
+          "title": "Пример сценария",
+          "text": "Пользователь подает на вход видеозапись лекции или производственного процесса вместе со справочным руководством объемом 400 тысяч токенов. В запросе формулируется задача найти моменты отклонения действий спикера от инструкций и указать точные временные метки. Модель сверяет видеоряд с текстом и формирует поминутный отчет с выявленными расхождениями.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152227"
+        },
+        {
+          "title": "Ограничения и условия использования",
+          "text": "Выходные данные модели ограничены текстом, генерация встречных изображений или видеопотоков не поддерживается. Для удержания максимального контекста в 1 048 576 токенов требуется значительный объем оперативной памяти рабочей станции. Открытые веса распространяются свободно с возможностью адаптации под прикладные задачи пользователя.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152227"
+        }
+      ],
+      "model_name": "Qwen4-35B-A3B"
+    },
     {
       "id": "lite_af8b6048d746",
       "type": "lite",
@@ -35,28 +73,6 @@
       "source_name": "films_world"
     },
     {
-      "id": "lite_b986a3541aad",
-      "type": "lite",
-      "category": "films_world",
-      "title": "Продолжение комедийного экшена с Дэвидом Харбором получило низкие оценки",
-      "date": "05.12.2026",
-      "intro": "Артист возвращается к роли необычного Санта-Клауса в продолжении популярного праздничного боевика. Первая часть пользовалась успехом у зрителей и окупилась в прокате благодаря скромному бюджету. Однако свежий сиквел стартовал на томатах со сдержанных оценок критиков. Первые рецензии оказались менее благосклонными, чем отзывы на оригинал. Создатели надеются исправить положение в ходе проката в декабре. Публике предстоит оценить новую историю о брутальном зимнем волшебнике. Картина выходит на экраны в начале зимнего месяца.",
-      "bullets": [],
-      "source_url": "https://collider.com/david-harbour-violent-night-2-rotten-tomatoes-score/",
-      "source_name": "films_world"
-    },
-    {
-      "id": "lite_d87c11f6b6ad",
-      "type": "lite",
-      "category": "films_world",
-      "title": "Создатель сериала «Andor» признался, что чуть не погубил проект",
-      "date": "05.12.2026",
-      "intro": "Автор шоу Тони Гилрой рассказал о работе над популярным проектом во время недавнего интервью. По его словам, он изначально сомневался в целесообразности участия в данной работе. Пандемия коронавируса неожиданно помогла спасти сериал, избавив автора от необходимости режиссировать эпизоды. Благодаря этому он сосредоточился исключительно на сценарии и создании сюжета. Гилрой получил невиданную ранее творческую свободу для раскрытия второстепенных персонажей. По признанию постановщика, этот опыт позволил ему по-новому взглянуть на собственное ремесло. Успех шоу стал для него неожиданным и вдохновляющим этапом в карьере.",
-      "bullets": [],
-      "source_url": "https://collider.com/andor-tony-gilroy-star-wars-disney-creative-freedom/",
-      "source_name": "films_world"
-    },
-    {
       "id": "lite_5285d36b58f3",
       "type": "lite",
       "category": "films_world",
@@ -68,62 +84,28 @@
       "source_name": "films_world"
     },
     {
-      "id": "news_JkLTNZNW12Vmh1V2RZRTgoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Внедрение цифрового рубля и регулирование его использования",
-      "date": "04.12.2026",
-      "intro": "В России продолжается интеграция цифрового рубля в качестве третьей формы национальной валюты наряду с наличными и безналичными средствами. Банки публикуют регламенты открытия счетов и проведения первых расчетных операций для физических и юридических лиц. Одновременно законодатели корректируют финансовые механизмы: право правительства использовать средства резервного фонда в цифровых рублях планируется ограничить 2027 годом. При этом социологические замеры фиксируют сдержанное отношение и отсутствие спешки со стороны граждан в вопросе перехода на новую форму денег.",
-      "source_name": "Администрация и Дума города Новороссийска",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZE1Mc3dzdWxqZGNFZXlrNEgwdlJMLWI2aEtIazFaa1RvN1VtNFFnb0VBS0hncHZycWZhUjhOdUFwVE1vak0wY1RvaEtHaUdpQXR4cGNFTDk2ZllzUjBCdmk1YmJiUnluZXAtUUlEVVZVLXlEOTNkMGJkLTNZNW12Vmh1V2RZRTg?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Как получить доступ",
-          "text": "Открытие счета цифрового рубля и его последующее пополнение осуществляются через мобильные приложения и инфраструктуру уполномоченных коммерческих банков. Клиенту необходимо пройти процедуру идентификации и зарегистрировать цифровой кошелек на платформе Банка России.",
-          "source_name": "Газпромбанк",
-          "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPcmtCSnBLbC1QOVVibVQwaUF3NS1ualpzT3pZVjAzeXVVRkYtNGZMdXNnTU1wNmgyNWg3dHIzUmhPaVlNUmpVbTJYYlZVV2lVeVRUWkxRRzBCV3E4eU5wWmFoalVxeWtBczBhMldoR0JtQkNlakZQTF8wRGE5M1VfZTA1OUtTMUhsSTNWWg?oc=5"
-        },
-        {
-          "title": "Сценарии расчетов",
-          "text": "Инструмент предназначен для совершения прямых переводов между пользователями и проведения оплаты за товары и услуги. Операции выполняются в рамках единой платформы регулятора с мгновенным зачислением средств.",
-          "source_name": "Банки.ру",
-          "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE12UmQ5TmlOT3h4T2lvZXhGWHlpRHkzQ0hRSk9CUHE1ZjZnVWJVZVhpN2Q2QmxISlB1NHE1SkE3T09WMDdqT2Q2R0lOazBQeHdNS3JYY2JBS0pWN3c?oc=5"
-        },
-        {
-          "title": "Бюджетные ограничения",
-          "text": "Использование цифровой валюты в операциях государственного сектора регламентируется отдельными нормами. В частности, право кабинета министров распоряжаться средствами резервного фонда в цифровых рублях ограничивается временным горизонтом до конца 2027 года.",
-          "source_name": "Интерфакс",
-          "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5VNXhxeWxHeGxnQlNRaXJIZTd5WVBoZ2pWNlpybXVaNzZjZ1RsdHJja2JyYWF6UHFua3cydDcxdHhZOUUxOG1YcTZ3MGRlWmfSAUtBVV95cUxPR1F5aWJMYWpLdHpQU3BBOFhhVVZfYWV6S3VGOEpTSmNxZGZJOFJVcG4zVDlPcjgycHZkY3NELWE5Y21Jb2oydDVFUXc?oc=5"
-        }
-      ],
-      "model_name": ""
+      "id": "lite_aeea491c16fd",
+      "type": "lite",
+      "category": "films_world",
+      "title": "Новый криминальный триллер Дензела Вашингтона на Netflix",
+      "date": "05.12.2026",
+      "intro": "Известный голливудский актер Дензел Вашингтон возвращается на экраны в новом проекте под названием The Take. Премьера криминального фильма запланирована на январь 2027 года на платформе Netflix. В этой картине Вашингтон исполняет роль харизматичного грабителя по имени Кристиан Картер. Его герою противостоит бывший армейский капитан Ноа, которого играет Роберт Паттинсон. Картер предлагает Ноа принять участие в дерзком ограблении богатейшего банка Манхэттена. Ситуация осложняется тем, что девушка Ноа работает в том же финансовом учреждении. По своему антуражу и сюжету картина вызывает ассоциации со знаменитым фильмом Inside Man.",
+      "bullets": [],
+      "source_url": "https://screenrant.com/denzel-washington-the-take-netflix-inside-man-role-reversal/",
+      "source_name": "films_world",
+      "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/11/denzel-washington-as-frost-grinning-in-the-interrogation-room-in-safe-house.jpg?w=1600&amp;h=900&amp;fit=crop"
     },
     {
-      "id": "news_lnX3EzOXFBWnJ1YW9iX3Yoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Развитие выездной медицины в Мурманской области",
-      "date": "04.12.2026",
-      "intro": "Мурманская область активно развивает систему выездной медицинской помощи для жителей отдаленных и труднодоступных районов. Проект направлен на повышение доступности профильных специалистов и диагностических процедур. Мобильные медицинские бригады регулярно выезжают в населенные пункты региона. Инициатива позволяет оперативно выявлять заболевания и проводить профилактические осмотры.",
-      "source_name": "www.mvestnik.ru",
-      "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNb0lqQS14MElRX2pLVXNmVHNKM29OdDdOS1pIbTVqV2NYWWloclRCQXNtODZtUjMxa1JHWXJUdUFSUXZfUHIySjEwaXh1cy05Rlh2V3V4WFBpS0ctN3Z6enhFNWgxSVBEdG1tOGotUDN2S19aNXNEX3N4a3gtNUkxVzdJOFBvQUNqeTZBTlcwNE5LOWJqeVYwZHBiYXF2WEd5TmxFSFlnX3EzOXFBWnJ1YW9iX3Y?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Формат работы",
-          "text": "Мобильные медицинские комплексы оснащены необходимым диагностическим оборудованием для приема пациентов на местах. Выезды осуществляются по утвержденному графику.",
-          "source_name": "www.mvestnik.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNb0lqQS14MElRX2pLVXNmVHNKM29OdDdOS1pIbTVqV2NYWWloclRCQXNtODZtUjMxa1JHWXJUdUFSUXZfUHIySjEwaXh1cy05Rlh2V3V4WFBpS0ctN3Z6enhFNWgxSVBEdG1tOGotUDN2S19aNXNEX3N4a3gtNUkxVzdJOFBvQUNqeTZBTlcwNE5LOWJqeVYwZHBiYXF2WEd5TmxFSFlnX3EzOXFBWnJ1YW9iX3Y?oc=5"
-        },
-        {
-          "title": "Охват населения",
-          "text": "Программа обеспечивает специализированной медицинской помощью жителей малочисленных и удаленных поселков. Услугами выездных бригад воспользовались тысячи северян.",
-          "source_name": "www.mvestnik.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNb0lqQS14MElRX2pLVXNmVHNKM29OdDdOS1pIbTVqV2NYWWloclRCQXNtODZtUjMxa1JHWXJUdUFSUXZfUHIySjEwaXh1cy05Rlh2V3V4WFBpS0ctN3Z6enhFNWgxSVBEdG1tOGotUDN2S19aNXNEX3N4a3gtNUkxVzdJOFBvQUNqeTZBTlcwNE5LOWJqeVYwZHBiYXF2WEd5TmxFSFlnX3EzOXFBWnJ1YW9iX3Y?oc=5"
-        }
-      ],
-      "model_name": ""
+      "id": "lite_a3f5fb01cfe7",
+      "type": "lite",
+      "category": "space",
+      "title": "Астрономическая картинка дня",
+      "date": "05.12.2026",
+      "intro": "Этот материал посвящен ежедневному астрономическому ресурсу, который знакомит читателей с удивительным космосом. Каждый день на сайте публикуется новый снимок нашей Вселенной, сопровождаемый кратким комментарием от профессионального астронома. В тексте объясняется понятие солнечных суток, которые измеряются как промежуток времени между двумя полуденными моментами на планете. Читатели могут исследовать архив и открывать для себя различные космические объекты и явления. Проект помогает лучше понять устройство окружающего нас звездного мира через наглядные фотографии и научные пояснения.",
+      "bullets": [],
+      "source_url": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
+      "source_name": "space",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg?w=1024&h=627&fit=clip"
     },
     {
       "id": "lite_648fb2263069",
@@ -280,39 +262,6 @@
       "source_name": "books"
     },
     {
-      "id": "lite_c9d39d3b9000",
-      "type": "lite",
-      "category": "laws",
-      "title": "Порядок выплат при поствакцинальных осложнениях",
-      "date": "04.12.2026",
-      "intro": "Правительство утвердило новый документ, регулирующий выплаты гражданам. Речь идет о денежных средствах, которые положены людям при появлении осложнений после прививок. Документ определяет правила выдачи разовых пособий и регулярных компенсаций. Официальный текст был опубликован на портале правовых актов в начале декабря. Новые нормы касаются случаев ухудшения здоровья из-за вакцинации. Материал подробно описывает процедуру назначения государственной поддержки пострадавшим.",
-      "bullets": [],
-      "source_url": "http://publication.pravo.gov.ru/document/0001202612040030",
-      "source_name": "laws"
-    },
-    {
-      "id": "lite_30268b78fd04",
-      "type": "lite",
-      "category": "laws",
-      "title": "Выплаты Почетным донорам России",
-      "date": "04.12.2026",
-      "intro": "Правительство приняло новый нормативный акт, регулирующий финансовую поддержку граждан с особым знаком отличия. Документ определяет порядок перечисления ежегодных денежных средств лицам, имеющим соответствующее звание. Официальный текст был опубликован на государственном портале в начале декабря. Материал содержит технические сведения о размещении акта на специализированном ресурсе правовой информации. Ознакомиться с полными деталями документа можно на страницах официального источника.",
-      "bullets": [],
-      "source_url": "http://publication.pravo.gov.ru/document/0001202612040054",
-      "source_name": "laws"
-    },
-    {
-      "id": "lite_3e86fa06a401",
-      "type": "lite",
-      "category": "space",
-      "title": "APOD: 2026 December 4 – Northern Mercury from BepiColombo",
-      "date": "04.12.2026",
-      "intro": "Этот материал посвящен изучению космического пространства через ежедневные фотографии и снимки нашей Вселенной. Каждый день проект публикует новое изображение, сопровождаемое коротким пояснением от профессиональных астрономов. В данном выпуске внимание сосредоточено на северном полярном регионе Меркурия, который находится в тени. Картина получена космическим аппаратом и демонстрирует особенности этой внутренней планеты Солнечной системы. Проект позволяет любителям астрономии и науки знакомиться с удивительными объектами космоса. Материал расширяет кругозор и дает возможность увидеть редкие ракурсы небесных тел. Это отличный способ узнать больше о научных миссиях и исследованиях ближайших к нам планет.",
-      "bullets": [],
-      "source_url": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
-      "source_name": "space"
-    },
-    {
       "id": "lite_669131902ee7",
       "type": "lite",
       "category": "space",
@@ -333,6 +282,18 @@
       "bullets": [],
       "source_url": "http://fantlab.ru/blogarticle99278",
       "source_name": "books"
+    },
+    {
+      "id": "lite_5843864e8e35",
+      "type": "lite",
+      "category": "space",
+      "title": "Осмотр корабля экипажем Artemis III",
+      "date": "04.12.2026",
+      "intro": "Материал рассказывает о космической программе агентства и подготовке к полетам. В центре внимания оказывается экипаж будущей миссии, в который входят представители различных космических агентств. На представленных фотоснимках запечатлен рабочий процесс астронавтов. Специалисты осматривают аппарат Orion перед предстоящими задачами. Подобные мероприятия являются важной частью подготовки к пилотируемым полетам. Читатели могут узнать больше о деталях работы космонавтов на Земле. Статья освещает ключевые этапы подготовки к исследованиям дальнего космоса.",
+      "bullets": [],
+      "source_url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
+      "source_name": "space",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261117-ph-kls01-0048orig.jpg"
     },
     {
       "id": "news_GtpajZjS1g5Qlg2MVVCZQoc5",
@@ -359,6 +320,44 @@
         }
       ],
       "model_name": ""
+    },
+    {
+      "id": "news_https3dnewsru1152156",
+      "type": "news",
+      "category": "ai",
+      "title": "Анонс ИИ-модели MiniMax M4 на 2,74 трлн параметров без чипов Nvidia",
+      "date": "03.12.2026",
+      "intro": "Китайский разработчик MiniMax представил крупную ИИ-модель M4, насчитывающую 2,74 трлн параметров. Модель стала первой китайской разработкой триллионного класса, выпущенной в условиях ужесточенных экспортных ограничений США на поставку полупроводников. Архитектура системы оптимизирована для работы на китайском оборудовании, включая ускорители Huawei Ascend 950DT. Создатели заявляют, что по эффективности M4 опережает ряд менее масштабных зарубежных систем на базе Nvidia GB300. Отличительной прикладной возможностью системы заявлена генерация видеоигр.",
+      "source_name": "3DNews",
+      "source_url": "https://3dnews.ru/1152156",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как запустить",
+          "text": "Модель ориентирована на кластерное развертывание внутри инфраструктуры на китайских ускорителях Huawei Ascend 950DT. Запуск не привязан к проприетарным библиотекам Nvidia и аппаратным комплексам серии GB300. Корпоративные клиенты получают доступ к возможностям модели через специализированные вычислительные центры.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152156"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "Система решает задачи автоматизированного создания компьютерных игр, включая генерацию механик, сценариев и игрового кода. Архитектура с 2,74 трлн параметров ориентирована на решение комплексных инженерных и вычислительных задач высокой сложности. Модель способна координировать сквозные цепочки генерации интерактивного мультимедийного контента.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152156"
+        },
+        {
+          "title": "Пример сценария",
+          "text": "Геймдизайнер задает концепцию аркадного симулятора с указанием правил физики, поведения врагов и интерфейсных элементов. Модель компилирует исполняемый программный код проекта, настраивает параметры взаимодействия сущностей и собирает рабочий прототип. Разработчик тестирует готовый игровой цикл без ручного написания базовой кодовой базы.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152156"
+        },
+        {
+          "title": "Ограничения и лицензия",
+          "text": "Модель с 2,74 трлн параметров не предназначена для локальной работы на персональных компьютерах из-за экстремальных требований к памяти. Доступность инференса определяется наличием совместимых вычислительных кластеров уровня Huawei Ascend. Регламент коммерческого лицензирования и предоставления исходных весов определяется компанией MiniMax.",
+          "source_name": "3DNews",
+          "source_url": "https://3dnews.ru/1152156"
+        }
+      ],
+      "model_name": "MiniMax M4"
     },
     {
       "id": "lite_56f0c5f89835",
@@ -482,32 +481,6 @@
       "source_name": "books"
     },
     {
-      "id": "news_BadmNDRFZKblExTWZ1UVMoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Мурманск вышел в финал премии «Молодежная столица России — 2027»",
-      "date": "02.12.2026",
-      "intro": "Город Мурманск вошел в шорт-лист финалистов специальной номинации «Молодежная столица России — 2027». Информация об этом появилась 2 декабря 2026 года в рамках Всероссийской премии молодежных достижений «Время молодых». Город претендует на победу в престижной категории, соревнуясь с другими российскими центрами притяжения молодежи. Итоги голосования определят статус города на следующий год.",
-      "source_name": "Арктик-ТВ",
-      "source_url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPQ1VKT09DbEF6enJYOGxJYzduYXpkODBHTmNQT1RVeEtEWlppdm5IbTZ4bHlhQkRVeVlUWjFVR2s5U09hUXN6MmlJVGs4TmVUU0dpU1NGQk5xMnFfNUxaOG9kVHU2WUhMX2doc2RXUVJNUmF2bWhBQzJ0VktRaVR2NjRWUDF2eVU3c29nQ3hkN1FzUkFHSWlCRnB1cTR6SWdmaUZZYjQtTTloTDFJZGx1c3dpTENoSUdvX3pyWW9odTZ1M09OZkFUY0hLMHBCNl9VRHJaWUpvWlRpSldVLWowLXJEZFZ4RXZIbW14eE5GRXgxSC1vbDhUemtsS3hGNzN1Z0RPMHlZV3lKX1c3Wk1jS25ieGRWUmVZTl9xTWhNR2tqZTVfVF95VmN6Skl1QjE4OWpjUjBadmNDRFZKblExTWZ1UVM?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Статус финалиста",
-          "text": "Мурманск официально попал в пятерку лучших претендентов специальной номинации премии. Отбор проводился экспертным жюри Всероссийской премии «Время молодых». Выход в финал подтверждает высокий уровень развития молодежной политики в регионе.",
-          "source_name": "Арктик-ТВ",
-          "source_url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPQ1VKT09DbEF6enJYOGxJYzduYXpkODBHTmNQT1RVeEtEWlppdm5IbTZ4bHlhQkRVeVlUWjFVR2s5U09hUXN6MmlJVGs4TmVUU0dpU1NGQk5xMnFfNUxaOG9kVHU2WUhMX2doc2RXUVJNUmF2bWhBQzJ0VktRaVR2NjRWUDF2eVU3c29nQ3hkN1FzUkFHSWlCRnB1cTR6SWdmaUZZYjQtTTloTDFJZGx1c3dpTENoSUdvX3pyWW9odTZ1M09OZkFUY0hLMHBCNl9VRHJaWUpvWlRpSldVLWowLXJEZFZ4RXZIbW14eE5GRXgxSC1vbDhUemtsS3hGNzN1Z0RPMHlZV3lKX1c3Wk1jS25ieGRWUmVZTl9xTWhNR2tqZTVfVF95VmN6Skl1QjE4OWpjUjBadmNDRFZKblExTWZ1UVM?oc=5"
-        },
-        {
-          "title": "Значение события",
-          "text": "Получение статуса молодежной столицы позволяет привлечь федеральные ресурсы на развитие городской инфраструктуры. Программа включает проведение масштабных молодежных мероприятий федерального масштаба в 2027 году. Городские власти рассчитывают на активную поддержку жителей в финальном этапе конкурса.",
-          "source_name": "Kn51",
-          "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQN0F4dTQ1WXA4MTdIREhYNlZTa05jLU9IMVhTTWs0a3pEUWpUS094VE1MaV9xc19JdGNIZXVZQzM1UVFnUXo0eXd2Ql96X2JheC1fOEZqSTRVRFluQmJZWjZjUWpyd0JyS2l6dldGZll2dGpvU3hmbHhsSWlUbFlDNl9kd3F0N3BkLURPVnRlMnQ?oc=5"
-        }
-      ],
-      "model_name": ""
-    },
-    {
       "id": "news_HU1bGNmVTRaX1Q1ODVwSQoc5",
       "type": "news",
       "category": "misc",
@@ -534,41 +507,36 @@
       "model_name": ""
     },
     {
-      "id": "news_WxpaHJ3c05ka1NNSnUzRQoc5",
+      "id": "news_jZ2hYaFFmUmhqQWRFeVV3oc5",
       "type": "news",
       "category": "misc",
-      "title": "Введение обязательного сопровождения для туристов в Мурманской области",
+      "title": "Развитие условий использования цифрового рубля в России",
       "date": "02.12.2026",
-      "intro": "В Мурманской области вводится обязательное профессиональное сопровождение для туристических групп на сложных маршрутах. Решение принято для обеспечения безопасности путешественников в условиях северного климата. Туроператоры и самостоятельные путешественники обязаны регистрировать группы и привлекать аттестованных проводников. Новые правила призваны снизить риски возникновения чрезвычайных ситуаций в природной среде.",
-      "source_name": "Kn51",
-      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ2hBQ2RZVXhvNHFXVThNRTFzSS1ZYk9HZ29WN3RjaVBrYXkxYUNjOTNxQm12QThaeHdtQmNDdEk0WlUwdjgyTnZtQ05tdk0yT1JxQ0RiSWZHSWNKZEJWUUZ4MFltM3pyZzRpRlhWWFBfdDgzbWFRZ1FmTUY3Q0toNHo2b09Ya2hkS1lSUWxpaHJ3c05ka1NNSnUzRQ?oc=5",
+      "intro": "Банк России и финансовые организации продолжают внедрение национальной платформы цифрового рубля перед вступлением в силу новых правил в 2027 году. Регулятор рассматривает возможность начисления процентов на остатки средств на счетах цифрового рубля для стимулирования граждан. Одновременно нормативно установлено право правительства использовать средства резервного фонда в цифровых рублях со сроком ограничения до 2027 года. Банки наладили клиентские сценарии открытия кошельков и проведения расчетов через мобильные приложения. Новая форма валюты призвана оптимизировать расчеты физлиц и снизить транзакционные издержки бизнеса.",
+      "source_name": "Интерфакс Россия",
+      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQSnAxUnFEUVlPYkhiaGVxUGEzRlc1SER4MXZ5c2tGclBTZTNPbzNESERicVFTSUJUX0NJR3lxSHd0X1NrYkRlQXRsdV9jRjVpbWxYeXE2em1JeFlqdTg2bzhsSHFYVmhPVHhEbGNxMTNTOFNaRFNVRVdmTG82YThUOE94VEZQX1d3Q29ncmlDeE5qVDJIZ3RjZ2hYaFFmUmhqQWRFeVV3?oc=5",
       "image": "",
       "bullets": [
         {
-          "title": "Правила безопасности",
-          "text": "Сопровождение становится обязательным условием для прохождения потенциально опасных и удаленных маршрутов региона. Путешественники должны заблаговременно уведомлять спасательные службы о выходе на тропу.",
-          "source_name": "Kn51",
-          "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ2hBQ2RZVXhvNHFXVThNRTFzSS1ZYk9HZ29WN3RjaVBrYXkxYUNjOTNxQm12QThaeHdtQmNDdEk0WlUwdjgyTnZtQ05tdk0yT1JxQ0RiSWZHSWNKZEJWUUZ4MFltM3pyZzRpRlhWWFBfdDgzbWFRZ1FmTUY3Q0toNHo2b09Ya2hkS1lSUWxpaHJ3c05ka1NNSnUzRQ?oc=5"
+          "title": "Как открыть счет и совершить оплату",
+          "text": "Пользователь открывает цифровой кошелек удаленно через стандартное мобильное приложение своего обслуживающего банка. Баланс пополняется переводом с безналичного банковского счета по курсу один к одному. Оплата покупок на кассах магазинов осуществляется путем считывания QR-кода камерой смартфона через банковский клиент.",
+          "source_name": "Газпромбанк",
+          "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPcmtCSnBLbC1QOVVibVQwaUF3NS1ualpzT3pZVjAzeXVVRkYtNGZMdXNnTU1wNmgyNWg3dHIzUmhPaVlNUmpVbTJYYlZVV2lVeVRUWkxRRzBCV3E4eU5wWmFoalVxeWtBczBhMldoR0JtQkNlakZQTF8wRGE5M1VfZTA1OUtTMUhsSTNWWg?oc=5"
         },
         {
-          "title": "Требования к организации",
-          "text": "Группы должны возглавлять сертифицированные инструкторы-проводники, знающие местность и правила выживания. Контроль за соблюдением регламента возложен на региональные ведомства.",
-          "source_name": "Kn51",
-          "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ2hBQ2RZVXhvNHFXVThNRTFzSS1ZYk9HZ29WN3RjaVBrYXkxYUNjOTNxQm12QThaeHdtQmNDdEk0WlUwdjgyTnZtQ05tdk0yT1JxQ0RiSWZHSWNKZEJWUUZ4MFltM3pyZzRpRlhWWFBfdDgzbWFRZ1FmTUY3Q0toNHo2b09Ya2hkS1lSUWxpaHJ3c05ka1NNSnUzRQ?oc=5"
+          "title": "Что можно поручить",
+          "text": "Платформа позволяет гражданам мгновенно переводить средства другим лицам без взимания банковских комиссий. Торговые предприятия используют инструмент для снижения ставки эквайринга и моментального зачисления выручки на счета. Государственные структуры могут производить маркированные целевые выплаты из бюджета.",
+          "source_name": "newizv.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcTZBSjdUcVVQblRvNmxaeE11ZTk2Yml5UXFuUXdYY0plbm5hZnh5TUN4MUREa3JyS2d3cWFxV09VeWZKN0h2RnRCWUxIa1U3amctQUJfZVdlVkl3QjlWTnRVYW1raUFJOVk5eFFVNDV6LUZCMTNtX0FwcE0tU3FGOUk0cE1XTjdKbWtiVFBVb3ZaVjk1Z0xfWFJSUVMwai04RGhRalRRTkp5eUVUX1pCNUg0N0UzMWxmQk5WZTA3dkw?oc=5"
+        },
+        {
+          "title": "Ограничения и условия использования",
+          "text": "До 2027 года действуют пилотные лимиты на максимальные объемы операций и пополнения цифровых счетов. На текущем этапе проценты на остаток не начисляются, однако внедрение этого механизма прорабатывается регулятором. Использование резервного фонда кабинета министров в цифровых рублях законодательно ограничено рамками 2027 года.",
+          "source_name": "Интерфакс",
+          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5jU3ZrM21MTG83S3NtbHhjay1iZGJrVlpiYXV2c3hydWtiUnF5YW83RnVXYlc1RF9CRG1yMFo4ejM5QmVyMjdQYzljcFkxbUdINWfSAUtBVV95cUxQZ2NGanpVLWI5ZjVKOUhtZlNGTUdMWDdTWWN0UkYwTEpJV1Z0Zjd2M3JaOFQ5RDZqU0ZuOF8xWHNkZGFvVWNFSnVuS3M?oc=5"
         }
       ],
       "model_name": ""
-    },
-    {
-      "id": "lite_be70c18ddd0e",
-      "type": "lite",
-      "category": "comfy",
-      "title": "Полезные ноябрьские обновления в ComfyUI",
-      "date": "02.12.2026",
-      "intro": "Ноябрь выдался насыщенным на различные улучшения для пользователей платформы. Разработчики представили множество полезных мелочей для удобства работы на холсте. В этот список вошли инструменты для подавления мерцания на видео и работа с моделями. Обновления призваны сделать процесс создания контента еще более гладким. Изменения затронули как облачную версию, так и локальные сборки редактора.",
-      "bullets": [],
-      "source_url": "https://blog.comfy.org/p/the-little-things-that-shipped-in-8a1",
-      "source_name": "comfy"
     },
     {
       "id": "lite_5ffd15a42c39",
@@ -615,105 +583,57 @@
       "source_name": "space"
     },
     {
-      "id": "news_kdSUkJCaHJsQzNWNkZsWQoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Установка новой теплой остановки в Мурманске",
-      "date": "01.12.2026",
-      "intro": "В Мурманске установлена новая теплая остановка общественного транспорта для повышения комфорта пассажиров. Объект введен в эксплуатацию в зимний период, когда в регионе наблюдаются низкие температуры. Инициатива направлена на улучшение городской инфраструктуры общественного транспорта. Мероприятие реализовано в рамках программы городского благоустройства.",
-      "source_name": "www.mvestnik.ru",
-      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOMjRPWFAtTXBVNENwVFhLYTRoaUlHMWp6di1zWFZ6RjVjUkZHN3BYWDlUY09xY3RQSjUtTUI4Xzl0TkNPbUl0V01PNU43YW8wQ19ibndTTzJYVlRseUZIMl93VW5vNEo5RGc1VFhuUFR3MW1DNVJxWUZFemJDMGlpakdSUkJCaHJsQzNWNkZsWQ?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Условия эксплуатации",
-          "text": "Остановка предназначена для защиты пассажиров от неблагоприятных погодных условий и низких температур. Объект функционирует в штатном режиме городского общественного транспорта.",
-          "source_name": "www.mvestnik.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOMjRPWFAtTXBVNENwVFhLYTRoaUlHMWp6di1zWFZ6RjVjUkZHN3BYWDlUY09xY3RQSjUtTUI4Xzl0TkNPbUl0V01PNU43YW8wQ19ibndTTzJYVlRseUZIMl93VW5vNEo5RGc1VFhuUFR3MW1DNVJxWUZFemJDMGlpakdSUkJCaHJsQzNWNkZsWQ?oc=5"
-        },
-        {
-          "title": "Назначение объекта",
-          "text": "Павильон обеспечивает комфортное ожидание транспорта жителями города на маршрутных направлениях. Инфраструктура интегрирована в действующую сеть городских пассажирских перевозок.",
-          "source_name": "www.mvestnik.ru",
-          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOMjRPWFAtTXBVNENwVFhLYTRoaUlHMWp6di1zWFZ6RjVjUkZHN3BYWDlUY09xY3RQSjUtTUI4Xzl0TkNPbUl0V01PNU43YW8wQ19ibndTTzJYVlRseUZIMl93VW5vNEo5RGc1VFhuUFR3MW1DNVJxWUZFemJDMGlpakdSUkJCaHJsQzNWNkZsWQ?oc=5"
-        }
-      ],
-      "model_name": ""
+      "id": "lite_9957c35638c9",
+      "type": "lite",
+      "category": "films_world",
+      "title": "Season 2 of “Bad Monkey”",
+      "date": "02.12.2026",
+      "intro": "Второй сезон сериала «Bad Monkey» продолжает историю остроумного бывшего полицейского Эндрю Янси. Главную роль в этом солнечном криминальном проекте исполняет Винс Вон. На этот раз сюжет не опирается напрямую на книги автора, а предлагает совершенно новую оригинальную линию. Спокойная жизнь героя на солнечных островах вновь прерывается из-за загадочного преступления и череды опасных событий. К актерскому составу второго сезона присоединился Джон Малкович, сыгравший яркого и интеллигентного криминального босса. Шоу сочетает в себе атмосферу классических экшен-комедий из восьмидесятых и эстетику нуара. Проект радует зрителей динамичными диалогами, яркими визуальными решениями и запоминающейся музыкой.",
+      "bullets": [],
+      "source_url": "https://www.rogerebert.com/streaming/bad-monkey-season-2-vince-vaughn-apple-tv-review-2026",
+      "source_name": "films_world",
+      "image": ""
     },
     {
-      "id": "news_BTC1PdW53bmkzS1prcXpFoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Упущенная выгода танкеров Suezmax при использовании Балтики вместо Мурманска",
-      "date": "01.12.2026",
-      "intro": "Использование акватории Балтийского моря вместо Мурманска для танкеров класса Suezmax приводит к значительным финансовым потерям. Упущенная выгода судоходных компаний достигает 1,1 млрд рублей на один рейс. Данный показатель демонстрирует экономическую неэффективность альтернативных логистических маршрутов. Расчеты подтверждают преимущества мурманского направления для крупнотоннажного флота.",
-      "source_name": "Портньюс",
-      "source_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5OSlRRMzFIRzdJVjlrbm5BYzRTak9IWHlnZ2w5OWhJbEFDRlp1NVRhRjFhem93Mm5BTC1PdW53bmkzS1prcXpF?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Экономические потери",
-          "text": "Разница в логистических издержках и плече доставки формирует убытки до 1,1 млрд рублей за рейс. Оценка выполнена для судов класса Suezmax при смене базового порта.",
-          "source_name": "Портньюс",
-          "source_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5OSlRRMzFIRzdJVjlrbm5BYzRTak9IWHlnZ2w5OWhJbEFDRlp1NVRhRjFhem93Mm5BTC1PdW53bmkzS1prcXpF?oc=5"
-        },
-        {
-          "title": "Логистический контекст",
-          "text": "Маршруты через Балтику уступают северному направлению по экономическим параметрам транспортировки углеводородов. Анализ учитывает эксплуатационные расходы танкерного флота.",
-          "source_name": "Портньюс",
-          "source_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5OSlRRMzFIRzdJVjlrbm5BYzRTak9IWHlnZ2w5OWhJbEFDRlp1NVRhRjFhem93Mm5BTC1PdW53bmkzS1prcXpF?oc=5"
-        }
-      ],
-      "model_name": ""
+      "id": "lite_14d262727938",
+      "type": "lite",
+      "category": "space",
+      "title": "Влияние геомагнитных бурь на верхние слои атмосферы",
+      "date": "02.12.2026",
+      "intro": "Статья рассказывает о новых исследованиях Европейского космического агентства, посвященных солнечной активности и ее последствиям для нашей планеты. Ученые изучили данные миссии Swarm и других космических аппаратов, чтобы понять, как разные типы геомагнитных бурь воздействуют на верхние слои атмосферы. В материале рассматриваются резкие ударные волны, выбросы намагниченной плазмы и потоки солнечного ветра. Каждый из этих факторов по-своему нагревает атмосферу и создает определенные трудности для спутников на орбите. Нагрев атмосферы приводит к ее расширению, из-за чего аппараты тормозят и меняют траекторию. Полученные выводы помогают точнее прогнозировать космическую погоду и защищать орбитальную технику. Также в тексте упоминается долгая успешная работа спутников Swarm, наблюдающих за магнитным полем Земли на протяжении целого солнечного цикла.",
+      "bullets": [],
+      "source_url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/swarm/swarm-unveils-the-impacts-of-different-geomagnetic-storms",
+      "source_name": "space",
+      "image": "https://media.esa.int/global/public/on-demand/image/2026/12/402913/image-thumb__402913__social_share/swarm-geomag-storms-1796136138.ff9d6c81.jpg"
     },
     {
-      "id": "news_FRVJNLV8yTGQtZlgwZDRzoc5",
+      "id": "news_xndHZUSHBFSWdkT3R4N0Eoc5",
       "type": "news",
-      "category": "misc",
-      "title": "Мурманск в списке востребованных направлений командировок из Санкт-Петербурга",
+      "category": "ai",
+      "title": "Приостановка массового релиза следующего поколения ИИ-моделей Anthropic",
       "date": "01.12.2026",
-      "intro": "Мурманск вошел в число наиболее популярных направлений для деловых поездок и командировок из Санкт-Петербурга. Аналитика учитывает объемы бронирования билетов и гостиниц корпоративными клиентами. Рост интереса связан с реализацией промышленных и инфраструктурных проектов в Арктической зоне. Направление сохраняет высокие позиции в деловом туризме Северо-Запада.",
-      "source_name": "Newsroom24",
-      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0zZlA1NW5kQnJVemFULXQ0Q3U1aG5iT2YxRk93Q0RTQW94b0ltMl9xXzZzQlNBS1Rzdkdya3dCSExRbDBweE0tXzdiaHpaWFRCR1pSMUhHWGlpM3VFRVJNLV8yTGQtZlgwZDRz?oc=5",
+      "intro": "Компания Anthropic приняла решение приостановить полномасштабный релиз своих новых передовых моделей искусственного интеллекта. Пауза затронула публичное развертывание систем нового поколения, ожидавшихся к коммерческому запуску. Новость о временной остановке выхода моделей вызвала рост стоимости акций компании на фондовом рынке. Решение обусловлено необходимостью дополнительной верификации стандартов безопасности и калибровки поведения нейросетей. Текущие доступные версии продолжают функционировать в штатном режиме.",
+      "source_name": "WORLD News Group",
+      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUmZ4YlhCN0tMdk1fSkx5NGowNzQxN08ya3JHTFN6ZjZZTnc3NjNYdmg1dFFjbl9UYnFtZU94dFVXRXQtTkFQSTJSLXJyNjZWdUpLUTNWMF9WamgzZjdQY0NuTk5ZQkdxYmpjZmFNRl9ISzdJN1VaQkZsR0FRV2VzbFFXZHlfVGxndHZUSHBFSWdkT3R4N0E?oc=5",
       "image": "",
       "bullets": [
         {
-          "title": "География поездок",
-          "text": "Санкт-Петербург и Мурманск поддерживают интенсивный деловой пассажиропоток. Командировки совершаются специалистами различных отраслей экономики.",
-          "source_name": "Newsroom24",
-          "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0zZlA1NW5kQnJVemFULXQ0Q3U1aG5iT2YxRk93Q0RTQW94b0ltMl9xXzZzQlNBS1Rzdkdya3dCSExRbDBweE0tXzdiaHpaWFRCR1pSMUhHWGlpM3VFRVJNLV8yTGQtZlgwZDRz?oc=5"
+          "title": "Доступ и текущий статус",
+          "text": "Массовый доступ к API и интерфейсам систем нового поколения заморожен до завершения внутренних проверок. Клиентам и разработчикам рекомендуется продолжать эксплуатацию текущих стабильных версий моделей Claude. Сроки возобновления масштабного развертывания обновленных систем публично не раскрываются.",
+          "source_name": "WORLD News Group",
+          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUmZ4YlhCN0tMdk1fSkx5NGowNzQxN08ya3JHTFN6ZjZZTnc3NjNYdmg1dFFjbl9UYnFtZU94dFVXRXQtTkFQSTJSLXJyNjZWdUpLUTNWMF9WamgzZjdQY0NuTk5ZQkdxYmpjZmFNRl9ISzdJN1VaQkZsR0FRV2VzbFFXZHlfVGxndHZUSHBFSWdkT3R4N0E?oc=5"
         },
         {
-          "title": "Факторы спроса",
-          "text": "Популярность маршрута обусловлена развитием арктических проектов и инвестиционной активностью в регионе. Корпоративный сектор обеспечивает стабильную загрузку транспортных каналов.",
-          "source_name": "Newsroom24",
-          "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0zZlA1NW5kQnJVemFULXQ0Q3U1aG5iT2YxRk93Q0RTQW94b0ltMl9xXzZzQlNBS1Rzdkdya3dCSExRbDBweE0tXzdiaHpaWFRCR1pSMUhHWGlpM3VFRVJNLV8yTGQtZlgwZDRz?oc=5"
-        }
-      ],
-      "model_name": ""
-    },
-    {
-      "id": "news_wSW00dzZhLXlsQkdzTC13oc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Начало полярной ночи в Мурманске",
-      "date": "01.12.2026",
-      "intro": "Со 2 декабря в Мурманске официально начинается период полярной ночи. Солнце перестает подниматься над горизонтом на несколько недель. Город переходит на особый световой режим жизнедеятельности. Коммунальные и социальные службы функционируют с учетом климатических особенностей этого периода.",
-      "source_name": "ГТРК «Мурман",
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWkU2VDA2WDZGRW5vUUdvYUljR3VNdGtyVHRBN1VHZ0FFN3hCUGlHSTdFYk1KMVd6eFNGaWpwWWtSUnNwVTF6R3UzcGtQT2l1bWdjZ2hKWEdaR2xzbm4yZWVQUXcxMVZ1cG9Mbl9JbXA1WEZxUTlpTng3MWR6OVEwSW00dzZhLXlsQkdzTC13?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Сроки явления",
-          "text": "Полярная ночь стартует 2 декабря и сопровождается сумеречным режимом освещения в дневные часы. Продолжительность периода определяется географической широтой города.",
-          "source_name": "ГТРК «Мурман",
-          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWkU2VDA2WDZGRW5vUUdvYUljR3VNdGtyVHRBN1VHZ0FFN3hCUGlHSTdFYk1KMVd6eFNGaWpwWWtSUnNwVTF6R3UzcGtQT2l1bWdjZ2hKWEdaR2xzbm4yZWVQUXcxMVZ1cG9Mbl9JbXA1WEZxUTlpTng3MWR6OVEwSW00dzZhLXlsQkdzTC13?oc=5"
+          "title": "Планирование рабочих процессов",
+          "text": "Инженерным командам следует исключить из планов скорую миграцию на необъявленные архитектуры и опираться на существующие производственные модели. Текущие версии справляются с задачами анализа программного кода, написания документации и ведения сложных диалоговых сценариев. Приостановка не влияет на стабильность действующих корпоративных интеграций.",
+          "source_name": "Fortune",
+          "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOV0ZJby13QTR0T0JNTTlxdHc5dTdVTVo5czF4Um9jSDBObTlhNmtKdlRzYnY4LURCbjE3SnFneDlkLXhXSWtJUU0yaDFYZ3RXOWs3SEFjd0dJVEJycW5ZTHdvZUNkVnNRazBBWU5nbUhrckhFUDl1am9IaHJuQ0NIbi15WmM3R2x4Q0xwNG9PSkpVOXg0T3JRSWdR?oc=5"
         },
         {
-          "title": "Особенности режима",
-          "text": "Городская инфраструктура и уличное освещение переведены на усиленный режим работы. Предприятия и учреждения адаптируют графики с учетом нехватки естественного света.",
-          "source_name": "ГТРК «Мурман",
-          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWkU2VDA2WDZGRW5vUUdvYUljR3VNdGtyVHRBN1VHZ0FFN3hCUGlHSTdFYk1KMVd6eFNGaWpwWWtSUnNwVTF6R3UzcGtQT2l1bWdjZ2hKWEdaR2xzbm4yZWVQUXcxMVZ1cG9Mbl9JbXA1WEZxUTlpTng3MWR6OVEwSW00dzZhLXlsQkdzTC13?oc=5"
+          "title": "Ограничения и условия тестирования",
+          "text": "Программы раннего тестирования следующего поколения моделей ограничены внутренними исследовательскими группами. Коммерческое внедрение систем заблокировано до соблюдения регуляторных протоколов безопасности. Публичные демонстрации и интеграция в сторонние сервисы на данном этапе не проводятся.",
+          "source_name": "WORLD News Group",
+          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUmZ4YlhCN0tMdk1fSkx5NGowNzQxN08ya3JHTFN6ZjZZTnc3NjNYdmg1dFFjbl9UYnFtZU94dFVXRXQtTkFQSTJSLXJyNjZWdUpLUTNWMF9WamgzZjdQY0NuTk5ZQkdxYmpjZmFNRl9ISzdJN1VaQkZsR0FRV2VzbFFXZHlfVGxndHZUSHBFSWdkT3R4N0E?oc=5"
         }
       ],
       "model_name": ""
@@ -730,36 +650,16 @@
       "source_name": "films_world"
     },
     {
-      "id": "news_xb3BxOHk0b0FySUhIQWJZoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Принятие бюджета Мурманска в первом чтении",
-      "date": "30.11.2026",
-      "intro": "Бюджет города Мурманска на следующий финансовый период успешно прошел процедуру принятия в первом чтении 30 ноября 2026 года. Документ определяет основные финансовые параметры, доходы и расходы муниципального образования. Утверждение главного финансового документа гарантирует стабильное функционирование городской инфраструктуры и социальных учреждений. Процедура прошла в рамках установленного бюджетного календаря.",
-      "source_name": "Вечерний Мурманск",
-      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbExENm5nZUFoZkxDQ2VTSExHdTV2MkY3b2FlMjlKVXZEQ09nOW5MZXA0eXRtcEFPZE1VeG9FYk12aUFTek4tRVNqTVBPdzcyZnRXQmRYYjJUaGgyMXZmY2JESEZ1clI1eFFBeGdHTFZJbnRBRVJmbExxb3BxOHk0b0FySUhIQWJZ?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Как получить доступ",
-          "text": "Официальный текст проекта бюджета и материалы к нему публикуются на сайте администрации Мурманска и в городских СМИ. Доступ к документам открыт для всех граждан и юридических лиц для ознакомления. Поправки к проекту принимаются профильным комитетом городского совета в установленные регламентом сроки.",
-          "source_name": "Вечерний Мурманск",
-          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbExENm5nZUFoZkxDQ2VTSExHdTV2MkY3b2FlMjlKVXZEQ09nOW5MZXA0eXRtcEFPZE1VeG9FYk12aUFTek4tRVNqTVBPdzcyZnRXQmRYYjJUaGgyMXZmY2JESEZ1clI1eFFBeGdHTFZJbnRBRVJmbExxb3BxOHk0b0FySUhIQWJZ?oc=5"
-        },
-        {
-          "title": "Задачи и сценарии",
-          "text": "Бюджет обеспечивает финансирование муниципальных программ, жилищно-коммунального хозяйства и социальной сферы города. В первом чтении утверждаются предельный дефицит, общий объем доходов и основные направления расходов. Дальнейшая работа предполагает постатейное обсуждение и внесение правок ко второму чтению.",
-          "source_name": "Вечерний Мурманск",
-          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbExENm5nZUFoZkxDQ2VTSExHdTV2MkY3b2FlMjlKVXZEQ09nOW5MZXA0eXRtcEFPZE1VeG9FYk12aUFTek4tRVNqTVBPdzcyZnRXQmRYYjJUaGgyMXZmY2JESEZ1clI1eFFBeGdHTFZJbnRBRVJmbExxb3BxOHk0b0FySUhIQWJZ?oc=5"
-        },
-        {
-          "title": "Условия и ограничения",
-          "text": "Распределение средств строго ограничено объемами прогнозируемых налоговых и неналоговых поступлений, а также межбюджетными трансфертами. Дефицит бюджета не должен превышать установленные Бюджетным кодексом РФ предельные значения. Все расходные обязательства подлежат обязательной привязке к муниципальным программам.",
-          "source_name": "Вечерний Мурманск",
-          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbExENm5nZUFoZkxDQ2VTSExHdTV2MkY3b2FlMjlKVXZEQ09nOW5MZXA0eXRtcEFPZE1VeG9FYk12aUFTek4tRVNqTVBPdzcyZnRXQmRYYjJUaGgyMXZmY2JESEZ1clI1eFFBeGdHTFZJbnRBRVJmbExxb3BxOHk0b0FySUhIQWJZ?oc=5"
-        }
-      ],
-      "model_name": ""
+      "id": "lite_7b2a4d7df27c",
+      "type": "lite",
+      "category": "space",
+      "title": "Миссия Hera: как создавался космический аппарат",
+      "date": "01.12.2026",
+      "intro": "Статья рассказывает об истории проектирования европейского зонда Hera, предназначенного для исследования двойной астероидной системы. Авторы объясняют, почему аппарат получил именно такую форму «коробки» с симметричными солнечными крыльями. Вы узнаете, как инженеры искали баланс между строгими техническими требованиями и ограниченным бюджетом. Особое внимание уделено эволюции конструкции: от ранних концептов до финального облика, вдохновленного успехами миссий Rosetta и Mars Express. Текст описывает важность центрального цилиндра из углеродного волокна для защиты аппарата при запуске. Также раскрываются интересные детали о системе управления питанием и расположении топливных баков. Это познавательный взгляд на процесс превращения инженерных идей в реальный инструмент для изучения космоса.",
+      "bullets": [],
+      "source_url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-assemble-10-ways-we-made-esa-s-asteroid-mission",
+      "source_name": "space",
+      "image": "https://media.esa.int/global/public/common/misc/2026/12/402895/image-thumb__402895__social_share/hera-exploded-clean-ezgif-com-speed.91d89e13.jpg"
     },
     {
       "id": "lite_37c64d6b1856",
@@ -782,6 +682,18 @@
       "bullets": [],
       "source_url": "http://fantlab.ru/blogarticle99206",
       "source_name": "books"
+    },
+    {
+      "id": "lite_a4eee74ce861",
+      "type": "lite",
+      "category": "books",
+      "title": "Зажигая мир. Ойкумена",
+      "date": "30.11.2026",
+      "intro": "Новая часть масштабной книжной серии погружает читателя в историю о крестьянской войне и попытке революционного переворота. Главная героиня сталкивается с необходимостью радикально изменить привычные правила игры ради спасения материка от планов аристократии. Пытаясь предотвратить истребление населения, она неизбежно погружает мир в пучину гражданской войны и анархии. Повествование исследует сложные моральные дилеммы, где личные мотивы переплетаются с жесткими управленческими решениями. Автор показывает внутреннюю трансформацию героини из обычной девушки в неоднозначного исторического персонажа. Произведение также затрагивает проблемы масштабного сюжетного размаха и особенности авторской подачи. Книга насыщена драматичными поворотами, политическими интригами и масштабными столкновениями.",
+      "bullets": [],
+      "source_url": "http://fantlab.ru/blogarticle99150",
+      "source_name": "books",
+      "image": "https:/blogfiles/b99150/img/1?r=1796052490"
     },
     {
       "id": "news_abmpTd2xZRzNJb2ZOZEZBoc5",
@@ -808,17 +720,6 @@
         }
       ],
       "model_name": ""
-    },
-    {
-      "id": "lite_79fe34c296ea",
-      "type": "lite",
-      "category": "books",
-      "title": "«Страна великанов»",
-      "date": "29.11.2026",
-      "intro": "Издательство «Артефактъ» выпустило новый сборник в серии «Библиотека фантастики и приключений». Книга получила название «Страна великанов» и посвящена ранней советской фантастике двадцатых годов прошлого века. В издание вошли произведения, которые ранее печатались в популярных журналах «Всемирный следопыт» и «Мир приключений». Многие из включенных текстов написаны авторами, мало знакомыми современному читателю. Все произведения расположены строго в хронологическом порядке. Особенностью издания стали подлинные иллюстрации в количестве более шестидесяти штук. Кроме того, читатели найдут в книге вводную статью и подробные комментарии от издательства.",
-      "bullets": [],
-      "source_url": "http://fantlab.ru/blogarticle99197",
-      "source_name": "books"
     },
     {
       "id": "news_UtrT2U3MmNqemRvZDlOVQoc5",
@@ -906,6 +807,38 @@
           "text": "Информационные агентства Эксперт и Интерфакс подтвердили факт вступления Панычева в должность врио губернатора 26 ноября 2026 года. Публикация решений прошла через каналы правительства Мурманской области.",
           "source_name": "Интерфакс",
           "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1lM0ZwWEF4WHR6Y2RBbjZTNG9qRld5OFRRT0FBZ3pqTmJCcGdhbXFZemZNdUhpUkpINi1ZZk5BaXJPcFh2UmszUU9EdE1xZFHSAUtBVV95cUxNclVrRnkyU2JFOUEyXzNVZ0pZZEkzdnpYYUt6RGtjMC1TRFc4OFBsLVBXMk44aG5mcGNsVklwUnozOV95aUJHWjMteE0?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_NOWlItb2puZzhaYUdnd3coc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Смена руководства и коммунальный контроль в Мурманской области",
+      "date": "25.11.2026",
+      "intro": "В Мурманской области произошла смена руководства исполнительной власти на фоне уголовного расследования. 23 ноября 2026 года губернатор региона был задержан сотрудниками МВД РФ по подозрению в совершении мошенничества и растраты. 25 ноября исполняющей обязанности главы региона была назначена Надежда Аксенова. Параллельно в Мурманске усилился надзор за жилищно-коммунальным хозяйством, включая отзывы лицензий у управляющих организаций и судебные дела за сход наледи с кровель. Город также подал официальную заявку на участие в конкурсе за звание молодежной столицы России.",
+      "source_name": "Эксперт",
+      "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQlBlbWNWODRrWFVYS3NjXy1HMjNIRUFDRDZkUnlrODJndThRWEh3blBSMGJoTU92TnBqVUJEOWoxM2NQZTgybmVtRnBIdGE5NUFDRnRLeHQzZ1BqdlcxblpRbGljX0dFWGVxSmFfeHhVQTVDWmxhMFRUbF9CRXVXUnpHZjNPOUtBUU50WS1kNlpqTnNOWlItb2puZzhaYUdnd3c?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Управление региональными процессами",
+          "text": "Исполняющая обязанности губернатора Надежда Аксенова приняла полномочия по координации работы правительства области и исполнению бюджета. Государственные структуры функционируют в штатном режиме, обеспечивая бесперебойность социальных выплат и региональных проектов. Следственные органы продолжают процессуальные действия по делу о финансовых нарушениях прежнего руководства.",
+          "source_name": "Эксперт",
+          "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQlBlbWNWODRrWFVYS3NjXy1HMjNIRUFDRDZkUnlrODJndThRWEh3blBSMGJoTU92TnBqVUJEOWoxM2NQZTgybmVtRnBIdGE5NUFDRnRLeHQzZ1BqdlcxblpRbGljX0dFWGVxSmFfeHhVQTVDWmxhMFRUbF9CRXVXUnpHZjNPOUtBUU50WS1kNlpqTnNOWlItb2puZzhaYUdnd3c?oc=5"
+        },
+        {
+          "title": "Контроль коммунального сектора",
+          "text": "Городские службы Мурманска усилили проверки содержания жилого фонда и очистки крыш от снега в условиях заморозков до минус 10 градусов. В судебном порядке рассматриваются инциденты травмирования граждан, а недобросовестные управляющие компании лишаются лицензий на обслуживание домов. Население информируется о графиках плановых отключений ресурсов через официальные городские сводки.",
+          "source_name": "Телекомпания ТВ-21",
+          "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOcGUwaWlYMW1xR1RvdzRXVHpRRkJWMWpXRjExR2F2aDNyV3RhbWxQUGFISjZURjN6bzY4N2pzNFBHeUpDd3V4MVJzUURHVVpNU3lnS2tQRF9udm1nTG5EaUVmbm50Qkc2cjAwTG9VZTBNZmtuTHI2Y3Z3M1ppcDRycENyaw?oc=5"
+        },
+        {
+          "title": "Участие в федеральных программах",
+          "text": "Мурманск выдвинут в качестве претендента на получение статуса молодежной столицы России для привлечения федеральных грантов. В городе развернуты социальные инициативы по поддержке молодых семей и женщин в декретном отпуске. Муниципалитет продолжает модернизацию городской среды и сохранение исторических архитектурных объектов.",
+          "source_name": "Kn51",
+          "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQN0F4dTQ1WXA4MTdIREhYNlZTa05jLU9IMVhTTWs0a3pEUWpUS094VE1MaV9xc19JdGNIZXVZQzM1UVFnUXo0eXd2Ql96X2JheC1fOEZqSTRVRFluQmJZWjZjUWpyd0JyS2l6dldGZll2dGpvU3hmbHhsSWlUbFlDNl9kd3F0N3BkLURPVnRlMnQ?oc=5"
         }
       ],
       "model_name": ""
@@ -1239,32 +1172,6 @@
       "model_name": ""
     },
     {
-      "id": "news_5YcTNFVGZjZ0NMX1NtelUoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "Введение беспилотной опасности и режима повышенной готовности в Мурманской области",
-      "date": "12.11.2026",
-      "intro": "На территории Мурманской области в ноябре 2026 года введен официальный режим повышенной готовности. Решение принято для защиты населения и критически важной инфраструктуры на фоне объявленной беспилотной опасности. Региональные ведомства переведены на усиленный режим работы. Ограничения затронули ряд оперативных процедур в регионе.",
-      "source_name": "Интерфакс",
-      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kUkg3b3dfWDZJYzBQd2tLaGU1M1N1VHlPVHJPOW8zTGFzRVA1cGFNMXE3QUR6aDVsa3FJZEF1ZnV5MURsUldXWUJRcEpFSkHSAUtBVV95cUxQeTVpNkJHZXNJNnlHV2FGV0JMU05mYk5HdlZMWU95MkxObFp4M2p2TlNiWHg1TmR2RXdQek5YcTNFVGZjZ0NMX1NtelU?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Меры безопасности",
-          "text": "Режим повышенной готовности предусматривает мобилизацию экстренных служб и усиление контроля за воздушным пространством. Силовые ведомства и оперативные штабы координируют действия по защите промышленных объектов. Жителям рекомендуется соблюдать инструкции уполномоченных органов.",
-          "source_name": "Интерфакс",
-          "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kUkg3b3dfWDZJYzBQd2tLaGU1M1N1VHlPVHJPOW8zTGFzRVA1cGFNMXE3QUR6aDVsa3FJZEF1ZnV5MURsUldXWUJRcEpFSkHSAUtBVV95cUxQeTVpNkJHZXNJNnlHV2FGV0JMU05mYk5HdlZMWU95MkxObFp4M2p2TlNiWHg1TmR2RXdQek5YcTNFVGZjZ0NMX1NtelU?oc=5"
-        },
-        {
-          "title": "Условия и ограничения",
-          "text": "Объявление беспилотной опасности влечет за собой временные ограничения на использование воздушного пространства региона. Все городские службы функционируют в экстренном режиме реагирования на потенциальные угрозы. Информация об отмене ограничений публикуется региональными оперативным штабом.",
-          "source_name": "ГТРК «Мурман",
-          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOTF2Wm02TEVtRm5nem83T1F3dXg5STVyT0tCTzhUd2FWRkJpNkpITWRqOTk2TnQybHVXZFloVkFkR0tyeFNWZC00UC0yRjJfaXlFSkd1MEc5UHpyRXk0V0V0S1FldlRNSjhLSDctVFlMei1ad1JZZXNPVlpvZ2dYSGpJbWI5eFhXam1aaERn?oc=5"
-        }
-      ],
-      "model_name": ""
-    },
-    {
       "id": "news_ydU9JR05yazZWMFlzUnQ4oc5",
       "type": "news",
       "category": "ai",
@@ -1289,32 +1196,6 @@
         }
       ],
       "model_name": "Gemini 4 Carbon"
-    },
-    {
-      "id": "news_l9iTXE0NUV6d1VNcnM0RQoc5",
-      "type": "news",
-      "category": "misc",
-      "title": "ЦБ РФ допустил начисление процентов на счета в цифровых рублях",
-      "date": "10.11.2026",
-      "intro": "Центральный банк Российской Федерации рассматривает возможность внедрения процентной ставки на остаток средств в цифровых рублях. Заявление об этом прозвучало 10 ноября 2026 года на фоне низкой популярности новой формы валюты среди населения. Инициатива призвана повысить привлекательность цифровых кошельков для граждан и бизнеса. Окончательные параметры и условия начисления процентов находятся в разработке.",
-      "source_name": "Банки.ру",
-      "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE16dzhRMDBiWmRjdk1kN19EeEZpMkoyLVhzem1nUjRxVi1FM1dfS0tFZ0p5dmZDTnNUcjF0eWcybENfYVNmeEh4Nl9iTXE0NUV6d1VNcnM0RQ?oc=5",
-      "image": "",
-      "bullets": [
-        {
-          "title": "Суть инициативы",
-          "text": "Регулятор допустил пересмотр базовых условий функционирования цифрового рубля для стимулирования его использования. Начисление процентов приблизит цифровые кошельки по функционалу к традиционным банковским вкладам. Это должно мотивировать граждан хранить средства в новой валюте.",
-          "source_name": "Интерфакс",
-          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5jU3ZrM21MTG83S3NtbHhjay1iZGJrVlpiYXV2c3hydWtiUnF5YW83RnVXYlc1RF9CRG1yMFo4ejM5QmVyMjdQYzljcFkxbUdINWfSAUtBVV95cUxQZ2NGanpVLWI5ZjVKOUhtZlNGTUdMWDdTWWN0UkYwTEpJV1Z0Zjd2M3JaOFQ5RDZqU0ZuOF8xWHNkZGFvVWNFSnVuS3M?oc=5"
-        },
-        {
-          "title": "Перспективы внедрения",
-          "text": "Обсуждение меры инициировано из-за слабого интереса россиян к переходу на цифровые деньги. Введение доходности по счетам потребует доработки технической инфраструктуры платформы ЦБ. Сроки реализации возможных изменений пока не объявлены регулятором.",
-          "source_name": "Банки.ру",
-          "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE16dzhRMDBiWmRjdk1kN19EeEZpMkoyLVhzem1nUjRxVi1FM1dfS0tFZ0p5dmZDTnNUcjF0eWcybENfYVNmeEh4Nl9iTXE0NUV6d1VNcnM0RQ?oc=5"
-        }
-      ],
-      "model_name": ""
     },
     {
       "id": "news_MakRUVGVaQVZXYnhsSk9moc5",
@@ -1414,6 +1295,428 @@
     }
   ],
   "run_history": [
+    {
+      "sources": [
+        {
+          "name": "Google News (ИИ и нейросети)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Tech & AI)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Unreal Engine)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Habr (ИИ и разработка)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Мурманск)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Цифровой рубль)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News AI & Tech RU",
+          "kind": "rss",
+          "status": "ok",
+          "got": 11,
+          "err": ""
+        },
+        {
+          "name": "Google News Tech EN",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Unreal Engine",
+          "kind": "rss",
+          "status": "ok",
+          "got": 7,
+          "err": ""
+        },
+        {
+          "name": "Habr AI & Dev",
+          "kind": "rss",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Google News Мурманск",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Цифровой рубль",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "GitHub: topic:ai",
+          "kind": "dev",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "books: https://lithub.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "books: https://fantlab.ru/rss/news",
+          "kind": "lite",
+          "status": "ok",
+          "got": 85,
+          "err": ""
+        },
+        {
+          "name": "books: https://news.google.com/rss/search?q=%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5+%D",
+          "kind": "lite",
+          "status": "ok",
+          "got": 100,
+          "err": ""
+        },
+        {
+          "name": "books: https://news.google.com/rss/search?q=new+book+release+novel+when%3A7d&",
+          "kind": "lite",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://www.rogerebert.com/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://collider.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://screenrant.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://news.google.com/rss/search?q=new+movie+release+OR+new+film+pre",
+          "kind": "lite",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://www.kinopoisk.ru/news.rss",
+          "kind": "lite",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://www.kinometro.ru/index/rss",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://kg-portal.ru/rss/news.rss",
+          "kind": "lite",
+          "status": "ok",
+          "got": 30,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://news.google.com/rss/search?q=%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0",
+          "kind": "lite",
+          "status": "ok",
+          "got": 50,
+          "err": ""
+        },
+        {
+          "name": "laws: http://publication.pravo.gov.ru/api/rss?pageSize=200",
+          "kind": "lite",
+          "status": "ok",
+          "got": 200,
+          "err": ""
+        },
+        {
+          "name": "laws: https://www.consultant.ru/rss/nw.xml",
+          "kind": "lite",
+          "status": "ok",
+          "got": 2,
+          "err": ""
+        },
+        {
+          "name": "laws: https://rss.garant.ru/hotlaw/federal/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "space: https://www.nasa.gov/news-release/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "space: https://www.esa.int/rssfeed/TopNews",
+          "kind": "lite",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "comfy: https://blog.comfy.org/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        },
+        {
+          "name": "films_world: wiki ru: новый иностранный фильм",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "films_ru: wiki ru: новые российские фильмы",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        }
+      ],
+      "gemini": {
+        "gemini-3.5-flash-lite": {
+          "calls": 15,
+          "ok": 14,
+          "err": 1,
+          "last_err": "HTTP Error 429: Too Many Requests"
+        },
+        "gemini-3.8-flash": {
+          "calls": 1,
+          "ok": 1,
+          "err": 0,
+          "last_err": ""
+        },
+        "gemini-3.1-flash-lite": {
+          "calls": 1,
+          "ok": 1,
+          "err": 0,
+          "last_err": ""
+        }
+      },
+      "reviews": [
+        {
+          "model": "Clef-flash",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "MiniMax M4",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen 4–35B–A3B",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Claude",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen4-35B-A3B",
+          "pending_left": 0,
+          "checks_now": 0
+        }
+      ],
+      "lite": {
+        "books": {
+          "fresh": 33,
+          "short": 0,
+          "rejected": 0,
+          "ok": 1,
+          "total": 33,
+          "shown": 33,
+          "picked": 1
+        },
+        "films_world": {
+          "fresh": 27,
+          "short": 0,
+          "rejected": 2,
+          "ok": 2,
+          "total": 42,
+          "shown": 40,
+          "picked": 4
+        },
+        "films_ru": {
+          "fresh": 62,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0,
+          "total": 77,
+          "shown": 40,
+          "picked": 0
+        },
+        "laws": {
+          "fresh": 210,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0,
+          "total": 210,
+          "shown": 40,
+          "picked": 0
+        },
+        "space": {
+          "fresh": 11,
+          "short": 0,
+          "rejected": 0,
+          "ok": 4,
+          "total": 11,
+          "shown": 11,
+          "picked": 4
+        }
+      },
+      "news": {
+        "raw": 185,
+        "new_by_source": {
+          "Sostav.ru": 2,
+          "Content-Review.com": 1,
+          "iXBT.com": 1,
+          "Обозреватель.Врн": 1,
+          "OrcaRouter": 1,
+          "Хабр": 3,
+          "Axios": 1,
+          "Fortune": 1,
+          "Fujitsu Global": 1,
+          "WSJ": 1,
+          "Santa Clara University": 1,
+          "WORLD News Group": 1,
+          "Geopolitechs": 1,
+          "Forbes": 1,
+          "OpenAI": 1,
+          "SingularityHub": 1,
+          "shattered.io": 2,
+          "Game World Observer": 1,
+          "GameDev.net": 1,
+          "NVIDIA Developer": 1,
+          "VideoCardz.com": 1,
+          "Game Informer": 1,
+          "Bandai Namco Entertainment America": 1,
+          "GameGPU": 1,
+          "All Hallows Geek": 1,
+          "Digital Production": 1,
+          "Habr (ИИ и разработка)": 15,
+          "3DNews": 15,
+          "Телекомпания ТВ-21": 5,
+          "Severpost.ru": 1,
+          "Вечерний Мурманск": 3,
+          "Kn51": 1,
+          "ГТРК «Мурман": 1,
+          "Интерфакс": 2,
+          "Газпромбанк": 1,
+          "Лапша Медиа": 1,
+          "Интерфакс Россия": 3,
+          "newizv.ru": 1,
+          "Альфа-Банк": 1,
+          "Московская биржа": 1,
+          "ОДК - Объединённая двигателестроительная корпорация": 1,
+          "DGL.RU": 1,
+          "App2Top.ru": 1,
+          "Metronews.ru": 1,
+          "South China Morning Post": 1,
+          "Reuters": 1,
+          "www.trendingtopics.eu": 1,
+          "PYMNTS.com": 1,
+          "DesignWanted": 1,
+          "MacDailyNews": 1,
+          "The Register": 1,
+          "The Defiant": 1,
+          "Nacionale": 1,
+          "explainx.ai": 1,
+          "BigGo Finance": 1,
+          "Fello AI": 1,
+          "WN Hub": 1,
+          "Saiga NAK": 1,
+          "Mobidictum": 1,
+          "Softonic": 1,
+          "Foro3D": 1,
+          "Habr AI & Dev": 10,
+          "Генеральная прокуратура": 1,
+          "Report.az": 1,
+          "Эксперт": 1,
+          "БанкИнформСервис": 11
+        },
+        "cards": 5
+      },
+      "finished": "05.12.2026 15:59 МСК",
+      "mode": "news"
+    },
     {
       "sources": [
         {
@@ -3361,7 +3664,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T10:34:03.685181+03:00",
+      "last_checked": "2026-12-05T15:59:16.491254+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -3374,7 +3677,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T10:34:03.685181+03:00",
+      "last_checked": "2026-12-05T15:59:16.491254+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -3387,7 +3690,7 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T10:34:03.685181+03:00",
+      "last_checked": "2026-12-05T15:59:16.491254+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -3400,7 +3703,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T10:34:03.685181+03:00",
+      "last_checked": "2026-12-05T15:59:16.491254+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -3413,7 +3716,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T11:44:49.598641+03:00",
+      "last_checked": "2026-12-05T15:59:16.491254+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -3426,12 +3729,12 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-04T11:44:49.598641+03:00",
+      "last_checked": "2026-12-05T15:59:16.491254+03:00",
       "seen_urls": [
-        "https://mostlyquantized.com/blog/qwen4-35b-a3b",
+        "https://artificialanalysis.ai/models/qwen4-35b-a3b",
         "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-        "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-        "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+        "https://mostlyquantized.com/blog/qwen4-35b-a3b",
+        "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
       ],
       "pending": [],
       "checks": []
@@ -3477,19 +3780,19 @@
     }
   ],
   "gemini_budget": {
-    "date": "04.12.2026",
+    "date": "05.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 73,
-      "gemini-3.8-flash": 16,
-      "gemini-3.6-flash": 9,
-      "lite-categories": 50
+      "gemini-3.5-flash-lite": 15,
+      "gemini-3.8-flash": 1,
+      "lite-categories": 14,
+      "gemini-3.1-flash-lite": 1
     },
     "limits": {
       "gemini-3.8-flash": 20,
       "gemini-3.6-flash": 20,
       "gemini-3.5-flash-lite": 500,
       "gemini-3.1-flash-lite": 500,
-      "lite-categories": 50
+      "lite-categories": 100
     }
   }
 }
