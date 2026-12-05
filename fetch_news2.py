@@ -1264,6 +1264,12 @@ LITE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 LITE_MAX_PER_RUN = 8
 
 
+# Фильмы из RSS-лент и поиска отключены. Фильмы идут только из Википедии (2026 и 2027).
+# Чтобы вернуть, очистите этот блок или восстановите списки feeds/queries/wiki.
+for _k in ("films_world", "films_ru"):
+    LITE_CATEGORIES[_k].update(feeds=[], queries=[], wiki=[])
+
+
 def lite_describe(item):
     text = item.get("full_text", "")
     label = LITE_CATEGORIES[item["category"]]["label"]
@@ -1451,6 +1457,194 @@ def load_archive_reviews():
     return out
 
 
+WIKI_UA = "news2-personal-aggregator/1.0 (personal project)"
+WIKI_LIST_HEADING = "Фильмы, которые вышли"
+WIKI_FILM_LIMIT = 40
+WIKI_MONTH_SECTIONS = ("Октябрь — декабрь",)
+WIKI_PLOT_SHORT = 700  # короче — берём как есть, длиннее — сокращает Gemini Lite
+
+
+def wiki_api(params):
+    params = dict(params, format="json")
+    req = urllib.request.Request("https://ru.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params),
+                                 headers={"User-Agent": WIKI_UA})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="replace"))
+
+
+def wiki_sections(text):
+    lines = text.split("\n")
+    heads = []
+    for i, l in enumerate(lines):
+        m = re.match(r"^(={2,6})\s*(.*?)\s*\1\s*$", l)
+        if m:
+            heads.append((i, len(m.group(1)), m.group(2)))
+    out = []
+    for k, (i, lvl, title) in enumerate(heads):
+        j = next((hi for hi, hl, _ in heads[k + 1:] if hl <= lvl), len(lines))
+        out.append((lvl, title, "\n".join(lines[i + 1:j])))
+    return out
+
+
+def clean_wikitext(t):
+    t = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", t, flags=re.S)
+    prev = None
+    while prev != t:
+        prev = t
+        t = re.sub(r"\{\{[^{}]*\}\}", "", t)
+    t = re.sub(r"\[\[(?:Файл|File|Изображение|Категория|Category):[^\]]*\]\]", "", t)
+    t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", t)
+    t = t.replace("'''", "").replace("''", "")
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"\s+", " ", t)
+    return t.strip()
+
+
+def infobox_field(wikitext, names):
+    for name in names:
+        m = re.search(r"\|\s*" + re.escape(name) + r"\s*=\s*([^\n|}]*)", wikitext, re.I)
+        if m:
+            return clean_wikitext(m.group(1))
+    return ""
+
+
+WIKI_YEAR_PAGES = [
+    {"page": "2026 год в кино", "months": ("Октябрь — декабрь",)},
+    {"page": "2027 год в кино", "months": None},  # None = все разделы по месяцам 2027 года
+]
+WIKI_EXCLUDE = ("неподтверждённ", "награды", "примечания", "кассов", "статистик")
+
+
+def wiki_film_titles():
+    titles = []
+    for yp in WIKI_YEAR_PAGES:
+        try:
+            data = wiki_api({"action": "parse", "page": yp["page"], "prop": "wikitext"})
+            wt = data.get("parse", {}).get("wikitext", {}).get("*", "")
+        except Exception as e:
+            print(f"Wiki year page error {yp['page']}: {e}")
+            stat_src(f"Википедия: {yp['page']}", "wiki", "error", err=str(e)[:150])
+            continue
+        found = []
+        for lvl, head, body in wiki_sections(wt):
+            if WIKI_LIST_HEADING.lower() not in head.lower():
+                continue
+            subs = [(h, b) for l2, h, b in wiki_sections(body) if l2 >= 3] or [("", body)]
+            for sh, sb in subs:
+                if any(x in sh.lower() for x in WIKI_EXCLUDE):
+                    continue
+                if yp["months"] and not any(m.lower() in sh.lower() for m in yp["months"]):
+                    continue
+                for line in sb.split("\n"):
+                    if line.startswith(("|", "*", "!", "#")):
+                        m = re.search(r"\[\[([^\]|#]+)", line)
+                        if m and ":" not in m.group(1):
+                            t = m.group(1).strip()
+                            if t not in found:
+                                found.append(t)
+        stat_src(f"Википедия: {yp['page']}", "wiki", "ok", got=len(found))
+        print(f"Wiki {yp['page']}: найдено {len(found)}")
+        for t in found:
+            if t not in titles:
+                titles.append(t)
+    return titles
+
+
+def wiki_film_page(title):
+    data = wiki_api({"action": "parse", "page": title, "prop": "wikitext"})
+    wt = data.get("parse", {}).get("wikitext", {}).get("*", "")
+    if not wt:
+        return None
+    plot = ""
+    for lvl, head, body in wiki_sections(wt):
+        if "сюжет" in head.lower():
+            plot = clean_wikitext(body)
+            break
+    if len(plot) > 3000:
+        cut = plot[:3000]
+        plot = cut[:cut.rfind(". ") + 1] if ". " in cut else cut
+    release = infobox_field(wt, ("дата выхода", "премьера"))
+    if not release:
+        ym = re.search(r"(19|20)\d{2}", wt)
+        release = ym.group(0) if ym else ""
+    return {"plot": plot, "country": infobox_field(wt, ("страна",)), "release": release}
+
+
+def wiki_plot_summary(title, plot):
+    prompt = (
+        f"Ниже сюжет фильма «{title}» из Википедии. Сократи его до 5–7 предложений на русском языке своими словами. "
+        "Не добавляй фактов, которых нет в тексте, и не копируй фразы дословно. "
+        "Верни строго JSON: {\"summary\": \"текст сюжета\"}.\n\n" + plot
+    )
+    res = call_gemini(prompt, LITE_MODELS)
+    if isinstance(res, dict) and str(res.get("summary") or "").strip():
+        return str(res["summary"]).strip()
+    return ""
+
+
+def wiki_thumb(title):
+    data = wiki_api({"action": "query", "titles": title, "prop": "pageimages", "pithumbsize": 600})
+    for p in data.get("query", {}).get("pages", {}).values():
+        return p.get("thumbnail", {}).get("source", "")
+    return ""
+
+
+def fetch_wiki_films_items(existing_items):
+    kept = [it for it in existing_items if it.get("type") == "wikifilm"]
+    known = {it.get("source_url") for it in kept}
+    try:
+        titles = wiki_film_titles()
+    except Exception as e:
+        print(f"Wiki list error: {e}")
+        stat_src("Википедия: 2026 год в кино", "wiki", "error", err=str(e)[:150])
+        return kept
+    stat_src("Википедия: 2026 год в кино", "wiki", "ok", got=len(titles))
+    print(f"Wiki films listed: {len(titles)}")
+    processed = 0
+    for title in titles:
+        if processed >= WIKI_FILM_LIMIT:
+            break
+        url = "https://ru.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
+        if url in known:
+            continue
+        known.add(url)
+        processed += 1
+        try:
+            info = wiki_film_page(title)
+        except Exception as e:
+            print(f"  wiki film error {title}: {e}")
+            continue
+        if not info or not info["plot"]:
+            print(f"  wiki skip (нет раздела Сюжет): {title}")
+            continue
+        plot_text = info["plot"]
+        if len(plot_text) > WIKI_PLOT_SHORT and model_budget_ok(LITE_CAT_KEY):
+            spend_model(LITE_CAT_KEY)
+            summary = wiki_plot_summary(title, plot_text)
+            if summary:
+                plot_text = summary
+                print(f"  wiki plot summarized: {title}")
+        try:
+            image = wiki_thumb(title)
+        except Exception:
+            image = ""
+        is_ru = "россия" in info["country"].lower()
+        bullets = []
+        if info["release"]:
+            bullets.append({"title": "Дата выхода", "text": info["release"]})
+        bullets.append({"title": "Страна", "text": info["country"] or "не указано"})
+        kept.append({
+            "id": "wikifilm_" + hashlib.md5(url.encode("utf-8")).hexdigest()[:12],
+            "type": "wikifilm", "category": "films_ru" if is_ru else "films_world",
+            "title": title, "date": datetime.now(MSK).strftime("%d.%m.%Y"),
+            "intro": plot_text, "bullets": bullets,
+            "source_url": url, "source_name": "Википедия", "image": image,
+        })
+        print(f"  wiki OK [{'Россия' if is_ru else 'мир'}]: {title}")
+    print(f"Wiki films kept: {len(kept)}")
+    return kept
+
+
 def run_archive_only():
     print("Режим: только архив тестов")
     load_gemini_budget(ARCHIVE_FILE, NEWS_FILE)
@@ -1577,7 +1771,8 @@ def main():
 
     dev_items = fetch_github_dev(existing_items)
     lite_items = fetch_lite_items(existing_items)
-    all_items = news_cards + yt_cards + preserved_yt + dev_items + lite_items
+    wiki_items = fetch_wiki_films_items(existing_items)
+    all_items = news_cards + yt_cards + preserved_yt + dev_items + lite_items + wiki_items
 
     # ✓ удаляет запись полностью; ★ (избранное) сохраняется
     kept = []
