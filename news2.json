@@ -1,5 +1,5 @@
 {
-  "updated_at": "05.12.2026 02:44 МСК",
+  "updated_at": "05.12.2026 03:05 МСК",
   "items": [
     {
       "id": "lite_8d91fe57a800",
@@ -32,6 +32,17 @@
       "intro": "В свежих материалах по комиксам Marvel внимание уделяется наследникам и преемникам знаменитого короля Ваканды. Т'Чалла долгое время олицетворял этот образ на экранах и страницах изданий благодаря запоминающимся сюжетам и яркому кинематографическому воплощению. Теперь издательство демонстрирует появление нового героя, который надевает маску и когти в критической ситуации. В центре внимания оказывается персонаж по имени Угольный Тигр, представляющий альтернативную вселенную. Он присоединяется к Мстителям в опасном противостоянии, когда миры сталкиваются друг с другом перед лицом угрозы уничтожения. Этот преемник обладает уникальными способностями трансформации и помогает защищать родную реальность вместе с другими героями нового поколения. Подобные сюжетные ходы позволяют по-новому взглянуть на развитие известного супергеройского титула в мультивселенной.",
       "bullets": [],
       "source_url": "https://screenrant.com/black-panther-replacement-first-look/",
+      "source_name": "films_world"
+    },
+    {
+      "id": "lite_7363a39b551e",
+      "type": "lite",
+      "category": "films_world",
+      "title": "Возрождение сериала Millennium",
+      "date": "05.12.2026",
+      "intro": "Забытый спин-офф популярного шоу The X-Files официально вернется на экраны. Создатель оригинальной вселенной сообщил о работе над пилотным эпизодом нового проекта. В центре сюжета некогда находился бывший агент ФБР с даром читать мысли преступников. Главный герой сотрудничал с загадочной организацией и даже пересекался с Малдером и Скалли. Шоу закрыли много лет назад из-за падения рейтингов. Теперь зрители смогут получить долгожданное завершение незаконченных сюжетных линий.",
+      "bullets": [],
+      "source_url": "https://collider.com/the-x-files-spin-off-millenium-reboot-chris-carter/",
       "source_name": "films_world"
     },
     {
@@ -350,6 +361,17 @@
       "source_name": "books"
     },
     {
+      "id": "lite_ab45d436484e",
+      "type": "lite",
+      "category": "books",
+      "title": "Фантастические новинки и переиздания конца ноября",
+      "date": "04.12.2026",
+      "intro": "Обзор свежих поступлений и переизданий фантастической литературы охватывает широкий спектр жанров от восточного фэнтези до магических академий. Читателей ждут захватывающие расследования в древней Поднебесной, где преступники маскируются под демонов. В центре внимания также оказываются истории о противостоянии ангелов и сил зла, тайных миссиях в закрытых учебных заведениях и древних проклятиях. Подборка включает переводы популярных зарубежных авторов и работы отечественных писателей. Произведения предлагают погружение в мрачные миры, наполненные опасными интригами, магией и неожиданными союзами. Многие из представленных текстов открывают новые книжные циклы или продолжают полюбившиеся серии. Подборка помогает сориентироваться в книжных новинках недели любителям фантастики и приключений.",
+      "bullets": [],
+      "source_url": "http://fantlab.ru/blogarticle99215",
+      "source_name": "books"
+    },
+    {
       "id": "news_2c4LUtKLVJaNUVFT1owUQoc5",
       "type": "news",
       "category": "ai",
@@ -454,6 +476,32 @@
       "model_name": "Gemini 4 Hydrogen"
     },
     {
+      "id": "news_GtpajZjS1g5Qlg2MVVCZQoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Сбер запустил ИИ-приложение для перевода русского жестового языка",
+      "date": "03.12.2026",
+      "intro": "Сбер представил мобильное приложение на базе искусственного интеллекта для распознавания и перевода русского жестового языка. Сервис ориентирован на устранение коммуникационных барьеров для людей с нарушениями слуха в повседневных и служебных сценариях. Решение позиционируется разработчиками как первое в мире специализированное приложение такого типа для русского жестового языка. Проект направлен на расширение доступной среды и цифровизацию сурдоперевода с использованием нейросетевых технологий.",
+      "source_name": "Metronews.ru",
+      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNYXJOUDR4TnVha0lxTy1kY0RaUFktTUpBNTNUN01UaDlKWGYyMG5MS1NyR2h5WHM5WGdXT1EwRktyUFpyMnMxQzVFX092bzJaXy1oT3BJVXFPaWpsY2Z6X0wxeUFhTVpmZmx3WGlGZ0ZvdjdPRWZVYU9VTmppSUg3eGpNYmI3VXIyZmFqWFZEbG1MMUx2WUowdFdKU1BOaG44STVoWVBieXpqMS1uaUxCOHI0eEZyaTlsdU93dnFZNDRnalBtd0F6OFMzQUNKMlNRaG1ZWFdOTG9oQkZyc2E3Sm9oX3hSbi1VdGtpajZjS1g5Qlg2MVVCZQ?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Что можно поручить",
+          "text": "Приложение используется для оперативного перевода жестов глухих и слабослышащих пользователей в текст или речь. С помощью нейросетевых алгоритмов сервис распознает жестикуляцию на русском жестовом языке непосредственно через камеру устройства.",
+          "source_name": "Metronews.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNYXJOUDR4TnVha0lxTy1kY0RaUFktTUpBNTNUN01UaDlKWGYyMG5MS1NyR2h5WHM5WGdXT1EwRktyUFpyMnMxQzVFX092bzJaXy1oT3BJVXFPaWpsY2Z6X0wxeUFhTVpmZmx3WGlGZ0ZvdjdPRWZVYU9VTmppSUg3eGpNYmI3VXIyZmFqWFZEbG1MMUx2WUowdFdKU1BOaG44STVoWVBieXpqMS1uaUxCOHI0eEZyaTlsdU93dnFZNDRnalBtd0F6OFMzQUNKMlNRaG1ZWFdOTG9oQkZyc2E3Sm9oX3hSbi1VdGtpajZjS1g5Qlg2MVVCZQ?oc=5"
+        },
+        {
+          "title": "Как работает сценарий использования",
+          "text": "Пользователь направляет камеру смартфона на человека, использующего жестовую речь, после чего встроенный алгоритм машинного обучения обрабатывает видеопоток. Распознанные фразы преобразуются в текстовый формат для собеседника, обеспечивая двустороннее общение без привлечения штатного сурдопереводчика.",
+          "source_name": "Metronews.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNYXJOUDR4TnVha0lxTy1kY0RaUFktTUpBNTNUN01UaDlKWGYyMG5MS1NyR2h5WHM5WGdXT1EwRktyUFpyMnMxQzVFX092bzJaXy1oT3BJVXFPaWpsY2Z6X0wxeUFhTVpmZmx3WGlGZ0ZvdjdPRWZVYU9VTmppSUg3eGpNYmI3VXIyZmFqWFZEbG1MMUx2WUowdFdKU1BOaG44STVoWVBieXpqMS1uaUxCOHI0eEZyaTlsdU93dnFZNDRnalBtd0F6OFMzQUNKMlNRaG1ZWFdOTG9oQkZyc2E3Sm9oX3hSbi1VdGtpajZjS1g5Qlg2MVVCZQ?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
       "id": "lite_56f0c5f89835",
       "type": "lite",
       "category": "books",
@@ -474,6 +522,61 @@
       "bullets": [],
       "source_url": "https://www.rogerebert.com/streaming/empress-of-flames-thai-netflix-tv-review-2026",
       "source_name": "films_world"
+    },
+    {
+      "id": "lite_3b67d8b7c7ea",
+      "type": "lite",
+      "category": "books",
+      "title": "Победители премии Unpublished Novel Award 2026 от Black List",
+      "date": "03.12.2026",
+      "intro": "Black List объявила лауреатов своей ежегодной премии для авторов неопубликованных романов. Жюри отобрало четыре лучшие рукописи из более чем пятисот претендентов в разных жанрах. Победители получают денежные призы для продолжения работы над своими произведениями. Среди отмеченных работ — постапокалиптическая история о виртуальной реальности крупной корпорации и трогательная мелодрама о молодой актрисе. Также в список вошел мистический сюжет о документалисте, вернувшемся в родной город с жутковатым секретом. Четвертая книга рассказывает о бывшем преподавателе, которая борется с древним проклятием в горах Аппалачей. Проекты охватывают широкий спектр тем: от семейных тайн до масштабных фантастических допущений. Эти рукописи теперь доступны представителям книжной индустрии для ознакомления.",
+      "bullets": [],
+      "source_url": "https://lithub.com/here-are-the-2026-winners-of-the-the-black-lists-10000-unpublished-novel-award/",
+      "source_name": "books"
+    },
+    {
+      "id": "lite_ca1ab2cf47d2",
+      "type": "lite",
+      "category": "books",
+      "title": "Гибель богов",
+      "date": "03.12.2026",
+      "intro": "Это коллекционное издание популярного произведения Ника Перумова. В центре сюжета — Хаген, который помогает своему учителю Хедину вызволить из заточения Истинного Мага Ракота. Герои начинают борьбу за власть и призывают в Упорядоченное опасное существо. Чудовище начинает уничтожать реальности одну за другой. Боги бегут, а мятежникам приходится брать спасение вселенной на себя. Книга издана в твердом переплетном крытье объемом 688 страниц. Оформление включает суперобложку, золотую фольгу, иллюстрации, цветной срез и ляссе.",
+      "bullets": [],
+      "source_url": "http://fantlab.ru/blogarticle99266",
+      "source_name": "books"
+    },
+    {
+      "id": "lite_280d792a1650",
+      "type": "lite",
+      "category": "films_ru",
+      "title": "«Каменская. Перезагрузка»",
+      "date": "03.12.2026",
+      "intro": "На экраны возвращается культовый детективный сериал нулевых, сюжет которого перенесен в современность. В центре истории — майор милиции Анастасия Каменская, которую теперь играет Юлия Хлынина. Новая версия проекта выполнена в эстетике нордик-нуара и погружает зрителей в атмосферу сдержанной среднерусской зимы. Героиня вместе с коллегами из убойного отдела расследует запутанные преступления, основанные на литературных произведениях Александры Марининой. Первыми делами команды становятся загадочная гибель продюсера и поиски серийного убийцы. Шоу создано продюсером Валерием Тодоровским и режиссером Кириллом Плетнёвым при участии онлайн-кинотеатра PREMIER и телеканала «Россия 1».",
+      "bullets": [],
+      "source_url": "https://www.kinopoisk.ru/media/news/4013789/",
+      "source_name": "films_ru"
+    },
+    {
+      "id": "lite_d1e2e1d632bf",
+      "type": "lite",
+      "category": "films_ru",
+      "title": "«Дива»",
+      "date": "03.12.2026",
+      "intro": "«Дива» — новая авторская драма режиссера Анны Меликян, сочетающая в себе черты едкой сатиры, сказки и истории о непростом испытании славой. В центре сюжета оказывается юная девочка Майя, которая рождается в Петербурге в атмосфере семейных скандалов и открывает в себе уникальный вокальный дар. После уроков с пенсионеркой-оперной дивой героиня попадает за кулисы знаменитого театра и моментально становится музой для депрессивного главного дирижера. Стремительный взлет девочки переворачивает жизнь всей театральной труппы, вызывая зависть и интриги среди коллег. Картина удивляет неожиданными сюжетными поворотами, эксцентричными персонажами и фирменным визуальным стилем постановщицы. Фильм исследует закулисные тайны оперного мира, предлагая зрителям оригинальное и смелое зрелище.",
+      "bullets": [],
+      "source_url": "https://www.kinopoisk.ru/media/article/4013779/",
+      "source_name": "films_ru"
+    },
+    {
+      "id": "lite_e96f112135f9",
+      "type": "lite",
+      "category": "films_ru",
+      "title": "«Вершина»",
+      "date": "03.12.2026",
+      "intro": "Новый полнометражный фильм Юрия Быкова рассказывает о группе альпинистов-любителей, отправившихся покорять высоту более пяти тысяч метров. В центре сюжета оказывается неприятный и недисциплинированный персонаж по имени Дмитрий Зорин, которого неожиданно берут в команду проводники. Участники похода имеют разные мотивы для проверки себя на прочность, но всех их объединяет раздражение к новому попутчику. На фоне суровых горных пейзажей Кабардино-Балкарии и Карачаево-Черкесии разворачивается драма о человеческих пороках и моральном разложении. Режиссер использует высокогорный сеттинг как пространство, где герои проходят проверку на человечность и сталкиваются со своими внутренними демонами. В картине снялся звездный актерский состав, включая Артёма Быстрова, Кирилла Полухина и Андрея Смолякова. Создатели ленты смешивают элементы триллера и мелодрамы, показывая напряженные отношения внутри застрявшего на высоте коллектива.",
+      "bullets": [],
+      "source_url": "https://www.kinopoisk.ru/media/news/4013777/",
+      "source_name": "films_ru"
     },
     {
       "id": "news_BadmNDRFZKblExTWZ1UVMoc5",
@@ -539,6 +642,17 @@
       "source_name": "comfy"
     },
     {
+      "id": "lite_5ffd15a42c39",
+      "type": "lite",
+      "category": "films_ru",
+      "title": "«ФГУП „ЛУЧ“»",
+      "date": "02.12.2026",
+      "intro": "Новый российский сериал рассказывает о простом мужчине по имени Коля, который из-за финансовых проблем и личных неурядиц устраивается на неожиданную работу. Секретная организация нанимает его для борьбы с мифическими существами, вампирами и ведьмами. Напарником главного героя становится эксцентричный оперативник с непростым характером. Проект сочетает в себе элементы динамичного экшена, черного юмора и хоррора в духе известных комедий про зомби. Создатели шоу предлагают зрителям ироничный взгляд на городскую мистику и будни борцов с нечистью. Несмотря на внешнее сходство с другими популярными сериалами на схожую тему, проект постепенно раскрывает собственную оригинальную атмосферу. История гармонично совмещает кровавые спецэффекты, зрелищные погони и элементы глубокой человеческой драмы.",
+      "bullets": [],
+      "source_url": "https://www.kinopoisk.ru/media/news/4013786/",
+      "source_name": "films_ru"
+    },
+    {
       "id": "news_tKQ1RJaFVtZ1ZFY3prcVEoc5",
       "type": "news",
       "category": "ai",
@@ -569,6 +683,17 @@
         }
       ],
       "model_name": ""
+    },
+    {
+      "id": "lite_fc6012353523",
+      "type": "lite",
+      "category": "films_world",
+      "title": "The Unloved, Part 156: The Death of Robin Hood",
+      "date": "01.12.2026",
+      "intro": "Статья кинокритика посвящена тихим картинам современного американского кинематографа и творчеству режиссера. В центре внимания находится лента The Death of Robin Hood. Главный герой в исполнении Хью Джекмана представляет собой стареющего преступника. Сталкиваясь с последствиями своих прошлых поступков, он осознает масштаб причиненного людям зла. Автор материала делится личными впечатлениями от просмотра этого произведения. Текст также затрагивает другие работы постановщика, включая Pig и A Quiet Place Day One. Публикация подчеркивает важность размеренных и вдумчивых кинолент в сегодняшнем шумном мире.",
+      "bullets": [],
+      "source_url": "https://www.rogerebert.com/the-unloved/the-unloved-part-156-the-death-of-robin-hood",
+      "source_name": "films_world"
     },
     {
       "id": "news_kNaZFBBbUxPY1JYUnR3UQoc5",
@@ -685,6 +810,17 @@
         }
       ],
       "model_name": ""
+    },
+    {
+      "id": "lite_37c64d6b1856",
+      "type": "lite",
+      "category": "books",
+      "title": "Итоги ноябрьских чтений Книжного клуба Фантлаба",
+      "date": "30.11.2026",
+      "intro": "В ноябре участники книжного клуба разбирали роман Йена Макдональда «Чага». Сюжет произведения разворачивается в Африке и посвящен процессу обратного терраформирования. Прибывшая с упавшего метеорита чужеродная субстанция начинает стремительно и безвозвратно трансформировать местную природу. Несмотря на то, что ранее книгам часто не хватало совсем чуть-чуть для одобрения, эта работа ирландского автора смогла преодолеть барьер. Произведение получило официальную рекомендацию клуба, набрав солидный процент положительных отзывов от читателей. Обсуждение получилось особенно живым благодаря атмосферным снимкам кенийских пейзажей, предоставленным участниками сообщества. Теперь клуб переходит к новому этапу и открывает голосование за произведение, которое будут читать в декабре.",
+      "bullets": [],
+      "source_url": "http://fantlab.ru/blogarticle99210",
+      "source_name": "books"
     },
     {
       "id": "lite_79fe34c296ea",
@@ -911,6 +1047,38 @@
           "text": "В связи с уголовным разбирательством политические аналитики оценивают вероятные конфигурации транзита исполнительной власти в субъекте. Рассматриваются кандидатуры федеральных и региональных функционеров на пост временно исполняющего обязанности губернатора.",
           "source_name": "СеверПост.ru",
           "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB0MWlWcXg1WXBUNlNYWk9RVWMteGZnLXRKblhYMnR0RHBJUjQ2Sk1CWFBpZVVhZUlPZlVOWWNUSWxiNF9YSVJ0NQ?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "news_MSk91dDdDYWpZZm5FMm5Boc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Epic Games выпустила Unreal Engine 5.9 Preview 2 с поддержкой веб-игр на Blueprints и встроенными ИИ-агентами",
+      "date": "22.11.2026",
+      "intro": "Epic Games представила сборку Unreal Engine 5.9 Preview 2, добавив поддержку сборки проектов без C++ кода под веб-браузеры. В движке по умолчанию активированы инструменты интеграции со сторонними ИИ-агентами через протокол Model Context Protocol. Обновление ориентировано на расширение веб-экосистемы движка и автоматизацию рутинных задач внутри редактора с помощью внешних моделей. За счет перехода на WebAssembly 64-бит и WebGPU браузерные проекты получили возможность использовать более 2 ГБ оперативной памяти и аппаратное ускорение рендеринга.",
+      "source_name": "Wccftech",
+      "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQeGZBcFBqUi12amxKOS1teTNMck9qcmhsVXlOTUlJc1BhNVktMGc1dTZiWWFBWEl6RGhSbHRreGxRUVhzLTItbVgyNWlhSGticVFkOXdZU2RfemZwRDBXQmhzVS0xU2NlZENNYW5jSkNTSW1tQ0VfcEJtbkhHaXlraXUzWUdkTWJYZ2xRZnFsNy1DbW91U1pveVZBaDNrdE1UY1RIYTh1SmlqZFJrdy1weU5mMldGaFdCeU54c3VTWk1YcF9jNHNBYUpLZE1NQnhfV3BuUFNkYjl2Ry1EdVB6Y0xWLTZ4cVpWZk5SMTFOSXPSAfYBQVVfeXFMT3prb0Z2bmdWdkkxSlNCU1U0aGtCMnBBekRQdzhjNmp1Z0t6QzI0X3lJVFR3aklHdk9CSVlNb3Z3Wko3V05kNEhfTHVSMzhlRkNTLVRYTm5OdzdqT2RETG1rbkFEWUxpWnVNeEl6VWhlSFlPdVZwd1VDMS0wdS11NFQwUi15ZTVJVHNva3haTmgwNWh5dmR6a1gyZEltX203bVB0V3ZZYWRBM01QOFFzQzN3bzVYcUQ2MHc5TzVzNTRaTXN3OTg5bTlxd092aW1jZXE4R0RLUFNXUDVzcGV0YXB2MF9mSTZMSk91dDdDYWpZZm5FMm5B?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Что можно поручить ИИ-агентам",
+          "text": "Подключенные через Model Context Protocol ИИ-ассистенты могут напрямую управлять редактором без ручной настройки дополнительных плагинов. Им можно делегировать модификацию графов Blueprints, организацию и менеджмент ассетов, изменение параметров сцены, а также поиск багов и профилирование производительности.",
+          "source_name": "Wccftech",
+          "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQeGZBcFBqUi12amxKOS1teTNMck9qcmhsVXlOTUlJc1BhNVktMGc1dTZiWWFBWEl6RGhSbHRreGxRUVhzLTItbVgyNWlhSGticVFkOXdZU2RfemZwRDBXQmhzVS0xU2NlZENNYW5jSkNTSW1tQ0VfcEJtbkhHaXlraXUzWUdkTWJYZ2xRZnFsNy1DbW91U1pveVZBaDNrdE1UY1RIYTh1SmlqZFJrdy1weU5mMldGaFdCeU54c3VTWk1YcF9jNHNBYUpLZE1NQnhfV3BuUFNkYjl2Ry1EdVB6Y0xWLTZ4cVpWZk5SMTFOSXPSAfYBQVVfeXFMT3prb0Z2bmdWdkkxSlNCU1U0aGtCMnBBekRQdzhjNmp1Z0t6QzI0X3lJVFR3aklHdk9CSVlNb3Z3Wko3V05kNEhfTHVSMzhlRkNTLVRYTm5OdzdqT2RETG1rbkFEWUxpWnVNeEl6VWhlSFlPdVZwd1VDMS0wdS11NFQwUi15ZTVJVHNva3haTmgwNWh5dmR6a1gyZEltX203bVB0V3ZZYWRBM01QOFFzQzN3bzVYcUQ2MHc5TzVzNTRaTXN3OTg5bTlxd092aW1jZXE4R0RLUFNXUDVzcGV0YXB2MF9mSTZMSk91dDdDYWpZZm5FMm5B?oc=5"
+        },
+        {
+          "title": "Как запустить проект в веб-браузере",
+          "text": "Разработчики могут экспортировать готовый Blueprint-проект напрямую в веб-сборку, не создавая ни одного C++ класса в репозитории. Движок компилирует проект в 64-битный формат WebAssembly (wasm64) с рендерингом через WebGPU, позволяя запускать игры как Progressive Web Apps (PWA).",
+          "source_name": "Wccftech",
+          "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQeGZBcFBqUi12amxKOS1teTNMck9qcmhsVXlOTUlJc1BhNVktMGc1dTZiWWFBWEl6RGhSbHRreGxRUVhzLTItbVgyNWlhSGticVFkOXdZU2RfemZwRDBXQmhzVS0xU2NlZENNYW5jSkNTSW1tQ0VfcEJtbkhHaXlraXUzWUdkTWJYZ2xRZnFsNy1DbW91U1pveVZBaDNrdE1UY1RIYTh1SmlqZFJrdy1weU5mMldGaFdCeU54c3VTWk1YcF9jNHNBYUpLZE1NQnhfV3BuUFNkYjl2Ry1EdVB6Y0xWLTZ4cVpWZk5SMTFOSXPSAfYBQVVfeXFMT3prb0Z2bmdWdkkxSlNCU1U0aGtCMnBBekRQdzhjNmp1Z0t6QzI0X3lJVFR3aklHdk9CSVlNb3Z3Wko3V05kNEhfTHVSMzhlRkNTLVRYTm5OdzdqT2RETG1rbkFEWUxpWnVNeEl6VWhlSFlPdVZwd1VDMS0wdS11NFQwUi15ZTVJVHNva3haTmgwNWh5dmR6a1gyZEltX203bVB0V3ZZYWRBM01QOFFzQzN3bzVYcUQ2MHc5TzVzNTRaTXN3OTg5bTlxd092aW1jZXE4R0RLUFNXUDVzcGV0YXB2MF9mSTZMSk91dDdDYWpZZm5FMm5B?oc=5"
+        },
+        {
+          "title": "Ограничения веб-платформы",
+          "text": "Функциональность веб-сборок сохраняет экспериментальный статус, поэтому возможны проблемы с совместимостью и ограничения по частоте кадров. Для проектов требуется поддержка браузером WebGPU и wasm64, а мобильные профили используют сглаживание TAA с оптимизированной дозагрузкой шейдеров вместо полной перекачки данных.",
+          "source_name": "Wccftech",
+          "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQeGZBcFBqUi12amxKOS1teTNMck9qcmhsVXlOTUlJc1BhNVktMGc1dTZiWWFBWEl6RGhSbHRreGxRUVhzLTItbVgyNWlhSGticVFkOXdZU2RfemZwRDBXQmhzVS0xU2NlZENNYW5jSkNTSW1tQ0VfcEJtbkhHaXlraXUzWUdkTWJYZ2xRZnFsNy1DbW91U1pveVZBaDNrdE1UY1RIYTh1SmlqZFJrdy1weU5mMldGaFdCeU54c3VTWk1YcF9jNHNBYUpLZE1NQnhfV3BuUFNkYjl2Ry1EdVB6Y0xWLTZ4cVpWZk5SMTFOSXPSAfYBQVVfeXFMT3prb0Z2bmdWdkkxSlNCU1U0aGtCMnBBekRQdzhjNmp1Z0t6QzI0X3lJVFR3aklHdk9CSVlNb3Z3Wko3V05kNEhfTHVSMzhlRkNTLVRYTm5OdzdqT2RETG1rbkFEWUxpWnVNeEl6VWhlSFlPdVZwd1VDMS0wdS11NFQwUi15ZTVJVHNva3haTmgwNWh5dmR6a1gyZEltX203bVB0V3ZZYWRBM01QOFFzQzN3bzVYcUQ2MHc5TzVzNTRaTXN3OTg5bTlxd092aW1jZXE4R0RLUFNXUDVzcGV0YXB2MF9mSTZMSk91dDdDYWpZZm5FMm5B?oc=5"
         }
       ],
       "model_name": ""
@@ -1457,6 +1625,280 @@
     }
   ],
   "run_history": [
+    {
+      "sources": [
+        {
+          "name": "Google News (ИИ и нейросети)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Tech & AI)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Unreal Engine)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Habr (ИИ и разработка)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Мурманск)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Цифровой рубль)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News AI & Tech RU",
+          "kind": "rss",
+          "status": "ok",
+          "got": 11,
+          "err": ""
+        },
+        {
+          "name": "Google News Tech EN",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Unreal Engine",
+          "kind": "rss",
+          "status": "ok",
+          "got": 5,
+          "err": ""
+        },
+        {
+          "name": "Habr AI & Dev",
+          "kind": "rss",
+          "status": "ok",
+          "got": 12,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Google News Мурманск",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Цифровой рубль",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "GitHub: topic:ai",
+          "kind": "dev",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "books: https://lithub.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "books: https://fantlab.ru/rss/news",
+          "kind": "lite",
+          "status": "ok",
+          "got": 85,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://www.rogerebert.com/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://collider.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "films_world: https://screenrant.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://www.kinopoisk.ru/news.rss",
+          "kind": "lite",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://www.kinometro.ru/index/rss",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        },
+        {
+          "name": "films_ru: https://kg-portal.ru/rss/news.rss",
+          "kind": "lite",
+          "status": "ok",
+          "got": 30,
+          "err": ""
+        },
+        {
+          "name": "comfy: https://blog.comfy.org/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        }
+      ],
+      "gemini": {
+        "gemini-3.5-flash-lite": {
+          "calls": 16,
+          "ok": 16,
+          "err": 0,
+          "last_err": ""
+        },
+        "gemini-3.8-flash": {
+          "calls": 1,
+          "ok": 1,
+          "err": 0,
+          "last_err": ""
+        }
+      },
+      "reviews": [],
+      "lite": {
+        "books": {
+          "fresh": 37,
+          "short": 0,
+          "rejected": 0,
+          "ok": 4
+        },
+        "films_world": {
+          "fresh": 28,
+          "short": 0,
+          "rejected": 2,
+          "ok": 2
+        },
+        "films_ru": {
+          "fresh": 65,
+          "short": 0,
+          "rejected": 0,
+          "ok": 4
+        }
+      },
+      "news": {
+        "raw": 185,
+        "new_by_source": {
+          "Sostav.ru": 2,
+          "Content-Review.com": 1,
+          "iXBT.com": 2,
+          "Обозреватель.Врн": 1,
+          "OrcaRouter": 2,
+          "OpenAI": 1,
+          "Axios": 1,
+          "WSJ": 1,
+          "Fujitsu Global": 1,
+          "shattered.io": 2,
+          "Forbes": 1,
+          "SingularityHub": 1,
+          "NVIDIA Developer": 1,
+          "Game World Observer": 1,
+          "Wccftech": 1,
+          "Game Informer": 1,
+          "WN Hub": 1,
+          "Kotaku": 1,
+          "TweakTown": 1,
+          "Habr (ИИ и разработка)": 15,
+          "3DNews": 13,
+          "Телекомпания ТВ-21": 5,
+          "www.mvestnik.ru": 2,
+          "Вечерний Мурманск": 3,
+          "Портньюс": 1,
+          "Newsroom24": 1,
+          "ГТРК «Мурман": 2,
+          "Банки Юга.ру": 1,
+          "Финансы Mail": 1,
+          "Альфа-Банк": 1,
+          "Metronews.ru": 2,
+          "Московская биржа": 1,
+          "ОДК - Объединённая двигателестроительная корпорация": 1,
+          "DGL.RU": 1,
+          "Интерфакс Россия": 1,
+          "App2Top.ru": 1,
+          "Хабр": 1,
+          "South China Morning Post": 1,
+          "PYMNTS.com": 1,
+          "www.trendingtopics.eu": 1,
+          "Reuters": 1,
+          "DesignWanted": 1,
+          "The Register": 1,
+          "MacDailyNews": 1,
+          "The Defiant": 1,
+          "Nacionale": 1,
+          "BigGo Finance": 1,
+          "explainx.ai": 1,
+          "Fello AI": 1,
+          "Saiga NAK": 1,
+          "Mobidictum": 1,
+          "Softonic": 1,
+          "Foro3D": 1,
+          "Habr AI & Dev": 12,
+          "Генеральная прокуратура": 1,
+          "Kn51": 1,
+          "Интерфакс": 1,
+          "Арктический обозреватель": 1,
+          "БанкИнформСервис": 11
+        },
+        "cards": 2
+      },
+      "finished": "05.12.2026 03:05 МСК",
+      "mode": "news"
+    },
     {
       "sources": [
         {
@@ -2533,10 +2975,10 @@
   "gemini_budget": {
     "date": "04.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 30,
-      "gemini-3.8-flash": 12,
+      "gemini-3.5-flash-lite": 46,
+      "gemini-3.8-flash": 13,
       "gemini-3.6-flash": 7,
-      "lite-categories": 11
+      "lite-categories": 26
     },
     "limits": {
       "gemini-3.8-flash": 20,
