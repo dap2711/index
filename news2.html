@@ -321,11 +321,10 @@
         <button class="tab-btn" data-tab="misc">Разное</button>
         <button class="tab-btn" data-tab="tests">Тесты</button>
         <button class="tab-btn" data-tab="archive">Архив тестов</button>
-        <button class="tab-btn" data-tab="dev">GitHub</button>
+        <button class="tab-btn" data-tab="tools">ИИ: инструменты и видео</button>
         <button class="tab-btn" data-tab="books">Книги</button>
         <button class="tab-btn" data-tab="films_world">Фильмы (мир)</button>
         <button class="tab-btn" data-tab="films_ru">Фильмы (Россия)</button>
-        <button class="tab-btn" data-tab="comfy">ComfyUI</button>
         <button class="tab-btn" data-tab="space">Космос</button>
         <button class="tab-btn" data-tab="laws">Законы России</button>
         <button class="tab-btn" data-tab="fav">Избранное ★</button>
@@ -471,6 +470,20 @@
       </div>`;
     }
 
+    let toolsSub = "all";
+
+    function toolsSubHtml() {
+      const opts = [["all", "Все"], ["dev", "GitHub"], ["comfy", "ComfyUI"], ["video", "Видео"]];
+      return `<div class="tabs" style="margin-bottom:14px;">` + opts.map(([k, l]) =>
+        `<button class="tab-btn ${toolsSub === k ? "active" : ""}" onclick="setToolsSub('${k}')">${l}</button>`
+      ).join("") + `</div>`;
+    }
+
+    function setToolsSub(k) {
+      toolsSub = k;
+      render();
+    }
+
     function renderRun(run) {
       const el = document.getElementById("runTable");
       if (!run) { el.textContent = "Данных пока нет."; return; }
@@ -591,7 +604,7 @@
 
     function metaLine(item, isYt) {
       const catLabels = { misc: "Разное", dev: "GitHub", books: "Книги", films_world: "Фильмы (мир)", films_ru: "Фильмы (Россия)", comfy: "ComfyUI", space: "Космос", laws: "Законы России" };
-      const label = isYt ? "YouTube" : (catLabels[item.category] || "Отчёты ИИ");
+      const label = isYt ? "Видео" : (catLabels[item.category] || "Отчёты ИИ");
       const extra = item.category === "dev" ? [item.stars ? "★ " + item.stars : "", item.language || ""].filter(Boolean).map(x => " · " + escapeHtml(String(x))).join("") : "";
       return `<div class="card-meta">${escapeHtml(item.date)} · ${label}${extra}</div>`;
     }
@@ -614,6 +627,7 @@
           if (currentTab === "youtube") return cat === "youtube" || item.type === "youtube";
           if (currentTab === "misc") return cat === "misc";
           if (currentTab === "dev") return cat === "dev";
+          if (currentTab === "tools") return ["dev", "comfy", "video"].includes(cat) && (toolsSub === "all" || cat === toolsSub);
           if (["books", "films_world", "films_ru", "comfy", "space", "laws"].includes(currentTab)) return cat === currentTab;
           return true;
         });
@@ -624,7 +638,8 @@
         return;
       }
 
-      feed.innerHTML = list.map(item => {
+      const subHtml = currentTab === "tools" ? toolsSubHtml() : "";
+      feed.innerHTML = subHtml + list.map(item => {
         const isFav = Boolean(favMap[item.id]);
         const isYt = item.type === "youtube" || item.category === "youtube" || Boolean(item.video_id);
         const actionsHtml = `

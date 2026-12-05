@@ -1683,6 +1683,73 @@ def fetch_wiki_films_items(existing_items):
     return kept
 
 
+TOOL_VIDEO_HANDLES = [
+    "@geekatplay-ru", "@smartvisionwilliam", "@SmartPoly", "@AyiTheDeer", "@syntxai",
+    "@StableDiff", "@cryptotimurka", "@neuropros", "@psMasterRu", "@АИшник",
+    "@ComfyUIworkflows", "@Borodatt", "@KirA-ComfyUI", "@SeTkaProject",
+]
+
+
+def resolve_handle_id(handle):
+    """ID канала по @нику через официальный API YouTube (channels.list, forHandle)."""
+    if not YOUTUBE_API_KEY:
+        return None
+    try:
+        q = urllib.parse.quote(handle)
+        data = json.loads(http_get(
+            f"https://www.googleapis.com/youtube/v3/channels?part=id&forHandle={q}&key={YOUTUBE_API_KEY}",
+            timeout=10))
+        items = data.get("items", [])
+        return items[0]["id"] if items else None
+    except Exception as e:
+        print(f"YouTube handle error {handle}: {e}")
+        return None
+
+
+def fetch_tool_videos(existing_items):
+    """Новые видео каналов по ленте YouTube (Atom). Только название и видео, без пересказа."""
+    kept = [it for it in existing_items if it.get("type") == "video"]
+    known = {it["id"] for it in kept}
+    ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+    for handle in TOOL_VIDEO_HANDLES:
+        cid = resolve_handle_id(handle)
+        if not cid:
+            print(f"  video: канал не найден {handle}")
+            stat_src(f"Видео: {handle}", "video", "error", err="канал не найден")
+            continue
+        try:
+            root = ET.fromstring(http_get_bytes(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", timeout=12))
+        except Exception as e:
+            stat_src(f"Видео: {handle}", "video", "error", err=str(e)[:150])
+            continue
+        entries = root.findall("atom:entry", ns)
+        stat_src(f"Видео: {handle}", "video", "ok", got=len(entries))
+        for entry in entries:
+            vid_el = entry.find("yt:videoId", ns)
+            if vid_el is None or not vid_el.text:
+                continue
+            vid = vid_el.text.strip()
+            vid_id = "video_" + vid
+            if vid_id in known or vid_id in DELETED_IDS:
+                continue
+            known.add(vid_id)
+            title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
+            pub = (entry.findtext("atom:published", default="", namespaces=ns) or "")[:10]
+            try:
+                date = datetime.strptime(pub, "%Y-%m-%d").strftime("%d.%m.%Y")
+            except Exception:
+                date = datetime.now(MSK).strftime("%d.%m.%Y")
+            author = (entry.findtext("atom:author/atom:name", default="", namespaces=ns) or "").strip()
+            kept.append({
+                "id": vid_id, "type": "video", "category": "video",
+                "title": title, "date": date, "channel": author or handle,
+                "video_id": vid, "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                "url": f"https://www.youtube.com/watch?v={vid}", "intro": "", "bullets": [],
+            })
+    print(f"Video items: {len(kept)}")
+    return kept
+
+
 def run_archive_only():
     print("Режим: только архив тестов")
     load_gemini_budget(ARCHIVE_FILE, NEWS_FILE)
@@ -1810,7 +1877,8 @@ def main():
     dev_items = fetch_github_dev(existing_items)
     lite_items = fetch_lite_items(existing_items)
     wiki_items = fetch_wiki_films_items(existing_items)
-    all_items = news_cards + yt_cards + preserved_yt + dev_items + lite_items + wiki_items
+    video_items = fetch_tool_videos(existing_items)
+    all_items = news_cards + yt_cards + preserved_yt + dev_items + lite_items + wiki_items + video_items
 
     # ✓ удаляет запись полностью; ★ (избранное) сохраняется
     kept = []
