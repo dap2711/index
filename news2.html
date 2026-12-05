@@ -326,6 +326,8 @@
         <button class="tab-btn" data-tab="films_world">Фильмы (мир)</button>
         <button class="tab-btn" data-tab="films_ru">Фильмы (Россия)</button>
         <button class="tab-btn" data-tab="comfy">ComfyUI</button>
+        <button class="tab-btn" data-tab="space">Космос</button>
+        <button class="tab-btn" data-tab="laws">Законы России</button>
         <button class="tab-btn" data-tab="fav">Избранное ★</button>
       </div>
     </header>
@@ -342,7 +344,7 @@
     let archiveModels = [];
     let newsBudget = null;
     let currentTab = "all";
-    const SYNC_URL = "https://script.google.com/macros/s/AKfycbwnB0zxPxCDjA9ewRV-KCi_QgPKZ4R1d3-4_6AWMoD5Sitd1dzwz8l6RdWxenBLqriKKA/exec";
+    const SYNC_URL = "PASTE_APPS_SCRIPT_URL_HERE";
     const deletedIds = new Set(JSON.parse(localStorage.getItem("news2_deleted") || "[]"));
     const deletedUrls = JSON.parse(localStorage.getItem("news2_deleted_urls") || "{}");
     const favMap = JSON.parse(localStorage.getItem("news2_favs") || "{}");
@@ -522,7 +524,7 @@
         "gemini-3.6-flash": "3.6 Flash",
         "gemini-3.5-flash-lite": "3.5 Flash-Lite",
         "gemini-3.1-flash-lite": "3.1 Flash-Lite",
-        "lite-categories": "Книги и фильмы (Lite)"
+        "lite-categories": "Книги, фильмы, космос, законы (Lite)"
       };
       const parts = Object.keys(b.limits).map(m => `${names[m] || m} ${(b.used && b.used[m]) || 0}/${b.limits[m]}`);
       el.textContent = "Запросы Gemini сегодня: " + parts.join(" · ");
@@ -588,7 +590,7 @@
     }
 
     function metaLine(item, isYt) {
-      const catLabels = { misc: "Разное", dev: "GitHub", books: "Книги", films_world: "Фильмы (мир)", films_ru: "Фильмы (Россия)", comfy: "ComfyUI" };
+      const catLabels = { misc: "Разное", dev: "GitHub", books: "Книги", films_world: "Фильмы (мир)", films_ru: "Фильмы (Россия)", comfy: "ComfyUI", space: "Космос", laws: "Законы России" };
       const label = isYt ? "YouTube" : (catLabels[item.category] || "Отчёты ИИ");
       const extra = item.category === "dev" ? [item.stars ? "★ " + item.stars : "", item.language || ""].filter(Boolean).map(x => " · " + escapeHtml(String(x))).join("") : "";
       return `<div class="card-meta">${escapeHtml(item.date)} · ${label}${extra}</div>`;
@@ -612,7 +614,7 @@
           if (currentTab === "youtube") return cat === "youtube" || item.type === "youtube";
           if (currentTab === "misc") return cat === "misc";
           if (currentTab === "dev") return cat === "dev";
-          if (["books", "films_world", "films_ru", "comfy"].includes(currentTab)) return cat === currentTab;
+          if (["books", "films_world", "films_ru", "comfy", "space", "laws"].includes(currentTab)) return cat === currentTab;
           return true;
         });
       }

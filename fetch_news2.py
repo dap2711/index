@@ -61,6 +61,14 @@ def http_get(url, timeout=12, headers=None):
         return resp.read().decode("utf-8", errors="replace")
 
 
+def http_get_bytes(url, timeout=12):
+    req = urllib.request.Request(encode_url(url), headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read()
+
+
 def load_sync_state():
     empty = {"deleted_ids": set(), "deleted_urls": set(), "fav_ids": set(), "archive_models": []}
     if not SYNC_URL:
@@ -1196,20 +1204,46 @@ def fetch_github_dev(existing_items):
     return kept
 
 
+DEFAULT_LITE_CRITERIA = "Выбери до 4 самых интересных для читателя. Пропусти политику, рекламу и материалы не по теме. "
+LAWS_CRITERIA = (
+    "Ты отбираешь законы и изменения законодательства, важные для граждан (физических лиц). Выбери до 4 самых важных. "
+    "Берём: основные федеральные законы и кодексы (Трудовой, Уголовный, КоАП, Налоговый в части физлиц, Семейный, Жилищный, ГК о правах граждан, "
+    "ОСАГО и водительские права) и изменения к ним, которые касаются людей: труд и зарплата, пенсии и пособия, налоги и вычеты для граждан, "
+    "уголовная и административная ответственность, жильё и ЖКХ для граждан, права потребителей, семья и дети, здравоохранение, образование, "
+    "миграция для граждан. "
+    "Не берём: тарифы и цены для организаций, бюджеты, отчётность и требования к юрлицам, региональные акты без влияния на граждан, "
+    "упразднение населённых пунктов, регламенты госуслуг для организаций, ведомственные приказы без влияния на людей, политику. "
+)
 LITE_CATEGORIES = {
     "books": {"label": "Книги", "feeds": [
         "https://lithub.com/feed/",
         "https://fantlab.ru/rss/news",
-    ], "queries": []},
+    ], "queries": [
+        ("новые книги OR новинки книг", "ru", "RU", "RU:ru"),
+        ("new book release novel", "en-US", "US", "US:en"),
+    ]},
     "films_world": {"label": "Фильмы (мир)", "feeds": [
         "https://www.rogerebert.com/feed",
         "https://collider.com/feed/",
         "https://screenrant.com/feed/",
-    ], "queries": []},
+    ], "queries": [
+        ("new movie release OR new film premiere", "en-US", "US", "US:en"),
+    ]},
     "films_ru": {"label": "Фильмы (Россия)", "feeds": [
         "https://www.kinopoisk.ru/news.rss",
         "https://www.kinometro.ru/index/rss",
         "https://kg-portal.ru/rss/news.rss",
+    ], "queries": [
+        ("российский фильм премьера", "ru", "RU", "RU:ru"),
+    ]},
+    "laws": {"label": "Законы России", "criteria": LAWS_CRITERIA, "feeds": [
+        "http://publication.pravo.gov.ru/api/rss?pageSize=200",
+        "https://www.consultant.ru/rss/nw.xml",
+        "https://rss.garant.ru/hotlaw/federal/",
+    ], "queries": []},
+    "space": {"label": "Космос", "feeds": [
+        "https://www.nasa.gov/news-release/feed/",
+        "https://www.esa.int/rssfeed/TopNews",
     ], "queries": []},
     "comfy": {"label": "Воркфлоу ComfyUI", "feeds": [
         "https://blog.comfy.org/feed",
@@ -1260,7 +1294,7 @@ def fetch_lite_items(existing_items):
                         + f"&hl={hl}&gl={gl}&ceid={ceid}")
         for url in urls:
             try:
-                root = ET.fromstring(http_get(url, timeout=12))
+                root = ET.fromstring(http_get_bytes(url, timeout=12))
             except Exception as e:
                 print(f"Lite feed error {cat}: {e}")
                 stat_src(f"{cat}: {url[:70]}", "lite", "error", err=str(e)[:150])
@@ -1290,10 +1324,11 @@ def fetch_lite_items(existing_items):
             print(f"  lite: дневной лимит категорий исчерпан, пропуск: {label}")
             break
         listing = "\n".join(f"{n}. {c_['title']} ({c_['source']})" for n, c_ in enumerate(shown))
+        criteria = LITE_CATEGORIES[cat].get("criteria", DEFAULT_LITE_CRITERIA)
         prompt = (
             f"Ты отбираешь материалы для раздела «{label}». Ниже список заголовков. "
-            "Выбери до 4 самых интересных для читателя. Пропусти политику, рекламу и материалы не по теме. "
-            "Верни строго JSON: {\"pick\": [номера]}. Если подходящих нет, верни {\"pick\": []}.\n\n" + listing
+            + criteria
+            + "Верни строго JSON: {\"pick\": [номера]}. Если подходящих нет, верни {\"pick\": []}.\n\n" + listing
         )
         spend_model(LITE_CAT_KEY)
         res = call_gemini(prompt, LITE_MODELS)
@@ -1306,7 +1341,10 @@ def fetch_lite_items(existing_items):
             picks = list(range(min(LITE_PICK_PER_CAT, len(shown))))
             print(f"  lite: выбор не получен, беру первые по порядку [{label}]")
         print(f"  lite pick [{label}]: {len(picks)} из {len(cands)}")
-        for n in picks[:LITE_PICK_PER_CAT]:
+        done = 0
+        for n in picks:
+            if done >= LITE_PICK_PER_CAT:
+                break
             c = shown[n]
             try:
                 c = download_article_content(c)
@@ -1333,6 +1371,7 @@ def fetch_lite_items(existing_items):
             lite_stat(cat, "ok")
             print(f"  lite OK [{cat}]: {res_c['title'][:70]}")
             kept.append(res_c)
+            done += 1
     print(f"Lite items: {len(kept)}")
     return kept
 
