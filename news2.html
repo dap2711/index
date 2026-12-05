@@ -314,6 +314,7 @@
         <div class="updated" id="updatedAt">Загрузка...</div>
         <div class="updated" id="budgetInfo"></div>
         <details class="updated" style="margin-top:4px;"><summary>Статистика последнего запуска</summary><div id="runTable" style="margin-top:8px;"></div></details>
+        <details class="updated" style="margin-top:4px;"><summary>Источники за неделю</summary><div id="healthTable" style="margin-top:8px;"></div></details>
       </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="all">Все</button>
@@ -484,6 +485,15 @@
       render();
     }
 
+    function renderHealth(rows) {
+      const el = document.getElementById("healthTable");
+      if (!rows || !rows.length) { el.textContent = "Данных пока нет."; return; }
+      el.innerHTML = `<table style="font-size:12.5px;border-collapse:collapse;width:100%;">
+        <tr><th align="left">источник</th><th>запусков</th><th>ок</th><th>ошибок</th><th>пусто</th><th align="left">итог</th><th align="left">последняя ошибка</th></tr>
+        ${rows.map(r => `<tr><td>${escapeHtml(r.name)}</td><td align="center">${r.runs}</td><td align="center">${r.ok}</td><td align="center">${r.errors}</td><td align="center">${r.zero}</td><td>${escapeHtml(r.verdict)}</td><td>${escapeHtml(r.last_error || "")}</td></tr>`).join("")}
+      </table>`;
+    }
+
     function renderRun(run) {
       const el = document.getElementById("runTable");
       if (!run) { el.textContent = "Данных пока нет."; return; }
@@ -634,7 +644,7 @@
       }
 
       if (!list.length) {
-        feed.innerHTML = `<div class="empty">Пока нет записей в этом разделе.</div>`;
+        feed.innerHTML = (currentTab === "tools" ? toolsSubHtml() : "") + `<div class="empty">Пока нет записей в этом разделе.</div>`;
         return;
       }
 
@@ -748,6 +758,7 @@
           newsBudget = data.gemini_budget;
           renderBudget(data.gemini_budget);
           renderRun(data.run_history && data.run_history[0]);
+          renderHealth(data.source_health);
           loadArchive();
           document.getElementById("updatedAt").textContent = "Обновлено: " + (data.updated_at || "недавно");
         }

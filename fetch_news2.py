@@ -909,6 +909,52 @@ def print_run_table(stats):
     print(f"  news: сырых={n.get('raw')} карточек={n.get('cards')} по_источникам={n.get('new_by_source')}")
 
 
+def sources_health(history):
+    """Итог по каждому источнику за последние 7 дней по истории запусков (новые запуски идут первыми)."""
+    cutoff = (datetime.now(MSK) - timedelta(days=7)).replace(hour=0, minute=0, second=0, microsecond=0)
+    agg = {}
+    for run in history:
+        try:
+            fin = datetime.strptime(str(run.get("finished", ""))[:10], "%d.%m.%Y").replace(tzinfo=MSK)
+        except Exception:
+            continue
+        if fin < cutoff:
+            continue
+        for s_ in run.get("sources", []):
+            name = s_.get("name", "?")
+            a = agg.setdefault(name, {"name": name, "kind": s_.get("kind", ""), "runs": 0, "ok": 0,
+                                      "errors": 0, "zero": 0, "got_total": 0, "last_ok": "", "last_error": ""})
+            a["runs"] += 1
+            if s_.get("status") == "ok":
+                a["ok"] += 1
+                got = int(s_.get("got", 0) or 0)
+                a["got_total"] += got
+                if got == 0:
+                    a["zero"] += 1
+                if not a["last_ok"]:
+                    a["last_ok"] = run.get("finished", "")
+            else:
+                a["errors"] += 1
+                if not a["last_error"]:
+                    a["last_error"] = str(s_.get("err", ""))[:120]
+    rows = list(agg.values())
+    for a in rows:
+        if a["errors"] == a["runs"]:
+            a["verdict"] = "не работает"
+        elif a["got_total"] == 0:
+            a["verdict"] = "пусто"
+        else:
+            a["verdict"] = "работает"
+    rows.sort(key=lambda a: (a["verdict"] == "работает", a["name"]))
+    return rows
+
+
+def print_health(rows):
+    print("=== Здоровье источников за 7 дней ===")
+    for a in rows:
+        print(f"  {a['verdict']:<12} ок={a['ok']} ошибок={a['errors']} пусто={a['zero']} из {a['runs']} запусков: {a['name']} {a['last_error']}")
+
+
 def append_run_history(path):
     hist = []
     if os.path.exists(path):
@@ -923,7 +969,7 @@ def append_run_history(path):
     current["finished"] = datetime.now(MSK).strftime("%d.%m.%Y %H:%M МСК")
     current["mode"] = RUN_MODE
     print_run_table(current)
-    return ([current] + hist)[:10]
+    return ([current] + hist)[:20]
 
 REVIEW_CHECK_INTERVAL_DAYS = 1
 MAX_REVIEW_CANDIDATES_PER_RUN = 25
@@ -1169,9 +1215,9 @@ def update_reviews(reviews, only_archive=False, max_calls=None, max_candidates=N
 def fetch_github_dev(existing_items):
     kept = [it for it in existing_items if it.get("category") == "dev"]
     seen = {it["id"] for it in kept}
-    pushed_since = (datetime.now(MSK) - timedelta(days=7)).strftime("%Y-%m-%d")
+    pushed_since = (datetime.now(MSK) - timedelta(days=30)).strftime("%Y-%m-%d")
     url = ("https://api.github.com/search/repositories?q="
-           + urllib.parse.quote_plus(f"topic:ai stars:>500 fork:false pushed:>{pushed_since}")
+           + urllib.parse.quote_plus(f"topic:ai stars:>400 fork:false pushed:>{pushed_since}")
            + "&sort=stars&order=desc&per_page=10")
     try:
         data = json.loads(http_get(url, timeout=15))
@@ -1924,10 +1970,13 @@ def main():
     reviews = [r for r in reviews if review_id(r.get("model", "")) not in DELETED_IDS]
 
     run_hist = append_run_history(NEWS_FILE)
+    source_health = sources_health(run_hist)
+    print_health(source_health)
     output = {
         "updated_at": updated_at,
         "items": all_items,
         "run_history": run_hist,
+        "source_health": source_health,
         "reviews": reviews + legacy,
         "gemini_budget": {"date": _gemini_state["date"], "used": _gemini_state["used"], "limits": GEMINI_MODEL_LIMITS}
     }
