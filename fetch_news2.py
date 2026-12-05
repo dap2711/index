@@ -1683,11 +1683,23 @@ def fetch_wiki_films_items(existing_items):
     return kept
 
 
-TOOL_VIDEO_HANDLES = [
-    "@geekatplay-ru", "@smartvisionwilliam", "@SmartPoly", "@AyiTheDeer", "@syntxai",
-    "@StableDiff", "@cryptotimurka", "@neuropros", "@psMasterRu", "@АИшник",
-    "@ComfyUIworkflows", "@Borodatt", "@KirA-ComfyUI", "@SeTkaProject",
-]
+# ID каналов (из их страниц). RSS по ID работает без API и квоты.
+TOOL_VIDEO_CHANNELS = {
+    "@geekatplay-ru": "UCzUdmVSghI1WXwOKD-vRRaQ",
+    "@smartvisionwilliam": "UCwtgtjXNm6zBJxsebrwEiPw",
+    "@SmartPoly": "UCp1e34nrTQqVXkNU5ekH9CQ",
+    "@AyiTheDeer": "UCo2q87E0HlAweBEnhkAKjRw",
+    "@syntxai": "UCmxeYVU2qMS-w5G3QQpQ1tA",
+    "@StableDiff": "UCZ27fIfsyzgBtaH0SVFvpEA",
+    "@cryptotimurka": "UCUl0hL8LbcRMhnLNaNVMYUg",
+    "@neuropros": "UCRdFU98_6_SVmtSfhPaKDKw",
+    "@psMasterRu": "UCL9qmgOJwczxpMmtgKwDDeA",
+    "@АИшник": "UCFOXt5OtaQkuk0BAF3_JMWA",
+    "@ComfyUIworkflows": "UCENpHj4RqKfxaAGbiDp0QAA",
+    "@Borodatt": "UC9_2gykq8bgbaPbZxwyXvSA",
+    "@KirA-ComfyUI": "UC4N4q2afYPayTthoQdYPQtA",
+    "@SeTkaProject": "UC0GJ7Hs4YqH4wk8PPahMdRw",
+}
 
 
 def resolve_handle_id(handle):
@@ -1711,8 +1723,8 @@ def fetch_tool_videos(existing_items):
     kept = [it for it in existing_items if it.get("type") == "video"]
     known = {it["id"] for it in kept}
     ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
-    for handle in TOOL_VIDEO_HANDLES:
-        cid = resolve_handle_id(handle)
+    for handle, known_id in TOOL_VIDEO_CHANNELS.items():
+        cid = known_id or resolve_handle_id(handle)
         if not cid:
             print(f"  video: канал не найден {handle}")
             stat_src(f"Видео: {handle}", "video", "error", err="канал не найден")
