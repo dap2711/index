@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Техно-лента, ИИ и YouTube</title>
+  <title>Техно-лента, ИИ и кино</title>
   <style>
     :root {
       --bg: #f5f7fa;
@@ -310,7 +310,7 @@
   <div class="container">
     <header>
       <div class="title-block">
-        <h1>Техно-лента и YouTube</h1>
+        <h1>Техно-лента</h1>
         <div class="updated" id="updatedAt">Загрузка...</div>
         <div class="updated" id="budgetInfo"></div>
         <details class="updated" style="margin-top:4px;"><summary>Статистика последнего запуска</summary><div id="runTable" style="margin-top:8px;"></div></details>
@@ -344,7 +344,7 @@
     let archiveModels = [];
     let newsBudget = null;
     let currentTab = "all";
-    const SYNC_URL = "https://script.google.com/macros/s/AKfycbwnB0zxPxCDjA9ewRV-KCi_QgPKZ4R1d3-4_6AWMoD5Sitd1dzwz8l6RdWxenBLqriKKA/exec";
+    const SYNC_URL = "PASTE_APPS_SCRIPT_URL_HERE";
     const deletedIds = new Set(JSON.parse(localStorage.getItem("news2_deleted") || "[]"));
     const deletedUrls = JSON.parse(localStorage.getItem("news2_deleted_urls") || "{}");
     const favMap = JSON.parse(localStorage.getItem("news2_favs") || "{}");
@@ -673,6 +673,9 @@
         const srcLine = item.source_url
           ? `<div class="src-line">Источник: <a class="src-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener">${escapeHtml(item.source_name || "источник")}</a></div>`
           : "";
+        const searchLine = item.title
+          ? `<div class="src-line"><a class="src-link" href="${escapeHtml("https://www.google.com/search?q=" + encodeURIComponent(item.title))}" target="_blank" rel="noopener">Искать по заголовку</a></div>`
+          : "";
         const allBullets = item.bullets || [];
         const isOpen = expanded.has(item.id);
         const shownBullets = isOpen ? allBullets : allBullets.slice(0, 2);
@@ -700,6 +703,7 @@
                 ${bulletsHtml}
                 ${moreBtn}
                 ${srcLine}
+                ${searchLine}
               </div>
               ${imgHtml}
             </div>
