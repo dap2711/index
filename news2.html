@@ -482,7 +482,7 @@
       ).join("<br>");
       const lite = Object.keys(run.lite || {}).map(c => {
         const d = run.lite[c];
-        return `${escapeHtml(c)}: новых ${d.fresh || 0}, короткий текст ${d.short || 0}, отклонено ${d.rejected || 0}, сохранено ${d.ok || 0}`;
+        return `${escapeHtml(c)}: найдено ${d.total || d.fresh || 0}, показано Lite ${d.shown || 0}, выбрано ${d.picked || 0}, короткий текст ${d.short || 0}, отклонено ${d.rejected || 0}, сохранено ${d.ok || 0}`;
       }).join("<br>");
       el.innerHTML = `<div class="card-meta">Запуск: ${escapeHtml(run.finished || "")} (${escapeHtml(run.mode || "news")})</div>
         <table style="font-size:12.5px;border-collapse:collapse;width:100%;">

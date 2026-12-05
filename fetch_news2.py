@@ -863,8 +863,9 @@ PT = ZoneInfo("America/Los_Angeles")  # Google сбрасывает суточн
 YOUTUBE_ENABLED = False  # раздел YouTube и загрузка на Яндекс Диск выключены
 GEMINI_MODEL_LIMITS = {"gemini-3.8-flash": 20, "gemini-3.6-flash": 20, "gemini-3.5-flash-lite": 500, "gemini-3.1-flash-lite": 500}
 DEFAULT_MODEL_LIMIT = 20
+FAV_IDS = set()  # избранное из таблицы: не выпадает из ленты по сроку
 LITE_CAT_KEY = "lite-categories"  # книги, фильмы, ComfyUI: общий дневной лимит 50 вызовов
-GEMINI_MODEL_LIMITS[LITE_CAT_KEY] = 50
+GEMINI_MODEL_LIMITS[LITE_CAT_KEY] = 100
 LITE_PICK_PER_CAT = 4
 ARCHIVE_YEARS = 3
 REVIEW_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
@@ -1166,7 +1167,7 @@ def update_reviews(reviews, only_archive=False, max_calls=None, max_candidates=N
 
 
 def fetch_github_dev(existing_items):
-    kept = [it for it in existing_items if it.get("category") == "dev" and is_recent_date(it.get("date", ""), 30)]
+    kept = [it for it in existing_items if it.get("category") == "dev"]
     seen = {it["id"] for it in kept}
     pushed_since = (datetime.now(MSK) - timedelta(days=7)).strftime("%Y-%m-%d")
     url = ("https://api.github.com/search/repositories?q="
@@ -1284,7 +1285,7 @@ def lite_describe(item):
 
 
 def fetch_lite_items(existing_items):
-    kept = [it for it in existing_items if it.get("category") in LITE_CATEGORIES and is_recent_date(it.get("date", ""), 30)]
+    kept = [it for it in existing_items if it.get("category") in LITE_CATEGORIES]
     known = {it.get("source_url") for it in kept}
     cutoff = datetime.now(timezone.utc) - timedelta(days=7)
     fresh = []
@@ -1341,7 +1342,11 @@ def fetch_lite_items(existing_items):
         else:
             picks = list(range(min(LITE_PICK_PER_CAT, len(shown))))
             print(f"  lite: выбор не получен, беру первые по порядку [{label}]")
-        print(f"  lite pick [{label}]: {len(picks)} из {len(cands)}")
+        print(f"  lite pick [{label}]: найдено {len(cands)}, показано {len(shown)}, выбрано {len(picks)}, не выбрано {len(cands) - len(picks)}")
+        LITE_SET = RUN_STATS["lite"].setdefault(cat, {"fresh": 0, "short": 0, "rejected": 0, "ok": 0})
+        LITE_SET["total"] = len(cands)
+        LITE_SET["shown"] = len(shown)
+        LITE_SET["picked"] = len(picks)
         done = 0
         for n in picks:
             if done >= LITE_PICK_PER_CAT:
@@ -1447,6 +1452,7 @@ def main():
     DELETED_IDS.update(sync["deleted_ids"])
     DELETED_URLS.update(sync["deleted_urls"])
     fav_ids = sync["fav_ids"]
+    FAV_IDS.update(fav_ids)
 
     # Лента ведётся с сегодняшнего дня (03.12.2026). Старые записи отбрасываются,
     # а каждый запуск (07:00 и 15:00 МСК) добавляет только новые новости.
