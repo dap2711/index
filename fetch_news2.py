@@ -1168,9 +1168,9 @@ def update_reviews(reviews, only_archive=False, max_calls=None, max_candidates=N
 def fetch_github_dev(existing_items):
     kept = [it for it in existing_items if it.get("category") == "dev" and is_recent_date(it.get("date", ""), 30)]
     seen = {it["id"] for it in kept}
-    since = (datetime.now(MSK) - timedelta(days=30)).strftime("%Y-%m-%d")
+    pushed_since = (datetime.now(MSK) - timedelta(days=7)).strftime("%Y-%m-%d")
     url = ("https://api.github.com/search/repositories?q="
-           + urllib.parse.quote_plus(f"topic:ai created:>{since}")
+           + urllib.parse.quote_plus(f"topic:ai stars:>500 fork:false pushed:>{pushed_since}")
            + "&sort=stars&order=desc&per_page=10")
     try:
         data = json.loads(http_get(url, timeout=15))
