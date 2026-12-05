@@ -1,5 +1,5 @@
 {
-  "updated_at": "05.12.2026 19:54 МСК",
+  "updated_at": "05.12.2026 20:09 МСК",
   "items": [
     {
       "id": "news_https3dnewsru1152227",
@@ -38,6 +38,38 @@
         }
       ],
       "model_name": "Qwen4-35B-A3B"
+    },
+    {
+      "id": "news_1WnN2WTgxZnpSY05VNUZroc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Региональные события и экологические награды Мурманской области",
+      "date": "05.12.2026",
+      "intro": "В Мурманской области в конце 2026 года реализован ряд региональных инициатив в сфере экологии и благоустройства. В рамках культурных проектов 25.11.2026 в регионе открыли новый памятник. Затем 05.12.2026 Мурманская область удостоилась федеральной награды за очистку береговых зон от мусора. Отметка на федеральном уровне подтверждает эффективность проведенных экологических мероприятий на водных объектах региона.",
+      "source_name": "Newsroom24",
+      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1JMmFmc2JsN0hUYU9TM1JpTnpOZXJYaXdJUG1meGF6NVNYWEZvY1VjMXBpZENEWU5XcjlUS01sZzF3R25uZjJaSm0zb2d0d3VPVlhPT0p3UXlMUmg1WnN2WTgxZnpSY05VNUZr?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Экологические инициативы",
+          "text": "Региональные службы Мурманской области провели работы по уборке прибрежных территорий водоемов. За успешную организацию и результаты очистки берегов регион 05.12.2026 был отмечен федеральной наградой.",
+          "source_name": "Newsroom24",
+          "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1JMmFmc2JsN0hUYU9TM1JpTnpOZXJYaXdJUG1meGF6NVNYWEZvY1VjMXBpZENEWU5XcjlUS01sZzF3R25uZjJaSm0zb2d0d3VPVlhPT0p3UXlMUmg1WnN2WTgxZnpSY05VNUZr?oc=5"
+        },
+        {
+          "title": "Культурные объекты",
+          "text": "В регионе продолжается установка новых памятных объектов и монументов. Один из новых памятников был официально открыт в Мурманской области 25.11.2026.",
+          "source_name": "Телекомпания ТВ-21",
+          "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQYmhiTENXV3hGUGhJVGh0Z09pUWFveHZncTdNOUhOaG5wTFBqVkhQRnNubWM2RHJGOTBremN3c200SzdxMXZCSE9pUmdJb1ppWDFSRld1S25jZHBNRXJXM3FkSHEzdzEtZlBVTTVNNXlvaGhFX2RmTklxYjNZVEp3V2F1S0lXQ1NsRE5v?oc=5"
+        },
+        {
+          "title": "Условия и ограничения",
+          "text": "Информация в источниках представлена в формате кратких информационных сообщений без детализации бюджета и точных координат объектов. Полные параметры проведенных уборок и тематика памятника в публикациях не раскрываются.",
+          "source_name": "Newsroom24",
+          "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1JMmFmc2JsN0hUYU9TM1JpTnpOZXJYaXdJUG1meGF6NVNYWEZvY1VjMXBpZENEWU5XcjlUS01sZzF3R25uZjJaSm0zb2d0d3VPVlhPT0p3UXlMUmg1WnN2WTgxZnpSY05VNUZr?oc=5"
+        }
+      ],
+      "model_name": ""
     },
     {
       "id": "news_9Jam5xdE95MmM4THJwUVooc5",
@@ -933,6 +965,433 @@
     }
   ],
   "run_history": [
+    {
+      "sources": [
+        {
+          "name": "Google News (ИИ и нейросети)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Tech & AI)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Unreal Engine)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Habr (ИИ и разработка)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Мурманск)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Цифровой рубль)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News AI & Tech RU",
+          "kind": "rss",
+          "status": "ok",
+          "got": 11,
+          "err": ""
+        },
+        {
+          "name": "Google News Tech EN",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Unreal Engine",
+          "kind": "rss",
+          "status": "ok",
+          "got": 8,
+          "err": ""
+        },
+        {
+          "name": "Habr AI & Dev",
+          "kind": "rss",
+          "status": "ok",
+          "got": 8,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Google News Мурманск",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Цифровой рубль",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "GitHub: topic:ai",
+          "kind": "dev",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "books: https://lithub.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "books: https://fantlab.ru/rss/news",
+          "kind": "lite",
+          "status": "ok",
+          "got": 85,
+          "err": ""
+        },
+        {
+          "name": "books: https://news.google.com/rss/search?q=%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5+%D",
+          "kind": "lite",
+          "status": "ok",
+          "got": 100,
+          "err": ""
+        },
+        {
+          "name": "books: https://news.google.com/rss/search?q=new+book+release+novel+when%3A7d&",
+          "kind": "lite",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "laws: http://publication.pravo.gov.ru/api/rss?pageSize=200",
+          "kind": "lite",
+          "status": "ok",
+          "got": 200,
+          "err": ""
+        },
+        {
+          "name": "laws: https://www.consultant.ru/rss/nw.xml",
+          "kind": "lite",
+          "status": "ok",
+          "got": 2,
+          "err": ""
+        },
+        {
+          "name": "laws: https://rss.garant.ru/hotlaw/federal/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "space: https://www.nasa.gov/news-release/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "space: https://www.esa.int/rssfeed/TopNews",
+          "kind": "lite",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "comfy: https://blog.comfy.org/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        },
+        {
+          "name": "Википедия: 2026 год в кино",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Википедия: 2027 год в кино",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Википедия: 2026 год в кино",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Видео: @geekatplay-ru",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @smartvisionwilliam",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @SmartPoly",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @AyiTheDeer",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @syntxai",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @StableDiff",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @cryptotimurka",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @neuropros",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @psMasterRu",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @АИшник",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @ComfyUIworkflows",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @Borodatt",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @KirA-ComfyUI",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        },
+        {
+          "name": "Видео: @SeTkaProject",
+          "kind": "video",
+          "status": "error",
+          "got": 0,
+          "err": "канал не найден"
+        }
+      ],
+      "gemini": {
+        "gemini-3.5-flash-lite": {
+          "calls": 14,
+          "ok": 14,
+          "err": 0,
+          "last_err": ""
+        },
+        "gemini-3.8-flash": {
+          "calls": 2,
+          "ok": 0,
+          "err": 2,
+          "last_err": "The read operation timed out"
+        },
+        "gemini-3.6-flash": {
+          "calls": 1,
+          "ok": 1,
+          "err": 0,
+          "last_err": ""
+        }
+      },
+      "reviews": [],
+      "lite": {
+        "books": {
+          "fresh": 50,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0,
+          "total": 50,
+          "shown": 40,
+          "picked": 2
+        },
+        "laws": {
+          "fresh": 212,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0,
+          "total": 212,
+          "shown": 40,
+          "picked": 3
+        },
+        "space": {
+          "fresh": 15,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0,
+          "total": 15,
+          "shown": 15,
+          "picked": 4,
+          "no_names": 1
+        },
+        "comfy": {
+          "fresh": 1,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0,
+          "total": 1,
+          "shown": 1,
+          "picked": 1
+        }
+      },
+      "news": {
+        "raw": 184,
+        "new_by_source": {
+          "Content-Review.com": 1,
+          "Sostav.ru": 2,
+          "iXBT.com": 1,
+          "Обозреватель.Врн": 1,
+          "OrcaRouter": 2,
+          "Хабр": 3,
+          "Axios": 1,
+          "WSJ": 1,
+          "Fujitsu Global": 1,
+          "Santa Clara University": 1,
+          "Geopolitechs": 1,
+          "OpenAI": 1,
+          "SingularityHub": 1,
+          "WCVB": 1,
+          "shattered.io": 2,
+          "Game World Observer": 1,
+          "GameDev.net": 1,
+          "NVIDIA Developer": 1,
+          "VideoCardz.com": 1,
+          "Game Informer": 1,
+          "Bandai Namco Entertainment America": 1,
+          "GameGPU": 1,
+          "Digital Production": 1,
+          "All Hallows Geek": 1,
+          "Habr (ИИ и разработка)": 15,
+          "3DNews": 13,
+          "Телекомпания ТВ-21": 4,
+          "Вечерний Мурманск": 3,
+          "Severpost.ru": 1,
+          "www.mvestnik.ru": 1,
+          "Лапша Медиа": 1,
+          "Интерфакс": 1,
+          "Альфа-Банк": 1,
+          "Московская биржа": 1,
+          "ОДК - Объединённая двигателестроительная корпорация": 1,
+          "DGL.RU": 1,
+          "Интерфакс Россия": 1,
+          "App2Top.ru": 1,
+          "Компьютерра": 1,
+          "South China Morning Post": 1,
+          "www.trendingtopics.eu": 1,
+          "Reuters": 1,
+          "DesignWanted": 1,
+          "The Register": 1,
+          "MacDailyNews": 1,
+          "The Defiant": 1,
+          "explainx.ai": 1,
+          "Nacionale": 1,
+          "BigGo Finance": 1,
+          "Fello AI": 1,
+          "eu.36kr.com": 1,
+          "Epic Games": 1,
+          "WN Hub": 1,
+          "Saiga NAK": 1,
+          "Mobidictum": 1,
+          "Softonic": 1,
+          "Foro3D": 1,
+          "Habr AI & Dev": 8,
+          "Генеральная прокуратура": 1,
+          "Newsroom24": 1,
+          "БанкИнформСервис": 11
+        },
+        "cards": 1
+      },
+      "finished": "05.12.2026 20:09 МСК",
+      "mode": "news"
+    },
     {
       "sources": [
         {
@@ -4319,11 +4778,11 @@
   "gemini_budget": {
     "date": "05.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 43,
-      "gemini-3.8-flash": 4,
-      "lite-categories": 37,
+      "gemini-3.5-flash-lite": 57,
+      "gemini-3.8-flash": 6,
+      "lite-categories": 50,
       "gemini-3.1-flash-lite": 1,
-      "gemini-3.6-flash": 1
+      "gemini-3.6-flash": 2
     },
     "limits": {
       "gemini-3.8-flash": 20,
