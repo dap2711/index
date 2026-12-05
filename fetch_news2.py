@@ -1326,6 +1326,39 @@ def wiki_search_items(lang, query, limit=15):
     return items
 
 
+SPACE_NAMES_FILE = "space_objects.txt"
+
+
+def load_space_names():
+    """Названия объектов из списка: внутри скобок и пункты без скобок. Заголовки категорий со скобками пропускаем."""
+    names = set()
+    if not os.path.exists(SPACE_NAMES_FILE):
+        print(f"WARNING: нет файла {SPACE_NAMES_FILE}, все космические новости будут пропущены")
+        return names
+    with open(SPACE_NAMES_FILE, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line.startswith("•"):
+                continue
+            body = line.lstrip("•").strip()
+            m = re.search(r"\(([^)]*)\)", body)
+            if m:
+                for n in m.group(1).split(","):
+                    if n.strip():
+                        names.add(n.strip())
+            else:
+                names.add(body)
+    return names
+
+
+def space_match(item, names):
+    text = f"{item.get('title', '')} {item.get('full_text', '')}"
+    for n in names:
+        if re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", text, re.I):
+            return True
+    return False
+
+
 def fetch_lite_items(existing_items):
     kept = [it for it in existing_items if it.get("category") in LITE_CATEGORIES]
     known = {it.get("source_url") for it in kept}
@@ -1374,6 +1407,7 @@ def fetch_lite_items(existing_items):
                 print(f"Wiki search error {cat_w}: {e}")
                 stat_src(f"{cat_w}: wiki {lang_w}: {query_w}", "wiki", "error", err=str(e)[:150])
     print(f"Lite fresh candidates: {len(fresh)}")
+    space_names = load_space_names()
     by_cat = {}
     for c_ in fresh:
         by_cat.setdefault(c_["category"], []).append(c_)
@@ -1422,6 +1456,10 @@ def fetch_lite_items(existing_items):
             if text_len < 400:
                 lite_stat(cat, "short")
                 print(f"  lite skip (короткий текст {text_len}): {c.get('url', '')[:90]}")
+                continue
+            if cat == "space" and not space_match(c, space_names):
+                lite_stat(cat, "no_names")
+                print(f"  lite skip (нет названий из списка): {c.get('url', '')[:90]}")
                 continue
             if not model_budget_ok(LITE_CAT_KEY):
                 print(f"  lite: дневной лимит категорий исчерпан, пропуск: {label}")
