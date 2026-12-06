@@ -1059,7 +1059,7 @@ const MENU_CONCEPT_HTML="<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta char
 /* раздел «Готовка» в меню: вместо старой вкладки показываем концепт (отдельное приложение внутри) */
 function menuCookInit_(f){
  const d=f.contentDocument;if(!d||d.__cook)return;d.__cook=true;
- const show=()=>{const app=d.getElementById('app');if(!app)return;
+ const show=()=>{const app=d.getElementById('app');if(!app)return;app.style.cssText='max-width:none;width:100%;margin:0;padding:0';
   const fr=d.createElement('iframe');fr.srcdoc=MENU_CONCEPT_HTML;
   fr.style.cssText='width:100%;height:calc(100vh - 120px);border:0;background:transparent;display:block';
   app.innerHTML='';app.appendChild(fr)};
