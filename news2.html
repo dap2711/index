@@ -313,6 +313,7 @@
         <h1>Техно-лента</h1>
         <div class="updated" id="updatedAt">Загрузка...</div>
         <div class="updated" id="budgetInfo"></div>
+        <div style="margin-top:6px;"><button class="tab-btn" id="runNewsBtn" onclick="runNewsSearch()">Найти новости сейчас</button> <span class="updated" id="runNewsMsg"></span></div>
         <details class="updated" style="margin-top:4px;"><summary>Статистика последнего запуска</summary><div id="runTable" style="margin-top:8px;"></div></details>
         <details class="updated" style="margin-top:4px;"><summary>Источники за неделю</summary><div id="healthTable" style="margin-top:8px;"></div></details>
       </div>
@@ -537,6 +538,19 @@
           renderBudget(mergeBudget(newsBudget, a.gemini_budget));
           render();
         });
+    }
+
+    async function runNewsSearch() {
+      const msg = document.getElementById("runNewsMsg");
+      if (!syncEnabled()) { msg.textContent = "Ссылка SYNC_URL не задана."; return; }
+      msg.textContent = "Запускаю...";
+      try {
+        const r = await fetch(SYNC_URL + "?action=runNews&t=" + Date.now());
+        const data = await r.json();
+        msg.textContent = data.message || (data.ok ? "Запущено." : "Ошибка запуска.");
+      } catch (err) {
+        msg.textContent = "Не удалось связаться с сервером запуска.";
+      }
     }
 
     function renderBudget(b) {
