@@ -1,5 +1,5 @@
 {
-  "updated_at": "06.12.2026 20:38 МСК",
+  "updated_at": "08.12.2026 01:04 МСК",
   "reviews": [
     {
       "id": "rev_97f8b70c9aa0",
@@ -51,6 +51,31 @@
     }
   ],
   "run_history": [
+    {
+      "sources": [],
+      "gemini": {},
+      "reviews": [
+        {
+          "model": "Krea 2",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "qwen image 2.1",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "z image",
+          "pending_left": 0,
+          "checks_now": 0
+        }
+      ],
+      "lite": {},
+      "news": {},
+      "finished": "08.12.2026 01:04 МСК",
+      "mode": "archive"
+    },
     {
       "sources": [],
       "gemini": {},
@@ -203,7 +228,7 @@
     }
   ],
   "gemini_budget": {
-    "date": "06.12.2026",
+    "date": "07.12.2026",
     "used": {},
     "limits": {
       "gemini-3.8-flash": 20,
