@@ -1186,14 +1186,6 @@ function renderNut_(){
  const rowsOf=meal=>items.map((it,i)=>({it,i})).filter(x=>x.it.meal===meal);
  let h='<div class="nutw"><div class="nutnav"><button data-nutnav="-1" aria-label="Предыдущий день">‹</button><b>'+esc(nutLabel_(nutDate_))+'</b><button data-nutnav="1" aria-label="Следующий день">›</button></div>';
  h+='<div class="nutbox"><textarea id="nutIn" placeholder="Завтрак: курица 180 г, греча 150; помидор 50; яйцо 50; пицца с колбасой 120; хлеб 110"></textarea><div class="nutbtns"><button id="nutGo">Посчитать</button></div></div>';
- NUT_MEALS.forEach(meal=>{
-  const rows=rowsOf(meal); if(!rows.length)return;
-  const tot=nutSum_(rows.map(x=>nutCalc_(x.it)));
-  h+='<div class="nutmeal"><div class="nuthead"><b>'+meal+'</b><span>'+tot.kcal+' ккал</span></div><table class="nuttab"><thead><tr><th>Продукт</th><th>Вес</th><th>Ккал</th><th>Белки</th><th>Жиры</th><th>Углев.</th><th></th></tr></thead><tbody>';
-  rows.forEach(x=>{const c=nutCalc_(x.it);
-   h+='<tr><td>'+esc(x.it.name)+(x.it.est?' <span class="est">оценка</span> <button class="nutadd" data-addp="'+x.i+'">в список</button>':'')+'</td><td>'+x.it.grams+' г</td><td>'+c.kcal+'</td><td>'+c.p+'</td><td>'+c.f+'</td><td>'+c.c+'</td><td><button class="nutdel" data-del="'+x.i+'" aria-label="Удалить">✕</button></td></tr>';});
-  h+='<tr class="nuttot"><td>Итого</td><td></td><td>'+tot.kcal+'</td><td>'+tot.p+'</td><td>'+tot.f+'</td><td>'+tot.c+'</td><td></td></tr></tbody></table></div>';
- });
  if(!items.length)h+='<p class="mu">Пока пусто. Напишите, что съели, и нажмите «Посчитать».</p>';
  const dt=nutSum_(items.map(nutCalc_));
  h+='<div class="nutday"><span>За день</span><b>'+dt.kcal+' ккал</b><span>Белки '+dt.p+' · Жиры '+dt.f+' · Углеводы '+dt.c+'</span></div>';
@@ -1238,6 +1230,7 @@ const NUT_CSS=".nutw{padding:4px 2px 24px;font-size:14px;--sf:#fff;--bd:#e3e8e5;
 function menuNutTab_(d){
  if(!d.getElementById('nutcss')){const st=d.createElement('style');st.id='nutcss';st.textContent=NUT_CSS;d.head.appendChild(st)}
  const nav=d.querySelector('nav');if(!nav||nav.querySelector('[data-t=nut]'))return;
+ nav.querySelectorAll('[data-t=today],[data-t=shop]').forEach(x=>x.remove());
  const ref=nav.querySelector('[data-t=cook]')||nav.querySelector('button');
  const btn=d.createElement('button');btn.dataset.t='nut';btn.textContent='Питание';btn.className=ref?ref.className:'';
  nav.appendChild(btn);
