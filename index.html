@@ -445,7 +445,7 @@ html:not(.touch) .advl{display:inline-flex}
 <div id="dm"><div class="cbox dbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Напоминание</b><span class="row" style="gap:4px"><button type="button" id="ddl" title="Удалить" aria-label="Удалить">🗑</button><button type="button" id="dpar" title="Редактировать" aria-label="Редактировать">✏️</button><button type="button" class="cl" id="dmx" aria-label="Закрыть">✕</button></span></div><div id="dmb"></div></div></div>
 <div id="cm"><div class="cbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><button type="button" id="cpv" aria-label="Предыдущий месяц">‹</button><b id="cmt"></b><button type="button" id="cnx" aria-label="Следующий месяц">›</button></div><div class="cg mu" style="margin-bottom:4px"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="cg" id="cgd"></div><div class="row" style="justify-content:space-between;margin-top:10px"><button type="button" id="cnd">Без даты</button><button type="button" id="cx">Закрыть</button></div></div></div>
 <div id="bar"><button type="button" class="p" id="nb">＋ Новое</button></div>
-<div id="dmp" class="dmp" hidden><button type="button" data-dm="all">🗓 Дела на год</button><button type="button" data-dm="cat">🗂 Категории</button><a class="dmlink" href="https://dap2711.github.io/index/news2" target="_blank" rel="noopener">📰 Новости</a><button type="button" data-dm="mny">💰 Деньги</button><button type="button" data-dm="prb">📋 Таблица</button><button type="button" data-dm="mnb">🍽 Меню</button><button type="button" data-dm="nut">🥗 Питание</button><button type="button" id="bset" data-dm="set" style="width:100%;text-align:left">⚙ Настройка</button></div>
+<div id="dmp" class="dmp" hidden><button type="button" data-dm="all">🗓 Дела на год</button><button type="button" data-dm="cat">🗂 Категории</button><a class="dmlink" href="https://dap2711.github.io/index/news2" target="_blank" rel="noopener">📰 Новости</a><button type="button" data-dm="mny">💰 Деньги</button><button type="button" data-dm="prb">📋 Таблица</button><button type="button" data-dm="mnb">🍽 Меню</button><button type="button" id="bset" data-dm="set" style="width:100%;text-align:left">⚙ Настройка</button></div>
 <script>
 
 const $=s=>document.querySelector(s);
@@ -1081,6 +1081,7 @@ const MENU_CONCEPT_HTML="<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta char
 /* раздел «Готовка» в меню: вместо старой вкладки показываем концепт (отдельное приложение внутри) */
 function menuCookInit_(f){
  const d=f.contentDocument;if(!d||d.__cook)return;d.__cook=true;
+ menuNutTab_(d);
  const show=()=>{const app=d.getElementById('app');if(!app)return;app.style.cssText='max-width:none;width:100%;margin:0;padding:0';
   const fr=d.createElement('iframe');fr.srcdoc=MENU_CONCEPT_HTML;
   fr.style.cssText='width:100%;height:calc(100vh - 120px);border:0;background:transparent;display:block';
@@ -1175,9 +1176,10 @@ function nutCalc_(it){const k=(+it.grams||0)/100,p=it.per100||{};return {kcal:Ma
 function nutSum_(arr){return arr.reduce((s,x)=>({kcal:s.kcal+x.kcal,p:s.p+x.p,f:s.f+x.f,c:s.c+x.c}),{kcal:0,p:0,f:0,c:0})}
 function nutLabel_(iso){return new Date(iso+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}
 function nutShort_(iso){const d=new Date(iso+'T12:00:00');return d.getDate()+'.'+(d.getMonth()+1)}
-function openNut(){const b=$('#nbody');b.dataset.mode='nut';renderNut_();tg('n',true)}
+let nutRoot_=null;
+function nutDoc_(){return nutRoot_?nutRoot_.ownerDocument:document}
 function renderNut_(){
- const b=$('#nbody');
+ const b=nutRoot_||$('#nbody');
  const days=nutDays_();
  const d=days[nutDate_]||{items:[]};
  const items=d.items||[];
@@ -1203,11 +1205,11 @@ function renderNut_(){
  b.innerHTML=h;
 }
 async function nutCount_(){
- const ta=document.getElementById('nutIn');const txt=(ta&&ta.value||'').trim();
+ const ta=nutDoc_().getElementById('nutIn');const txt=(ta&&ta.value||'').trim();
  if(!txt){toast('Напишите, что съели');return}
  const c=ls.get('nap_mailcfg',null);
  if(!c||!c.url||!c.secret){toast('Сначала укажите адрес писем в настройках');return}
- const btn=document.getElementById('nutGo');if(btn){btn.disabled=true;btn.textContent='Считаю…'}
+ const btn=nutDoc_().getElementById('nutGo');if(btn){btn.disabled=true;btn.textContent='Считаю…'}
  try{
   const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'nutrition',secret:c.secret,text:txt})});
   const tx=(await r.text()).trim();
@@ -1220,7 +1222,7 @@ async function nutCount_(){
   days[nutDate_]=cur;nutSave_(days,prods);renderNut_();
  }catch(e){toast('Не получилось: '+e.message);if(btn){btn.disabled=false;btn.textContent='Посчитать'}}
 }
-document.addEventListener('click',e=>{
+function nutClick_(e){
  const t=e.target;
  const nv=t.closest&&t.closest('[data-nutnav]');if(nv){const n=+nv.dataset.nutnav;const dd=new Date(nutDate_+'T12:00:00');dd.setDate(dd.getDate()+n);nutDate_=dd.toISOString().slice(0,10);renderNut_();return}
  if(t.closest&&t.closest('#nutGo')){nutCount_();return}
@@ -1229,7 +1231,25 @@ document.addEventListener('click',e=>{
   const prods=nutProds_();prods[it.name]={kcal:it.per100.kcal,p:it.per100.p,f:it.per100.f,c:it.per100.c};
   cur.items.forEach(x=>{if(x.name===it.name){x.est=false;x.per100=prods[it.name]}});
   nutSave_(days,prods);renderNut_();toast('Продукт добавлен в список');return}
-},true);
+}
+document.addEventListener('click',nutClick_,true);
+/* вкладка «Питание» в меню: рядом с «Сегодня», «Готовка», «Покупки» */
+function menuNutTab_(d){
+ const nav=d.querySelector('nav');if(!nav||nav.querySelector('[data-t=nut]'))return;
+ const ref=nav.querySelector('[data-t=cook]')||nav.querySelector('button');
+ const btn=d.createElement('button');btn.dataset.t='nut';btn.textContent='Питание';btn.className=ref?ref.className:'';
+ nav.appendChild(btn);
+ d.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('nav [data-t=nut]');
+  if(!b){if(e.target.closest&&e.target.closest('nav'))setTimeout(()=>{nav.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.t!=='nut'&&x===e.target.closest('button')))},0);return}
+  setTimeout(()=>{
+   nav.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===btn));
+   const app=d.getElementById('app');if(!app)return;
+   nutRoot_=app;app.innerHTML='';renderNut_();
+  },0);
+ },true);
+ d.addEventListener('click',nutClick_,true);
+}
 function catUI(){const live=items.filter(r=>!r.done),c=n=>live.filter(r=>r.cat===n).length;
 const nv=(on,attr,ic,lab,n,x)=>`<div class="row" style="flex-wrap:nowrap"><button type="button" class="nv ${on?'on':''}" ${attr}><span>${ic} ${esc(lab)}</span><span>${n}</span></button>${x||''}</div>`,sep='<div class="cl-sep"></div>';
 const others=cats.filter(n=>n!=='Входящие').filter(c=>String(c).indexOf('Практикум')<0);
@@ -1835,7 +1855,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 function toggleDmp(){const p=$('#dmp'),b=$('#dmt'),r=b.getBoundingClientRect();p.style.left=Math.max(8,r.left)+'px';p.style.top=(r.bottom+6)+'px';p.hidden=!p.hidden}
 document.addEventListener('click',e=>{const p=$('#dmp');if(!p||p.hidden)return;const inP=e.target.closest&&e.target.closest('#dmp'),it=inP&&e.target.closest('[data-dm]');
  if(inP||!e.target.closest('#dmt'))p.hidden=true;
- if(it){(()=>{const k=it.dataset.dm;if(k.indexOf('c:')===0){openCatFromMenu(k.slice(2));return}({all:()=>setMode('all'),cat:()=>{catUI();tg('c',true)},mny:openMoney,prb:openPr,mnb:()=>{openMen();tg('n',true)},nut:()=>openNut(),set:()=>{}})[k]()})()}},true);
+ if(it){(()=>{const k=it.dataset.dm;if(k.indexOf('c:')===0){openCatFromMenu(k.slice(2));return}({all:()=>setMode('all'),cat:()=>{catUI();tg('c',true)},mny:openMoney,prb:openPr,mnb:()=>{openMen();tg('n',true)},set:()=>{}})[k]()})()}},true);
 </script>
 <script>
 /* правая кнопка мыши: то же меню, что и ☰ (дела на год, категории, деньги, таблица, меню, настройка) */
