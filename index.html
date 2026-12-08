@@ -383,6 +383,28 @@ html:not(.touch) .advl{display:inline-flex}
 .touch .dsk-mv{display:none}
 .nbar,.nbar-r3{display:none!important}
 .nbtn{border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:10px;padding:6px 10px;font-size:16px;margin-left:6px}
+.nutw{padding:4px 2px 24px;font-size:14px}
+.nutnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.nutnav button{width:34px;height:34px;border-radius:999px;border:0.5px solid var(--bd);background:var(--sf);color:var(--tx);font-size:18px}
+.nutbox{background:var(--sf);border:0.5px solid var(--bd);border-radius:12px;padding:10px}
+.nutbox textarea{width:100%;min-height:80px;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.6;border:0.5px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--bg,#fff);color:var(--tx)}
+.nutbtns{display:flex;justify-content:flex-end;margin-top:8px}
+.nutbtns button{padding:6px 16px;border-radius:999px;border:0.5px solid var(--ac);background:var(--ac);color:#fff;font:inherit;font-size:14px}
+.nutmeal{margin-top:12px;background:var(--sf);border:0.5px solid var(--bd);border-radius:12px;overflow:hidden}
+.nuthead{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:0.5px solid var(--bd)}
+.nuttab,.nutsum{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.nuttab th,.nutsum th{font-weight:400;color:var(--mu);text-align:right;padding:6px 4px}
+.nuttab th:first-child,.nutsum th:first-child{text-align:left;padding-left:10px}
+.nuttab td{text-align:right;padding:6px 4px;border-top:0.5px solid var(--bd)}
+.nuttab td:first-child{text-align:left;padding-left:10px}
+.nuttot td{font-weight:500}
+.est{font-size:11px;color:var(--mu);border:0.5px solid var(--bd);border-radius:6px;padding:0 5px}
+.nutadd{font-size:11px;border:0.5px solid var(--ac);background:transparent;color:var(--ac);border-radius:6px;padding:0 5px}
+.nutdel{border:0;background:transparent;color:var(--mu);font-size:12px}
+.nutday{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-top:14px;padding:10px 12px;background:var(--bg-neutral,#f1f4f2);border-radius:12px}
+.nutsum{margin-top:14px;background:var(--sf);border:0.5px solid var(--bd);border-radius:12px;overflow:hidden}
+.nutsum td{text-align:right;padding:6px 4px;border-top:0.5px solid var(--bd)}
+.nutsum td:first-child{text-align:left;padding-left:10px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"></head>
 <body>
@@ -423,7 +445,7 @@ html:not(.touch) .advl{display:inline-flex}
 <div id="dm"><div class="cbox dbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Напоминание</b><span class="row" style="gap:4px"><button type="button" id="ddl" title="Удалить" aria-label="Удалить">🗑</button><button type="button" id="dpar" title="Редактировать" aria-label="Редактировать">✏️</button><button type="button" class="cl" id="dmx" aria-label="Закрыть">✕</button></span></div><div id="dmb"></div></div></div>
 <div id="cm"><div class="cbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><button type="button" id="cpv" aria-label="Предыдущий месяц">‹</button><b id="cmt"></b><button type="button" id="cnx" aria-label="Следующий месяц">›</button></div><div class="cg mu" style="margin-bottom:4px"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="cg" id="cgd"></div><div class="row" style="justify-content:space-between;margin-top:10px"><button type="button" id="cnd">Без даты</button><button type="button" id="cx">Закрыть</button></div></div></div>
 <div id="bar"><button type="button" class="p" id="nb">＋ Новое</button></div>
-<div id="dmp" class="dmp" hidden><button type="button" data-dm="all">🗓 Дела на год</button><button type="button" data-dm="cat">🗂 Категории</button><a class="dmlink" href="https://dap2711.github.io/index/news2" target="_blank" rel="noopener">📰 Новости</a><button type="button" data-dm="mny">💰 Деньги</button><button type="button" data-dm="prb">📋 Таблица</button><button type="button" data-dm="mnb">🍽 Меню</button><button type="button" id="bset" data-dm="set" style="width:100%;text-align:left">⚙ Настройка</button></div>
+<div id="dmp" class="dmp" hidden><button type="button" data-dm="all">🗓 Дела на год</button><button type="button" data-dm="cat">🗂 Категории</button><a class="dmlink" href="https://dap2711.github.io/index/news2" target="_blank" rel="noopener">📰 Новости</a><button type="button" data-dm="mny">💰 Деньги</button><button type="button" data-dm="prb">📋 Таблица</button><button type="button" data-dm="mnb">🍽 Меню</button><button type="button" data-dm="nut">🥗 Питание</button><button type="button" id="bset" data-dm="set" style="width:100%;text-align:left">⚙ Настройка</button></div>
 <script>
 
 const $=s=>document.querySelector(s);
@@ -459,7 +481,7 @@ async function del(id){delete mem[id];const d=await db();if(d)try{d.transaction(
 let pt=null;
 /* в синхронизацию идут отметки и числа только за последние 60 дней: ячейка Baza вмещает около 50 000 символов */
 function cellSync_(){const cut=Date.now()-60*864e5,a=cellAll_(),o={};Object.keys(a).forEach(k=>{if((a[k].t||0)>=cut)o[k]=a[k]});return o}
-const payload=()=>JSON.stringify({items,gone,cats,catGone,catLive,money,catImg,plog:plog.filter(x=>!x.u||x.u>Date.now()-60*864e5),pvid,tbl2:ls.get('tbl2',null),bal:ls.get('bal',{cells:{}}),mnotes:ls.get('mnotes',[]),tblcell:cellSync_(),tblts:+ls.get('tblts',0)||0,menu30:localStorage.getItem('menu30')||'',nap_mailcfg:ls.get('nap_mailcfg',null),nap_bkcfg:ls.get('nap_bkcfg',null),cfgts:+ls.get('cfgts',0)||0,menuNotes:ls.get('menuNotes',''),menuBlocks:ls.get('menuBlocks',null),menuExtra:ls.get('menuExtra',null),menuxts:+ls.get('menuxts',0)||0,menuts:+ls.get('menuts',0)||0,trash:ls.get('trash',[]),tblday:ls.get('tblday',null),dmcats:ls.get('dmcats',null),secretNote:ls.get('secretNote',''),secretts:+ls.get('secretts',0)||0});
+const payload=()=>JSON.stringify({items,gone,cats,catGone,catLive,money,catImg,plog:plog.filter(x=>!x.u||x.u>Date.now()-60*864e5),pvid,tbl2:ls.get('tbl2',null),bal:ls.get('bal',{cells:{}}),mnotes:ls.get('mnotes',[]),tblcell:cellSync_(),tblts:+ls.get('tblts',0)||0,menu30:localStorage.getItem('menu30')||'',nap_mailcfg:ls.get('nap_mailcfg',null),nap_bkcfg:ls.get('nap_bkcfg',null),cfgts:+ls.get('cfgts',0)||0,nutDays:ls.get('nutDays',{}),nutProducts:ls.get('nutProducts',{}),nutts:+ls.get('nutts',0)||0,menuNotes:ls.get('menuNotes',''),menuBlocks:ls.get('menuBlocks',null),menuExtra:ls.get('menuExtra',null),menuxts:+ls.get('menuxts',0)||0,menuts:+ls.get('menuts',0)||0,trash:ls.get('trash',[]),tblday:ls.get('tblday',null),dmcats:ls.get('dmcats',null),secretNote:ls.get('secretNote',''),secretts:+ls.get('secretts',0)||0});
 function save(){ls.set('items',items);ls.set('cats',cats);ls.set('catgone',catGone);ls.set('catlive',catLive);ls.set('gone',gone);ls.set('money',money);ls.set('catimg',catImg);ls.set('plog',plog);ls.set('pvid',pvid);clearTimeout(pt);pt=setTimeout(push,700);wsDirty=true;if(wsc){clearTimeout(wst);wst=setTimeout(wsSync,1500)}}
 async function push(){if(!sdoc)return;try{await sdoc.set({p:payload()});sy(1)}catch(e){sy(0)}}
 function sy(ok){$('#sy').textContent=ok?'☁ Синхронизировано':'Только на этом устройстве'}
@@ -1066,7 +1088,7 @@ function menuCookInit_(f){
  d.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('nav [data-t=cook]'))setTimeout(show,0)},true);
  const cur=d.querySelector('nav [data-t=cook].on, nav [data-t=cook].active');if(cur)setTimeout(show,0);
 }
-function openMen(){const b=$('#nbody');const goCook=f=>{try{const n=f.contentDocument&&f.contentDocument.querySelector('nav [data-t=cook]');if(n)n.click()}catch(e){}};if(!b.firstChild){const f=document.createElement('iframe');f.title='Меню на 30 дней';f.srcdoc=MEN;f.style.cssText='width:100%;height:100%;border:0;background:transparent';f.addEventListener('load',()=>{menuCookInit_(f);setTimeout(()=>goCook(f),0)});b.appendChild(f)}else{const f=b.querySelector('iframe');if(f)goCook(f)}tg('n',true)}
+function openMen(){const b=$('#nbody');if(b.dataset.mode==='nut'){b.innerHTML='';b.dataset.mode='';}const goCook=f=>{try{const n=f.contentDocument&&f.contentDocument.querySelector('nav [data-t=cook]');if(n)n.click()}catch(e){}};if(!b.firstChild){const f=document.createElement('iframe');f.title='Меню на 30 дней';f.srcdoc=MEN;f.style.cssText='width:100%;height:100%;border:0;background:transparent';f.addEventListener('load',()=>{menuCookInit_(f);setTimeout(()=>goCook(f),0)});b.appendChild(f)}else{const f=b.querySelector('iframe');if(f)goCook(f)}tg('n',true)}
 /* удалённые категории можно вернуть (напоминания из них уже в «Без категорий» — их нужно перенести вручную) */
 function restCatsHtml_(){
  const del=Object.keys(catGone).filter(c=>(catGone[c]||0)>(catLive[c]||0)&&!cats.includes(c));
@@ -1142,6 +1164,71 @@ function menuExtraInit_(f){
 document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('#nadd0');if(!b)return;
  e.preventDefault();const x=document.querySelector('.nbar .nadd');if(x)x.click();
+},true);
+/* питание: что съели по дням; ИИ разбирает текст, суммы считает приложение по списку продуктов */
+let nutDate_=loc(new Date()).slice(0,10);
+const NUT_MEALS=['Завтрак','Обед','Ужин','Перекус'];
+function nutDays_(){return ls.get('nutDays',{})}
+function nutProds_(){return ls.get('nutProducts',{})}
+function nutSave_(days,prods){ls.set('nutDays',days);ls.set('nutProducts',prods);ls.set('nutts',Date.now());tblTouch_()}
+function nutCalc_(it){const k=(+it.grams||0)/100,p=it.per100||{};return {kcal:Math.round((+p.kcal||0)*k),p:Math.round((+p.p||0)*k),f:Math.round((+p.f||0)*k),c:Math.round((+p.c||0)*k)}}
+function nutSum_(arr){return arr.reduce((s,x)=>({kcal:s.kcal+x.kcal,p:s.p+x.p,f:s.f+x.f,c:s.c+x.c}),{kcal:0,p:0,f:0,c:0})}
+function nutLabel_(iso){return new Date(iso+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}
+function nutShort_(iso){const d=new Date(iso+'T12:00:00');return d.getDate()+'.'+(d.getMonth()+1)}
+function openNut(){const b=$('#nbody');b.dataset.mode='nut';renderNut_();tg('n',true)}
+function renderNut_(){
+ const b=$('#nbody');
+ const days=nutDays_();
+ const d=days[nutDate_]||{items:[]};
+ const items=d.items||[];
+ const rowsOf=meal=>items.map((it,i)=>({it,i})).filter(x=>x.it.meal===meal);
+ let h='<div class="nutw"><div class="nutnav"><button data-nutnav="-1" aria-label="Предыдущий день">‹</button><b>'+esc(nutLabel_(nutDate_))+'</b><button data-nutnav="1" aria-label="Следующий день">›</button></div>';
+ h+='<div class="nutbox"><textarea id="nutIn" placeholder="Завтрак: курица 180 г, греча 150; помидор 50; яйцо 50; пицца с колбасой 120; хлеб 110"></textarea><div class="nutbtns"><button id="nutGo">Посчитать</button></div></div>';
+ NUT_MEALS.forEach(meal=>{
+  const rows=rowsOf(meal); if(!rows.length)return;
+  const tot=nutSum_(rows.map(x=>nutCalc_(x.it)));
+  h+='<div class="nutmeal"><div class="nuthead"><b>'+meal+'</b><span>'+tot.kcal+' ккал</span></div><table class="nuttab"><thead><tr><th>Продукт</th><th>Вес</th><th>Ккал</th><th>Белки</th><th>Жиры</th><th>Углев.</th><th></th></tr></thead><tbody>';
+  rows.forEach(x=>{const c=nutCalc_(x.it);
+   h+='<tr><td>'+esc(x.it.name)+(x.it.est?' <span class="est">оценка</span> <button class="nutadd" data-addp="'+x.i+'">в список</button>':'')+'</td><td>'+x.it.grams+' г</td><td>'+c.kcal+'</td><td>'+c.p+'</td><td>'+c.f+'</td><td>'+c.c+'</td><td><button class="nutdel" data-del="'+x.i+'" aria-label="Удалить">✕</button></td></tr>';});
+  h+='<tr class="nuttot"><td>Итого</td><td></td><td>'+tot.kcal+'</td><td>'+tot.p+'</td><td>'+tot.f+'</td><td>'+tot.c+'</td><td></td></tr></tbody></table></div>';
+ });
+ if(!items.length)h+='<p class="mu">Пока пусто. Напишите, что съели, и нажмите «Посчитать».</p>';
+ const dt=nutSum_(items.map(nutCalc_));
+ h+='<div class="nutday"><span>За день</span><b>'+dt.kcal+' ккал</b><span>Белки '+dt.p+' · Жиры '+dt.f+' · Углеводы '+dt.c+'</span></div>';
+ const dates=[...new Set([nutDate_,...Object.keys(days)])].sort().reverse().slice(0,14);
+ h+='<table class="nutsum"><thead><tr><th>День</th><th>Ккал</th><th>Белки, г</th><th>Жиры, г</th><th>Углеводы, г</th></tr></thead><tbody>'
+  +dates.map(iso=>{const dd=days[iso]||{items:[]};const s=nutSum_((dd.items||[]).map(nutCalc_));const has=(dd.items||[]).length;
+   return '<tr><td>'+nutShort_(iso)+'</td><td>'+(has?s.kcal:'—')+'</td><td>'+(has?s.p:'—')+'</td><td>'+(has?s.f:'—')+'</td><td>'+(has?s.c:'—')+'</td></tr>';}).join('')
+  +'</tbody></table></div>';
+ b.innerHTML=h;
+}
+async function nutCount_(){
+ const ta=document.getElementById('nutIn');const txt=(ta&&ta.value||'').trim();
+ if(!txt){toast('Напишите, что съели');return}
+ const c=ls.get('nap_mailcfg',null);
+ if(!c||!c.url||!c.secret){toast('Сначала укажите адрес писем в настройках');return}
+ const btn=document.getElementById('nutGo');if(btn){btn.disabled=true;btn.textContent='Считаю…'}
+ try{
+  const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'nutrition',secret:c.secret,text:txt})});
+  const tx=(await r.text()).trim();
+  if(!r.ok||tx.indexOf('error')===0)throw new Error(tx||'нет ответа');
+  const arr=JSON.parse(tx);
+  const prods=nutProds_();const days=nutDays_();
+  const cur=days[nutDate_]||{items:[]};
+  arr.forEach(x=>{const key=String(x.name).toLowerCase().trim();const known=prods[key];
+   cur.items=(cur.items||[]).concat([{meal:NUT_MEALS.indexOf(x.meal)>=0?x.meal:'Обед',name:key,grams:+x.grams||100,per100:known||x.per100,est:!known}]);});
+  days[nutDate_]=cur;nutSave_(days,prods);renderNut_();
+ }catch(e){toast('Не получилось: '+e.message);if(btn){btn.disabled=false;btn.textContent='Посчитать'}}
+}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const nv=t.closest&&t.closest('[data-nutnav]');if(nv){const n=+nv.dataset.nutnav;const dd=new Date(nutDate_+'T12:00:00');dd.setDate(dd.getDate()+n);nutDate_=dd.toISOString().slice(0,10);renderNut_();return}
+ if(t.closest&&t.closest('#nutGo')){nutCount_();return}
+ const del=t.closest&&t.closest('[data-del]');if(del){const days=nutDays_();const cur=days[nutDate_];if(cur){cur.items.splice(+del.dataset.del,1);nutSave_(days,nutProds_());renderNut_()}return}
+ const add=t.closest&&t.closest('[data-addp]');if(add){const days=nutDays_();const cur=days[nutDate_];const it=cur&&cur.items[+add.dataset.addp];if(!it)return;
+  const prods=nutProds_();prods[it.name]={kcal:it.per100.kcal,p:it.per100.p,f:it.per100.f,c:it.per100.c};
+  cur.items.forEach(x=>{if(x.name===it.name){x.est=false;x.per100=prods[it.name]}});
+  nutSave_(days,prods);renderNut_();toast('Продукт добавлен в список');return}
 },true);
 function catUI(){const live=items.filter(r=>!r.done),c=n=>live.filter(r=>r.cat===n).length;
 const nv=(on,attr,ic,lab,n,x)=>`<div class="row" style="flex-wrap:nowrap"><button type="button" class="nv ${on?'on':''}" ${attr}><span>${ic} ${esc(lab)}</span><span>${n}</span></button>${x||''}</div>`,sep='<div class="cl-sep"></div>';
@@ -1416,7 +1503,7 @@ function tcVal_(k){const c=cellAll_()[k];return (c&&c.v!=null)?c.v:''}
 function tblTouch_(){ls.set('tblts',Date.now());wsDirty=true;if(wsc){clearTimeout(wst);wst=setTimeout(wsSync,1500)}}
 function mergeCells_(rc){if(!rc)return;const all=cellAll_();Object.keys(rc).forEach(k=>{if(!all[k]||(rc[k].t||0)>(all[k].t||0))all[k]=rc[k]});ls.set('tblcell',all)}
 function cfgTouch_(){ls.set('cfgts',Date.now());tblTouch_()}
-function mergeCfg_(rm){if((+rm.menuxts||0)>(+ls.get('menuxts',0)||0)){if(rm.menuExtra)ls.set('menuExtra',rm.menuExtra);ls.set('menuxts',rm.menuxts)}if((+rm.menuts||0)>(+ls.get('menuts',0)||0)){ls.set('menuNotes',rm.menuNotes||'');if(Array.isArray(rm.menuBlocks))ls.set('menuBlocks',rm.menuBlocks);ls.set('menuts',rm.menuts)}if(rm.dmcats&&(+rm.cfgts||0)>(+ls.get('cfgts',0)||0))ls.set('dmcats',rm.dmcats);if(Array.isArray(rm.trash)){const mp=new Map();ls.get('trash',[]).concat(rm.trash).forEach(x=>{const o=mp.get(x.id);if(!o||(x.delAt||0)>(o.delAt||0))mp.set(x.id,x)});trash=[...mp.values()];ls.set('trash',trash)}if((+rm.secretts||0)>(+ls.get('secretts',0)||0)){ls.set('secretNote',rm.secretNote||'');ls.set('secretts',rm.secretts)}if((+rm.cfgts||0)>(+ls.get('cfgts',0)||0)){if(rm.nap_mailcfg)ls.set('nap_mailcfg',rm.nap_mailcfg);if(rm.nap_bkcfg)ls.set('nap_bkcfg',rm.nap_bkcfg);ls.set('cfgts',rm.cfgts)}}
+function mergeCfg_(rm){if((+rm.nutts||0)>(+ls.get('nutts',0)||0)){if(rm.nutDays)ls.set('nutDays',rm.nutDays);if(rm.nutProducts)ls.set('nutProducts',rm.nutProducts);ls.set('nutts',rm.nutts)}if((+rm.menuxts||0)>(+ls.get('menuxts',0)||0)){if(rm.menuExtra)ls.set('menuExtra',rm.menuExtra);ls.set('menuxts',rm.menuxts)}if((+rm.menuts||0)>(+ls.get('menuts',0)||0)){ls.set('menuNotes',rm.menuNotes||'');if(Array.isArray(rm.menuBlocks))ls.set('menuBlocks',rm.menuBlocks);ls.set('menuts',rm.menuts)}if(rm.dmcats&&(+rm.cfgts||0)>(+ls.get('cfgts',0)||0))ls.set('dmcats',rm.dmcats);if(Array.isArray(rm.trash)){const mp=new Map();ls.get('trash',[]).concat(rm.trash).forEach(x=>{const o=mp.get(x.id);if(!o||(x.delAt||0)>(o.delAt||0))mp.set(x.id,x)});trash=[...mp.values()];ls.set('trash',trash)}if((+rm.secretts||0)>(+ls.get('secretts',0)||0)){ls.set('secretNote',rm.secretNote||'');ls.set('secretts',rm.secretts)}if((+rm.cfgts||0)>(+ls.get('cfgts',0)||0)){if(rm.nap_mailcfg)ls.set('nap_mailcfg',rm.nap_mailcfg);if(rm.nap_bkcfg)ls.set('nap_bkcfg',rm.nap_bkcfg);ls.set('cfgts',rm.cfgts)}}
 function mergeTables_(rm){
  const lt=+ls.get('tblts',0)||0,rt=+rm.tblts||0;const ct=Math.max(0,...Object.values(rm.tblcell||{}).map(c=>+c.t||0));
  if(rt>lt){if(rm.tblday)ls.set('tblday',rm.tblday);if(rm.tbl2)ls.set('tbl2',rm.tbl2);if(rm.bal)ls.set('bal',rm.bal);if(Array.isArray(rm.mnotes))ls.set('mnotes',rm.mnotes);ls.set('tblts',rt)}
@@ -1748,7 +1835,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 function toggleDmp(){const p=$('#dmp'),b=$('#dmt'),r=b.getBoundingClientRect();p.style.left=Math.max(8,r.left)+'px';p.style.top=(r.bottom+6)+'px';p.hidden=!p.hidden}
 document.addEventListener('click',e=>{const p=$('#dmp');if(!p||p.hidden)return;const inP=e.target.closest&&e.target.closest('#dmp'),it=inP&&e.target.closest('[data-dm]');
  if(inP||!e.target.closest('#dmt'))p.hidden=true;
- if(it){(()=>{const k=it.dataset.dm;if(k.indexOf('c:')===0){openCatFromMenu(k.slice(2));return}({all:()=>setMode('all'),cat:()=>{catUI();tg('c',true)},mny:openMoney,prb:openPr,mnb:()=>{openMen();tg('n',true)},set:()=>{}})[k]()})()}},true);
+ if(it){(()=>{const k=it.dataset.dm;if(k.indexOf('c:')===0){openCatFromMenu(k.slice(2));return}({all:()=>setMode('all'),cat:()=>{catUI();tg('c',true)},mny:openMoney,prb:openPr,mnb:()=>{openMen();tg('n',true)},nut:()=>openNut(),set:()=>{}})[k]()})()}},true);
 </script>
 <script>
 /* правая кнопка мыши: то же меню, что и ☰ (дела на год, категории, деньги, таблица, меню, настройка) */
