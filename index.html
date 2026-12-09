@@ -1353,7 +1353,8 @@ function tgMonthBlock_(y,m,G,C,F,open){
 }
 function tgSummary_(){
  const G=tgData_();const months=tgMonths_();const today=loc(new Date()).slice(0,10);
- let h='<div class="tgsum"><div class="tgsumt">Итоги по месяцам, % выполнения</div><div class="tgt"><table class="tg tgs"><thead><tr><th class="tgn">Дело</th>';
+ const O=ls.get('tgOpen',{});const sumOpen=O['summary']!==false;
+ let h='<details class="tgm tgsum" data-mo="summary"'+(sumOpen?' open':'')+'><summary class="tgms">Итоги по месяцам, % выполнения</summary><div class="tgt"><table class="tg tgs"><thead><tr><th class="tgn">Дело</th>';
  months.forEach(([y,m])=>{h+='<th>'+TG_MN[m].slice(0,3)+' '+String(y).slice(2)+'</th>'});
  h+='</tr></thead><tbody>';
  TG_GRP.forEach(([k,title])=>{
@@ -1368,7 +1369,7 @@ function tgSummary_(){
    h+='</tr>';
   });
  });
- h+='</tbody></table></div><div class="tgleg">Считается 1-го числа следующего месяца. Белое — не сделано, оранжевое — сделано, серое — не надо делать (не учитывается).</div></div>';
+ h+='</tbody></table></div><div class="tgleg">Считается 1-го числа следующего месяца. Белое — не сделано, оранжевое — сделано, серое — не надо делать (не учитывается).</div></details>';
  return h;
 }
 function tblGridBlock_(){
