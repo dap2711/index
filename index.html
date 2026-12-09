@@ -422,6 +422,10 @@ html:not(.touch) .advl{display:inline-flex}
 .wdb{min-width:40px;padding:6px 8px;border-radius:999px;border:0.5px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-size:13px}
 .wdb.on{background:var(--ac);color:#fff;border-color:transparent}
 .tgw{width:100%;min-width:60px}
+.tgadd{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.tgadd select,.tgadd input{font:inherit;font-size:13px;padding:6px 8px;border:0.5px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
+.tgadd input{flex:1;min-width:140px}
+.tgadd .tgx{padding:6px 12px;border:0.5px solid var(--ac);color:var(--ac);border-radius:8px;font-size:13px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"></head>
 <body>
@@ -1307,9 +1311,9 @@ function tblGridBlock_(){
    }
    h+='</tr>';
   });
-  h+='<tr class="tga"><td class="tgn" colspan="'+(N+1)+'"><input class="tgin" id="tgi_'+k+'" placeholder="Новое дело"> <button class="tgx" data-gadd="'+k+'">＋ добавить</button></td></tr>';
  });
  h+='</tbody></table></div>';
+ h+='<div class="tgadd"><select id="tgsel"><option value="daily">Ежедневно</option><option value="weekly">Еженедельно</option><option value="monthly">Ежемесячно</option></select><input id="tgnew" placeholder="Новое дело"><button class="tgx" data-gadd="1">＋ Добавить</button></div>';
  return h;
 }
 document.addEventListener('click',e=>{
@@ -1319,7 +1323,7 @@ document.addEventListener('click',e=>{
  const fd=t.closest&&t.closest('[data-fold]');
  if(fd){const F=ls.get('tgFold',{});const k=fd.dataset.fold;F[k]=!F[k];ls.set('tgFold',F);renderTbl();return}
  const ad=t.closest&&t.closest('[data-gadd]');
- if(ad){const k=ad.dataset.gadd;const inp=document.getElementById('tgi_'+k);const name=(inp&&inp.value||'').trim();if(!name){toast('Введите название дела');return}
+ if(ad){const k=document.getElementById('tgsel').value;const inp=document.getElementById('tgnew');const name=(inp&&inp.value||'').trim();if(!name){toast('Введите название дела');return}
   const G=tgData_();G[k]=(G[k]||[]).concat([{id:'g'+Date.now(),name:name}]);ls.set('tblGrid',G);tblTouch_();renderTbl();return}
  const dl=t.closest&&t.closest('[data-gdel]');
  if(dl){const[k,id]=dl.dataset.gdel.split('|');const G=tgData_();G[k]=(G[k]||[]).filter(x=>x.id!==id);ls.set('tblGrid',G);tblTouch_();renderTbl();return}
@@ -1335,7 +1339,7 @@ document.addEventListener('click',e=>{
  set=set.includes(k)?set.filter(x=>x!==k):set.concat([k]);
  set.sort((a,c)=>(a===0?7:a)-(c===0?7:c));
  const v=set.length?'wdx:'+set.join(','):'';
- wdEnsure_(v);$('#rp').value=v;wdPaint_();
+ wdEnsure_(v);$('#rp').value=v;wdPaint_();icons();
 },true);
 /* дни недели в окне «Повторение» (кнопка 🔁) */
 function wdInjectRepeat_(){
@@ -1603,7 +1607,7 @@ function tblPlanned_(kind,it,per){
  if(kind==='m')return true;
  return (it.months||[]).indexOf(+per.slice(5,7))>=0;
 }
-function tblState_(kind,it,per){const k=kind+'|'+it.id+'|'+per;const c=cellAll_()[k];if(c&&c.d===2)return 'sk';if(!tblPlanned_(kind,it,per))return 'sk';return cellDone_(k)?'dn':'nd'}
+function tblState_(kind,it,per){if(!tblPlanned_(kind,it,per))return 'sk';return cellDone_(kind+'|'+it.id+'|'+per)?'dn':'nd'}
 /* ячейки таблиц: { d: 1 — выполнено, v: число или null, t: время изменения } */
 function cellAll_(){
  const c=ls.get('tblcell',null);if(c)return c;
@@ -1699,7 +1703,7 @@ document.addEventListener('click',e=>{
 
 document.addEventListener('click',e=>{
  const td=e.target.closest&&e.target.closest('.tbt td[data-tk]');
- if(td){const k=td.dataset.tk;if(td.classList.contains('sk')){const cc=cellAll_()[k];if(cc&&cc.d===2){cellSet_(k,{d:0,v:null});renderTbl()}return}const numOk=!k.startsWith('d|')||['tur','pla','esp'].indexOf(k.split('|')[1])>=0;if(!numOk){const cc=cellAll_()[k];const nx=!cc||!cc.d?1:cc.d===1?2:0;cellSet_(k,{d:nx,v:null});renderTbl();return}const cur=tcVal_(k);const v=prompt('Число (пусто — отметить выполнение или снять отметку):',cur===''?'':String(cur));if(v===null)return;const s=v.trim();
+ if(td){if(td.classList.contains('sk'))return;const k=td.dataset.tk;const numOk=!k.startsWith('d|')||['tur','pla','esp'].indexOf(k.split('|')[1])>=0;if(!numOk){cellSet_(k,{d:cellDone_(k)?0:1,v:null});renderTbl();return}const cur=tcVal_(k);const v=prompt('Число (пусто — отметить выполнение или снять отметку):',cur===''?'':String(cur));if(v===null)return;const s=v.trim();
  if(s===''){cellSet_(k,{d:cellDone_(k)?0:1,v:null})}
  else{const n=parseFloat(s.replace(',','.'));if(isNaN(n)){toast('Введите число');return}cellSet_(k,{d:1,v:n})}
  renderTbl();return}
