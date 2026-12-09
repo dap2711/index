@@ -1,30 +1,168 @@
 {
-  "updated_at": "08.12.2026 18:17 МСК",
+  "updated_at": "09.12.2026 20:43 МСК",
   "items": [
     {
-      "id": "lite_cf49e847e126",
+      "id": "lite_a7fd921438b0",
       "type": "lite",
-      "category": "space",
-      "title": "Первые снимки космического телескопа Nancy Grace Roman",
-      "date": "08.12.2026",
-      "intro": "Агентство NASA обнародовало самые первые кадры, полученные с помощью космического телескопа имени Нэнси Грейс Роман. Обновленная аппаратура передала на Землю уникальные визуальные данные о различных уголках Вселенной. В объектив обсерватории попали процессы рождения звезд в туманности Ориона. Также аппарат запечатлел центральную область Млечного Пути, где находится массивная черная дыра. Кроме того, телескоп зафиксировал далекое скопление галактик, напоминающее россыпь космического конфетти. Публикация этих материалов знаменует собой важный этап в исследовании космического пространства.",
+      "category": "books",
+      "title": "Пять бессмертных",
+      "date": "09.12.2026",
+      "intro": "Это редкое научно-фантастическое произведение Всеволода Валюсинского, увидевшее свет в конце двадцатых годов прошлого века. Сюжет разворачивается вокруг засекреченной научной станции, где группа исследователей под руководством биолога Курганова ищет способ победить старение. Опыты на животных доказывают, что бессмертие реально, но требует жертв и приводит к утрате способности размножаться. Вскоре ученые решаются применить опасную разработку на людях, разделившись на пары ради жребия. Вступительная часть книги переносит читателя в отдаленное будущее планетарного масштаба. Сообщение о вечной жизни вызывает массовую панику и катастрофические последствия по всему миру. Автор детально прорабатывает футуристический быт с летательными аппаратами, искусственными солнцами и глобальными СМИ. Мироустройство будущего при этом разделено на социалистический и капиталистический лагеря. Книга привлекает внимание смелыми научными прогнозами и необычным сочетанием романтических линий с жесткой фантастикой.",
       "bullets": [],
-      "source_url": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
-      "source_name": "space",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/acd26-0161-022.jpg"
+      "source_url": "http://fantlab.ru/blogarticle99374",
+      "source_name": "books",
+      "image": ""
     },
     {
-      "id": "video_6yRdysvMCzI",
+      "id": "lite_14762ef36cec",
+      "type": "lite",
+      "category": "books",
+      "title": "Мари-Хелин Бертино «Красота»",
+      "date": "09.12.2026",
+      "intro": "Вскоре свет увидит роман Мари-Хелин Бертино, отмеченный престижными американскими литературными наградами. В центре сюжета находится необычная девушка по имени Адина, отправленная инопланетной цивилизацией на Землю для сбора информации. С малых лет она передает на родную планету отчеты об окружающем мире при помощи старого факса. По мере взросления героиню окружают самые разные явления: от уличных пейзажей и домашних животных до телевизионных шоу и человеческих взаимоотношений. Наблюдая за земной жизнью со стороны, она подробно описывает ее своим далеким соплеменникам. Главной внутренней болью героини остается сильное одиночество и мечта найти таких же, как она. По совету подруги Адина решает опубликовать свои наблюдения в виде книги. Эта трогательная история мастерски сочетает в себе тонкий юмор, меланхолию и глубокие размышления о поисках своего места в мире.",
+      "bullets": [],
+      "source_url": "http://fantlab.ru/blogarticle99371",
+      "source_name": "books",
+      "image": "https:/blogfiles/b99371/img/1_sm"
+    },
+    {
+      "id": "lite_041f809b9c08",
+      "type": "lite",
+      "category": "space",
+      "title": "Космические миссии и астрономические открытия NASA",
+      "date": "09.12.2026",
+      "intro": "Материал содержит обзор актуальных запусков, космических аппаратов и исследовательских проектов космического агентства. Здесь рассказывается о работе межпланетных станций, телескопов и марсоходов. Читатели могут узнать о новых снимках дальнего космоса и объектов Солнечной системы. Статья освещает подготовку будущих экспедиций и изучение различных астрономических явлений. Информация охватывает исследования звезд, черных дыр и границ нашей звездной системы. Также затрагиваются вопросы пилотируемых полетов и работы экипажей на орбите. Материал демонстрирует технологические достижения в области изучения Вселенной.",
+      "bullets": [],
+      "source_url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
+      "source_name": "space",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26821-clipper-ethemis-16x9-1.jpg"
+    },
+    {
+      "id": "lite_e8860a72de78",
+      "type": "lite",
+      "category": "space",
+      "title": "Gaia Discovers Thousands of Potential Exoplanets",
+      "date": "09.12.2026",
+      "intro": "В данной статье космического агентства представлен большой массив навигационных и исследовательских данных о космических миссиях. Материал охватывает множество тем, связанных с изучением Вселенной, далеких звездных систем и нашей планеты. В публикации упоминаются различные астрономические проекты, космические телескопы и аппараты для исследования дальнего космоса. Читатели могут узнать о последних достижениях в области астрофизики и планетных наук. Также текст содержит ссылки на образовательные ресурсы, мультимедийные материалы и свежие новости науки. Статья служит путеводителем по актуальным направлениям работы космического ведомства.",
+      "bullets": [],
+      "source_url": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
+      "source_name": "space",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/aurora_variable_planetary_transits_offset_4K.jpg?w=1024&h=512&fit=clip"
+    },
+    {
+      "id": "video_X88wyqjTpuc",
       "type": "video",
       "category": "video",
-      "title": "This AI Model Can Generate Audio From ANY Video! (SeedAudio 1.5)",
-      "date": "08.12.2026",
+      "title": "I Tried Making a Fortnite Game as an Unreal Engine Developer",
+      "date": "09.12.2026",
       "channel": "Smart Poly",
-      "video_id": "6yRdysvMCzI",
-      "thumbnail": "https://i.ytimg.com/vi/6yRdysvMCzI/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=6yRdysvMCzI",
+      "video_id": "X88wyqjTpuc",
+      "thumbnail": "https://i.ytimg.com/vi/X88wyqjTpuc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=X88wyqjTpuc",
       "intro": "",
       "bullets": []
+    },
+    {
+      "id": "video_RhSl2JDsrxY",
+      "type": "video",
+      "category": "video",
+      "title": "I Tried Making a Fortnite Game as an Unreal Engine Developer",
+      "date": "09.12.2026",
+      "channel": "Smart Poly",
+      "video_id": "RhSl2JDsrxY",
+      "thumbnail": "https://i.ytimg.com/vi/RhSl2JDsrxY/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=RhSl2JDsrxY",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_9gw1e_PBl4g",
+      "type": "video",
+      "category": "video",
+      "title": "RefMod, RefPack или лист персонажа? Как управлять референсами для Minimax H3 в ComfyUI.",
+      "date": "09.12.2026",
+      "channel": "ЭйАй Генератьон",
+      "video_id": "9gw1e_PBl4g",
+      "thumbnail": "https://i.ytimg.com/vi/9gw1e_PBl4g/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=9gw1e_PBl4g",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_JqFWdwJb38o",
+      "type": "video",
+      "category": "video",
+      "title": "VideoCompressor2 - программа для сжатия видео av1, vp9, prores",
+      "date": "09.12.2026",
+      "channel": "StableDif",
+      "video_id": "JqFWdwJb38o",
+      "thumbnail": "https://i.ytimg.com/vi/JqFWdwJb38o/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=JqFWdwJb38o",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_2_4CMvmXud8",
+      "type": "video",
+      "category": "video",
+      "title": "Opus 5.5 на максимум: агент круче любого шашлычника",
+      "date": "09.12.2026",
+      "channel": "Нейропросвещение",
+      "video_id": "2_4CMvmXud8",
+      "thumbnail": "https://i.ytimg.com/vi/2_4CMvmXud8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=2_4CMvmXud8",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_cibKWWXYysI",
+      "type": "video",
+      "category": "video",
+      "title": "Вставил ссылку на YouTube — получил 15 рилсов за минуту",
+      "date": "09.12.2026",
+      "channel": "Нейропросвещение",
+      "video_id": "cibKWWXYysI",
+      "thumbnail": "https://i.ytimg.com/vi/cibKWWXYysI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=cibKWWXYysI",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_u1aLA7ktzsw",
+      "type": "video",
+      "category": "video",
+      "title": "ТОП 7 КРУТЫХ расширений Google Chrome, которые должен установить каждый!",
+      "date": "09.12.2026",
+      "channel": "SeTka Project | AI и Технологии",
+      "video_id": "u1aLA7ktzsw",
+      "thumbnail": "https://i.ytimg.com/vi/u1aLA7ktzsw/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=u1aLA7ktzsw",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "lite_5978d9267916",
+      "type": "lite",
+      "category": "space",
+      "title": "Новые открытия зонда IMAP на границе Солнечной системы",
+      "date": "08.12.2026",
+      "intro": "Материал рассказывает о свежих данных, полученных космическим аппаратом IMAP. Ученые смогли обнаружить ранее неизвестные формирования на окраинах нашей звездной системы. В статье описывается изучение удаленных рубежей и невидимых барьеров космоса. Аппарат помог разглядеть сложные структуры в области взаимодействия солнечного ветра с межзвездной средой. Эти наблюдения позволяют по-новому взглянуть на процессы на самой границе гелиосферы. Информация дает пищу для размышлений исследователям космоса и любителям астрономии. Текст подробно освещает особенности построения космических карт и анализа внешних рубежей нашей системы.",
+      "bullets": [],
+      "source_url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
+      "source_name": "space",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/imap/IMAP_Ribbon_Still.jpg?w=1024&h=576&fit=clip"
+    },
+    {
+      "id": "lite_8352c4019826",
+      "type": "lite",
+      "category": "space",
+      "title": "Первые снимки телескопа Roman",
+      "date": "08.12.2026",
+      "intro": "Космическая обсерватория Nancy Grace Roman успешно передала на Землю свои дебютные изображения глубокого космоса. Опубликованные кадры поражают детализацией и демонстрируют способность аппарата быстро сканировать огромные участки Вселенной в высоком разрешении. Среди представленных видов можно увидеть звездные скопления, туманности и галактические структуры. Эти снимки стали важным этапом для проверки новейших технологий и инструментов обсерватории. В частности, успешные тесты прошел коронограф, созданный при участии Европейского космического агентства. Полученные данные помогут ученым в поисках экзопланет и в исследовании темной материи с темной энергией. Новая миссия открывает революционные возможности для современной астрофизики.",
+      "bullets": [],
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/first-images-from-roman-space-telescope-unveiled",
+      "source_name": "space",
+      "image": "https://media.esa.int/global/public/on-demand/image/2026/12/402970/image-thumb__402970__social_share/carina-4k.1dab72c7.jpg"
     },
     {
       "id": "video_Gb-FX04DQ5w",
@@ -75,6 +213,58 @@
       "video_id": "i6vFbX5Z8V8",
       "thumbnail": "https://i.ytimg.com/vi/i6vFbX5Z8V8/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=i6vFbX5Z8V8",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_oW74eAWICyM",
+      "type": "video",
+      "category": "video",
+      "title": "Из картинки в 3D-печать за секунды: тест Hi3D Flash на шахматах",
+      "date": "08.12.2026",
+      "channel": "Пиксель Про",
+      "video_id": "oW74eAWICyM",
+      "thumbnail": "https://i.ytimg.com/vi/oW74eAWICyM/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=oW74eAWICyM",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_I91yrMOIvzs",
+      "type": "video",
+      "category": "video",
+      "title": "I Made a Survival Game on My Phone, Then Rebuilt It in Unreal Engine 5",
+      "date": "08.12.2026",
+      "channel": "Smart Poly",
+      "video_id": "I91yrMOIvzs",
+      "thumbnail": "https://i.ytimg.com/vi/I91yrMOIvzs/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=I91yrMOIvzs",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_Vklq69dWjhc",
+      "type": "video",
+      "category": "video",
+      "title": "Доверили Claude и ChatGPT бизнес на 30 дней. Разгребаем последствия",
+      "date": "08.12.2026",
+      "channel": "тимурка и крипта",
+      "video_id": "Vklq69dWjhc",
+      "thumbnail": "https://i.ytimg.com/vi/Vklq69dWjhc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Vklq69dWjhc",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_Sw_a0YoJbGU",
+      "type": "video",
+      "category": "video",
+      "title": "Генерация видео на модели MiniMax H3 - делаем говорящего аватара, заменяем персонажа и еще кое что.",
+      "date": "08.12.2026",
+      "channel": "KirA-ComfyUI",
+      "video_id": "Sw_a0YoJbGU",
+      "thumbnail": "https://i.ytimg.com/vi/Sw_a0YoJbGU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Sw_a0YoJbGU",
       "intro": "",
       "bullets": []
     },
@@ -1000,6 +1190,38 @@
       "url": "https://www.youtube.com/watch?v=waLiKUPcK2o",
       "intro": "",
       "bullets": []
+    },
+    {
+      "id": "news_wTlpndFo1N1BNNHRQdG9noc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Расширение сценариев использования цифрового рубля: офлайн-платежи, бюджетные сферы и налоги",
+      "date": "19.11.2026",
+      "intro": "Банк России озвучил новые этапы и расширение функционала национальной цифровой валюты. В рамках развития платформы цифрового рубля запланировано тестирование офлайн-платежей без доступа к сети Интернет. Кроме того, инфраструктура готовится к приему платежей бюджетными организациями, включая театры и музеи. Граждане смогут использовать новую форму денег для уплаты налогов и сборов в бюджеты всех уровней.",
+      "source_name": "Банки Юга.ру",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5fUXV2S2JJMEJXandhaDNsOGx5MTRwMEs5dFNPSklkSWlueHgtdUJCbGkxUGZjMWwxN2J3aUtKTE9yekVEUFktTWZyc3LSAVJBVV95cUxQeGhLRUxmZVk4Mko0T3lfeHFHX2lNRFQ2X2hkWW0zWnhZSU9QZ2hlT3h3TEE2M2hjQWF3bEpnbjhudlFwTlpndFo1N1BNNHRQdG9n?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Оплата услуг без подключения к сети",
+          "text": "Центральный банк определил сроки тестирования офлайн-расчетов с использованием цифрового рубля. Технология позволит совершать транзакции между устройствами даже при отсутствии интернет-соединения. Это расширит возможности применения валюты в удаленных регионах и при сбоях связи.",
+          "source_name": "Эксперт",
+          "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQR1p4TkpyS09rcm1DcXc2aVBFNlFab2hmVGU0elZCV2pSRXpYV1FYMG55TlBIUGs1bWV3dVo2aHVjOHhmdnYwQktOdGRmbWR5YnRfU1NLVE1oNmhPbDhLamVFLWc1bXJiVG9DYXkybF9FVWI5bHVIZVI5MkVycmZ4WXd1WTZ1emRHdGI4VXVkRnY4WHRhcklr?oc=5"
+        },
+        {
+          "title": "Применение в бюджетном и культурном секторах",
+          "text": "Государственные и муниципальные бюджетные учреждения переводятся на прием платежей в национальной цифровой валюте. Пользователи смогут оплачивать билеты в театры, музеи и другие культурные заведения непосредственно с цифровых кошельков. Дополнительно внедряется механизм проведения налоговых платежей в любой бюджет.",
+          "source_name": "RB.RU",
+          "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVnJqbE41aHBVcEZaVG9KdVFJaVlvejJvMUpFaWFlM09fMVNqUjFyYmxXeUpRc1ZPRTJEYjAxc0VlTXEwNVQtY3lrb1dOdm5YM29LQkZrckMyT3ZiV3Y5a2ltUUw0RElEODdIQnprVnM3N0NpVXQ1eGFCSWxURFRYTXIwSldHOFppaVVIcmQtc2RldzFlVUFENW02SllxUWRMQjJZT2tBQkx6aGlaM19IVnpYSjZSMW1UVzQxNg?oc=5"
+        },
+        {
+          "title": "Отношение граждан и мониторинг использования",
+          "text": "Параллельно с расширением функционала финансовых сервисов проводится мониторинг общественного мнения и готовности населения к новой форме денег. Исследования фиксируют текущее отношение граждан к цифровому рублю на этапе перехода от пилотных тестов к массовому внедрению.",
+          "source_name": "Финансы Mail",
+          "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYmdTSDBsaXJPbVJZNzRGa2xxY0g3SnFjdTlHRXQwcHRpTmlQODhkMGFFRXVqMkZEOEswak5qb3pNWFV6UDNHWUxyRGtuZEtmNFIzZmZ2dS1obnRfZkl6dHNDbUMyR2dqSktqTklwbUxFTHVhZUQzdlRmdlI1OVA1dHhiR3dyeUZtMDREaTY5XzFlZlJWemZj?oc=5"
+        }
+      ],
+      "model_name": ""
     },
     {
       "id": "video_ZOKGZeyOd68",
@@ -2862,6 +3084,530 @@
     }
   ],
   "run_history": [
+    {
+      "sources": [
+        {
+          "name": "Google News (ИИ и нейросети)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Tech & AI)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Unreal Engine)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Habr (ИИ и разработка)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Мурманск)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Цифровой рубль)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News AI & Tech RU",
+          "kind": "rss",
+          "status": "ok",
+          "got": 11,
+          "err": ""
+        },
+        {
+          "name": "Google News Tech EN",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Unreal Engine",
+          "kind": "rss",
+          "status": "ok",
+          "got": 6,
+          "err": ""
+        },
+        {
+          "name": "Habr AI & Dev",
+          "kind": "rss",
+          "status": "ok",
+          "got": 9,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Google News Мурманск",
+          "kind": "rss",
+          "status": "ok",
+          "got": 14,
+          "err": ""
+        },
+        {
+          "name": "Google News Цифровой рубль",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "GitHub: topic:ai",
+          "kind": "dev",
+          "status": "error",
+          "got": 0,
+          "err": "HTTP Error 403: rate limit exceeded"
+        },
+        {
+          "name": "books: https://lithub.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "books: https://fantlab.ru/rss/news",
+          "kind": "lite",
+          "status": "ok",
+          "got": 77,
+          "err": ""
+        },
+        {
+          "name": "books: https://news.google.com/rss/search?q=%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5+%D",
+          "kind": "lite",
+          "status": "ok",
+          "got": 100,
+          "err": ""
+        },
+        {
+          "name": "books: https://news.google.com/rss/search?q=new+book+release+novel+when%3A7d&",
+          "kind": "lite",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "laws: http://publication.pravo.gov.ru/api/rss?pageSize=200",
+          "kind": "lite",
+          "status": "ok",
+          "got": 1014,
+          "err": ""
+        },
+        {
+          "name": "laws: https://www.consultant.ru/rss/nw.xml",
+          "kind": "lite",
+          "status": "ok",
+          "got": 1,
+          "err": ""
+        },
+        {
+          "name": "laws: https://rss.garant.ru/hotlaw/federal/",
+          "kind": "lite",
+          "status": "error",
+          "got": 0,
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "name": "space: https://www.nasa.gov/news-release/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "space: https://www.esa.int/rssfeed/TopNews",
+          "kind": "lite",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "comfy: https://blog.comfy.org/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        },
+        {
+          "name": "Википедия: 2026 год в кино",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Википедия: 2027 год в кино",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Википедия: 2026 год в кино",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Видео: @geekatplay-ru",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @smartvisionwilliam",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @SmartPoly",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @AyiTheDeer",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @syntxai",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @StableDiff",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @cryptotimurka",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @neuropros",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @psMasterRu",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @АИшник",
+          "kind": "video",
+          "status": "ok",
+          "got": 14,
+          "err": ""
+        },
+        {
+          "name": "Видео: @ComfyUIworkflows",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @Borodatt",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @KirA-ComfyUI",
+          "kind": "video",
+          "status": "ok",
+          "got": 4,
+          "err": ""
+        },
+        {
+          "name": "Видео: @SeTkaProject",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        }
+      ],
+      "gemini": {
+        "gemini-3.5-flash-lite": {
+          "calls": 14,
+          "ok": 14,
+          "err": 0,
+          "last_err": ""
+        },
+        "gemini-3.8-flash": {
+          "calls": 2,
+          "ok": 0,
+          "err": 2,
+          "last_err": "HTTP Error 503: Service Unavailable"
+        },
+        "gemini-3.6-flash": {
+          "calls": 1,
+          "ok": 1,
+          "err": 0,
+          "last_err": ""
+        }
+      },
+      "reviews": [
+        {
+          "model": "Gemini 4 Live",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen-Audio-3.1-Live",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Gemini 4 Carbon",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Gemini 4 Neon",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "GigaChat 4",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen4-Max",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Claude Fable 5.2",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Astra",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Clef-flash",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "MiniMax M4",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen 4–35B–A3B",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Claude",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen4-35B-A3B",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen4-Max-Preview",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "GLM-5.4",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Мира",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen 4–35B‑A3B",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "FSR 4.1.2",
+          "pending_left": 0,
+          "checks_now": 0
+        }
+      ],
+      "lite": {
+        "books": {
+          "fresh": 57,
+          "short": 0,
+          "rejected": 0,
+          "ok": 2,
+          "total": 57,
+          "shown": 40,
+          "picked": 4
+        },
+        "laws": {
+          "fresh": 1015,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0,
+          "total": 1015,
+          "shown": 40,
+          "picked": 0
+        },
+        "space": {
+          "fresh": 13,
+          "short": 0,
+          "rejected": 0,
+          "ok": 4,
+          "total": 13,
+          "shown": 13,
+          "picked": 4
+        },
+        "comfy": {
+          "fresh": 1,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0,
+          "total": 1,
+          "shown": 1,
+          "picked": 1
+        }
+      },
+      "news": {
+        "raw": 182,
+        "new_by_source": {
+          "Content-Review.com": 1,
+          "OrcaRouter": 3,
+          "iXBT.com": 2,
+          "OpenAI": 1,
+          "Axios": 1,
+          "The National News Desk": 1,
+          "Fujitsu Global": 1,
+          "WSJ": 1,
+          "SingularityHub": 1,
+          "Ars Technica": 1,
+          "Game World Observer": 1,
+          "NVIDIA Developer": 1,
+          "TechPowerUp": 1,
+          "GameDev.net": 1,
+          "KitGuru": 1,
+          "BASENOR": 1,
+          "GameGPU": 1,
+          "Bandai Namco Entertainment America": 1,
+          "Game Informer": 1,
+          "WN Hub": 4,
+          "Habr (ИИ и разработка)": 15,
+          "3DNews": 15,
+          "Portnews": 1,
+          "Телекомпания ТВ-21": 6,
+          "Вечерний Мурманск": 3,
+          "СеверПост.ru": 1,
+          "ВКонтакте": 1,
+          "Интерфакс": 1,
+          "ВФокусе Mail": 1,
+          "ГТРК «Мурман": 3,
+          "Финансы Mail": 1,
+          "Эксперт": 1,
+          "RB.RU": 1,
+          "Банки Юга.ру": 1,
+          "Альфа-Банк": 1,
+          "Metronews.ru": 2,
+          "ОДК - Объединённая двигателестроительная корпорация": 1,
+          "DGL.RU": 1,
+          "Интерфакс Россия": 2,
+          "App2Top.ru": 1,
+          "Обозреватель.Врн": 1,
+          "Клуб DNS": 1,
+          "Reuters": 1,
+          "www.trendingtopics.eu": 1,
+          "PYMNTS.com": 1,
+          "SQ Magazine": 1,
+          "DesignWanted": 1,
+          "South China Morning Post": 1,
+          "Revista Merca2.0": 1,
+          "The Register": 1,
+          "MacDailyNews": 1,
+          "Fello AI": 1,
+          "BigGo Finance": 1,
+          "shattered.io": 1,
+          "Korea JoongAng Daily": 1,
+          "Saiga NAK": 1,
+          "GamingBolt": 1,
+          "Mobidictum": 1,
+          "Habr AI & Dev": 9,
+          "Арктический обозреватель": 1,
+          "Генеральная прокуратура": 1,
+          "Newsroom24": 2,
+          "БанкИнформСервис": 12
+        },
+        "cards": 2
+      },
+      "finished": "09.12.2026 20:44 МСК",
+      "mode": "news"
+    },
     {
       "sources": [
         {
@@ -10287,36 +11033,36 @@
     {
       "name": "GitHub: topic:ai",
       "kind": "dev",
-      "runs": 18,
+      "runs": 19,
       "ok": 18,
-      "errors": 0,
+      "errors": 1,
       "zero": 18,
       "got_total": 0,
       "last_ok": "08.12.2026 18:17 МСК",
-      "last_error": "",
+      "last_error": "HTTP Error 403: rate limit exceeded",
       "verdict": "пусто"
     },
     {
       "name": "Google News Цифровой рубль",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
-      "zero": 18,
+      "zero": 19,
       "got_total": 0,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "пусто"
     },
     {
       "name": "books: https://news.google.com/rss/search?q=new+book+release+novel+when%3A7d&",
       "kind": "lite",
-      "runs": 15,
-      "ok": 15,
+      "runs": 16,
+      "ok": 16,
       "errors": 0,
-      "zero": 15,
+      "zero": 16,
       "got_total": 0,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "пусто"
     },
@@ -10335,216 +11081,216 @@
     {
       "name": "Википедия: 2026 год в кино",
       "kind": "wiki",
-      "runs": 24,
-      "ok": 24,
+      "runs": 26,
+      "ok": 26,
       "errors": 0,
-      "zero": 24,
+      "zero": 26,
       "got_total": 0,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "пусто"
     },
     {
       "name": "Википедия: 2027 год в кино",
       "kind": "wiki",
-      "runs": 12,
-      "ok": 12,
+      "runs": 13,
+      "ok": 13,
       "errors": 0,
-      "zero": 12,
+      "zero": 13,
       "got_total": 0,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "пусто"
     },
     {
       "name": "3DNews",
       "kind": "rss",
-      "runs": 36,
-      "ok": 35,
+      "runs": 38,
+      "ok": 37,
       "errors": 1,
-      "zero": 17,
-      "got_total": 270,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "zero": 18,
+      "got_total": 285,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "<urlopen error [Errno -5] No address associated with hostname>",
       "verdict": "работает"
     },
     {
       "name": "Google News (Tech & AI)",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 270,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 285,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News (Unreal Engine)",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 270,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 285,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News (ИИ и нейросети)",
       "kind": "rss",
-      "runs": 18,
-      "ok": 17,
+      "runs": 19,
+      "ok": 18,
       "errors": 1,
       "zero": 0,
-      "got_total": 255,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 270,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "HTTP Error 429: Too Many Requests",
       "verdict": "работает"
     },
     {
       "name": "Google News (Мурманск)",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 270,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 285,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News (Цифровой рубль)",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 270,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 285,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News AI & Tech RU",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 206,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 217,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News Tech EN",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 270,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 285,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News Unreal Engine",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 125,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 131,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News Мурманск",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 270,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 284,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Habr (ИИ и разработка)",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 270,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 285,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Habr AI & Dev",
       "kind": "rss",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 177,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 186,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "books: https://fantlab.ru/rss/news",
       "kind": "lite",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 1517,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 1594,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "books: https://lithub.com/feed/",
       "kind": "lite",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 180,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 190,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "books: https://news.google.com/rss/search?q=%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5+%D",
       "kind": "lite",
-      "runs": 15,
-      "ok": 15,
+      "runs": 16,
+      "ok": 16,
       "errors": 0,
       "zero": 0,
-      "got_total": 1500,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 1600,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "comfy: https://blog.comfy.org/feed",
       "kind": "lite",
-      "runs": 18,
-      "ok": 18,
+      "runs": 19,
+      "ok": 19,
       "errors": 0,
       "zero": 0,
-      "got_total": 360,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 380,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
@@ -10659,228 +11405,228 @@
     {
       "name": "laws: http://publication.pravo.gov.ru/api/rss?pageSize=200",
       "kind": "lite",
-      "runs": 15,
-      "ok": 15,
+      "runs": 16,
+      "ok": 16,
       "errors": 0,
       "zero": 0,
-      "got_total": 7168,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 8182,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "laws: https://rss.garant.ru/hotlaw/federal/",
       "kind": "lite",
-      "runs": 15,
+      "runs": 16,
       "ok": 15,
-      "errors": 0,
+      "errors": 1,
       "zero": 0,
       "got_total": 150,
       "last_ok": "08.12.2026 18:17 МСК",
-      "last_error": "",
+      "last_error": "HTTP Error 403: Forbidden",
       "verdict": "работает"
     },
     {
       "name": "laws: https://www.consultant.ru/rss/nw.xml",
       "kind": "lite",
-      "runs": 15,
-      "ok": 15,
+      "runs": 16,
+      "ok": 16,
       "errors": 0,
       "zero": 0,
-      "got_total": 31,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 32,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "space: https://www.esa.int/rssfeed/TopNews",
       "kind": "lite",
-      "runs": 15,
-      "ok": 15,
+      "runs": 16,
+      "ok": 16,
       "errors": 0,
       "zero": 0,
-      "got_total": 225,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 240,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "space: https://www.nasa.gov/news-release/feed/",
       "kind": "lite",
-      "runs": 15,
-      "ok": 15,
+      "runs": 16,
+      "ok": 16,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 160,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @AyiTheDeer",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @Borodatt",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @ComfyUIworkflows",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @KirA-ComfyUI",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 27,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 31,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @SeTkaProject",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @SmartPoly",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @StableDiff",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @cryptotimurka",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @geekatplay-ru",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @neuropros",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @psMasterRu",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @smartvisionwilliam",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @syntxai",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 150,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     },
     {
       "name": "Видео: @АИшник",
       "kind": "video",
-      "runs": 12,
-      "ok": 9,
+      "runs": 13,
+      "ok": 10,
       "errors": 3,
       "zero": 0,
-      "got_total": 126,
-      "last_ok": "08.12.2026 18:17 МСК",
+      "got_total": 140,
+      "last_ok": "09.12.2026 20:44 МСК",
       "last_error": "канал не найден",
       "verdict": "работает"
     }
@@ -10893,7 +11639,7 @@
       "announce_date": "02.12.2026",
       "observe_until": "30.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "checks": [],
       "id": "rev_30f724dade4e",
@@ -10906,7 +11652,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "checks": [],
       "id": "rev_b73317f2239e",
@@ -10920,7 +11666,7 @@
       "announce_date": "11.11.2026",
       "observe_until": "09.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -10933,7 +11679,7 @@
       "announce_date": "21.11.2026",
       "observe_until": "19.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -10946,7 +11692,7 @@
       "announce_date": "26.11.2026",
       "observe_until": "24.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -10959,7 +11705,7 @@
       "announce_date": "16.11.2026",
       "observe_until": "14.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -10972,7 +11718,7 @@
       "announce_date": "11.11.2026",
       "observe_until": "09.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -10985,7 +11731,7 @@
       "announce_date": "17.11.2026",
       "observe_until": "15.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -10997,7 +11743,7 @@
       "announce_title": "Релиз предварительной версии Unreal Engine 5.9 с ИИ-агентами",
       "announce_date": "10.11.2026",
       "observe_until": "08.12.2026",
-      "status": "наблюдение",
+      "status": "наблюдение завершено",
       "last_checked": "2026-12-08T18:17:08.873050+03:00",
       "seen_urls": [],
       "pending": [],
@@ -11024,7 +11770,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -11037,7 +11783,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -11050,7 +11796,7 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -11063,7 +11809,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -11076,7 +11822,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -11089,11 +11835,11 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
         "https://mostlyquantized.com/blog/qwen4-35b-a3b",
-        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "https://artificialanalysis.ai/models/qwen4-35b-a3b"
       ],
       "pending": [],
@@ -11107,7 +11853,7 @@
       "announce_date": "12.11.2026",
       "observe_until": "10.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -11120,7 +11866,7 @@
       "announce_date": "24.11.2026",
       "observe_until": "22.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -11133,7 +11879,7 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -11146,7 +11892,7 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -11159,16 +11905,16 @@
       "announce_date": "17.11.2026",
       "observe_until": "15.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-08T18:17:08.873050+03:00",
+      "last_checked": "2026-12-09T20:43:56.802299+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
     }
   ],
   "gemini_budget": {
-    "date": "08.12.2026",
+    "date": "09.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 15,
+      "gemini-3.5-flash-lite": 14,
       "gemini-3.8-flash": 2,
       "gemini-3.6-flash": 1,
       "lite-categories": 13
