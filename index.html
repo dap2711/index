@@ -426,6 +426,27 @@ html:not(.touch) .advl{display:inline-flex}
 .tgadd select,.tgadd input{font:inherit;font-size:13px;padding:6px 8px;border:0.5px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
 .tgadd input{flex:1;min-width:140px}
 .tgadd .tgx{padding:6px 12px;border:0.5px solid var(--ac);color:var(--ac);border-radius:8px;font-size:13px}
+.tgwrap{display:flex;flex-direction:column;gap:10px}
+.tgm{background:var(--sf);border:0.5px solid var(--bd);border-radius:12px;overflow:hidden}
+.tgms{padding:10px 12px;font-size:15px;font-weight:500;cursor:pointer;list-style:none;background:var(--bg-neutral,#f1f4f2)}
+.tgm>.tgt{padding:0}
+.tgd{font-size:11px;font-weight:500}
+.tgd small{display:block;font-size:9px;font-weight:400;color:var(--mu)}
+.tgd.we,td.we{background:#FAECE7}
+.tgd.we small{color:#993C1D}
+.tgsep{border:0;border-top:1px solid var(--bd-strong,#c9d3cd);margin:14px 0 10px}
+.tgdel{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.tgdel select{flex:1;min-width:160px;font:inherit;font-size:13px;padding:6px 8px;border:0.5px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
+.tgmore{text-align:center}
+.tgsum{margin-top:16px;background:var(--sf);border:0.5px solid var(--bd);border-radius:12px;padding:10px}
+.tgsumt{font-size:14px;font-weight:500;margin-bottom:6px}
+.tgs th,.tgs td{font-size:12px;min-width:56px}
+.tgk{font-size:11px;color:var(--mu)}
+.tgwait{color:var(--mu)}
+.tgleg{font-size:12px;color:var(--mu);margin:8px 2px}
+.lg{display:inline-block;width:11px;height:11px;border-radius:3px;border:0.5px solid var(--bd);margin:0 3px 0 6px;vertical-align:-1px}
+.lg.on{background:#EF9F27;border-color:transparent}
+.lg.skip{background:#D3D1C7;border-color:transparent}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"></head>
 <body>
@@ -1275,59 +1296,112 @@ function menuNutTab_(d){
  },true);
  d.addEventListener('click',nutClick_,true);
 }
-/* новая таблица «Сетка месяца»: дни месяца в столбцах, три группы дел — ежедневно, еженедельно, ежемесячно */
+/* новая таблица «Сетка месяца»: месяцы — складывающиеся блоки; в каждом дни месяца в столбцах; внизу итоги в процентах */
 function tgData_(){return ls.get('tblGrid',{daily:[],weekly:[],monthly:[]})}
 function tgChk_(){return ls.get('tblGridChk',{})}
 function tgIso_(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
-function tblGridBlock_(){
- const now=new Date(),y=now.getFullYear(),m=now.getMonth(),N=new Date(y,m+1,0).getDate();
- const today=loc(now).slice(0,10),G=tgData_(),C=tgChk_(),F=ls.get('tgFold',{});
- const mKey=y+'-'+String(m+1).padStart(2,'0');
- const grp=[['daily','Ежедневно'],['weekly','Еженедельно'],['monthly','Ежемесячно']];
- const monday=d=>{const x=new Date(y,m,d);const off=(x.getDay()+6)%7;x.setDate(x.getDate()-off);return tgIso_(x.getFullYear(),x.getMonth(),x.getDate())};
- let h='<div class="tgt"><table class="tg"><thead><tr><th class="tgn"></th>';
- for(let d=1;d<=N;d++){const iso=tgIso_(y,m,d);h+='<th class="'+(iso===today?'tgd today':'tgd')+'">'+d+'</th>'}
+const TG_GRP=[['daily','Ежедневно'],['weekly','Еженедельно'],['monthly','Ежемесячно']];
+const TG_WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const TG_MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function tgMonths_(){const n=ls.get('tgMonthsN',14);const out=[];let y=2026,m=10;for(let i=0;i<n;i++){out.push([y,m]);m++;if(m>11){m=0;y++}}return out}
+function tgMonday_(y,m,d){const x=new Date(y,m,d);const off=(x.getDay()+6)%7;x.setDate(x.getDate()-off);return tgIso_(x.getFullYear(),x.getMonth(),x.getDate())}
+function tgUnits_(y,m,kind){
+ const N=new Date(y,m+1,0).getDate();
+ if(kind==='daily'){const u=[];for(let d=1;d<=N;d++)u.push(tgIso_(y,m,d)+'|');return u.map(s=>s.slice(0,-1))}
+ if(kind==='weekly'){const u=[];let d=1;while(d<=N){const mon=tgMonday_(y,m,d);let span=0;while(d+span<=N&&tgMonday_(y,m,d+span)===mon)span++;u.push('w|'+mon);d+=span}return u}
+ return ['m|'+y+'-'+String(m+1).padStart(2,'0')];
+}
+function tgCellKey_(kind,unit,taskId){return kind==='daily'?unit+'|'+taskId:unit+'|'+taskId}
+function tgPct_(y,m,kind,taskId){
+ const C=tgChk_();let done=0,not=0;
+ tgUnits_(y,m,kind).forEach(u=>{const v=C[tgCellKey_(kind,u,taskId)];if(v===true)done++;else if(v!=='x')not++});
+ const tot=done+not;return tot?Math.round(done/tot*100):null;
+}
+function tgMonthBlock_(y,m,G,C,F,open){
+ const N=new Date(y,m+1,0).getDate();
+ const today=loc(new Date()).slice(0,10);
+ const key=y+'-'+String(m+1).padStart(2,'0');
+ let h='<details class="tgm" data-mo="'+key+'"'+(open?' open':'')+'><summary class="tgms">'+TG_MN[m]+' '+y+'</summary><div class="tgt"><table class="tg"><thead><tr><th class="tgn"></th>';
+ for(let d=1;d<=N;d++){const iso=tgIso_(y,m,d);const dow=new Date(y,m,d).getDay();const we=dow===0||dow===6;
+  h+='<th class="tgd'+(we?' we':'')+(iso===today?' today':'')+'">'+d+'<small>'+TG_WD[dow]+'</small></th>'}
  h+='</tr></thead><tbody>';
- grp.forEach(([k,title])=>{
+ TG_GRP.forEach(([k,title])=>{
   h+='<tr class="tgg" data-fold="'+k+'"><td class="tgn" colspan="'+(N+1)+'"><b>'+title+'</b><span class="tgcar">'+(F[k]?'▸':'▾')+'</span></td></tr>';
   if(F[k])return;
   (G[k]||[]).forEach(task=>{
-   h+='<tr><td class="tgn">'+esc(task.name)+' <button class="tgx" data-gdel="'+k+'|'+task.id+'" aria-label="Удалить">✕</button></td>';
+   h+='<tr><td class="tgn">'+esc(task.name)+'</td>';
    if(k==='daily'){
-    for(let d=1;d<=N;d++){const iso=tgIso_(y,m,d);const on=C[iso+'|'+task.id];const st=on===true?' on':on==='x'?' skip':'';
-     h+='<td><button class="tgc'+st+'" data-gck="'+iso+'|'+task.id+'">'+(on===true?'✓':on==='x'?'–':'')+'</button></td>'}
+    for(let d=1;d<=N;d++){const iso=tgIso_(y,m,d);const on=C[iso+'|'+task.id];const dow=new Date(y,m,d).getDay();const we=dow===0||dow===6;
+     h+='<td class="'+(we?'we':'')+'"><button class="tgc'+(on===true?' on':on==='x'?' skip':'')+'" data-gck="'+iso+'|'+task.id+'">'+(on===true?'✓':on==='x'?'–':'')+'</button></td>'}
    } else if(k==='weekly'){
     let d=1;
-    while(d<=N){
-     const mon=monday(d);let span=0;
-     while(d+span<=N&&monday(d+span)===mon)span++;
-     const key='w|'+mon+'|'+task.id;const on=C[key];
-     h+='<td colspan="'+span+'"><button class="tgc tgw'+(on===true?' on':on==='x'?' skip':'')+'" data-gck="'+key+'">'+(on===true?'✓':on==='x'?'–':'')+'</button></td>';
-     d+=span;
-    }
+    while(d<=N){const mon=tgMonday_(y,m,d);let span=0;while(d+span<=N&&tgMonday_(y,m,d+span)===mon)span++;
+     const kk='w|'+mon+'|'+task.id;const on=C[kk];
+     h+='<td colspan="'+span+'"><button class="tgc tgw'+(on===true?' on':on==='x'?' skip':'')+'" data-gck="'+kk+'">'+(on===true?'✓':on==='x'?'–':'')+'</button></td>';
+     d+=span}
    } else {
-    const key='m|'+mKey+'|'+task.id;const on=C[key];
-    h+='<td colspan="'+N+'"><button class="tgc tgw'+(on===true?' on':on==='x'?' skip':'')+'" data-gck="'+key+'">'+(on===true?'✓':on==='x'?'–':'')+'</button></td>';
+    const kk='m|'+key+'|'+task.id;const on=C[kk];
+    h+='<td colspan="'+N+'"><button class="tgc tgw'+(on===true?' on':on==='x'?' skip':'')+'" data-gck="'+kk+'">'+(on===true?'✓':on==='x'?'–':'')+'</button></td>';
    }
    h+='</tr>';
   });
  });
- h+='</tbody></table></div>';
+ h+='</tbody></table></div></details>';
+ return h;
+}
+function tgSummary_(){
+ const G=tgData_();const months=tgMonths_();const today=loc(new Date()).slice(0,10);
+ let h='<div class="tgsum"><div class="tgsumt">Итоги по месяцам, % выполнения</div><div class="tgt"><table class="tg tgs"><thead><tr><th class="tgn">Дело</th>';
+ months.forEach(([y,m])=>{h+='<th>'+TG_MN[m].slice(0,3)+' '+String(y).slice(2)+'</th>'});
+ h+='</tr></thead><tbody>';
+ TG_GRP.forEach(([k,title])=>{
+  (G[k]||[]).forEach(task=>{
+   h+='<tr><td class="tgn">'+esc(task.name)+' <span class="tgk">'+title.slice(0,3)+'.</span></td>';
+   months.forEach(([y,m])=>{
+    const nextFirst=tgIso_(m===11?y+1:y,m===11?0:m+1,1);
+    const p=tgPct_(y,m,k,task.id);
+    const ready=today>=nextFirst;
+    h+='<td>'+(!ready?'<span class="tgwait">—</span>':p===null?'—':p+'%')+'</td>';
+   });
+   h+='</tr>';
+  });
+ });
+ h+='</tbody></table></div><div class="tgleg">Считается 1-го числа следующего месяца. Белое — не сделано, оранжевое — сделано, серое — не надо делать (не учитывается).</div></div>';
+ return h;
+}
+function tblGridBlock_(){
+ const G=tgData_(),C=tgChk_(),F=ls.get('tgFold',{}),O=ls.get('tgOpen',{});
+ const cur=loc(new Date()).slice(0,7);
+ let h='<div class="tgwrap">';
+ tgMonths_().forEach(([y,m])=>{const key=y+'-'+String(m+1).padStart(2,'0');const open=O[key]!==undefined?O[key]:key===cur;h+=tgMonthBlock_(y,m,G,C,F,open)});
+ h+='<div class="tgmore"><button class="tgx" data-mo-more="1">＋ ещё месяц</button></div>';
+ h+='<hr class="tgsep">';
  h+='<div class="tgadd"><select id="tgsel"><option value="daily">Ежедневно</option><option value="weekly">Еженедельно</option><option value="monthly">Ежемесячно</option></select><input id="tgnew" placeholder="Новое дело"><button class="tgx" data-gadd="1">＋ Добавить</button></div>';
+ const opts=[];TG_GRP.forEach(([k,title])=>{(G[k]||[]).forEach(task=>opts.push('<option value="'+k+'|'+task.id+'">'+title+': '+esc(task.name)+'</option>'))});
+ h+='<div class="tgdel"><select id="tgdsel">'+(opts.join('')||'<option value="">нет дел</option>')+'</select><button class="tgx" data-gdelsel="1">Удалить</button></div>';
+ h+='<div class="tgleg"><span class="lg on"></span>Выполнено · <span class="lg"></span>Не сделано · <span class="lg skip"></span>Не делать</div>';
+ h+=tgSummary_();
+ h+='</div>';
  return h;
 }
 document.addEventListener('click',e=>{
  const t=e.target;
  const ck=t.closest&&t.closest('[data-gck]');
  if(ck){const C=tgChk_();const key=ck.dataset.gck;const cur=C[key];if(cur===true)C[key]='x';else if(cur==='x')delete C[key];else C[key]=true;ls.set('tblGridChk',C);tblTouch_();renderTbl();return}
- const fd=t.closest&&t.closest('[data-fold]');
- if(fd){const F=ls.get('tgFold',{});const k=fd.dataset.fold;F[k]=!F[k];ls.set('tgFold',F);renderTbl();return}
  const ad=t.closest&&t.closest('[data-gadd]');
  if(ad){const k=document.getElementById('tgsel').value;const inp=document.getElementById('tgnew');const name=(inp&&inp.value||'').trim();if(!name){toast('Введите название дела');return}
   const G=tgData_();G[k]=(G[k]||[]).concat([{id:'g'+Date.now(),name:name}]);ls.set('tblGrid',G);tblTouch_();renderTbl();return}
- const dl=t.closest&&t.closest('[data-gdel]');
- if(dl){const[k,id]=dl.dataset.gdel.split('|');const G=tgData_();G[k]=(G[k]||[]).filter(x=>x.id!==id);ls.set('tblGrid',G);tblTouch_();renderTbl();return}
-});
+ const dl=t.closest&&t.closest('[data-gdelsel]');
+ if(dl){const v=document.getElementById('tgdsel').value;if(!v){toast('Нечего удалять');return}const[k,id]=v.split('|');const G=tgData_();G[k]=(G[k]||[]).filter(x=>x.id!==id);ls.set('tblGrid',G);tblTouch_();renderTbl();return}
+ const fd=t.closest&&t.closest('[data-fold]');
+ if(fd){const F=ls.get('tgFold',{});const k=fd.dataset.fold;F[k]=!F[k];ls.set('tgFold',F);renderTbl();return}
+ const mm=t.closest&&t.closest('[data-mo-more]');
+ if(mm){ls.set('tgMonthsN',tgMonths_().length+1);renderTbl();return}
+},true);
+document.addEventListener('toggle',e=>{
+ const d=e.target;if(!d||!d.classList||!d.classList.contains('tgm'))return;
+ const O=ls.get('tgOpen',{});O[d.dataset.mo]=d.open;ls.set('tgOpen',O);
+},true);
 /* дни недели в форме напоминания: повтор «по дням» хранится как wdx:1,3,5 (1 = пн … 0 = вс) */
 const WD_NAMES={1:'Пн',2:'Вт',3:'Ср',4:'Чт',5:'Пт',6:'Сб',0:'Вс'};
 function wdSet_(v){v=String(v||'');return v.indexOf('wdx:')===0?v.slice(4).split(',').map(Number).filter(n=>n>=0&&n<=6):[]}
