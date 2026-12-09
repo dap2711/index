@@ -405,6 +405,23 @@ html:not(.touch) .advl{display:inline-flex}
 .nutsum{margin-top:14px;background:var(--sf);border:0.5px solid var(--bd);border-radius:12px;overflow:hidden}
 .nutsum td{text-align:right;padding:6px 4px;border-top:0.5px solid var(--bd)}
 .nutsum td:first-child{text-align:left;padding-left:10px}
+.tgt{overflow-x:auto;background:var(--sf);border:0.5px solid var(--bd);border-radius:12px;margin-top:8px}
+.tg{border-collapse:collapse;font-size:12px}
+.tg th,.tg td{padding:4px 2px;border-top:0.5px solid var(--bd);text-align:center;min-width:26px}
+.tgn{position:sticky;left:0;background:var(--sf);text-align:left!important;min-width:150px;padding-left:8px!important}
+.tgd.today{background:var(--ac);color:#fff;border-radius:6px}
+.tgg td{background:var(--bg-neutral,#f1f4f2);font-size:13px;padding:6px 8px!important}
+.tgc{width:22px;height:22px;border-radius:6px;border:0.5px solid var(--bd);background:transparent;padding:0;font-size:12px}
+.tgc.on{background:#EF9F27;color:#fff;border-color:transparent}
+.tgc.skip{background:#D3D1C7;color:#5F5E5A;border-color:transparent}
+.tgg{cursor:pointer}
+.tgg .tgcar{float:right;color:var(--mu)}
+.tgx{border:0;background:transparent;color:var(--mu);font-size:12px}
+.tgin{font:inherit;font-size:13px;padding:4px 6px;border:0.5px solid var(--bd);border-radius:6px;width:55%}
+.wdrow{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.wdb{min-width:40px;padding:6px 8px;border-radius:999px;border:0.5px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-size:13px}
+.wdb.on{background:var(--ac);color:#fff;border-color:transparent}
+.tgw{width:100%;min-width:60px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"></head>
 <body>
@@ -426,14 +443,14 @@ html:not(.touch) .advl{display:inline-flex}
 <div id="nts"></div>
 <div class="row" id="r3"><button type="button" id="bc" title="Категория" aria-label="Категория">🏷️</button><button type="button" id="bs" title="Раздел дня" aria-label="Раздел дня">🕘</button><button type="button" id="br" title="Повторение" aria-label="Повторение">🔁</button><button type="button" id="db" title="Дата" aria-label="Выбрать дату">📅</button><button type="button" id="bt" title="Письмо в назначенное время" aria-label="Письмо в назначенное время">⏰</button><button type="button" id="ib"></button><span class="vsep"></span><button type="button" id="bl" title="Ссылка на видео или музыку" aria-label="Ссылка на видео или музыку">🔗</button><button type="button" id="bp" title="Место на Яндекс Картах" aria-label="Место на Яндекс Картах">📍</button><button type="button" id="bm" title="Записать аудио" aria-label="Записать аудио">🎙</button><button type="button" id="bf" title="Прикрепить файл" aria-label="Прикрепить файл">📎</button></div>
 <div id="sum" class="mu"></div>
-<div style="display:none"><select id="ct" aria-label="Категория"></select><select id="sl" aria-label="Раздел дня"></select><select id="rp" aria-label="Повторение"><option value="">Не повторять</option><option value="d">Каждый день</option><option value="wd">По будням</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option><option value="y">Каждый год</option><option value="n">Свой интервал…</option></select><div id="rc" class="row" style="display:none"><span class="mu">Повторять каждые</span><input id="rn" type="number" min="1" max="999" value="1" style="width:80px"><select id="ru" style="width:auto"><option value="d" selected>дней</option><option value="w">недель</option><option value="mo">месяцев</option><option value="y">лет</option></select></div></div>
+<div style="display:none"><select id="ct" aria-label="Категория"></select><select id="sl" aria-label="Раздел дня"></select><select id="rp" aria-label="Повторение"><option value="">Не повторять</option><option value="d">Каждый день</option><option value="wd">По будням</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option><option value="y">Каждый год</option><option value="n">Свой интервал…</option><option value="">Не повторять по дням</option></select><div id="rc" class="row" style="display:none"><span class="mu">Повторять каждые</span><input id="rn" type="number" min="1" max="999" value="1" style="width:80px"><select id="ru" style="width:auto"><option value="d" selected>дней</option><option value="w">недель</option><option value="mo">месяцев</option><option value="y">лет</option></select></div></div>
 <input id="wh" type="hidden">
 <input id="ln" type="hidden"><input id="fl" type="file" multiple style="display:none">
 <div id="pend" class="row"></div>
 </div></aside>
 </div>
 <div id="bk"></div>
-<div id="ps"><div class="row" style="justify-content:space-between;padding:10px 14px"><b style="font-size:18px">📋 Таблица</b><button class="cl" data-close="p" aria-label="Закрыть">✕</button></div><div class="tmenu"><button type="button" data-tm="y">Ежемесячно</button><button type="button" data-tm="w">Еженедельно</button><button type="button" data-tm="d">Дела на день</button></div><div id="pbody"></div></div>
+<div id="ps"><div class="row" style="justify-content:space-between;padding:10px 14px"><b style="font-size:18px">📋 Таблица</b><button class="cl" data-close="p" aria-label="Закрыть">✕</button></div><div class="tmenu"><button type="button" data-tm="y">Ежемесячно</button><button type="button" data-tm="w">Еженедельно</button><button type="button" data-tm="d">Дела на день</button><button type="button" data-tm="n">Сетка месяца</button></div><div id="pbody"></div></div>
 <div id="mn"><div class="row" style="justify-content:space-between;padding:10px 14px"><b style="font-size:18px">🍽 Меню</b><button class="cl" data-close="n" aria-label="Закрыть">✕</button></div><div id="nbody" style="flex:1;min-height:0"></div></div>
 <div id="ms"><div class="row" style="justify-content:space-between"><b style="font-size:18px">💰 Деньги</b><button class="cl" data-close="m" aria-label="Закрыть">✕</button></div>
 <div class="mtabs"><button type="button" data-mt="exp">Расход</button><button type="button" data-mt="inc">Доход</button><button type="button" data-mt="tbl">Таблицы</button></div>
@@ -481,7 +498,7 @@ async function del(id){delete mem[id];const d=await db();if(d)try{d.transaction(
 let pt=null;
 /* в синхронизацию идут отметки и числа только за последние 60 дней: ячейка Baza вмещает около 50 000 символов */
 function cellSync_(){const cut=Date.now()-60*864e5,a=cellAll_(),o={};Object.keys(a).forEach(k=>{if((a[k].t||0)>=cut)o[k]=a[k]});return o}
-const payload=()=>JSON.stringify({items,gone,cats,catGone,catLive,money,catImg,plog:plog.filter(x=>!x.u||x.u>Date.now()-60*864e5),pvid,tbl2:ls.get('tbl2',null),bal:ls.get('bal',{cells:{}}),mnotes:ls.get('mnotes',[]),tblcell:cellSync_(),tblts:+ls.get('tblts',0)||0,menu30:localStorage.getItem('menu30')||'',nap_mailcfg:ls.get('nap_mailcfg',null),nap_bkcfg:ls.get('nap_bkcfg',null),cfgts:+ls.get('cfgts',0)||0,nutDays:ls.get('nutDays',{}),nutProducts:ls.get('nutProducts',{}),nutts:+ls.get('nutts',0)||0,menuNotes:ls.get('menuNotes',''),menuBlocks:ls.get('menuBlocks',null),menuExtra:ls.get('menuExtra',null),menuxts:+ls.get('menuxts',0)||0,menuts:+ls.get('menuts',0)||0,trash:ls.get('trash',[]),tblday:ls.get('tblday',null),dmcats:ls.get('dmcats',null),secretNote:ls.get('secretNote',''),secretts:+ls.get('secretts',0)||0});
+const payload=()=>JSON.stringify({items,gone,cats,catGone,catLive,money,catImg,plog:plog.filter(x=>!x.u||x.u>Date.now()-60*864e5),pvid,tbl2:ls.get('tbl2',null),bal:ls.get('bal',{cells:{}}),mnotes:ls.get('mnotes',[]),tblcell:cellSync_(),tblts:+ls.get('tblts',0)||0,menu30:localStorage.getItem('menu30')||'',nap_mailcfg:ls.get('nap_mailcfg',null),nap_bkcfg:ls.get('nap_bkcfg',null),cfgts:+ls.get('cfgts',0)||0,nutDays:ls.get('nutDays',{}),nutProducts:ls.get('nutProducts',{}),nutts:+ls.get('nutts',0)||0,menuNotes:ls.get('menuNotes',''),menuBlocks:ls.get('menuBlocks',null),menuExtra:ls.get('menuExtra',null),menuxts:+ls.get('menuxts',0)||0,menuts:+ls.get('menuts',0)||0,trash:ls.get('trash',[]),tblGrid:ls.get('tblGrid',null),tblGridChk:ls.get('tblGridChk',null),tblday:ls.get('tblday',null),dmcats:ls.get('dmcats',null),secretNote:ls.get('secretNote',''),secretts:+ls.get('secretts',0)||0});
 function save(){ls.set('items',items);ls.set('cats',cats);ls.set('catgone',catGone);ls.set('catlive',catLive);ls.set('gone',gone);ls.set('money',money);ls.set('catimg',catImg);ls.set('plog',plog);ls.set('pvid',pvid);clearTimeout(pt);pt=setTimeout(push,700);wsDirty=true;if(wsc){clearTimeout(wst);wst=setTimeout(wsSync,1500)}}
 async function push(){if(!sdoc)return;try{await sdoc.set({p:payload()});sy(1)}catch(e){sy(0)}}
 function sy(ok){$('#sy').textContent=ok?'☁ Синхронизировано':'Только на этом устройстве'}
@@ -561,6 +578,7 @@ $('#cnd').onclick=()=>{cal.d='';cal.n=0;cal.imp=0;cal.mt='';$('#rp').value='';rc
 $('#cx').onclick=()=>$('#cm').classList.remove('open');
 $('#cm').onclick=e=>{if(e.target.id==='cm')$('#cm').classList.remove('open')};
 $('#db').onclick=openCal;
+
 
 function rcShow(){$('#rc').style.display=$('#rp').value==='n'?'flex':'none'}
 $('#rp').onchange=rcShow;
@@ -717,7 +735,7 @@ function resetForm(){dictStop();voiceMode=false;$('#vb').style.display='none';ed
 $('#fh').textContent='Новое напоминание';$('#ad').textContent='Сохранить напоминание';$('#cn').style.display='none';showPend();icons()}
 $('#cn').onclick=()=>{resetForm();tg('r',false)};
 function edit(r){editId=r.id;drop=[];keep=[];pend=attList(r).map(a=>a.t==='l'?{lk:a.u}:{id:a.f.id,name:a.f.name,type:a.f.type,old:true});$('#ti').value=r.title;renderNotes($('#nts'),r.notes||(r.text?[r.text]:[]),r.nd,r.nr);calSet(r.when,r.num,r.imp);if(!r.when){cal.d='';cal.n=0;cal.imp=0}cal.mt=r.mt||'';cal.me=r.me||ls.get('nap_mail','');calUI();
-$('#rp').value=r.repeat||'';$('#rn').value=r.rn||1;$('#ru').value=r.ru||'d';rcShow();fillCats(r.cat);$('#fh').textContent='Редактирование';$('#ad').textContent='Сохранить изменения';$('#cn').style.display='';showPend();icons();tg('r',true);$('#ti').focus()}
+wdEnsure_(r.repeat||'');$('#rp').value=r.repeat||'';wdPaint_();$('#rn').value=r.rn||1;$('#ru').value=r.ru||'d';rcShow();fillCats(r.cat);$('#fh').textContent='Редактирование';$('#ad').textContent='Сохранить изменения';$('#cn').style.display='';showPend();icons();tg('r',true);$('#ti').focus()}
 $('#ad').onclick=async()=>{
 dictStop();if(rec)await new Promise(r=>stopRec(r));const title=$('#ti').value.trim();if(!title){$('#ti').focus();return}
 for(const p of pend){if(p.blob)await put(p.id,p.blob)}
@@ -741,7 +759,7 @@ function media(u){const m=u.split('?')[0].toLowerCase();
 if(/\.(mp3|wav|ogg|m4a|aac)$/.test(m))return`<audio controls preload="none" src="${esc(u)}"></audio>`;
 if(/\.(mp4|webm|mov|m4v|ogv)$/.test(m))return`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`;const e=emb(u);return e?`<button type="button" class="vw" data-v="${esc(e)}" style="margin-top:6px">▶ Смотреть здесь</button>`:''}
 const UT={min:'мин.',h:'ч.',d:'дн.',w:'нед.',mo:'мес.',y:'л.'};
-const repTxt=r=>r.repeat==='n'?`каждые ${r.rn||1} ${UT[r.ru||'d']}`:({d:'каждый день',wd:'по будням',w:'каждую неделю',m:'каждый месяц',y:'каждый год'}[r.repeat]||'повтор');
+const repTxt=r=>r.repeat==='n'?`каждые ${r.rn||1} ${UT[r.ru||'d']}`:({d:'каждый день',wd:'по будням',w:'каждую неделю',m:'каждый месяц',y:'каждый год'}[r.repeat]||(String(r.repeat||'').indexOf('wdx:')===0?'по дням недели':'повтор'));
 const hay=r=>[r.title,r.text,...(r.notes||[]),r.cat||'',...r.tags,...r.links,...r.files.map(f=>f.name)].join(' ').toLowerCase();
 function groupHtml(list,ch){const g={};list.forEach(r=>{const k=r.when?r.when.slice(0,10):'~';(g[k]=g[k]||[]).push(r)});
 const t0=loc(new Date()).slice(0,10),t1=loc(new Date(Date.now()+864e5)).slice(0,10);
@@ -1186,6 +1204,14 @@ function renderNut_(){
  const rowsOf=meal=>items.map((it,i)=>({it,i})).filter(x=>x.it.meal===meal);
  let h='<div class="nutw"><div class="nutnav"><button data-nutnav="-1" aria-label="Предыдущий день">‹</button><b>'+esc(nutLabel_(nutDate_))+'</b><button data-nutnav="1" aria-label="Следующий день">›</button></div>';
  h+='<div class="nutbox"><textarea id="nutIn" placeholder="Завтрак: курица 180 г, греча 150; помидор 50; яйцо 50; пицца с колбасой 120; хлеб 110"></textarea><div class="nutbtns"><button id="nutGo">Посчитать</button></div></div>';
+ NUT_MEALS.forEach(meal=>{
+  const rows=rowsOf(meal); if(!rows.length)return;
+  const tot=nutSum_(rows.map(x=>nutCalc_(x.it)));
+  h+='<div class="nutmeal"><div class="nuthead"><b>'+meal+'</b><span>'+tot.kcal+' ккал</span></div><table class="nuttab"><thead><tr><th>Продукт</th><th>Вес</th><th>Ккал</th><th>Белки</th><th>Жиры</th><th>Углев.</th><th></th></tr></thead><tbody>';
+  rows.forEach(x=>{const c=nutCalc_(x.it);
+   h+='<tr><td>'+esc(x.it.name)+(x.it.est?' <span class="est">оценка</span> <button class="nutadd" data-addp="'+x.i+'">в список</button>':'')+'</td><td>'+x.it.grams+' г</td><td>'+c.kcal+'</td><td>'+c.p+'</td><td>'+c.f+'</td><td>'+c.c+'</td><td><button class="nutdel" data-del="'+x.i+'" aria-label="Удалить">✕</button></td></tr>';});
+  h+='<tr class="nuttot"><td>Итого</td><td></td><td>'+tot.kcal+'</td><td>'+tot.p+'</td><td>'+tot.f+'</td><td>'+tot.c+'</td><td></td></tr></tbody></table></div>';
+ });
  if(!items.length)h+='<p class="mu">Пока пусто. Напишите, что съели, и нажмите «Посчитать».</p>';
  const dt=nutSum_(items.map(nutCalc_));
  h+='<div class="nutday"><span>За день</span><b>'+dt.kcal+' ккал</b><span>Белки '+dt.p+' · Жиры '+dt.f+' · Углеводы '+dt.c+'</span></div>';
@@ -1245,6 +1271,80 @@ function menuNutTab_(d){
  },true);
  d.addEventListener('click',nutClick_,true);
 }
+/* новая таблица «Сетка месяца»: дни месяца в столбцах, три группы дел — ежедневно, еженедельно, ежемесячно */
+function tgData_(){return ls.get('tblGrid',{daily:[],weekly:[],monthly:[]})}
+function tgChk_(){return ls.get('tblGridChk',{})}
+function tgIso_(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+function tblGridBlock_(){
+ const now=new Date(),y=now.getFullYear(),m=now.getMonth(),N=new Date(y,m+1,0).getDate();
+ const today=loc(now).slice(0,10),G=tgData_(),C=tgChk_(),F=ls.get('tgFold',{});
+ const mKey=y+'-'+String(m+1).padStart(2,'0');
+ const grp=[['daily','Ежедневно'],['weekly','Еженедельно'],['monthly','Ежемесячно']];
+ const monday=d=>{const x=new Date(y,m,d);const off=(x.getDay()+6)%7;x.setDate(x.getDate()-off);return tgIso_(x.getFullYear(),x.getMonth(),x.getDate())};
+ let h='<div class="tgt"><table class="tg"><thead><tr><th class="tgn"></th>';
+ for(let d=1;d<=N;d++){const iso=tgIso_(y,m,d);h+='<th class="'+(iso===today?'tgd today':'tgd')+'">'+d+'</th>'}
+ h+='</tr></thead><tbody>';
+ grp.forEach(([k,title])=>{
+  h+='<tr class="tgg" data-fold="'+k+'"><td class="tgn" colspan="'+(N+1)+'"><b>'+title+'</b><span class="tgcar">'+(F[k]?'▸':'▾')+'</span></td></tr>';
+  if(F[k])return;
+  (G[k]||[]).forEach(task=>{
+   h+='<tr><td class="tgn">'+esc(task.name)+' <button class="tgx" data-gdel="'+k+'|'+task.id+'" aria-label="Удалить">✕</button></td>';
+   if(k==='daily'){
+    for(let d=1;d<=N;d++){const iso=tgIso_(y,m,d);const on=C[iso+'|'+task.id];const st=on===true?' on':on==='x'?' skip':'';
+     h+='<td><button class="tgc'+st+'" data-gck="'+iso+'|'+task.id+'">'+(on===true?'✓':on==='x'?'–':'')+'</button></td>'}
+   } else if(k==='weekly'){
+    let d=1;
+    while(d<=N){
+     const mon=monday(d);let span=0;
+     while(d+span<=N&&monday(d+span)===mon)span++;
+     const key='w|'+mon+'|'+task.id;const on=C[key];
+     h+='<td colspan="'+span+'"><button class="tgc tgw'+(on===true?' on':on==='x'?' skip':'')+'" data-gck="'+key+'">'+(on===true?'✓':on==='x'?'–':'')+'</button></td>';
+     d+=span;
+    }
+   } else {
+    const key='m|'+mKey+'|'+task.id;const on=C[key];
+    h+='<td colspan="'+N+'"><button class="tgc tgw'+(on===true?' on':on==='x'?' skip':'')+'" data-gck="'+key+'">'+(on===true?'✓':on==='x'?'–':'')+'</button></td>';
+   }
+   h+='</tr>';
+  });
+  h+='<tr class="tga"><td class="tgn" colspan="'+(N+1)+'"><input class="tgin" id="tgi_'+k+'" placeholder="Новое дело"> <button class="tgx" data-gadd="'+k+'">＋ добавить</button></td></tr>';
+ });
+ h+='</tbody></table></div>';
+ return h;
+}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const ck=t.closest&&t.closest('[data-gck]');
+ if(ck){const C=tgChk_();const key=ck.dataset.gck;const cur=C[key];if(cur===true)C[key]='x';else if(cur==='x')delete C[key];else C[key]=true;ls.set('tblGridChk',C);tblTouch_();renderTbl();return}
+ const fd=t.closest&&t.closest('[data-fold]');
+ if(fd){const F=ls.get('tgFold',{});const k=fd.dataset.fold;F[k]=!F[k];ls.set('tgFold',F);renderTbl();return}
+ const ad=t.closest&&t.closest('[data-gadd]');
+ if(ad){const k=ad.dataset.gadd;const inp=document.getElementById('tgi_'+k);const name=(inp&&inp.value||'').trim();if(!name){toast('Введите название дела');return}
+  const G=tgData_();G[k]=(G[k]||[]).concat([{id:'g'+Date.now(),name:name}]);ls.set('tblGrid',G);tblTouch_();renderTbl();return}
+ const dl=t.closest&&t.closest('[data-gdel]');
+ if(dl){const[k,id]=dl.dataset.gdel.split('|');const G=tgData_();G[k]=(G[k]||[]).filter(x=>x.id!==id);ls.set('tblGrid',G);tblTouch_();renderTbl();return}
+});
+/* дни недели в форме напоминания: повтор «по дням» хранится как wdx:1,3,5 (1 = пн … 0 = вс) */
+const WD_NAMES={1:'Пн',2:'Вт',3:'Ср',4:'Чт',5:'Пт',6:'Сб',0:'Вс'};
+function wdSet_(v){v=String(v||'');return v.indexOf('wdx:')===0?v.slice(4).split(',').map(Number).filter(n=>n>=0&&n<=6):[]}
+function wdEnsure_(v){if(String(v||'').indexOf('wdx:')!==0)return;const sel=$('#rp');if(!sel.querySelector('option[value="'+v+'"]')){const o=document.createElement('option');o.value=v;o.textContent='По дням недели';sel.appendChild(o)}}
+function wdPaint_(){const set=wdSet_($('#rp').value);document.querySelectorAll('[data-wdk]').forEach(b=>b.classList.toggle('on',set.includes(+b.dataset.wdk)))}
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('[data-wdk]');if(!b)return;
+ const k=+b.dataset.wdk;let set=wdSet_($('#rp').value);
+ set=set.includes(k)?set.filter(x=>x!==k):set.concat([k]);
+ set.sort((a,c)=>(a===0?7:a)-(c===0?7:c));
+ const v=set.length?'wdx:'+set.join(','):'';
+ wdEnsure_(v);$('#rp').value=v;wdPaint_();
+},true);
+/* дни недели в окне «Повторение» (кнопка 🔁) */
+function wdInjectRepeat_(){
+ const body=document.getElementById('omb');if(!body||body.querySelector('.wdrow'))return;
+ const row=document.createElement('div');row.className='wdrow';row.style.cssText='justify-content:center;margin:10px 0;flex-wrap:wrap';
+ row.innerHTML=[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'Вс']].map(([n,nm])=>'<button type="button" class="wdb" data-wdk="'+n+'">'+nm+'</button>').join('');
+ body.appendChild(row);wdPaint_();
+}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#br'))setTimeout(wdInjectRepeat_,0)},true);
 function catUI(){const live=items.filter(r=>!r.done),c=n=>live.filter(r=>r.cat===n).length;
 const nv=(on,attr,ic,lab,n,x)=>`<div class="row" style="flex-wrap:nowrap"><button type="button" class="nv ${on?'on':''}" ${attr}><span>${ic} ${esc(lab)}</span><span>${n}</span></button>${x||''}</div>`,sep='<div class="cl-sep"></div>';
 const others=cats.filter(n=>n!=='Входящие').filter(c=>String(c).indexOf('Практикум')<0);
@@ -1354,7 +1454,7 @@ if(t.startsWith('audio'))el.innerHTML=`<audio controls src="${u}"></audio>`;else
 root.querySelectorAll('.vw').forEach(b=>b.onclick=()=>{const n=b.nextElementSibling;if(n&&n.tagName==='IFRAME'){n.remove();return}const f=document.createElement('iframe');f.src=b.dataset.v;f.allow='fullscreen; picture-in-picture';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin-top:6px';b.after(f)});
 }
 
-const step=(w,r)=>{const d=new Date(w),k=r.repeat,n=Math.max(1,+r.rn||1),u0=r.ru||'d',u=(u0==='min'||u0==='h')?'d':u0;if(k==='d')d.setDate(d.getDate()+1);if(k==='wd'){do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6)}if(k==='w')d.setDate(d.getDate()+7);if(k==='m')d.setMonth(d.getMonth()+1);if(k==='y')d.setFullYear(d.getFullYear()+1);if(k==='n'){if(u==='min')d.setMinutes(d.getMinutes()+n);if(u==='h')d.setHours(d.getHours()+n);if(u==='d')d.setDate(d.getDate()+n);if(u==='w')d.setDate(d.getDate()+7*n);if(u==='mo')d.setMonth(d.getMonth()+n);if(u==='y')d.setFullYear(d.getFullYear()+n)}return d};
+const step=(w,r)=>{const d=new Date(w),k=r.repeat,n=Math.max(1,+r.rn||1),u0=r.ru||'d',u=(u0==='min'||u0==='h')?'d':u0;if(k==='d')d.setDate(d.getDate()+1);if(k==='wd'){do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6)}if(String(k||'').indexOf('wdx:')===0){const set=wdSet_(k);let g=0;do{d.setDate(d.getDate()+1);g++}while(set.length&&!set.includes(d.getDay())&&g<8)}if(k==='w')d.setDate(d.getDate()+7);if(k==='m')d.setMonth(d.getMonth()+1);if(k==='y')d.setFullYear(d.getFullYear()+1);if(k==='n'){if(u==='min')d.setMinutes(d.getMinutes()+n);if(u==='h')d.setHours(d.getHours()+n);if(u==='d')d.setDate(d.getDate()+n);if(u==='w')d.setDate(d.getDate()+7*n);if(u==='mo')d.setMonth(d.getMonth()+n);if(u==='y')d.setFullYear(d.getFullYear()+n)}return d};
 function finish(r){if(r.repeat&&r.when){let d=new Date(r.when);do{d=step(d,r)}while(d.getTime()<=Date.now());if(r.num===2||r.num===4){while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1)}r.when=loc(d);r.done=false;r.fired=false;r.snooze=''}else{r.done=!r.done;r.doneAt=r.done?Date.now():0}r.u=Date.now();dueIds.delete(r.id)}
 async function act(id,a,c){const r=items.find(x=>x.id===id);if(!r)return;
 if(a==='done'){const was=r.done,rep=!!(r.repeat&&r.when&&!r.done),ow=r.when;finish(r);if(rep)r.nd=[];
@@ -1503,7 +1603,7 @@ function tblPlanned_(kind,it,per){
  if(kind==='m')return true;
  return (it.months||[]).indexOf(+per.slice(5,7))>=0;
 }
-function tblState_(kind,it,per){if(!tblPlanned_(kind,it,per))return 'sk';return cellDone_(kind+'|'+it.id+'|'+per)?'dn':'nd'}
+function tblState_(kind,it,per){const k=kind+'|'+it.id+'|'+per;const c=cellAll_()[k];if(c&&c.d===2)return 'sk';if(!tblPlanned_(kind,it,per))return 'sk';return cellDone_(k)?'dn':'nd'}
 /* ячейки таблиц: { d: 1 — выполнено, v: число или null, t: время изменения } */
 function cellAll_(){
  const c=ls.get('tblcell',null);if(c)return c;
@@ -1521,7 +1621,7 @@ function cfgTouch_(){ls.set('cfgts',Date.now());tblTouch_()}
 function mergeCfg_(rm){if((+rm.nutts||0)>(+ls.get('nutts',0)||0)){if(rm.nutDays)ls.set('nutDays',rm.nutDays);if(rm.nutProducts)ls.set('nutProducts',rm.nutProducts);ls.set('nutts',rm.nutts)}if((+rm.menuxts||0)>(+ls.get('menuxts',0)||0)){if(rm.menuExtra)ls.set('menuExtra',rm.menuExtra);ls.set('menuxts',rm.menuxts)}if((+rm.menuts||0)>(+ls.get('menuts',0)||0)){ls.set('menuNotes',rm.menuNotes||'');if(Array.isArray(rm.menuBlocks))ls.set('menuBlocks',rm.menuBlocks);ls.set('menuts',rm.menuts)}if(rm.dmcats&&(+rm.cfgts||0)>(+ls.get('cfgts',0)||0))ls.set('dmcats',rm.dmcats);if(Array.isArray(rm.trash)){const mp=new Map();ls.get('trash',[]).concat(rm.trash).forEach(x=>{const o=mp.get(x.id);if(!o||(x.delAt||0)>(o.delAt||0))mp.set(x.id,x)});trash=[...mp.values()];ls.set('trash',trash)}if((+rm.secretts||0)>(+ls.get('secretts',0)||0)){ls.set('secretNote',rm.secretNote||'');ls.set('secretts',rm.secretts)}if((+rm.cfgts||0)>(+ls.get('cfgts',0)||0)){if(rm.nap_mailcfg)ls.set('nap_mailcfg',rm.nap_mailcfg);if(rm.nap_bkcfg)ls.set('nap_bkcfg',rm.nap_bkcfg);ls.set('cfgts',rm.cfgts)}}
 function mergeTables_(rm){
  const lt=+ls.get('tblts',0)||0,rt=+rm.tblts||0;const ct=Math.max(0,...Object.values(rm.tblcell||{}).map(c=>+c.t||0));
- if(rt>lt){if(rm.tblday)ls.set('tblday',rm.tblday);if(rm.tbl2)ls.set('tbl2',rm.tbl2);if(rm.bal)ls.set('bal',rm.bal);if(Array.isArray(rm.mnotes))ls.set('mnotes',rm.mnotes);ls.set('tblts',rt)}
+ if(rt>lt){if(rm.tblGrid)ls.set('tblGrid',rm.tblGrid);if(rm.tblGridChk)ls.set('tblGridChk',rm.tblGridChk);if(rm.tblday)ls.set('tblday',rm.tblday);if(rm.tbl2)ls.set('tbl2',rm.tbl2);if(rm.bal)ls.set('bal',rm.bal);if(Array.isArray(rm.mnotes))ls.set('mnotes',rm.mnotes);ls.set('tblts',rt)}
  mergeCells_(rm.tblcell);
  const nt=Math.max(lt,rt,ct);if(nt>lt)ls.set('tblts',nt);
 }
@@ -1589,7 +1689,7 @@ function renderTbl(){
  const legend='<div class="tbl-leg"><span><i class="dn"></i>Выполнено</span><span><i class="nd"></i>Не сделано</span><span><i class="sk"></i>Не делать</span></div>';
  const block=tblMode==='w'
   ? tblBlock_('w','Еженедельно',tblWeeks_(),c=>c.slice(8,10)+'.'+c.slice(5,7),d.w)
-  : (tblMode==='y' ? tblBlock_('y','Ежемесячно',TBL_MONTHS,c=>TBL_MN[+c.slice(5,7)-1],d.y) : tblDayBlock_());
+  : (tblMode==='n' ? tblGridBlock_() : (tblMode==='y' ? tblBlock_('y','Ежемесячно',TBL_MONTHS,c=>TBL_MN[+c.slice(5,7)-1],d.y) : tblDayBlock_()));
  $('#pbody').innerHTML='<div class="mu" style="font-size:13px;margin:6px 0 4px">Нажмите на ячейку, чтобы отметить выполнение.</div>'+block+legend;
 }
 document.addEventListener('click',e=>{
@@ -1599,7 +1699,7 @@ document.addEventListener('click',e=>{
 
 document.addEventListener('click',e=>{
  const td=e.target.closest&&e.target.closest('.tbt td[data-tk]');
- if(td){if(td.classList.contains('sk'))return;const k=td.dataset.tk;const numOk=!k.startsWith('d|')||['tur','pla','esp'].indexOf(k.split('|')[1])>=0;if(!numOk){cellSet_(k,{d:cellDone_(k)?0:1,v:null});renderTbl();return}const cur=tcVal_(k);const v=prompt('Число (пусто — отметить выполнение или снять отметку):',cur===''?'':String(cur));if(v===null)return;const s=v.trim();
+ if(td){const k=td.dataset.tk;if(td.classList.contains('sk')){const cc=cellAll_()[k];if(cc&&cc.d===2){cellSet_(k,{d:0,v:null});renderTbl()}return}const numOk=!k.startsWith('d|')||['tur','pla','esp'].indexOf(k.split('|')[1])>=0;if(!numOk){const cc=cellAll_()[k];const nx=!cc||!cc.d?1:cc.d===1?2:0;cellSet_(k,{d:nx,v:null});renderTbl();return}const cur=tcVal_(k);const v=prompt('Число (пусто — отметить выполнение или снять отметку):',cur===''?'':String(cur));if(v===null)return;const s=v.trim();
  if(s===''){cellSet_(k,{d:cellDone_(k)?0:1,v:null})}
  else{const n=parseFloat(s.replace(',','.'));if(isNaN(n)){toast('Введите число');return}cellSet_(k,{d:1,v:n})}
  renderTbl();return}
