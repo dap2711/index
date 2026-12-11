@@ -44,6 +44,18 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .overlay{position:fixed;inset:0;background:rgba(20,25,40,.45);display:flex;align-items:center;justify-content:center;z-index:9}
 .card{background:#fff;padding:28px 32px;border-radius:14px;text-align:center;min-width:280px}
 .card p{line-height:1.8}
+.statcard{text-align:left;width:min(1000px,calc(100vw - 32px));max-height:88vh;overflow:auto;padding:20px 22px}
+.sthead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stwrap{overflow-x:auto}
+.stt{width:100%;min-width:860px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:6px 0 16px}
+.stt th,.stt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.stt th{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap}
+.stt td.n{text-align:right;white-space:nowrap}
+.stt tr.dim td{color:var(--muted)}
+.stt td:nth-child(2){min-width:240px}
+.stsub{font-size:13px;color:var(--muted);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.3px}
+.stsum{font-size:14px;color:var(--muted)}
+.stfoot{margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -61,6 +73,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
     <div class="stat"><b id="sSpeed">0.00</b><span>знаков/сек</span></div>
     <div class="stat"><b id="sErr">0</b><span>ошибок</span></div>
   </div>
+  <button id="btnStats">📊 Статистика</button>
   <button id="btnNew">Новый текст</button>
 </header>
 
@@ -75,6 +88,13 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
   </div>
 </main>
 
+<div id="stats" class="overlay" hidden>
+  <div class="card statcard">
+    <div class="sthead"><h2 style="margin:0">Статистика по урокам</h2><button id="statsX">Закрыть</button></div>
+    <div id="statsBody"></div>
+    <div class="stfoot"><span class="stsum" id="statsSum"></span><button id="statsClr">Очистить статистику</button></div>
+  </div>
+</div>
 <div id="result" class="overlay" hidden>
   <div class="card">
     <h2>Урок пройден!</h2>
@@ -307,6 +327,7 @@ function finish() {
   const sec = Math.max((Date.now() - t0) / 1000, 1);
   const total = correct + errors;
   const acc = total ? Math.round(correct / total * 100) : 100;
+  statsSave([...statsLoad(), {t: Date.now(), lang, li: lessonIdx, sec: +sec.toFixed(1), speed: +(correct / sec).toFixed(2), err: errors, acc}]);
   $('resText').innerHTML =
     `Время: <b>${fmt(sec)}</b><br>Скорость: <b>${(correct / sec).toFixed(2)}</b> знаков/сек<br>` +
     `Ошибок: <b>${errors}</b><br>Точность: <b>${acc}%</b>`;
@@ -326,7 +347,7 @@ function setLang(l) {
 
 /* ===== Ввод. Символ должен совпасть точно, поэтому заглавные требуют Shift ===== */
 document.addEventListener('keydown', e => {
-  if (!trainerOn || finished || !$('result').hidden) return;
+  if (!trainerOn || finished || !$('result').hidden || !$('stats').hidden) return;
   if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
   if (e.key === ' ') e.preventDefault();
   if (!started) {
@@ -370,6 +391,50 @@ $('btnNext').addEventListener('click', () => {
 $('toggleKb').addEventListener('click', () => {
   const folded = $('kbPanel').classList.toggle('folded');
   $('toggleKb').textContent = folded ? 'Показать клавиатуру ▲' : 'Свернуть клавиатуру ▼';
+});
+
+/* ===== Статистика (хранится в браузере этого устройства) ===== */
+const STAT_KEY = 'kbStats';
+function statsLoad() { try { return JSON.parse(localStorage.getItem(STAT_KEY) || '[]'); } catch (e) { return []; } }
+function statsSave(a) { try { localStorage.setItem(STAT_KEY, JSON.stringify(a)); } catch (e) {} }
+const fmtDT = t => { const d = new Date(t); return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'}); };
+const avgOf = a => a.reduce((s, x) => s + x, 0) / a.length;
+const max2 = a => Math.max(...a).toFixed(2);
+
+function statsHtml() {
+  const A = statsLoad();
+  let t = '<div class="stsub">По урокам</div><table class="stt"><tr><th>Язык</th><th>Урок</th><th class="n">Попыток</th><th class="n">Лучшая скорость</th><th class="n">Средняя скорость</th><th class="n">Среднее время</th><th class="n">Лучшая точность</th><th class="n">Ошибок (последний раз)</th><th>Последний раз</th></tr>';
+  ['ru', 'en'].forEach(l => LAYOUTS[l].lessons.forEach((L, i) => {
+    const R = A.filter(x => x.lang === l && x.li === i);
+    if (!R.length) {
+      t += `<tr class="dim"><td>${l.toUpperCase()}</td><td>${L.name}</td><td class="n">0</td><td class="n" colspan="6">ещё не пройден</td></tr>`;
+      return;
+    }
+    const last = R[R.length - 1];
+    t += `<tr><td>${l.toUpperCase()}</td><td>${L.name}</td><td class="n">${R.length}</td>` +
+      `<td class="n">${max2(R.map(x => x.speed))}</td><td class="n">${avgOf(R.map(x => x.speed)).toFixed(2)}</td>` +
+      `<td class="n">${fmt(avgOf(R.map(x => x.sec)))}</td><td class="n">${Math.max(...R.map(x => x.acc))}%</td>` +
+      `<td class="n">${last.err}</td><td>${fmtDT(last.t)}</td></tr>`;
+  }));
+  t += '</table>';
+  if (A.length) {
+    t += '<div class="stsub">Все попытки (новые сверху)</div><table class="stt"><tr><th>Дата и время</th><th>Язык</th><th>Урок</th><th class="n">Время</th><th class="n">Знаков/сек</th><th class="n">Ошибок</th><th class="n">Точность</th></tr>';
+    A.slice().reverse().forEach(x => {
+      const name = (LAYOUTS[x.lang].lessons[x.li] || {name: '—'}).name.split(':')[0];
+      t += `<tr><td>${fmtDT(x.t)}</td><td>${x.lang.toUpperCase()}</td><td>${name}</td><td class="n">${fmt(x.sec)}</td><td class="n">${x.speed.toFixed(2)}</td><td class="n">${x.err}</td><td class="n">${x.acc}%</td></tr>`;
+    });
+    t += '</table>';
+  }
+  $('statsSum').textContent = A.length ? `Всего попыток: ${A.length} · общее время: ${fmt(A.reduce((s, x) => s + x.sec, 0))}` : 'Пока нет пройденных уроков';
+  return A.length ? t : '<p class="stsum">Пройдите урок до конца — результат появится здесь.</p>';
+}
+function openStats() { $('statsBody').innerHTML = '<div class="stwrap">' + statsHtml() + '</div>'; $('stats').hidden = false; }
+$('btnStats').addEventListener('click', () => { document.activeElement.blur(); openStats(); });
+$('statsX').addEventListener('click', () => { $('stats').hidden = true; });
+$('stats').addEventListener('click', e => { if (e.target.id === 'stats') $('stats').hidden = true; });
+$('statsClr').addEventListener('click', () => {
+  if (!confirm('Удалить всю статистику по урокам на этом устройстве?')) return;
+  statsSave([]); openStats();
 });
 
 /* ===== Старт ===== */

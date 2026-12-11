@@ -588,7 +588,7 @@ $('#wh').value=cal.d?cal.d+'T'+cal.raw:'';
 const we=cal.d&&isWE(cal.d);if(we&&(cal.n===2||cal.n===4))cal.n=3;
 $('#sl').innerHTML='<option value="0">Раздел дня</option>'+[1,2,3,4,5].filter(n=>!we||(n!==2&&n!==4)).map(n=>`<option value="${n}">${SL[n]}</option>`).join('');
 $('#sl').value=String(cal.n);
-$('#ib').textContent=cal.imp?'⭐':'☆';$('#ib').title=cal.imp?'Важное: включено':'Важное: выключено';$('#ib').classList.toggle('on',!!cal.imp);$('#bc').disabled=!!cal.imp;$('#bs').disabled=!!cal.imp||!cal.d;$('#br').disabled=!cal.d;$('#ib').disabled=!cal.d;$('#bt').disabled=!cal.d;$('#db').classList.toggle('on',!cal.d);icons()}
+$('#ib').textContent=cal.imp?'⭐':'☆';$('#ib').title=cal.imp?'Важное: включено':'Важное: выключено';$('#ib').classList.toggle('on',!!cal.imp);$('#bc').disabled=!!cal.imp;$('#bs').disabled=!!cal.imp||!cal.d;$('#br').disabled=false;$('#ib').disabled=!cal.d;$('#bt').disabled=!cal.d;$('#db').classList.toggle('on',!cal.d);icons()}
 function calSet(w,n,imp){cal.n=w?(n||0):(n||3);cal.imp=imp?1:0;if(cal.imp)cal.n=0;cal.mt='';cal.me=ls.get('nap_mail','');cal.d=w?w.slice(0,10):selD;cal.raw='09:00';calUI()}
 $('#sl').onchange=()=>{cal.n=+$('#sl').value};
 $('#ib').onclick=()=>{cal.imp=cal.imp?0:1;if(cal.imp){cal.n=0;fillCats('')}else if(!cal.n)cal.n=3;calUI()};
@@ -626,7 +626,7 @@ $('#om').onclick=e=>{if(e.target.id==='om')$('#om').classList.remove('open')};
 $('#bc').onclick=()=>optModal('Категория',[['','Без категории'],...cats.map(c=>[c,catLabel(c),catIcon(c)]),['__new','＋ Новая категория…']],$('#ct').value==='__new'?'':$('#ct').value,v=>{
 if(v==='__new'){setTimeout(()=>newCatModal(n=>{fillCats(n);icons();render()}),0);return}fillCats(v);icons();render()});
 $('#bs').onclick=()=>{const we=isWE(cal.d);optModal('Раздел дня',[...[1,2,3,4,5].filter(n=>!we||(n!==2&&n!==4)).map(n=>[String(n),SL[n],SI[n]])],String(cal.n),v=>{cal.n=+v;calUI()},we?'<div class="mu" style="margin-top:8px">В субботу и воскресенье доступны утро, день и вечер.</div>':'')};
-$('#br').onclick=()=>{const cur=$('#rp').value,U=[['d','дней'],['w','недель'],['mo','месяцев'],['y','лет']];
+$('#br').onclick=()=>{if(!cal.d){toast('Сначала выберите дату (📅)');return}const cur=$('#rp').value,U=[['d','дней'],['w','недель'],['mo','месяцев'],['y','лет']];
 const x=`<div class="row" style="margin-top:10px"><span class="mu">Свой интервал: каждые</span><input id="mrn" type="number" min="1" max="999" value="${+$('#rn').value||1}" style="width:80px"><select id="mru" style="width:auto">${U.map(u=>`<option value="${u[0]}" ${u[0]===$('#ru').value?'selected':''}>${u[1]}</option>`).join('')}</select><button type="button" class="p" id="mra">Применить</button></div>`;
 optModal('Повторение',[['','Не повторять'],['d','Каждый день'],['wd','По будням'],['w','Каждую неделю'],['m','Каждый месяц'],['y','Каждый год']],cur==='n'?'x':cur,v=>{$('#rp').value=v;rcShow();icons()},x);
 $('#mra').onclick=()=>{$('#rp').value='n';$('#rn').value=Math.max(1,+$('#mrn').value||1);$('#ru').value=$('#mru').value;rcShow();icons();$('#om').classList.remove('open')}};
@@ -768,7 +768,7 @@ dictStop();if(rec)await new Promise(r=>stopRec(r));const title=$('#ti').value.tr
 for(const p of pend){if(p.blob)await put(p.id,p.blob)}
 for(const f of drop)await del(f.id);
 const r=items.find(x=>x.id===editId)||{id:'r'+Date.now(),done:false};
-const when=$('#wh').value,changed=r.when!==when,nd=!when,cs=$('#ct').value==='__new'?'':$('#ct').value,cat1=nd?(cs||'Текучка'):(cal.imp?'':(cs||(cal.n?'':'Текучка')));
+const when=wdAlign_($('#wh').value,$('#rp').value),changed=r.when!==when,nd=!when,cs=$('#ct').value==='__new'?'':$('#ct').value,cat1=nd?(cs||'Текучка'):(cal.imp?'':(cs||(cal.n?'':'Текучка')));
 Object.assign(r,{title,num:(cal.imp||nd)?0:cal.n,imp:nd?0:cal.imp,mt:nd?'':cal.mt,me:(!nd&&cal.mt)?cal.me:'',notes:getNotes($('#nts')),nd:getND($('#nts')),nr:getNR($('#nts')),det:(r.det&&r.det.length===getNotes($('#nts')).length)?r.det:[],text:getNotes($('#nts'))[0]||'',when,cat:cat1,repeat:nd?'':$('#rp').value,rn:+$('#rn').value||1,ru:$('#ru').value,lead:0,
 tags:r.tags||[],links:pend.filter(p=>p.lk).map(p=>p.lk),
 files:pend.filter(p=>!p.lk).map(p=>({id:p.id,name:p.name,type:p.type})),att:pend.map(p=>p.lk?{t:'l',u:p.lk}:{t:'f',id:p.id}),u:Date.now()});
@@ -786,7 +786,7 @@ function media(u){const m=u.split('?')[0].toLowerCase();
 if(/\.(mp3|wav|ogg|m4a|aac)$/.test(m))return`<audio controls preload="none" src="${esc(u)}"></audio>`;
 if(/\.(mp4|webm|mov|m4v|ogv)$/.test(m))return`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`;const e=emb(u);return e?`<button type="button" class="vw" data-v="${esc(e)}" style="margin-top:6px">▶ Смотреть здесь</button>`:''}
 const UT={min:'мин.',h:'ч.',d:'дн.',w:'нед.',mo:'мес.',y:'л.'};
-const repTxt=r=>r.repeat==='n'?`каждые ${r.rn||1} ${UT[r.ru||'d']}`:({d:'каждый день',wd:'по будням',w:'каждую неделю',m:'каждый месяц',y:'каждый год'}[r.repeat]||(String(r.repeat||'').indexOf('wdx:')===0?'по дням недели':'повтор'));
+const repTxt=r=>r.repeat==='n'?`каждые ${r.rn||1} ${UT[r.ru||'d']}`:({d:'каждый день',wd:'по будням',w:'каждую неделю',m:'каждый месяц',y:'каждый год'}[r.repeat]||(String(r.repeat||'').indexOf('wdx:')===0?wdTxt_(r.repeat):'повтор'));
 const hay=r=>[r.title,r.text,...(r.notes||[]),r.cat||'',...r.tags,...r.links,...r.files.map(f=>f.name)].join(' ').toLowerCase();
 function groupHtml(list,ch){const g={};list.forEach(r=>{const k=r.when?r.when.slice(0,10):'~';(g[k]=g[k]||[]).push(r)});
 const t0=loc(new Date()).slice(0,10),t1=loc(new Date(Date.now()+864e5)).slice(0,10);
@@ -1422,6 +1422,10 @@ document.addEventListener('toggle',e=>{
 const WD_NAMES={1:'Пн',2:'Вт',3:'Ср',4:'Чт',5:'Пт',6:'Сб',0:'Вс'};
 function wdSet_(v){v=String(v||'');return v.indexOf('wdx:')===0?v.slice(4).split(',').map(Number).filter(n=>n>=0&&n<=6):[]}
 function wdEnsure_(v){if(String(v||'').indexOf('wdx:')!==0)return;const sel=$('#rp');if(!sel.querySelector('option[value="'+v+'"]')){const o=document.createElement('option');o.value=v;o.textContent='По дням недели';sel.appendChild(o)}}
+/* первая дата повтора по дням недели: если выбранный день не входит в повтор — ближайший подходящий */
+function wdAlign_(w,rp){if(!w||String(rp||'').indexOf('wdx:')!==0)return w;const set=wdSet_(rp);if(!set.length)return w;const d=new Date(w.slice(0,10)+'T00:00');let g=0;while(!set.includes(d.getDay())&&g<7){d.setDate(d.getDate()+1);g++}return loc(d).slice(0,10)+w.slice(10)}
+/* текст повтора в списке: «каждую неделю: Ср, Вс» */
+function wdTxt_(v){const ns=wdSet_(v).sort((a,b)=>(a===0?7:a)-(b===0?7:b));const nm={1:'Пн',2:'Вт',3:'Ср',4:'Чт',5:'Пт',6:'Сб',0:'Вс'};return ns.length?'каждую неделю: '+ns.map(n=>nm[n]).join(', '):'по дням недели'}
 function wdPaint_(){const set=wdSet_($('#rp').value);document.querySelectorAll('[data-wdk]').forEach(b=>b.classList.toggle('on',set.includes(+b.dataset.wdk)))}
 document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('[data-wdk]');if(!b)return;
@@ -1432,11 +1436,12 @@ document.addEventListener('click',e=>{
  wdEnsure_(v);$('#rp').value=v;wdPaint_();icons();
 },true);
 /* дни недели в окне «Повторение» (кнопка 🔁) */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#wdok')){$('#om').classList.remove('open');icons()}},true);
 function wdInjectRepeat_(){
  const body=document.getElementById('omb');if(!body||body.querySelector('.wdrow'))return;
  const row=document.createElement('div');row.className='wdrow';row.style.cssText='justify-content:center;margin:10px 0;flex-wrap:wrap';
- row.innerHTML=[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'Вс']].map(([n,nm])=>'<button type="button" class="wdb" data-wdk="'+n+'">'+nm+'</button>').join('');
- body.appendChild(row);wdPaint_();
+ row.innerHTML='<div class="mu" style="width:100%;text-align:center">По дням недели (можно несколько):</div>'+[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'Вс']].map(([n,nm])=>'<button type="button" class="wdb" data-wdk="'+n+'">'+nm+'</button>').join('');
+ row.insertAdjacentHTML('beforeend','<div style="width:100%;display:flex;justify-content:flex-end;margin-top:8px"><button type="button" class="p" id="wdok">Готово</button></div>');body.appendChild(row);wdPaint_();
 }
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#br'))setTimeout(wdInjectRepeat_,0)},true);
 /* при открытии сетка показывает сегодняшний день */
