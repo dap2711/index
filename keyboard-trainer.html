@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр слепой печати</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1d2433;--muted:#6b7385;--ok:#1f9d55;--bad:#d64545;--accent:#3366ff;--line:#dfe3ec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#notice{width:100%;background:#fff4d6;border:1px solid #f0d27a;border-radius:8px;padding:8px 12px;text-align:center;font-weight:600}
+.brand{font-weight:700;margin-right:auto}
+.stats{display:flex;gap:18px;font-variant-numeric:tabular-nums}
+.stat b{font-size:18px;display:block}
+.stat span{color:var(--muted);font-size:12px}
+button,select{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+select{max-width:260px}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;border-radius:0}
+.seg button.on{background:var(--accent);color:#fff}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+#textPanel{flex:1;min-height:120px;overflow:auto;padding:24px 32px;background:var(--card);font-size:26px;line-height:1.8;font-family:Consolas,"Courier New",monospace;letter-spacing:.05em;white-space:pre-wrap;word-break:break-word}
+#textPanel .ok{color:var(--ok)}
+#textPanel .bad{color:#fff;background:var(--bad);border-radius:3px}
+#textPanel .cur{background:#ffe066;border-radius:3px;box-shadow:0 2px 0 #c9a500}
+#kbPanel{background:#eef1f7;border-top:1px solid var(--line);padding:10px}
+#kbPanel.folded .kbWrap{display:none}
+#kbHead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.chip{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 10px;vertical-align:middle}
+.kbWrap{display:flex;flex-direction:column;gap:6px;align-items:center}
+.row{display:flex;gap:6px}
+.key{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;color:#fff;user-select:none;position:relative;transition:transform .08s}
+.key.wide{width:96px;font-size:13px;font-weight:400}
+.key.space{width:300px;font-size:13px;font-weight:400}
+.key.pressed{transform:scale(.9);filter:brightness(1.25)}
+.key.next{outline:3px solid #ffb800;outline-offset:2px;box-shadow:0 0 12px #ffb800}
+.key.home::after{content:"";position:absolute;bottom:5px;width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.9)}
+.f-LP{background:#e0557a}.f-LR{background:#e88a3c}.f-LM{background:#d9b13a}.f-LI{background:#3fa66b}
+.f-RI{background:#3a86c9}.f-RM{background:#6a5acd}.f-RR{background:#a255c9}.f-RP{background:#c44b8f}.f-T{background:#7a8294}
+.overlay{position:fixed;inset:0;background:rgba(20,25,40,.45);display:flex;align-items:center;justify-content:center;z-index:9}
+.card{background:#fff;padding:28px 32px;border-radius:14px;text-align:center;min-width:280px}
+.card p{line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>
+  <div id="notice" hidden>Работает только на компьютере</div>
+  <div class="brand">⌨ Тренажёр печати</div>
+  <div class="seg" id="langSeg">
+    <button data-lang="ru" class="on">RU · Русская</button>
+    <button data-lang="en">EN · English</button>
+  </div>
+  <select id="lessonSel" aria-label="Урок"></select>
+  <div class="stats">
+    <div class="stat"><b id="sTime">0:00</b><span>время</span></div>
+    <div class="stat"><b id="sSpeed">0.00</b><span>знаков/сек</span></div>
+    <div class="stat"><b id="sErr">0</b><span>ошибок</span></div>
+  </div>
+  <button id="btnNew">Новый текст</button>
+</header>
+
+<main id="app">
+  <div id="textPanel"></div>
+  <div id="kbPanel">
+    <div id="kbHead">
+      <span id="legend"></span>
+      <button id="toggleKb">Свернуть клавиатуру ▼</button>
+    </div>
+    <div class="kbWrap" id="kb"></div>
+  </div>
+</main>
+
+<div id="result" class="overlay" hidden>
+  <div class="card">
+    <h2>Урок пройден!</h2>
+    <p id="resText"></p>
+    <button id="btnRepeat">Повторить</button>
+    <button id="btnNext" class="primary">Следующий урок</button>
+  </div>
+</div>
+
+<script>
+/* ===== Настройки ===== */
+const ALLOW_TABLET_TESTING = true;  // true — планшеты пускаем (тестирование). Поставьте false, когда закончите.
+/* Смартфоны всегда заблокированы. */
+
+/* ===== Определение устройства ===== */
+const ua = navigator.userAgent;
+const isIpad = /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isTablet = isIpad || /Tablet|PlayBook|Silk/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua));
+const isPhone = !isTablet && /iPhone|iPod|Mobile|Android/.test(ua);
+const trainerOn = !(isPhone || (isTablet && !ALLOW_TABLET_TESTING));
+
+/* ===== Пальцы ===== */
+const FINGERS = [
+  ['LP','LP','LR','LM','LI','LI','RI','RI','RM','RR','RP','RP','RP'],
+  ['LP','LR','LM','LI','LI','RI','RI','RM','RR','RP','RP','RP'],
+  ['LP','LR','LM','LI','LI','RI','RI','RM','RR','RP','RP'],
+  ['LP','LR','LM','LI','LI','RI','RI','RM','RR','RP']
+];
+const FINGER_NAMES = {LP:'Л. мизинец',LR:'Л. безымянный',LM:'Л. средний',LI:'Л. указательный',
+  RI:'П. указательный',RM:'П. средний',RR:'П. безымянный',RP:'П. мизинец',T:'Большой / Shift'};
+
+/* ===== Раскладки. Запись клавиши: 'буква' или ['основной знак', 'знак с Shift'] ===== */
+const LAYOUTS = {
+  ru: {
+    rows: [
+      [['ё','Ё'],['1','!'],['2','"'],['3','№'],['4',';'],['5','%'],['6',':'],['7','?'],['8','*'],['9','('],['0',')'],['-','_'],['=','+']],
+      ['й','ц','у','к','е','н','г','ш','щ','з','х','ъ'],
+      ['ф','ы','в','а','п','р','о','л','д','ж','э'],
+      ['я','ч','с','м','и','т','ь','б','ю',['.',',']]
+    ],
+    lessons: [
+      {name:'Урок 1: А П (левый указательный), Р О (правый)', add:'апро'},
+      {name:'Урок 2: В Ы (левый средний и безымянный), Л Д (правый)', add:'вылд'},
+      {name:'Урок 3: Ф (левый мизинец), Ж Э (правый мизинец)', add:'фжэ'},
+      {name:'Урок 4: Слова и слоги на домашнем ряду', words:['вал','дал','лад','вода','пар','пол','лапа','порода','фарфор','радар','опал','дрова','фара']},
+      {name:'Урок 5: Верхний ряд, центр (К Е Н Г)', add:'кенг'},
+      {name:'Урок 6: Верхний ряд, края (Й Ц У Ш Щ З Х Ъ)', add:'йцушщзхъ'},
+      {name:'Урок 7: Нижний ряд, центр (М И Т Ь)', add:'мить'},
+      {name:'Урок 8: Нижний ряд, края (Я Ч С Б Ю Ё)', add:'ячсбюё'},
+      {name:'Урок 9: Заглавные буквы, точка и запятая', add:'', caps:true, extra:'.,'},
+      {name:'Урок 10: Цифры и символы (! ? " :)', pool:'1234567890!?":'},
+      {name:'Урок 11: Приставки, окончания, предлоги', words:['на','по','за','от','до','под','при','про','над','без','из','ко','ста','ние','ает','ого','ый','ая','ова','ени','ств']},
+      {name:'Урок 12: Связные тексты (точность важнее скорости)', texts:[
+        'Печать без взгляда на клавиатуру требует терпения. Каждый день по десять минут принесут больше пользы, чем один долгий час.',
+        'Пальцы возвращаются на домашний ряд после каждого знака. Левая рука отвечает за буквы слева, правая за буквы справа.',
+        'Слепой метод печати помогает сосредоточиться на тексте. Ошибки исправляйте сразу, чтобы привычка закрепилась верно.'
+      ]}
+    ]
+  },
+  en: {
+    rows: [
+      ['`','1','2','3','4','5','6','7','8','9','0','-','='],
+      ['q','w','e','r','t','y','u','i','o','p','[',']'],
+      ['a','s','d','f','g','h','j','k','l',';',"'"],
+      ['z','x','c','v','b','n','m',',','.','/']
+    ],
+    lessons: [
+      {name:'Lesson 1: F J', add:'fj'},
+      {name:'Lesson 2: D K', add:'dk'},
+      {name:'Lesson 3: S L', add:'sl'},
+      {name:'Lesson 4: A ;', add:'a;'},
+      {name:'Lesson 5: G H (full home row)', add:'gh'},
+      {name:'Lesson 6: Top row', add:'qwertyuiop'},
+      {name:'Lesson 7: Bottom row', add:'zxcvbnm'},
+      {name:'Lesson 8: Punctuation', add:',./'}
+    ]
+  }
+};
+
+/* ===== Состояние ===== */
+let lang = 'ru', lessonIdx = 0, text = '', pos = 0, correct = 0, errors = 0;
+let started = false, finished = false, t0 = 0, timerId = null, flashBad = false;
+let KEYMAP = new Map(), allEls = [], shiftEls = {};
+
+const $ = id => document.getElementById(id);
+const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
+
+// Буквы урока накапливаются: в уроке N есть все буквы уроков 1..N
+function keysForLesson(l, i) {
+  return LAYOUTS[l].lessons.slice(0, i + 1).map(x => x.add || '').join('');
+}
+
+function genText(l, i) {
+  const L = LAYOUTS[l].lessons[i];
+  if (L.texts) return rnd(L.texts);
+  if (L.words) { const w = []; for (let k = 0; k < 12; k++) w.push(rnd(L.words)); return w.join(' '); }
+  const pool = L.pool || keysForLesson(l, i);
+  const groups = [];
+  for (let g = 0; g < 25; g++) {
+    let w = '';
+    for (let c = 0; c < 4; c++) w += rnd(pool);
+    if (L.caps && Math.random() < 0.4) {
+      const idx = Math.floor(Math.random() * 4);
+      w = w.slice(0, idx) + w[idx].toUpperCase() + w.slice(idx + 1);
+    }
+    if (L.extra && Math.random() < 0.5) w = w.slice(0, 3) + rnd(L.extra);
+    groups.push(w);
+  }
+  return groups.join(' ');
+}
+
+/* ===== Построение UI ===== */
+const opp = f => (f[0] === 'L' ? 'R' : 'L');   // Shift берётся противоположной рукой
+
+function buildLegend() {
+  $('legend').innerHTML = Object.entries(FINGER_NAMES)
+    .map(([k, v]) => `<span class="chip f-${k}"></span>${v}`).join(' ');
+}
+
+function makeKey(cls, label) {
+  const k = document.createElement('div');
+  k.className = cls;
+  k.textContent = label;
+  return k;
+}
+
+function buildKeyboard() {
+  const kb = $('kb');
+  kb.innerHTML = '';
+  KEYMAP = new Map();
+  allEls = [];
+  LAYOUTS[lang].rows.forEach((row, ri) => {
+    const div = document.createElement('div');
+    div.className = 'row';
+    row.forEach((item, ci) => {
+      const [base, sh] = Array.isArray(item) ? item : [item, null];
+      const fg = FINGERS[ri][ci];
+      const el = makeKey('key f-' + fg, base.toUpperCase());
+      if (ri === 2 && (ci === 3 || ci === 6)) el.classList.add('home');
+      allEls.push(el);
+      div.appendChild(el);
+      KEYMAP.set(base, { el, shift: null });
+      if (base !== base.toUpperCase()) KEYMAP.set(base.toUpperCase(), { el, shift: opp(fg) });
+      if (sh) KEYMAP.set(sh, { el, shift: opp(fg) });
+    });
+    kb.appendChild(div);
+  });
+  const row = document.createElement('div');
+  row.className = 'row';
+  const sl = makeKey('key wide f-LP', 'Shift');
+  const space = makeKey('key space f-T', lang === 'ru' ? 'пробел' : 'space');
+  const sr = makeKey('key wide f-RP', 'Shift');
+  shiftEls = { L: sl, R: sr };
+  row.append(sl, space, sr);
+  kb.appendChild(row);
+  allEls.push(sl, space, sr);
+  KEYMAP.set(' ', { el: space, shift: null });
+}
+
+function buildLessons() {
+  const sel = $('lessonSel');
+  sel.innerHTML = '';
+  LAYOUTS[lang].lessons.forEach((l, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = l.name;
+    sel.appendChild(o);
+  });
+  sel.value = lessonIdx;
+}
+
+function render() {
+  const el = $('textPanel');
+  el.textContent = '';
+  for (let i = 0; i < text.length; i++) {
+    const s = document.createElement('span');
+    s.textContent = text[i];
+    if (i < pos) s.className = 'ok';
+    if (i === pos && !finished) s.className = flashBad ? 'bad' : 'cur';
+    el.appendChild(s);
+  }
+  const cur = el.children[pos];
+  if (cur) cur.scrollIntoView({ block: 'center' });
+}
+
+function updateStats() {
+  const el = started ? (Date.now() - t0) / 1000 : 0;
+  $('sTime').textContent = fmt(el);
+  $('sSpeed').textContent = el > 0 ? (correct / el).toFixed(2) : '0.00';
+  $('sErr').textContent = errors;
+}
+
+// Подсветка следующей клавиши и, для заглавных и символов, нужного Shift
+function updateNext() {
+  allEls.forEach(k => k.classList.remove('next'));
+  shiftEls.L.classList.remove('next');
+  shiftEls.R.classList.remove('next');
+  if (finished || pos >= text.length) return;
+  const info = KEYMAP.get(text[pos]);
+  if (!info) return;
+  info.el.classList.add('next');
+  if (info.shift) shiftEls[info.shift].classList.add('next');
+}
+
+function flashKey(key) {
+  const info = KEYMAP.get(key);
+  if (!info) return;
+  info.el.classList.add('pressed');
+  setTimeout(() => info.el.classList.remove('pressed'), 120);
+}
+
+/* ===== Логика урока ===== */
+function newText() {
+  clearInterval(timerId);
+  started = false; finished = false;
+  pos = 0; correct = 0; errors = 0;
+  text = genText(lang, lessonIdx);
+  $('result').hidden = true;
+  $('btnNext').hidden = lessonIdx >= LAYOUTS[lang].lessons.length - 1;
+  render();
+  updateStats();
+  updateNext();
+}
+
+function finish() {
+  finished = true;
+  clearInterval(timerId);
+  updateStats();
+  const sec = Math.max((Date.now() - t0) / 1000, 1);
+  const total = correct + errors;
+  const acc = total ? Math.round(correct / total * 100) : 100;
+  $('resText').innerHTML =
+    `Время: <b>${fmt(sec)}</b><br>Скорость: <b>${(correct / sec).toFixed(2)}</b> знаков/сек<br>` +
+    `Ошибок: <b>${errors}</b><br>Точность: <b>${acc}%</b>`;
+  $('result').hidden = false;
+  updateNext();
+  render();
+}
+
+function setLang(l) {
+  lang = l;
+  lessonIdx = 0;
+  document.querySelectorAll('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  buildLessons();
+  buildKeyboard();
+  newText();
+}
+
+/* ===== Ввод. Символ должен совпасть точно, поэтому заглавные требуют Shift ===== */
+document.addEventListener('keydown', e => {
+  if (!trainerOn || finished || !$('result').hidden) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  if (e.key === ' ') e.preventDefault();
+  if (!started) {
+    started = true;
+    t0 = Date.now();
+    timerId = setInterval(updateStats, 200);
+  }
+  flashKey(e.key);
+  if (e.key === text[pos]) {
+    pos++;
+    correct++;
+    if (pos >= text.length) { finish(); return; }
+  } else {
+    errors++;
+    flashBad = true;
+    setTimeout(() => { flashBad = false; render(); }, 250);
+  }
+  render();
+  updateStats();
+  updateNext();
+});
+
+/* ===== Кнопки ===== */
+document.querySelectorAll('#langSeg button').forEach(b =>
+  b.addEventListener('click', () => { document.activeElement.blur(); setLang(b.dataset.lang); }));
+
+$('lessonSel').addEventListener('change', e => {
+  lessonIdx = +e.target.value;
+  e.target.blur();
+  newText();
+});
+
+$('btnNew').addEventListener('click', () => { document.activeElement.blur(); newText(); });
+$('btnRepeat').addEventListener('click', newText);
+$('btnNext').addEventListener('click', () => {
+  lessonIdx = Math.min(lessonIdx + 1, LAYOUTS[lang].lessons.length - 1);
+  buildLessons();
+  newText();
+});
+
+$('toggleKb').addEventListener('click', () => {
+  const folded = $('kbPanel').classList.toggle('folded');
+  $('toggleKb').textContent = folded ? 'Показать клавиатуру ▲' : 'Свернуть клавиатуру ▼';
+});
+
+/* ===== Старт ===== */
+if (isPhone || isTablet) {
+  $('notice').hidden = false;
+  $('notice').textContent = 'Работает только на компьютере' +
+    (isTablet && ALLOW_TABLET_TESTING ? ' · тестовый доступ с планшета включён' : '');
+}
+if (!trainerOn) {
+  $('app').hidden = true;
+} else {
+  buildLegend();
+  buildLessons();
+  buildKeyboard();
+  newText();
+}
+</script>
+</body>
+</html>

@@ -489,7 +489,7 @@ html:not(.touch) .advl{display:inline-flex}
 <div id="dm"><div class="cbox dbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Напоминание</b><span class="row" style="gap:4px"><button type="button" id="ddl" title="Удалить" aria-label="Удалить">🗑</button><button type="button" id="dpar" title="Редактировать" aria-label="Редактировать">✏️</button><button type="button" class="cl" id="dmx" aria-label="Закрыть">✕</button></span></div><div id="dmb"></div></div></div>
 <div id="cm"><div class="cbox"><div class="row" style="justify-content:space-between;margin-bottom:8px"><button type="button" id="cpv" aria-label="Предыдущий месяц">‹</button><b id="cmt"></b><button type="button" id="cnx" aria-label="Следующий месяц">›</button></div><div class="cg mu" style="margin-bottom:4px"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="cg" id="cgd"></div><div class="row" style="justify-content:space-between;margin-top:10px"><button type="button" id="cnd">Без даты</button><button type="button" id="cx">Закрыть</button></div></div></div>
 <div id="bar"><button type="button" class="p" id="nb">＋ Новое</button></div>
-<div id="dmp" class="dmp" hidden><button type="button" data-dm="all">🗓 Дела на год</button><button type="button" data-dm="cat">🗂 Категории</button><a class="dmlink" href="https://dap2711.github.io/index/news2" target="_blank" rel="noopener">📰 Новости</a><button type="button" data-dm="mny">💰 Деньги</button><button type="button" data-dm="prb">📋 Таблица</button><button type="button" data-dm="mnb">🍽 Меню</button><button type="button" id="bset" data-dm="set" style="width:100%;text-align:left">⚙ Настройка</button></div>
+<div id="dmp" class="dmp" hidden><button type="button" data-dm="all">🗓 Дела на год</button><button type="button" data-dm="cat">🗂 Категории</button><a class="dmlink" href="https://dap2711.github.io/index/news2" target="_blank" rel="noopener">📰 Новости</a><a class="dmlink" href="keyboard-trainer.html" target="_blank" rel="noopener">⌨ Клавиатура</a><button type="button" data-dm="mny">💰 Деньги</button><button type="button" data-dm="prb">📋 Таблица</button><button type="button" data-dm="mnb">🍽 Меню</button><button type="button" id="bset" data-dm="set" style="width:100%;text-align:left">⚙ Настройка</button></div>
 <script>
 
 const $=s=>document.querySelector(s);
@@ -1389,19 +1389,30 @@ function tblGridBlock_(){
  return h;
 }
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='tblNotesTa'){const v=e.target.value;clearTimeout(window.__tn);window.__tn=setTimeout(()=>{ls.set('tblNotes',v);tblTouch_()},600)}});
+/* перерисовка сетки без сброса прокрутки: остаётся на сегодняшнем дне */
+function tgRender_(){
+ const S={};document.querySelectorAll('details.tgm').forEach(d=>{const w=d.querySelector('.tgt');if(w)S[d.dataset.mo]=w.scrollLeft});
+ const pb=document.getElementById('pbody');let sp=pb;while(sp&&sp.scrollHeight<=sp.clientHeight)sp=sp.parentElement;
+ const top=sp?sp.scrollTop:0;
+ renderTbl();
+ document.querySelectorAll('details.tgm').forEach(d=>{const w=d.querySelector('.tgt');if(!w)return;
+  if(S[d.dataset.mo]!==undefined)w.scrollLeft=S[d.dataset.mo];
+  else{const th=d.querySelector('th.today');if(th)w.scrollLeft=Math.max(0,th.offsetLeft-60)}});
+ if(sp)sp.scrollTop=top;
+}
 document.addEventListener('click',e=>{
  const t=e.target;
  const ck=t.closest&&t.closest('[data-gck]');
- if(ck){const C=tgChk_();const key=ck.dataset.gck;const cur=C[key];if(cur===true)C[key]='x';else if(cur==='x')delete C[key];else C[key]=true;ls.set('tblGridChk',C);tblTouch_();renderTbl();return}
+ if(ck){const C=tgChk_();const key=ck.dataset.gck;const cur=C[key];if(cur===true)C[key]='x';else if(cur==='x')delete C[key];else C[key]=true;ls.set('tblGridChk',C);tblTouch_();tgRender_();return}
  const ad=t.closest&&t.closest('[data-gadd]');
  if(ad){const k=document.getElementById('tgsel').value;const inp=document.getElementById('tgnew');const name=(inp&&inp.value||'').trim();if(!name){toast('Введите название дела');return}
-  const G=tgData_();G[k]=(G[k]||[]).concat([{id:'g'+Date.now(),name:name}]);ls.set('tblGrid',G);tblTouch_();renderTbl();return}
+  const G=tgData_();G[k]=(G[k]||[]).concat([{id:'g'+Date.now(),name:name}]);ls.set('tblGrid',G);tblTouch_();tgRender_();return}
  const dl=t.closest&&t.closest('[data-gdelsel]');
- if(dl){const v=document.getElementById('tgdsel').value;if(!v){toast('Нечего удалять');return}const[k,id]=v.split('|');const G=tgData_();G[k]=(G[k]||[]).filter(x=>x.id!==id);ls.set('tblGrid',G);tblTouch_();renderTbl();return}
+ if(dl){const v=document.getElementById('tgdsel').value;if(!v){toast('Нечего удалять');return}const[k,id]=v.split('|');const G=tgData_();G[k]=(G[k]||[]).filter(x=>x.id!==id);ls.set('tblGrid',G);tblTouch_();tgRender_();return}
  const fd=t.closest&&t.closest('[data-fold]');
- if(fd){const F=ls.get('tgFold',{});const k=fd.dataset.fold;F[k]=!F[k];ls.set('tgFold',F);renderTbl();return}
+ if(fd){const F=ls.get('tgFold',{});const k=fd.dataset.fold;F[k]=!F[k];ls.set('tgFold',F);tgRender_();return}
  const mm=t.closest&&t.closest('[data-mo-more]');
- if(mm){ls.set('tgMonthsN',tgMonths_().length+1);renderTbl();return}
+ if(mm){ls.set('tgMonthsN',tgMonths_().length+1);tgRender_();return}
 },true);
 document.addEventListener('toggle',e=>{
  const d=e.target;if(!d||!d.classList||!d.classList.contains('tgm'))return;
@@ -1428,6 +1439,8 @@ function wdInjectRepeat_(){
  body.appendChild(row);wdPaint_();
 }
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#br'))setTimeout(wdInjectRepeat_,0)},true);
+/* при открытии сетка показывает сегодняшний день */
+function tgTodayScroll_(){document.querySelectorAll('details.tgm').forEach(d=>{const w=d.querySelector('.tgt');const th=d.querySelector('th.today');if(w&&th)w.scrollLeft=Math.max(0,th.offsetLeft-60)})}
 function catUI(){const live=items.filter(r=>!r.done),c=n=>live.filter(r=>r.cat===n).length;
 const nv=(on,attr,ic,lab,n,x)=>`<div class="row" style="flex-wrap:nowrap"><button type="button" class="nv ${on?'on':''}" ${attr}><span>${ic} ${esc(lab)}</span><span>${n}</span></button>${x||''}</div>`,sep='<div class="cl-sep"></div>';
 const others=cats.filter(n=>n!=='Входящие').filter(c=>String(c).indexOf('Практикум')<0);
@@ -2033,7 +2046,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 function toggleDmp(){const p=$('#dmp'),b=$('#dmt'),r=b.getBoundingClientRect();p.style.left=Math.max(8,r.left)+'px';p.style.top=(r.bottom+6)+'px';p.hidden=!p.hidden}
 document.addEventListener('click',e=>{const p=$('#dmp');if(!p||p.hidden)return;const inP=e.target.closest&&e.target.closest('#dmp'),it=inP&&e.target.closest('[data-dm]');
  if(inP||!e.target.closest('#dmt'))p.hidden=true;
- if(it){(()=>{const k=it.dataset.dm;if(k.indexOf('c:')===0){openCatFromMenu(k.slice(2));return}({all:()=>setMode('all'),cat:()=>{catUI();tg('c',true)},mny:openMoney,prb:()=>{tblMode='n';openPr()},mnb:()=>{openMen();tg('n',true)},set:()=>{}})[k]()})()}},true);
+ if(it){(()=>{const k=it.dataset.dm;if(k.indexOf('c:')===0){openCatFromMenu(k.slice(2));return}({all:()=>setMode('all'),cat:()=>{catUI();tg('c',true)},mny:openMoney,prb:()=>{tblMode='n';openPr();setTimeout(tgTodayScroll_,50)},mnb:()=>{openMen();tg('n',true)},set:()=>{}})[k]()})()}},true);
 </script>
 <script>
 /* правая кнопка мыши: то же меню, что и ☰ (дела на год, категории, деньги, таблица, меню, настройка) */
