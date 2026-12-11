@@ -508,9 +508,9 @@ let catImg=ls.get('catimg',{});
 let plog=ls.get('plog',[]);
 let pvid=ls.get('pvid',{});
 let wsc=ls.get('nap_sync',null),wst=null,wsBusy=false,wsDirty=false;
-function mInit(){['exp','inc'].forEach(k=>{const m=money[k]=money[k]||{};if(!m.cats)m.cats=MD[k].slice();if(!m.rows)m.rows=[];if(!m.gone)m.gone={};if(!m.catGone)m.catGone={};if(!m.catLive)m.catLive={}})}mInit();
+function mInit(){['exp','inc'].forEach(k=>{const m=money[k]=money[k]||{};if(!m.cats)m.cats=MD[k].slice();if(!m.rows)m.rows=[];if(!m.gone)m.gone={};if(!m.catGone)m.catGone={};if(!m.catLive)m.catLive={};if(!m.subs)m.subs={}})}mInit();
 ['Дивиденты','ХЭК','Садик','Марпи'].forEach(c=>{if(!money.inc.cats.includes(c))money.inc.cats.push(c)});
-function mMerge(rm){if(!rm)return;['exp','inc'].forEach(k=>{const a=money[k],b=rm[k];if(!b)return;Object.entries(b.gone||{}).forEach(([id,ts])=>{a.gone[id]=Math.max(a.gone[id]||0,ts)});const mp={};a.rows.forEach(r=>mp[r.id]=r);(b.rows||[]).forEach(r=>{if(!mp[r.id])mp[r.id]=r});a.rows=Object.values(mp).filter(r=>!a.gone[r.id]);Object.entries(b.catGone||{}).forEach(([k,v])=>{a.catGone[k]=Math.max(a.catGone[k]||0,v)});Object.entries(b.catLive||{}).forEach(([k,v])=>{a.catLive[k]=Math.max(a.catLive[k]||0,v)});a.cats=[...new Set([...a.cats,...(b.cats||[])])].filter(c=>(a.catGone[c]||0)<=(a.catLive[c]||0))})}
+function mMerge(rm){if(!rm)return;['exp','inc'].forEach(k=>{const a=money[k],b=rm[k];if(!b)return;a.subs=a.subs||{};Object.entries(b.subs||{}).forEach(([c,L])=>{a.subs[c]=[...new Set([...(a.subs[c]||[]),...L])]});Object.entries(b.gone||{}).forEach(([id,ts])=>{a.gone[id]=Math.max(a.gone[id]||0,ts)});const mp={};a.rows.forEach(r=>mp[r.id]=r);(b.rows||[]).forEach(r=>{if(!mp[r.id])mp[r.id]=r});a.rows=Object.values(mp).filter(r=>!a.gone[r.id]);Object.entries(b.catGone||{}).forEach(([k,v])=>{a.catGone[k]=Math.max(a.catGone[k]||0,v)});Object.entries(b.catLive||{}).forEach(([k,v])=>{a.catLive[k]=Math.max(a.catLive[k]||0,v)});a.cats=[...new Set([...a.cats,...(b.cats||[])])].filter(c=>(a.catGone[c]||0)<=(a.catLive[c]||0))})}
 const nlist=r=>r.notes&&r.notes.length?r.notes:(r.text?[r.text]:[]);
 let view={t:'all',v:''},pend=[],keep=[],drop=[],editId=null,rec=null,tick=null,sdoc=null,dueIds=new Set();
 
@@ -800,14 +800,14 @@ let impF=false,secF=0,arcF=false,mode='d0',showDate=false,dId=null;const openD=n
 const addD=(k,n)=>loc(new Date(new Date(k+'T00:00').getTime()+n*864e5)).slice(0,10);
 const endM=k=>{const d=new Date(k+'T00:00');d.setMonth(d.getMonth()+1);return loc(d).slice(0,10)};
 const shD=k=>{const d=new Date(k+'T00:00');return d.getDate()+' '+MG[d.getMonth()]};
-const isDay=m=>/^d\d$/.test(m);
+const isDay=m=>/^d-?\d+$/.test(m);
 const dmn=k=>{const d=new Date(k+'T00:00');return d.getDate()+'.'+(d.getMonth()+1)};
 function range(m){const t0=loc(new Date()).slice(0,10);
-if(isDay(m)){const k=addD(t0,+m[1]);return[k,k,dmn(k)]}
+if(isDay(m)){const k=addD(t0,+m.slice(1));return[k,k,dmn(k)]}
 if(m==='month'){const e=endM(t0);return[t0,e,'до '+dmn(e)]}
 return['','','все дела']}
 function modeFor(k){const t0=loc(new Date()).slice(0,10),n=Math.round((new Date(k+'T00:00')-new Date(t0+'T00:00'))/864e5);if(n>=0&&n<=6)return'd'+n;return'all'}
-function setMode(m){arcF=false;mode=m;const t0=loc(new Date()).slice(0,10);selD=isDay(m)?addD(t0,+m[1]):t0;render()}
+function setMode(m){arcF=false;mode=m;const t0=loc(new Date()).slice(0,10);selD=isDay(m)?addD(t0,+m.slice(1)):t0;render()}
 
 /* диктовка: Web Speech API */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1518,6 +1518,14 @@ if(TCH){
  document.addEventListener('click',e=>{if(Date.now()-SWS.sw<350){e.stopPropagation();e.preventDefault()}},true);
 }
 /* значок по смыслу названия: ключевые слова; вручную можно поменять нажатием на значок */
+function daySwipe_(d){const t0=loc(new Date()).slice(0,10);arcF=false;selD=addD(selD,d);const n=Math.round((new Date(selD+'T00:00')-new Date(t0+'T00:00'))/864e5);mode='d'+n;render();window.scrollTo(0,0)}
+/* свайп по дням: влево — следующий день, вправо — предыдущий; касания на карточках, ленте, полях и кнопках не считаются */
+(function(){const host=document.getElementById('dl');if(!host)return;let s=null;
+const skip=t=>!!(t&&t.closest&&t.closest('.card,.strip,#sdet,#chip,input,textarea,select,button,a,audio,video,iframe'));
+host.addEventListener('touchstart',e=>{if(e.touches.length!==1||skip(e.target)){s=null;return}const t=e.touches[0];s={x:t.clientX,y:t.clientY}},{passive:true});
+host.addEventListener('touchcancel',()=>{s=null},{passive:true});
+host.addEventListener('touchend',e=>{if(!s)return;const st=s;s=null;const t=e.changedTouches[0],dx=t.clientX-st.x,dy=t.clientY-st.y;if(Math.abs(dx)<60||Math.abs(dy)>40||Math.abs(dx)<Math.abs(dy)*1.5)return;daySwipe_(dx<0?1:-1)},{passive:true});
+})();
 const KW_ICONS=[['молок|хлеб|продукт|купить|магазин|покупк','🛒'],['врач|доктор|таблет|аптек|лекарств|анализ','🏥'],['позвон|звонок|созвон','📞'],['письмо|почт|написать|email','✉️'],['зарядк|спорт|тренировк|турник|пробеж|планк|эспандер','🏃'],['стирк|белье|бельё|постельн|полотенц','🧺'],['уборк|пылесос|пыл|мыть|влажн|тряпоч','🧹'],['готов|обед|ужин|завтрак|заготов|кухн','🍳'],['оплат|счёт|счет|платёж|платеж|банк|кредит','💳'],['садик|ребен|ребён|детск','🧸'],['машин|авто|бензин|заправ','🚗'],['встреч|совещ','🤝'],['книг|учёб|учеб|английск|курс','📚'],['подарок|подарить','🎁'],['цвет','💐'],['собак|кошк|корм','🐾'],['шаг','👟'],['обув','👞'],['ногт','💅'],['бритв','🪒'],['унитаз','🚽'],['ai|generator|умные мысли','🤖']];
 function kwIcon_(title){const s=String(title||'').toLowerCase();for(const [re,ic] of KW_ICONS){if(new RegExp(re).test(s))return ic}return ''}
 function iconOf(r){return r.ico||kwIcon_(r.title)||(r.cat?catIcon(r.cat):'📝')}
@@ -1945,11 +1953,15 @@ const fmt=n=>(Math.round(n*100)/100).toLocaleString('ru-RU')+' ₽';
 function openMoney(){mForm();mList();tg('m',true)}
 document.querySelectorAll('#ms [data-mt]').forEach(b=>b.onclick=()=>{mTab=b.dataset.mt;mForm();mList()});
 function mForm(sel){const k=mTab,m=money[k];document.querySelectorAll('#ms [data-mt]').forEach(b=>b.classList.toggle('on',b.dataset.mt===k));if(k==='tbl'){$('#mfm').innerHTML='';renderMoneyTables();return}
-$('#mfm').innerHTML=`<input id="ma" inputmode="decimal" placeholder="Сумма, ₽" autocomplete="off"><select id="mc" aria-label="Категория"><option value="">Категория</option>${m.cats.map(c=>`<option ${c===sel?'selected':''}>${esc(c)}</option>`).join('')}</select><div class="row" style="flex-wrap:nowrap"><input id="md" type="date" value="${loc(new Date()).slice(0,10)}" aria-label="Дата" style="flex:1;min-width:0"><button type="button" class="p" id="mok">Записать</button></div>`;
-$('#mok').onclick=mAdd;$('#ma').onkeydown=e=>{if(e.key==='Enter')mAdd()}}
+$('#mfm').innerHTML=`<input id="ma" inputmode="decimal" placeholder="Сумма, ₽" autocomplete="off"><select id="mc" aria-label="Категория"><option value="">Категория</option>${m.cats.map(c=>`<option ${c===sel?'selected':''}>${esc(c)}</option>`).join('')}</select><div id="msr" class="row" style="flex-wrap:nowrap">${mSubHtml_(sel||'')}</div><div class="row" style="flex-wrap:nowrap"><input id="md" type="date" value="${loc(new Date()).slice(0,10)}" aria-label="Дата" style="flex:1;min-width:0"><button type="button" class="p" id="mok">Записать</button></div>`;
+$('#mok').onclick=mAdd;$('#mc').onchange=()=>{$('#msr').innerHTML=mSubHtml_($('#mc').value)};$('#ma').onkeydown=e=>{if(e.key==='Enter')mAdd()}}
 function mAdd(){const k=mTab,a=parseFloat(String($('#ma').value).replace(/\s/g,'').replace(',','.')),c=$('#mc').value,d=$('#md').value||loc(new Date()).slice(0,10);
 if(!(a>0)){$('#ma').focus();return}if(!c){toast('Выберите категорию');return}
-money[k].rows.push({id:'m'+Date.now(),c,a,d,u:Date.now()});save();$('#ma').value='';mList();toast('Записано: '+fmt(a)+' · '+c)}
+const sb=$('#msub'),s=sb?sb.value:'';money[k].rows.push({id:'m'+Date.now(),c,a,d,u:Date.now(),...(s?{s}:{})});save();$('#ma').value='';mList();toast('Записано: '+fmt(a)+' · '+c)}
+function mSubHtml_(c,sel){if(!c)return '';const subs=(money[mTab].subs||{})[c]||[];return (subs.length?`<select id="msub" aria-label="Подкатегория" style="flex:1;min-width:0"><option value="">Без подкатегории</option>${subs.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('')}</select>`:'')+`<button type="button" class="p" id="msadd">＋ подкатегория</button>`}
+function mSubNew_(c){if(!c){toast('Сначала выберите категорию');return}winModal('Новая подкатегория: '+c,'<input id="msn" placeholder="Название подкатегории"><div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="p" id="msk">Добавить</button></div>');const go=()=>{const n=$('#msn').value.trim();if(!n)return;const m=money[mTab];m.subs=m.subs||{};const L=m.subs[c]=m.subs[c]||[];if(!L.some(x=>x.toLowerCase()===n.toLowerCase()))L.push(n);save();$('#om').classList.remove('open');const mc=$('#mc');if(mc&&mc.value===c&&$('#msr'))$('#msr').innerHTML=mSubHtml_(c,n);mList()};$('#msk').onclick=go;$('#msn').onkeydown=e=>{if(e.key==='Enter')go()};$('#msn').focus()}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#msadd'))mSubNew_($('#mc')?$('#mc').value:'')});
+function mSubsList_(c,R0){const SL=(money[mTab].subs||{})[c]||[];const sumOf=f=>R0.filter(r=>r.c===c&&f(r)).reduce((s,r)=>s+r.a,0);let h='';if(SL.length){h=SL.map(x=>`<div class="mer"><span>${esc(x)}</span><span class="mea">${fmt(sumOf(r=>r.s===x))}</span></div>`).join('')+`<div class="mer"><span class="mu">Без подкатегории</span><span class="mea">${fmt(sumOf(r=>!r.s||!SL.includes(r.s)))}</span></div>`}return h+`<button type="button" class="mlink" data-addsub="${esc(c)}" style="width:auto;margin:6px 0 4px 34px;padding:6px 12px">＋ Подкатегория</button>`}
 function mDel(id){const m=money[mTab],i=m.rows.findIndex(r=>r.id===id);if(i<0)return;const r=m.rows.splice(i,1)[0];m.gone[id]=Date.now();save();mList();
 toastA('Запись удалена','Отменить',()=>{m.rows.push(r);delete m.gone[id];save();mList()},7000)}
 /* раздел «Деньги»: таблица остатков (банки, наличка, биржа, долги, динамика) и таблица доходов по категориям */
@@ -1994,15 +2006,15 @@ function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();ret
 const cs=[...m.cats,...[...new Set(RA.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
 let h=`<div class="msum"><span>${k==='exp'?'Всего расходов':'Всего доходов'}</span><b>${fmt(sum(R0))}</b></div>`;
 h+=cs.map(c=>{const L=R0.filter(r=>r.c===c),yms=[...new Set(RA.filter(r=>r.c===c).map(mk))].sort().reverse();
-return `<details class="mc" data-k="c:${esc(c)}"${op('c:'+c)}><summary><span>${esc(c)}</span><b>${fmt(sum(L))}</b></summary>`+(yms.length?yms.map(ym=>{const LM=RA.filter(r=>r.c===c&&mk(r)===ym).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1));
-return `<details class="mm" data-k="c:${esc(c)}|${ym}"${op('c:'+c+'|'+ym)}><summary><span>${ml(ym)}</span><b>${fmt(sum(LM))}</b></summary>${LM.map(r=>`<div class="mer"><span class="mu">${shD(r.d)}</span><span class="mea">${fmt(r.a)}</span><button type="button" class="x" data-md="${r.id}" aria-label="Удалить запись">✕</button></div>`).join('')}</details>`}).join(''):`<div class="mu mem">Пока нет записей</div>`)
+return `<details class="mc" data-k="c:${esc(c)}"${op('c:'+c)}><summary><span>${esc(c)}</span><b>${fmt(sum(L))}</b></summary>`+mSubsList_(c,R0)+(yms.length?yms.map(ym=>{const LM=RA.filter(r=>r.c===c&&mk(r)===ym).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1));
+return `<details class="mm" data-k="c:${esc(c)}|${ym}"${op('c:'+c+'|'+ym)}><summary><span>${ml(ym)}</span><b>${fmt(sum(LM))}</b></summary>${LM.map(r=>`<div class="mer"><span class="mu">${shD(r.d)}${r.s?' · '+esc(r.s):''}</span><span class="mea">${fmt(r.a)}</span><button type="button" class="x" data-md="${r.id}" aria-label="Удалить запись">✕</button></div>`).join('')}</details>`}).join(''):`<div class="mu mem">Пока нет записей</div>`)
 +`</details>`}).join('');
 const ya=[...new Set(RA.map(mk))].sort().reverse();
 if(ya.length)h+=`<details class="mc" data-k="tot"${op('tot')}><summary><span>Итого по месяцам</span><b></b></summary>${ya.map(ym=>`<div class="mer"><span>${ml(ym)}</span><span class="mea">${fmt(sum(RA.filter(r=>mk(r)===ym)))}</span></div>`).join('')}</details>`;
 h+=`<button type="button" class="mlink" id="mac">＋ Добавить категорию</button>`;
 const L=$('#mls');L.innerHTML=h;
 L.querySelectorAll('details').forEach(d=>{d.open=!!mOpen[k+d.dataset.k];d.ontoggle=()=>{mOpen[k+d.dataset.k]=d.open}});
-L.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>mDel(b.dataset.md));
+L.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>mDel(b.dataset.md));L.querySelectorAll('[data-addsub]').forEach(b=>b.onclick=()=>mSubNew_(b.dataset.addsub));
 L.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{const c=b.dataset.dc,n=m.rows.filter(r=>r.c===c).length;if(!confirm('Удалить категорию «'+c+'»'+(n?' и все её записи ('+n+')':'')+'?'))return;m.rows.forEach(r=>{if(r.c===c)m.gone[r.id]=Date.now()});m.rows=m.rows.filter(r=>r.c!==c);m.cats=m.cats.filter(x=>x!==c);m.catGone[c]=Date.now();save();mForm();mList()});
 $('#mac').onclick=()=>{winModal(k==='exp'?'Новая категория расхода':'Новая категория дохода','<input id="mnc" placeholder="Название категории"><div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="p" id="mnk">Добавить</button></div>');
 const go=()=>{const n=$('#mnc').value.trim();if(!n)return;if(!m.cats.some(c=>c.toLowerCase()===n.toLowerCase())){m.cats.push(n);m.catLive[n]=Date.now();save()}$('#om').classList.remove('open');mForm(n);mList()};
