@@ -303,6 +303,9 @@ document.addEventListener('click',e=>{
  const b=t.closest('[data-back]');if(b){if(view.s==='recipe'){const d=DISHES().find(x=>x.id===view.id);go({s:'dishes',id:d?d.cat:'soup'})}else go({s:'cats'});return}
  const o=t.closest('[data-open]');if(o){const k=o.dataset.open;if(k==='cat')go({s:'dishes',id:o.dataset.id});else if(k==='recipe')go({s:'recipe',id:o.dataset.id})}
 });
+/* одноразово: удаляем фото, загруженные вручную раньше (категории, блюда, рецепты), чтобы показались новые встроенные */
+if(!localStorage.getItem('menuPhotoReset_v8')){localStorage.removeItem(IKEY);const xx=jget(XKEY,{});Object.keys(xx).forEach(k=>{xx[k]=(xx[k]||[]).filter(e=>e.t!=='img')});localStorage.setItem(XKEY,JSON.stringify(xx));localStorage.setItem('menuPhotoReset_v8','1')}
+
 render();
 
 </script>
