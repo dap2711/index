@@ -1986,9 +1986,9 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#ms
 function mSubsList_(c){if(mTab!=='exp')return '';const SL=(money[mTab].subs||{})[c]||[];return `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px 34px">${SL.map(x=>`<span style="background:#f1f5f9;border-radius:999px;padding:3px 10px;font-size:13px">${esc(x)} <button type="button" class="x" data-dsubc="${esc(c)}" data-dsubn="${esc(x)}" aria-label="Удалить подкатегорию">✕</button></span>`).join('')}<button type="button" class="mlink" data-addsub="${esc(c)}" style="width:auto;margin:0;padding:6px 12px">＋ Подкатегория</button></div>`}
 function mSubDel_(c,n){if(!confirm('Удалить подкатегорию «'+n+'»? Записи останутся в категории «'+c+'» без подкатегории.'))return;const m=money[mTab];m.subs[c]=(m.subs[c]||[]).filter(x=>x!==n);m.subDel=m.subDel||{};m.subDel[c+'|'+n]=Date.now();m.rows.forEach(r=>{if(r.c===c&&r.s===n){delete r.s;r.u=Date.now()}});save();mList();if($('#msr')&&$('#mc')&&$('#mc').value===c)$('#msr').innerHTML=mSubHtml_(c)}
 function rowHtml_(r){return `<div class="mer"><span class="mu">${shD(r.d)}</span><span class="mea">${fmt(r.a)}</span><button type="button" class="x" data-md="${r.id}" aria-label="Удалить запись">✕</button></div>`}
-function mBody_(k,c,ym,LM){const SL=(money[k].subs||{})[c]||[];if(k!=='exp'||!SL.length)return LM.map(rowHtml_).join('');
+function mBody_(k,c,ym,LM){const SL=(money[k].subs||{})[c]||[];const head=k==='exp'?mSubsList_(c):'';if(k!=='exp'||!SL.length)return head+LM.map(rowHtml_).join('');
  const grp=(t,list)=>`<div style="display:flex;justify-content:space-between;font-weight:600;padding:8px 0 2px;margin-top:4px;border-top:1px solid #eee"><span>${esc(t)}</span><b>${fmt(list.reduce((q,r)=>q+r.a,0))}</b></div>`+list.map(rowHtml_).join('');
- return SL.map(x=>grp(x,LM.filter(r=>r.s===x))).join('')+grp('Без подкатегории',LM.filter(r=>!r.s||!SL.includes(r.s)));}
+ return head+SL.map(x=>grp(x,LM.filter(r=>r.s===x))).join('')+grp('Без подкатегории',LM.filter(r=>!r.s||!SL.includes(r.s)));}
 function mDel(id){const m=money[mTab],i=m.rows.findIndex(r=>r.id===id);if(i<0)return;const r=m.rows.splice(i,1)[0];m.gone[id]=Date.now();save();mList();
 toastA('Запись удалена','Отменить',()=>{m.rows.push(r);delete m.gone[id];save();mList()},7000)}
 /* раздел «Деньги»: таблица остатков (банки, наличка, биржа, долги, динамика) и таблица доходов по категориям */
@@ -2033,7 +2033,7 @@ function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();ret
 const cs=[...m.cats,...[...new Set(RA.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
 let h=`<div class="msum"><span>${k==='exp'?'Всего расходов':'Всего доходов'}</span><b>${fmt(sum(R0))}</b></div>`;
 h+=cs.map(c=>{const L=R0.filter(r=>r.c===c),yms=[...new Set([...RA.filter(r=>r.c===c).map(mk),...(k==='exp'?[loc(new Date()).slice(0,7)]:[])])].sort().reverse();
-return `<details class="mc" data-k="c:${esc(c)}"${op('c:'+c)}><summary><span>${esc(c)}</span><b>${fmt(sum(L))}</b></summary>`+mSubsList_(c)+(yms.length?yms.map(ym=>{const LM=RA.filter(r=>r.c===c&&mk(r)===ym).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1));
+return `<details class="mc" data-k="c:${esc(c)}"${op('c:'+c)}><summary><span>${esc(c)}</span><b>${fmt(sum(L))}</b></summary>`+(yms.length?yms.map(ym=>{const LM=RA.filter(r=>r.c===c&&mk(r)===ym).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1));
 return `<details class="mm" data-k="c:${esc(c)}|${ym}"${op('c:'+c+'|'+ym)}><summary><span>${ml(ym)}</span><b>${fmt(sum(LM))}</b></summary>${mBody_(k,c,ym,LM)}</details>`}).join(''):`<div class="mu mem">Пока нет записей</div>`)
 +`</details>`}).join('');
 const ya=[...new Set(RA.map(mk))].sort().reverse();
