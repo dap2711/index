@@ -2032,7 +2032,7 @@ document.addEventListener('click',e=>{
 function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();return}renderMoneyTables();const k=mTab,m=money[k],RA=m.rows,R0=RA.filter(r=>r.d.slice(0,7)===loc(new Date()).slice(0,7)),sum=a=>a.reduce((s,r)=>s+r.a,0),mk=r=>r.d.slice(0,7),ml=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4),op=key=>mOpen[k+key]?' open':'';
 const cs=[...m.cats,...[...new Set(RA.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
 let h=`<div class="msum"><span>${k==='exp'?'Всего расходов':'Всего доходов'}</span><b>${fmt(sum(R0))}</b></div>`;
-h+=cs.map(c=>{const L=R0.filter(r=>r.c===c),yms=[...new Set([...RA.filter(r=>r.c===c).map(mk),...(k==='exp'?[loc(new Date()).slice(0,7)]:[])])].sort().reverse();
+h+=cs.map(c=>{const L=R0.filter(r=>r.c===c),yms=(k==='exp'?[...new Set([...RA.map(mk),loc(new Date()).slice(0,7)])]:[...new Set(RA.filter(r=>r.c===c).map(mk))]).sort().reverse();
 return `<details class="mc" data-k="c:${esc(c)}"${op('c:'+c)}><summary><span>${esc(c)}</span><b>${fmt(sum(L))}</b></summary>`+(yms.length?yms.map(ym=>{const LM=RA.filter(r=>r.c===c&&mk(r)===ym).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1));
 return `<details class="mm" data-k="c:${esc(c)}|${ym}"${op('c:'+c+'|'+ym)}><summary><span>${ml(ym)}</span><b>${fmt(sum(LM))}</b></summary>${mBody_(k,c,ym,LM)}</details>`}).join(''):`<div class="mu mem">Пока нет записей</div>`)
 +`</details>`}).join('');
