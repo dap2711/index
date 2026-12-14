@@ -470,7 +470,7 @@ html:not(.touch) .advl{display:inline-flex}
 <div id="nts"></div>
 <div class="row" id="r3"><button type="button" id="bc" title="Категория" aria-label="Категория">🏷️</button><button type="button" id="bs" title="Раздел дня" aria-label="Раздел дня">🕘</button><button type="button" id="br" title="Повторение" aria-label="Повторение">🔁</button><button type="button" id="db" title="Дата" aria-label="Выбрать дату">📅</button><button type="button" id="bt" title="Письмо в назначенное время" aria-label="Письмо в назначенное время">⏰</button><button type="button" id="ib"></button><span class="vsep"></span><button type="button" id="bl" title="Ссылка на видео или музыку" aria-label="Ссылка на видео или музыку">🔗</button><button type="button" id="bp" title="Место на Яндекс Картах" aria-label="Место на Яндекс Картах">📍</button><button type="button" id="bm" title="Записать аудио" aria-label="Записать аудио">🎙</button><button type="button" id="bf" title="Прикрепить файл" aria-label="Прикрепить файл">📎</button></div>
 <div id="sum" class="mu"></div>
-<div style="display:none"><select id="ct" aria-label="Категория"></select><select id="sl" aria-label="Раздел дня"></select><select id="rp" aria-label="Повторение"><option value="">Не повторять</option><option value="d">Каждый день</option><option value="wd">По будням</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option><option value="y">Каждый год</option><option value="n">Свой интервал…</option><option value="">Не повторять по дням</option></select><div id="rc" class="row" style="display:none"><span class="mu">Повторять каждые</span><input id="rn" type="number" min="1" max="999" value="1" style="width:80px"><select id="ru" style="width:auto"><option value="d" selected>дней</option><option value="w">недель</option><option value="mo">месяцев</option><option value="y">лет</option></select></div></div>
+<div style="display:none"><select id="ct" aria-label="Категория"></select><select id="sl" aria-label="Раздел дня"></select><select id="rp" aria-label="Повторение"><option value="">Не повторять</option><option value="d">Каждый день</option><option value="wd">По будням</option><option value="we">Каждые выходные</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option><option value="y">Каждый год</option><option value="n">Свой интервал…</option><option value="">Не повторять по дням</option></select><div id="rc" class="row" style="display:none"><span class="mu">Повторять каждые</span><input id="rn" type="number" min="1" max="999" value="1" style="width:80px"><select id="ru" style="width:auto"><option value="d" selected>дней</option><option value="w">недель</option><option value="mo">месяцев</option><option value="y">лет</option></select></div></div>
 <input id="wh" type="hidden">
 <input id="ln" type="hidden"><input id="fl" type="file" multiple style="display:none">
 <div id="pend" class="row"></div>
@@ -508,9 +508,9 @@ let catImg=ls.get('catimg',{});
 let plog=ls.get('plog',[]);
 let pvid=ls.get('pvid',{});
 let wsc=ls.get('nap_sync',null),wst=null,wsBusy=false,wsDirty=false;
-function mInit(){['exp','inc'].forEach(k=>{const m=money[k]=money[k]||{};if(!m.cats)m.cats=MD[k].slice();if(!m.rows)m.rows=[];if(!m.gone)m.gone={};if(!m.catGone)m.catGone={};if(!m.catLive)m.catLive={};if(!m.subs)m.subs={}})}mInit();
+function mInit(){['exp','inc'].forEach(k=>{const m=money[k]=money[k]||{};if(!m.cats)m.cats=MD[k].slice();if(!m.rows)m.rows=[];if(!m.gone)m.gone={};if(!m.catGone)m.catGone={};if(!m.catLive)m.catLive={};if(!m.subs)m.subs={};if(!m.subDel)m.subDel={}})}mInit();
 ['Дивиденты','ХЭК','Садик','Марпи'].forEach(c=>{if(!money.inc.cats.includes(c))money.inc.cats.push(c)});
-function mMerge(rm){if(!rm)return;['exp','inc'].forEach(k=>{const a=money[k],b=rm[k];if(!b)return;a.subs=a.subs||{};Object.entries(b.subs||{}).forEach(([c,L])=>{a.subs[c]=[...new Set([...(a.subs[c]||[]),...L])]});Object.entries(b.gone||{}).forEach(([id,ts])=>{a.gone[id]=Math.max(a.gone[id]||0,ts)});const mp={};a.rows.forEach(r=>mp[r.id]=r);(b.rows||[]).forEach(r=>{if(!mp[r.id])mp[r.id]=r});a.rows=Object.values(mp).filter(r=>!a.gone[r.id]);Object.entries(b.catGone||{}).forEach(([k,v])=>{a.catGone[k]=Math.max(a.catGone[k]||0,v)});Object.entries(b.catLive||{}).forEach(([k,v])=>{a.catLive[k]=Math.max(a.catLive[k]||0,v)});a.cats=[...new Set([...a.cats,...(b.cats||[])])].filter(c=>(a.catGone[c]||0)<=(a.catLive[c]||0))})}
+function mMerge(rm){if(!rm)return;['exp','inc'].forEach(k=>{const a=money[k],b=rm[k];if(!b)return;a.subs=a.subs||{};Object.entries(b.subs||{}).forEach(([c,L])=>{a.subs[c]=[...new Set([...(a.subs[c]||[]),...L])]});a.subDel=a.subDel||{};Object.entries(b.subDel||{}).forEach(([k2,v])=>{a.subDel[k2]=Math.max(a.subDel[k2]||0,v)});Object.keys(a.subDel).forEach(k2=>{const i2=k2.indexOf('|'),c2=k2.slice(0,i2),n2=k2.slice(i2+1);if(a.subs&&a.subs[c2])a.subs[c2]=a.subs[c2].filter(x=>x!==n2)});Object.entries(b.gone||{}).forEach(([id,ts])=>{a.gone[id]=Math.max(a.gone[id]||0,ts)});const mp={};a.rows.forEach(r=>mp[r.id]=r);(b.rows||[]).forEach(r=>{if(!mp[r.id])mp[r.id]=r});a.rows=Object.values(mp).filter(r=>!a.gone[r.id]);Object.entries(b.catGone||{}).forEach(([k,v])=>{a.catGone[k]=Math.max(a.catGone[k]||0,v)});Object.entries(b.catLive||{}).forEach(([k,v])=>{a.catLive[k]=Math.max(a.catLive[k]||0,v)});a.cats=[...new Set([...a.cats,...(b.cats||[])])].filter(c=>(a.catGone[c]||0)<=(a.catLive[c]||0))})}
 const nlist=r=>r.notes&&r.notes.length?r.notes:(r.text?[r.text]:[]);
 let view={t:'all',v:''},pend=[],keep=[],drop=[],editId=null,rec=null,tick=null,sdoc=null,dueIds=new Set();
 
@@ -628,7 +628,7 @@ if(v==='__new'){setTimeout(()=>newCatModal(n=>{fillCats(n);icons();render()}),0)
 $('#bs').onclick=()=>{const we=isWE(cal.d);optModal('Раздел дня',[...[1,2,3,4,5].filter(n=>!we||(n!==2&&n!==4)).map(n=>[String(n),SL[n],SI[n]])],String(cal.n),v=>{cal.n=+v;calUI()},we?'<div class="mu" style="margin-top:8px">В субботу и воскресенье доступны утро, день и вечер.</div>':'')};
 $('#br').onclick=()=>{if(!cal.d){toast('Сначала выберите дату (📅)');return}const cur=$('#rp').value,U=[['d','дней'],['w','недель'],['mo','месяцев'],['y','лет']];
 const x=`<div class="row" style="margin-top:10px"><span class="mu">Свой интервал: каждые</span><input id="mrn" type="number" min="1" max="999" value="${+$('#rn').value||1}" style="width:80px"><select id="mru" style="width:auto">${U.map(u=>`<option value="${u[0]}" ${u[0]===$('#ru').value?'selected':''}>${u[1]}</option>`).join('')}</select><button type="button" class="p" id="mra">Применить</button></div>`;
-optModal('Повторение',[['','Не повторять'],['d','Каждый день'],['wd','По будням'],['w','Каждую неделю'],['m','Каждый месяц'],['y','Каждый год']],cur==='n'?'x':cur,v=>{$('#rp').value=v;rcShow();icons()},x);
+optModal('Повторение',[['','Не повторять'],['d','Каждый день'],['wd','По будням'],['we','Каждые выходные'],['w','Каждую неделю'],['m','Каждый месяц'],['y','Каждый год']],cur==='n'?'x':cur,v=>{$('#rp').value=v;rcShow();icons()},x);
 $('#mra').onclick=()=>{$('#rp').value='n';$('#rn').value=Math.max(1,+$('#mrn').value||1);$('#ru').value=$('#mru').value;rcShow();icons();$('#om').classList.remove('open')}};
 
 /* настройки: разделы сворачиваются; адрес и секрет скрипта писем — здесь */
@@ -786,7 +786,7 @@ function media(u){const m=u.split('?')[0].toLowerCase();
 if(/\.(mp3|wav|ogg|m4a|aac)$/.test(m))return`<audio controls preload="none" src="${esc(u)}"></audio>`;
 if(/\.(mp4|webm|mov|m4v|ogv)$/.test(m))return`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`;const e=emb(u);return e?`<button type="button" class="vw" data-v="${esc(e)}" style="margin-top:6px">▶ Смотреть здесь</button>`:''}
 const UT={min:'мин.',h:'ч.',d:'дн.',w:'нед.',mo:'мес.',y:'л.'};
-const repTxt=r=>r.repeat==='n'?`каждые ${r.rn||1} ${UT[r.ru||'d']}`:({d:'каждый день',wd:'по будням',w:'каждую неделю',m:'каждый месяц',y:'каждый год'}[r.repeat]||(String(r.repeat||'').indexOf('wdx:')===0?wdTxt_(r.repeat):'повтор'));
+const repTxt=r=>r.repeat==='n'?`каждые ${r.rn||1} ${UT[r.ru||'d']}`:({d:'каждый день',wd:'по будням',we:'каждые выходные',w:'каждую неделю',m:'каждый месяц',y:'каждый год'}[r.repeat]||(String(r.repeat||'').indexOf('wdx:')===0?wdTxt_(r.repeat):'повтор'));
 const hay=r=>[r.title,r.text,...(r.notes||[]),r.cat||'',...r.tags,...r.links,...r.files.map(f=>f.name)].join(' ').toLowerCase();
 function groupHtml(list,ch){const g={};list.forEach(r=>{const k=r.when?r.when.slice(0,10):'~';(g[k]=g[k]||[]).push(r)});
 const t0=loc(new Date()).slice(0,10),t1=loc(new Date(Date.now()+864e5)).slice(0,10);
@@ -1422,7 +1422,7 @@ const WD_NAMES={1:'Пн',2:'Вт',3:'Ср',4:'Чт',5:'Пт',6:'Сб',0:'Вс'};
 function wdSet_(v){v=String(v||'');return v.indexOf('wdx:')===0?v.slice(4).split(',').map(Number).filter(n=>n>=0&&n<=6):[]}
 function wdEnsure_(v){if(String(v||'').indexOf('wdx:')!==0)return;const sel=$('#rp');if(!sel.querySelector('option[value="'+v+'"]')){const o=document.createElement('option');o.value=v;o.textContent='По дням недели';sel.appendChild(o)}}
 /* первая дата повтора по дням недели: если выбранный день не входит в повтор — ближайший подходящий */
-function wdAlign_(w,rp){if(!w||String(rp||'').indexOf('wdx:')!==0)return w;const set=wdSet_(rp);if(!set.length)return w;const d=new Date(w.slice(0,10)+'T00:00');let g=0;while(!set.includes(d.getDay())&&g<7){d.setDate(d.getDate()+1);g++}return loc(d).slice(0,10)+w.slice(10)}
+function wdAlign_(w,rp){if(!w)return w;if(rp==='we'){const d=new Date(w.slice(0,10)+'T00:00');let g=0;while(d.getDay()!==0&&d.getDay()!==6&&g<7){d.setDate(d.getDate()+1);g++}return loc(d).slice(0,10)+w.slice(10)}if(String(rp||'').indexOf('wdx:')!==0)return w;const set=wdSet_(rp);if(!set.length)return w;const d=new Date(w.slice(0,10)+'T00:00');let g=0;while(!set.includes(d.getDay())&&g<7){d.setDate(d.getDate()+1);g++}return loc(d).slice(0,10)+w.slice(10)}
 /* текст повтора в списке: «каждую неделю: Ср, Вс» */
 function wdTxt_(v){const ns=wdSet_(v).sort((a,b)=>(a===0?7:a)-(b===0?7:b));const nm={1:'Пн',2:'Вт',3:'Ср',4:'Чт',5:'Пт',6:'Сб',0:'Вс'};return ns.length?'каждую неделю: '+ns.map(n=>nm[n]).join(', '):'по дням недели'}
 function wdPaint_(){const set=wdSet_($('#rp').value);document.querySelectorAll('[data-wdk]').forEach(b=>b.classList.toggle('on',set.includes(+b.dataset.wdk)))}
@@ -1436,7 +1436,7 @@ document.addEventListener('click',e=>{
 },true);
 /* дни недели в окне «Повторение» (кнопка 🔁) */
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#wdok')){$('#om').classList.remove('open');icons()}},true);
-function wdInjectRepeat_(){
+function wdInjectRepeat_(){return;
  const body=document.getElementById('omb');if(!body||body.querySelector('.wdrow'))return;
  const row=document.createElement('div');row.className='wdrow';row.style.cssText='justify-content:center;margin:10px 0;flex-wrap:wrap';
  row.innerHTML='<div class="mu" style="width:100%;text-align:center">По дням недели (можно несколько):</div>'+[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'Вс']].map(([n,nm])=>'<button type="button" class="wdb" data-wdk="'+n+'">'+nm+'</button>').join('');
@@ -1562,7 +1562,7 @@ if(t.startsWith('audio'))el.innerHTML=`<audio controls src="${u}"></audio>`;else
 root.querySelectorAll('.vw').forEach(b=>b.onclick=()=>{const n=b.nextElementSibling;if(n&&n.tagName==='IFRAME'){n.remove();return}const f=document.createElement('iframe');f.src=b.dataset.v;f.allow='fullscreen; picture-in-picture';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin-top:6px';b.after(f)});
 }
 
-const step=(w,r)=>{const d=new Date(w),k=r.repeat,n=Math.max(1,+r.rn||1),u0=r.ru||'d',u=(u0==='min'||u0==='h')?'d':u0;if(k==='d')d.setDate(d.getDate()+1);if(k==='wd'){do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6)}if(String(k||'').indexOf('wdx:')===0){const set=wdSet_(k);let g=0;do{d.setDate(d.getDate()+1);g++}while(set.length&&!set.includes(d.getDay())&&g<8)}if(k==='w')d.setDate(d.getDate()+7);if(k==='m')d.setMonth(d.getMonth()+1);if(k==='y')d.setFullYear(d.getFullYear()+1);if(k==='n'){if(u==='min')d.setMinutes(d.getMinutes()+n);if(u==='h')d.setHours(d.getHours()+n);if(u==='d')d.setDate(d.getDate()+n);if(u==='w')d.setDate(d.getDate()+7*n);if(u==='mo')d.setMonth(d.getMonth()+n);if(u==='y')d.setFullYear(d.getFullYear()+n)}return d};
+const step=(w,r)=>{const d=new Date(w),k=r.repeat,n=Math.max(1,+r.rn||1),u0=r.ru||'d',u=(u0==='min'||u0==='h')?'d':u0;if(k==='d')d.setDate(d.getDate()+1);if(k==='wd'){do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6)}if(k==='we'){do{d.setDate(d.getDate()+1)}while(d.getDay()!==0&&d.getDay()!==6)}if(String(k||'').indexOf('wdx:')===0){const set=wdSet_(k);let g=0;do{d.setDate(d.getDate()+1);g++}while(set.length&&!set.includes(d.getDay())&&g<8)}if(k==='w')d.setDate(d.getDate()+7);if(k==='m')d.setMonth(d.getMonth()+1);if(k==='y')d.setFullYear(d.getFullYear()+1);if(k==='n'){if(u==='min')d.setMinutes(d.getMinutes()+n);if(u==='h')d.setHours(d.getHours()+n);if(u==='d')d.setDate(d.getDate()+n);if(u==='w')d.setDate(d.getDate()+7*n);if(u==='mo')d.setMonth(d.getMonth()+n);if(u==='y')d.setFullYear(d.getFullYear()+n)}return d};
 function finish(r){if(r.repeat&&r.when){let d=new Date(r.when);do{d=step(d,r)}while(d.getTime()<=Date.now());if(r.num===2||r.num===4){while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1)}r.when=loc(d);r.done=false;r.fired=false;r.snooze=''}else{r.done=!r.done;r.doneAt=r.done?Date.now():0}r.u=Date.now();dueIds.delete(r.id)}
 async function act(id,a,c){const r=items.find(x=>x.id===id);if(!r)return;
 if(a==='done'){const was=r.done,rep=!!(r.repeat&&r.when&&!r.done),ow=r.when;finish(r);if(rep)r.nd=[];
@@ -1631,7 +1631,7 @@ const pkKey=t=>t.replace(/^[^A-Za-zА-Яа-яЁё0-9]+/,'').split(/[:,]/)[0].tri
 function pkQty(t){let m;if(m=t.match(/(\d+)\s*сек/))return{v:+m[1],u:'s'};if(m=t.match(/(\d+)\s*подход\S*\s*по\s*(\d+)/))return{v:m[1]*m[2],u:'r'};if(m=t.match(/(\d+)\s*раз/g))return{v:m.reduce((a,x)=>a+parseInt(x),0),u:'r'};if(m=t.match(/(\d+)(?:[–-]\d+)?\s*мин/))return{v:+m[1],u:'m'};return null}
 const RPC={d:'каждый день',wd:'по будням',o2:'через день'};
 function ud(d){const[a,b,c]=d.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5}
-function dueOn(c,d){if(c==='wd'){const w=new Date(ud(d)*864e5).getUTCDay();return w>0&&w<6}if(c==='o2')return Math.round(ud(d))%2===0;return true}
+function dueOn(c,d){if(c==='wd'){const w=new Date(ud(d)*864e5).getUTCDay();return w>0&&w<6}if(c==='we'){const w=new Date(ud(d)*864e5).getUTCDay();return w===0||w===6}if(c==='o2')return Math.round(ud(d))%2===0;return true}
 function dueToday(r,i){return dueOn((r.nr||[])[i]||'d',loc(new Date()).slice(0,10))}
 function pdone(r,i){return isPr(r)?plog.some(x=>x.id===r.id+'|'+i+'|'+loc(new Date()).slice(0,10)):!!(r.nd||[])[i]}
 function nxDay(d){return new Date((ud(d)+1)*864e5).toISOString().slice(0,10)}
@@ -1863,6 +1863,20 @@ async function wsCall(body) {
 async function gzipB64_(s){const cs=new CompressionStream('gzip');const w=cs.writable.getWriter();w.write(new TextEncoder().encode(s));w.close();const u=new Uint8Array(await new Response(cs.readable).arrayBuffer());let bin='';for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(bin)}
 async function gunzipB64_(b){const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const ds=new DecompressionStream('gzip');const w=ds.writable.getWriter();w.write(u);w.close();return await new Response(ds.readable).text()}
 let wsAgain = false;
+let wsTxtMsg = '', wsFBusy = false, wsFAgain = false, wsFStatus = '';
+function wsShow() { wsMsg(wsTxtMsg + (wsFStatus ? ' · Фото: ' + wsFStatus : '')); }
+/* фото: отдельная очередь, не блокирует текст */
+async function wsFilesQueue() {
+  if (!wsc) return;
+  if (wsFBusy) { wsFAgain = true; return; }
+  wsFBusy = true;
+  try { wsFStatus = await wsFiles(); }
+  catch (e) { wsFStatus = 'ошибка: ' + e.message; }
+  wsFBusy = false;
+  wsShow();
+  if (wsFAgain) { wsFAgain = false; setTimeout(wsFilesQueue, 1500); }
+}
+
 async function wsSync(manual) {
   if (!wsc) return;
   if (wsBusy) { wsAgain = true; return; }
@@ -1889,12 +1903,14 @@ async function wsSync(manual) {
     }
     sy(1);
     const tm = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-    wsMsg('✓ Синхронизировано в ' + tm);
-    try { const fs = await wsFiles(); wsMsg('✓ Синхронизировано в ' + tm + (fs ? ' · ' + fs : '')); }
-    catch (e) { wsMsg('✓ Дела синхронизированы в ' + tm + '. Файлы: ' + e.message); }
+    wsTxtMsg = '✓ Текст синхронизирован в ' + tm;
+    wsShow();
+    wsFilesQueue();   // фото идут отдельно и не держат текст
   } catch (e) {
     wsDirty = wsDirty || dirty;
-    sy(0); wsMsg(navigator.onLine ? 'Не удалось: ' + e.message : 'Нет интернета. Данные сохранены на устройстве, отправим когда появится связь');
+    sy(0);
+    wsTxtMsg = navigator.onLine ? 'Не удалось: ' + e.message : 'Нет интернета. Данные сохранены на устройстве, отправим когда появится связь';
+    wsShow();
   }
   wsBusy = false;
   if (wsAgain) { wsAgain = false; setTimeout(() => wsSync(), 500); }
@@ -1902,18 +1918,20 @@ async function wsSync(manual) {
 
 async function wsFiles() {
   const refs = new Map(); items.forEach(r => (r.files || []).forEach(f => refs.set(f.id, f)));
-  const L = await wsCall({ act: 'list' }), srv = L.files || {}, LIM = 5; let up = 0, dn = 0, bad = 0, more = false, last = '';
+  const T0 = Date.now(); const L = await wsCall({ act: 'list' }), srv = L.files || {}, LIM = 5; let up = 0, dn = 0, bad = 0, more = false, last = '';
   for (const [id, f] of refs) {
+    if (Date.now() - T0 > 40000) { more = true; break; }
     if (srv[id]) continue; const b = await get(id); if (!b) continue; if (b.size > 8388608) { bad++; last = 'файл больше 8 МБ — удалите его и добавьте снова'; continue; } if (up >= LIM) { more = true; break; }
     try { await wsCall({ act: 'put', id: id, type: f.type || b.type, b64: await toB64(b) }); up++; } catch (e) { bad++; last = e.message; if (/нет ответа|fetch|сети/i.test(e.message)) { more = true; break; } }
   }
   for (const [id, f] of refs) {
+    if (Date.now() - T0 > 40000) { more = true; break; }
     if (!srv[id] || await get(id)) continue; if (dn >= LIM) { more = true; break; }
     try { const res = await wsCall({ act: 'get', id: id }); await put(id, b64ToBlob(res.b64, f.type || res.type)); dn++; } catch (e) { bad++; last = e.message; }
   }
   const now = Date.now() / 1000;
   for (const id in srv) { if (!refs.has(id) && /^f\d{13}/.test(id) && now - srv[id].t > 86400) { try { await wsCall({ act: 'del', id: id }); } catch (e) {} } }
-  if (dn) render(); if (more) setTimeout(() => wsSync(), 1500);
+  if (dn) render(); if (more) setTimeout(wsFilesQueue, 1500);
   const mb = n => Math.round(n / 1048576) + ' МБ', p = [];
   if (up) p.push('↑' + up); if (dn) p.push('↓' + dn); if (bad) p.push('ошибок ' + bad + (last ? ' (' + last + ')' : ''));
   return 'на Диске: ' + mb(L.used || 0) + ' из ' + mb(L.max || 0) + (p.length ? ' · ' + p.join(' ') : '');
@@ -1962,10 +1980,15 @@ $('#mok').onclick=mAdd;$('#mc').onchange=()=>{$('#msr').innerHTML=mSubHtml_($('#
 function mAdd(){const k=mTab,a=parseFloat(String($('#ma').value).replace(/\s/g,'').replace(',','.')),c=$('#mc').value,d=$('#md').value||loc(new Date()).slice(0,10);
 if(!(a>0)){$('#ma').focus();return}if(!c){toast('Выберите категорию');return}
 const sb=$('#msub'),s=sb?sb.value:'';money[k].rows.push({id:'m'+Date.now(),c,a,d,u:Date.now(),...(s?{s}:{})});save();$('#ma').value='';mList();toast('Записано: '+fmt(a)+' · '+c)}
-function mSubHtml_(c,sel){if(!c)return '';const subs=(money[mTab].subs||{})[c]||[];return (subs.length?`<select id="msub" aria-label="Подкатегория" style="flex:1;min-width:0"><option value="">Без подкатегории</option>${subs.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('')}</select>`:'')+`<button type="button" class="p" id="msadd">＋ подкатегория</button>`}
-function mSubNew_(c){if(!c){toast('Сначала выберите категорию');return}winModal('Новая подкатегория: '+c,'<input id="msn" placeholder="Название подкатегории"><div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="p" id="msk">Добавить</button></div>');const go=()=>{const n=$('#msn').value.trim();if(!n)return;const m=money[mTab];m.subs=m.subs||{};const L=m.subs[c]=m.subs[c]||[];if(!L.some(x=>x.toLowerCase()===n.toLowerCase()))L.push(n);save();$('#om').classList.remove('open');const mc=$('#mc');if(mc&&mc.value===c&&$('#msr'))$('#msr').innerHTML=mSubHtml_(c,n);mList()};$('#msk').onclick=go;$('#msn').onkeydown=e=>{if(e.key==='Enter')go()};$('#msn').focus()}
+function mSubHtml_(c,sel){if(!c||mTab!=='exp')return '';const subs=(money[mTab].subs||{})[c]||[];return (subs.length?`<select id="msub" aria-label="Подкатегория" style="flex:1;min-width:0"><option value="">Без подкатегории</option>${subs.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('')}</select>`:'')+`<button type="button" class="p" id="msadd">＋ подкатегория</button>`}
+function mSubNew_(c){if(!c){toast('Сначала выберите категорию');return}winModal('Новая подкатегория: '+c,'<input id="msn" placeholder="Название подкатегории"><div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="p" id="msk">Добавить</button></div>');const go=()=>{const n=$('#msn').value.trim();if(!n)return;const m=money[mTab];m.subs=m.subs||{};const L=m.subs[c]=m.subs[c]||[];if(!L.some(x=>x.toLowerCase()===n.toLowerCase()))L.push(n);if(m.subDel)delete m.subDel[c+'|'+n];save();$('#om').classList.remove('open');const mc=$('#mc');if(mc&&mc.value===c&&$('#msr'))$('#msr').innerHTML=mSubHtml_(c,n);mList()};$('#msk').onclick=go;$('#msn').onkeydown=e=>{if(e.key==='Enter')go()};$('#msn').focus()}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#msadd'))mSubNew_($('#mc')?$('#mc').value:'')});
-function mSubsList_(c,R0){const SL=(money[mTab].subs||{})[c]||[];const sumOf=f=>R0.filter(r=>r.c===c&&f(r)).reduce((s,r)=>s+r.a,0);let h='';if(SL.length){h=SL.map(x=>`<div class="mer"><span>${esc(x)}</span><span class="mea">${fmt(sumOf(r=>r.s===x))}</span></div>`).join('')+`<div class="mer"><span class="mu">Без подкатегории</span><span class="mea">${fmt(sumOf(r=>!r.s||!SL.includes(r.s)))}</span></div>`}return h+`<button type="button" class="mlink" data-addsub="${esc(c)}" style="width:auto;margin:6px 0 4px 34px;padding:6px 12px">＋ Подкатегория</button>`}
+function mSubsList_(c){if(mTab!=='exp')return '';const SL=(money[mTab].subs||{})[c]||[];return `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px 34px">${SL.map(x=>`<span style="background:#f1f5f9;border-radius:999px;padding:3px 10px;font-size:13px">${esc(x)} <button type="button" class="x" data-dsubc="${esc(c)}" data-dsubn="${esc(x)}" aria-label="Удалить подкатегорию">✕</button></span>`).join('')}<button type="button" class="mlink" data-addsub="${esc(c)}" style="width:auto;margin:0;padding:6px 12px">＋ Подкатегория</button></div>`}
+function mSubDel_(c,n){if(!confirm('Удалить подкатегорию «'+n+'»? Записи останутся в категории «'+c+'» без подкатегории.'))return;const m=money[mTab];m.subs[c]=(m.subs[c]||[]).filter(x=>x!==n);m.subDel=m.subDel||{};m.subDel[c+'|'+n]=Date.now();m.rows.forEach(r=>{if(r.c===c&&r.s===n){delete r.s;r.u=Date.now()}});save();mList();if($('#msr')&&$('#mc')&&$('#mc').value===c)$('#msr').innerHTML=mSubHtml_(c)}
+function rowHtml_(r){return `<div class="mer"><span class="mu">${shD(r.d)}</span><span class="mea">${fmt(r.a)}</span><button type="button" class="x" data-md="${r.id}" aria-label="Удалить запись">✕</button></div>`}
+function mBody_(k,c,ym,LM){const SL=(money[k].subs||{})[c]||[];if(k!=='exp'||!SL.length)return LM.map(rowHtml_).join('');
+ const grp=(t,list)=>`<div style="display:flex;justify-content:space-between;font-weight:600;padding:8px 0 2px;margin-top:4px;border-top:1px solid #eee"><span>${esc(t)}</span><b>${fmt(list.reduce((q,r)=>q+r.a,0))}</b></div>`+list.map(rowHtml_).join('');
+ return SL.map(x=>grp(x,LM.filter(r=>r.s===x))).join('')+grp('Без подкатегории',LM.filter(r=>!r.s||!SL.includes(r.s)));}
 function mDel(id){const m=money[mTab],i=m.rows.findIndex(r=>r.id===id);if(i<0)return;const r=m.rows.splice(i,1)[0];m.gone[id]=Date.now();save();mList();
 toastA('Запись удалена','Отменить',()=>{m.rows.push(r);delete m.gone[id];save();mList()},7000)}
 /* раздел «Деньги»: таблица остатков (банки, наличка, биржа, долги, динамика) и таблица доходов по категориям */
@@ -2009,16 +2032,16 @@ document.addEventListener('click',e=>{
 function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();return}renderMoneyTables();const k=mTab,m=money[k],RA=m.rows,R0=RA.filter(r=>r.d.slice(0,7)===loc(new Date()).slice(0,7)),sum=a=>a.reduce((s,r)=>s+r.a,0),mk=r=>r.d.slice(0,7),ml=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4),op=key=>mOpen[k+key]?' open':'';
 const cs=[...m.cats,...[...new Set(RA.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
 let h=`<div class="msum"><span>${k==='exp'?'Всего расходов':'Всего доходов'}</span><b>${fmt(sum(R0))}</b></div>`;
-h+=cs.map(c=>{const L=R0.filter(r=>r.c===c),yms=[...new Set(RA.filter(r=>r.c===c).map(mk))].sort().reverse();
-return `<details class="mc" data-k="c:${esc(c)}"${op('c:'+c)}><summary><span>${esc(c)}</span><b>${fmt(sum(L))}</b></summary>`+mSubsList_(c,R0)+(yms.length?yms.map(ym=>{const LM=RA.filter(r=>r.c===c&&mk(r)===ym).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1));
-return `<details class="mm" data-k="c:${esc(c)}|${ym}"${op('c:'+c+'|'+ym)}><summary><span>${ml(ym)}</span><b>${fmt(sum(LM))}</b></summary>${LM.map(r=>`<div class="mer"><span class="mu">${shD(r.d)}${r.s?' · '+esc(r.s):''}</span><span class="mea">${fmt(r.a)}</span><button type="button" class="x" data-md="${r.id}" aria-label="Удалить запись">✕</button></div>`).join('')}</details>`}).join(''):`<div class="mu mem">Пока нет записей</div>`)
+h+=cs.map(c=>{const L=R0.filter(r=>r.c===c),yms=[...new Set([...RA.filter(r=>r.c===c).map(mk),...(k==='exp'?[loc(new Date()).slice(0,7)]:[])])].sort().reverse();
+return `<details class="mc" data-k="c:${esc(c)}"${op('c:'+c)}><summary><span>${esc(c)}</span><b>${fmt(sum(L))}</b></summary>`+mSubsList_(c)+(yms.length?yms.map(ym=>{const LM=RA.filter(r=>r.c===c&&mk(r)===ym).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1));
+return `<details class="mm" data-k="c:${esc(c)}|${ym}"${op('c:'+c+'|'+ym)}><summary><span>${ml(ym)}</span><b>${fmt(sum(LM))}</b></summary>${mBody_(k,c,ym,LM)}</details>`}).join(''):`<div class="mu mem">Пока нет записей</div>`)
 +`</details>`}).join('');
 const ya=[...new Set(RA.map(mk))].sort().reverse();
 if(ya.length)h+=`<details class="mc" data-k="tot"${op('tot')}><summary><span>Итого по месяцам</span><b></b></summary>${ya.map(ym=>`<div class="mer"><span>${ml(ym)}</span><span class="mea">${fmt(sum(RA.filter(r=>mk(r)===ym)))}</span></div>`).join('')}</details>`;
 h+=`<button type="button" class="mlink" id="mac">＋ Добавить категорию</button>`;
 const L=$('#mls');L.innerHTML=h;
 L.querySelectorAll('details').forEach(d=>{d.open=!!mOpen[k+d.dataset.k];d.ontoggle=()=>{mOpen[k+d.dataset.k]=d.open}});
-L.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>mDel(b.dataset.md));L.querySelectorAll('[data-addsub]').forEach(b=>b.onclick=()=>mSubNew_(b.dataset.addsub));
+L.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>mDel(b.dataset.md));L.querySelectorAll('[data-addsub]').forEach(b=>b.onclick=()=>mSubNew_(b.dataset.addsub));L.querySelectorAll('[data-dsubn]').forEach(b=>b.onclick=()=>mSubDel_(b.dataset.dsubc,b.dataset.dsubn));
 L.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{const c=b.dataset.dc,n=m.rows.filter(r=>r.c===c).length;if(!confirm('Удалить категорию «'+c+'»'+(n?' и все её записи ('+n+')':'')+'?'))return;m.rows.forEach(r=>{if(r.c===c)m.gone[r.id]=Date.now()});m.rows=m.rows.filter(r=>r.c!==c);m.cats=m.cats.filter(x=>x!==c);m.catGone[c]=Date.now();save();mForm();mList()});
 $('#mac').onclick=()=>{winModal(k==='exp'?'Новая категория расхода':'Новая категория дохода','<input id="mnc" placeholder="Название категории"><div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="p" id="mnk">Добавить</button></div>');
 const go=()=>{const n=$('#mnc').value.trim();if(!n)return;if(!m.cats.some(c=>c.toLowerCase()===n.toLowerCase())){m.cats.push(n);m.catLive[n]=Date.now();save()}$('#om').classList.remove('open');mForm(n);mList()};

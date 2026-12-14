@@ -56,6 +56,15 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .stsub{font-size:13px;color:var(--muted);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.3px}
 .stsum{font-size:14px;color:var(--muted)}
 .stfoot{margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#courseInfo{margin:10px 16px 0;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #e5e7eb;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.crow1{display:flex;gap:6px}
+.cstep{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #cbd5e1;color:#64748b;font-size:13px}
+.cstep.done{background:#16a34a;border-color:#16a34a;color:#fff}
+.cstep.now{background:#2563eb;border-color:#2563eb;color:#fff}
+.cnote{color:#334155}
+.cbtn{font:inherit;font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer}
+.sblk{margin:8px 0;border:1px solid #e5e7eb;border-radius:10px;padding:8px 12px;background:#fff}
+.sblk>summary{cursor:pointer;font-size:14px;padding:4px 0}
 </style>
 </head>
 <body>
@@ -78,6 +87,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 </header>
 
 <main id="app">
+  <div id="courseInfo"></div>
   <div id="textPanel"></div>
   <div id="kbPanel">
     <div id="kbHead">
@@ -97,10 +107,10 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 </div>
 <div id="result" class="overlay" hidden>
   <div class="card">
-    <h2>Урок пройден!</h2>
+    <h2 id="resTitle">Урок пройден!</h2>
     <p id="resText"></p>
     <button id="btnRepeat">Повторить</button>
-    <button id="btnNext" class="primary">Следующий урок</button>
+    <button id="btnNext" class="primary" hidden>Следующий урок</button>
   </div>
 </div>
 
@@ -173,15 +183,6 @@ const LAYOUTS = {
     ]
   }
 };
-
-/* ===== Состояние ===== */
-let lang = 'ru', lessonIdx = 0, text = '', pos = 0, correct = 0, errors = 0;
-let started = false, finished = false, t0 = 0, timerId = null, flashBad = false;
-let KEYMAP = new Map(), allEls = [], shiftEls = {};
-
-const $ = id => document.getElementById(id);
-const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
 
 // Буквы урока накапливаются: в уроке N есть все буквы уроков 1..N
 function keysForLesson(l, i) {
@@ -307,17 +308,91 @@ function flashKey(key) {
   setTimeout(() => info.el.classList.remove('pressed'), 120);
 }
 
-/* ===== Логика урока ===== */
+/* ===== Состояние ===== */
+let lang = 'ru', lessonIdx = 0, text = '', pos = 0, correct = 0, errors = 0;
+let started = false, finished = false, t0 = 0, timerId = null, flashBad = false;
+let kbStartHidden = false, kbChanged = false;
+let KEYMAP = new Map(), allEls = [], shiftEls = {};
+let cfgNow = null;
+
+const $ = id => document.getElementById(id);
+const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/* ===== Курс: 12 уроков. После каждого урока (начиная со 2-го) — повторение всех пройденных ===== */
+const PASS_SEC = 60;
+const COURSE = [];
+for (let k = 0; k < 12; k++) {
+  COURSE.push({kind: 'lesson', idx: k, title: LAYOUTS.ru.lessons[k].name});
+  if (k >= 1) COURSE.push({kind: 'review', idx: k, title: 'Повторение: уроки 1–' + (k + 1)});
+}
+const COURSE_KEY = 'kbCourse12', STAT_KEY = 'kbStats12';
+let stage = (() => { try { return +JSON.parse(localStorage.getItem(COURSE_KEY) || '0') || 0; } catch (e) { return 0; } })();
+function courseSave() { try { localStorage.setItem(COURSE_KEY, JSON.stringify(stage)); } catch (e) {} }
+function courseDone() { return stage >= COURSE.length; }
+function isKbHidden() { return $('kbPanel').classList.contains('folded'); }
+
+/* Повторение: случайные группы из букв всех пройденных уроков (включая символы и заглавные, если уже пройдены) */
+function genReview(k) {
+  let pool = '';
+  for (let j = 0; j <= k; j++) {
+    const L = LAYOUTS.ru.lessons[j];
+    if (L.add) pool += L.add;
+    if (L.pool) pool += L.pool;
+  }
+  const caps = k >= 8, extra = k >= 8 ? '.,' : '';
+  const groups = [];
+  for (let g = 0; g < 25; g++) {
+    let w = '';
+    for (let c = 0; c < 4; c++) w += rnd(pool);
+    if (caps && Math.random() < 0.4) {
+      const idx = Math.floor(Math.random() * 4);
+      w = w.slice(0, idx) + w[idx].toUpperCase() + w.slice(idx + 1);
+    }
+    if (extra && Math.random() < 0.5) w = w.slice(0, 3) + rnd(extra);
+    groups.push(w);
+  }
+  return groups.join(' ');
+}
+function cfgText(cfg) {
+  if (cfg.kind === 'review') return genReview(cfg.idx);
+  return genText('ru', cfg.idx);
+}
+
+/* Пройдено только по условиям: без ошибок, не дольше минуты, клавиатура скрыта весь этап */
+function reasonsOf(sec, err) {
+  const r = [];
+  if (err > 0) r.push(`ошибок: ${err} (нужно 0)`);
+  if (sec > PASS_SEC) r.push(`время ${fmt(sec)} (нужно не больше минуты)`);
+  if (!kbStartHidden) r.push('клавиатура была на экране (нужно скрыть)');
+  if (kbChanged) r.push('клавиатуру меняли во время попытки');
+  return r;
+}
+
+/* ===== Статистика ===== */
+function statsLoad() { try { return JSON.parse(localStorage.getItem(STAT_KEY) || '[]'); } catch (e) { return []; } }
+function statsSave(a) { try { localStorage.setItem(STAT_KEY, JSON.stringify(a)); } catch (e) {} }
+const fmtDT = t => { const d = new Date(t); return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit', second: '2-digit'}); };
+
+/* ===== Попытка ===== */
+function currentCfg() {
+  if (lang === 'ru' && !courseDone()) return Object.assign({stage}, COURSE[stage]);
+  return {kind: 'free', idx: lessonIdx, stage: -1, title: LAYOUTS[lang].lessons[lessonIdx].name};
+}
+
 function newText() {
   clearInterval(timerId);
   started = false; finished = false;
   pos = 0; correct = 0; errors = 0;
-  text = genText(lang, lessonIdx);
+  kbStartHidden = isKbHidden(); kbChanged = false;
+  cfgNow = currentCfg();
+  text = cfgText(cfgNow.kind === 'free' ? {kind: 'lesson', idx: cfgNow.idx} : cfgNow);
   $('result').hidden = true;
-  $('btnNext').hidden = lessonIdx >= LAYOUTS[lang].lessons.length - 1;
   render();
   updateStats();
   updateNext();
+  renderCourse();
 }
 
 function finish() {
@@ -327,19 +402,65 @@ function finish() {
   const sec = Math.max((Date.now() - t0) / 1000, 1);
   const total = correct + errors;
   const acc = total ? Math.round(correct / total * 100) : 100;
-  statsSave([...statsLoad(), {t: Date.now(), lang, li: lessonIdx, sec: +sec.toFixed(1), speed: +(correct / sec).toFixed(2), err: errors, acc}]);
+  const inCourse = cfgNow.stage >= 0;
+  const reasons = inCourse ? reasonsOf(sec, errors) : [];
+  const pass = inCourse ? reasons.length === 0 : null;
+  // Каждая попытка курса записывается: и пройденная, и нет
+  if (inCourse) {
+    statsSave([...statsLoad(), {
+      t: Date.now(), stage: cfgNow.stage, title: cfgNow.title,
+      sec: +sec.toFixed(1), speed: +(correct / sec).toFixed(2), err: errors, acc,
+      kb: kbStartHidden ? 'скрыта' : 'показана', mixed: kbChanged, pass
+    }]);
+  }
+  let head, btn, action;
+  if (inCourse && pass) {
+    head = 'Этап пройден';
+    if (cfgNow.stage + 1 >= COURSE.length) { btn = 'Курс пройден'; action = 'finish'; }
+    else { btn = 'Следующий этап'; action = 'next'; }
+  } else if (inCourse) {
+    head = 'Не пройдено';
+    btn = 'Повторить попытку'; action = 'retry';
+  } else {
+    head = 'Попытка окончена';
+    btn = 'Повторить'; action = 'retry';
+  }
+  $('resTitle').textContent = head;
   $('resText').innerHTML =
-    `Время: <b>${fmt(sec)}</b><br>Скорость: <b>${(correct / sec).toFixed(2)}</b> знаков/сек<br>` +
-    `Ошибок: <b>${errors}</b><br>Точность: <b>${acc}%</b>`;
+    `<b>${esc(cfgNow.title)}</b><br>` +
+    `Время: <b>${fmt(sec)}</b> · Скорость: <b>${(correct / sec).toFixed(2)}</b> знаков/сек<br>` +
+    `Ошибок: <b>${errors}</b> · Точность: <b>${acc}%</b> · Клавиатура: <b>${kbStartHidden ? 'скрыта' : 'показана'}</b>` +
+    (inCourse && !pass ? `<br><br>Нужно выполнить: ${reasons.join('; ')}.` : '');
+  $('btnRepeat').textContent = btn;
+  $('btnRepeat').dataset.action = action;
   $('result').hidden = false;
   updateNext();
-  render();
+  renderCourse();
 }
 
+function onResultAction() {
+  const a = $('btnRepeat').dataset.action;
+  if (a === 'next') { stage = Math.min(stage + 1, COURSE.length); courseSave(); }
+  if (a === 'finish') { stage = COURSE.length; courseSave(); }
+  newText();
+}
+
+function renderCourse() {
+  const box = $('courseInfo');
+  if (lang !== 'ru') { box.innerHTML = '<span class="cnote">Английская раскладка — свободная практика, в курс и статистику не входит.</span>'; return; }
+  if (courseDone()) { box.innerHTML = '<span class="cnote"><b>Все 12 уроков и повторения пройдены.</b></span> <button class="cbtn" id="cReset">Начать курс заново</button>'; return; }
+  const c = COURSE[stage];
+  box.innerHTML = `<span class="cnote"><b>Этап ${stage + 1} из ${COURSE.length}: ${esc(c.title)}</b><br>` +
+    `Пройдено, когда: без ошибок, не дольше ${PASS_SEC} сек, клавиатура скрыта весь этап.</span> ` +
+    `<button class="cbtn" id="cReset">Сбросить курс</button>`;
+}
+
+/* ===== Раскладка ===== */
 function setLang(l) {
   lang = l;
   lessonIdx = 0;
   document.querySelectorAll('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  $('lessonSel').hidden = l === 'ru';
   buildLessons();
   buildKeyboard();
   newText();
@@ -352,6 +473,8 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ') e.preventDefault();
   if (!started) {
     started = true;
+    kbStartHidden = isKbHidden();   // клавиатура учитывается на момент первого нажатия
+    kbChanged = false;
     t0 = Date.now();
     timerId = setInterval(updateStats, 200);
   }
@@ -373,67 +496,49 @@ document.addEventListener('keydown', e => {
 /* ===== Кнопки ===== */
 document.querySelectorAll('#langSeg button').forEach(b =>
   b.addEventListener('click', () => { document.activeElement.blur(); setLang(b.dataset.lang); }));
-
-$('lessonSel').addEventListener('change', e => {
-  lessonIdx = +e.target.value;
-  e.target.blur();
-  newText();
-});
-
+$('lessonSel').addEventListener('change', e => { lessonIdx = +e.target.value; e.target.blur(); newText(); });
 $('btnNew').addEventListener('click', () => { document.activeElement.blur(); newText(); });
-$('btnRepeat').addEventListener('click', newText);
-$('btnNext').addEventListener('click', () => {
-  lessonIdx = Math.min(lessonIdx + 1, LAYOUTS[lang].lessons.length - 1);
-  buildLessons();
-  newText();
+$('btnRepeat').addEventListener('click', onResultAction);
+$('courseInfo').addEventListener('click', e => {
+  if (e.target.id === 'cReset') {
+    if (!confirm('Начать курс заново с первого урока?')) return;
+    stage = 0; courseSave(); newText();
+  }
 });
-
 $('toggleKb').addEventListener('click', () => {
+  if (started && !finished) kbChanged = true;
   const folded = $('kbPanel').classList.toggle('folded');
   $('toggleKb').textContent = folded ? 'Показать клавиатуру ▲' : 'Свернуть клавиатуру ▼';
 });
 
-/* ===== Статистика (хранится в браузере этого устройства) ===== */
-const STAT_KEY = 'kbStats';
-function statsLoad() { try { return JSON.parse(localStorage.getItem(STAT_KEY) || '[]'); } catch (e) { return []; } }
-function statsSave(a) { try { localStorage.setItem(STAT_KEY, JSON.stringify(a)); } catch (e) {} }
-const fmtDT = t => { const d = new Date(t); return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'}); };
-const avgOf = a => a.reduce((s, x) => s + x, 0) / a.length;
-const max2 = a => Math.max(...a).toFixed(2);
-
+/* ===== Статистика: блоки по этапам, внутри — каждая попытка ===== */
 function statsHtml() {
   const A = statsLoad();
-  let t = '<div class="stsub">По урокам</div><table class="stt"><tr><th>Язык</th><th>Урок</th><th class="n">Попыток</th><th class="n">Лучшая скорость</th><th class="n">Средняя скорость</th><th class="n">Среднее время</th><th class="n">Лучшая точность</th><th class="n">Ошибок (последний раз)</th><th>Последний раз</th></tr>';
-  ['ru', 'en'].forEach(l => LAYOUTS[l].lessons.forEach((L, i) => {
-    const R = A.filter(x => x.lang === l && x.li === i);
-    if (!R.length) {
-      t += `<tr class="dim"><td>${l.toUpperCase()}</td><td>${L.name}</td><td class="n">0</td><td class="n" colspan="6">ещё не пройден</td></tr>`;
-      return;
+  let t = '';
+  COURSE.forEach((c, i) => {
+    const R = A.filter(x => x.stage === i);
+    const ok = R.filter(x => x.pass === true).length;
+    const open = i === stage && !courseDone() ? ' open' : '';
+    t += `<details class="sblk"${open}><summary><b>${esc(c.title)}</b> — попыток: ${R.length}, пройдено: ${ok}</summary>`;
+    if (!R.length) t += '<p class="stsum">Попыток пока нет.</p>';
+    else {
+      t += '<table class="stt"><tr><th class="n">№</th><th>Дата и время</th><th class="n">Ошибок</th><th class="n">Время печати</th><th class="n">Знаков/сек</th><th class="n">Точность</th><th>Клавиатура</th><th>Результат</th></tr>';
+      R.forEach((x, j) => {
+        t += `<tr><td class="n">${j + 1}</td><td>${fmtDT(x.t)}</td><td class="n">${x.err}</td><td class="n">${fmt(x.sec)}</td><td class="n">${x.speed.toFixed(2)}</td><td class="n">${x.acc}%</td><td>${x.kb}${x.mixed ? ' (меняли)' : ''}</td><td>${x.pass ? 'пройдено' : 'не пройдено'}</td></tr>`;
+      });
+      t += '</table>';
     }
-    const last = R[R.length - 1];
-    t += `<tr><td>${l.toUpperCase()}</td><td>${L.name}</td><td class="n">${R.length}</td>` +
-      `<td class="n">${max2(R.map(x => x.speed))}</td><td class="n">${avgOf(R.map(x => x.speed)).toFixed(2)}</td>` +
-      `<td class="n">${fmt(avgOf(R.map(x => x.sec)))}</td><td class="n">${Math.max(...R.map(x => x.acc))}%</td>` +
-      `<td class="n">${last.err}</td><td>${fmtDT(last.t)}</td></tr>`;
-  }));
-  t += '</table>';
-  if (A.length) {
-    t += '<div class="stsub">Все попытки (новые сверху)</div><table class="stt"><tr><th>Дата и время</th><th>Язык</th><th>Урок</th><th class="n">Время</th><th class="n">Знаков/сек</th><th class="n">Ошибок</th><th class="n">Точность</th></tr>';
-    A.slice().reverse().forEach(x => {
-      const name = (LAYOUTS[x.lang].lessons[x.li] || {name: '—'}).name.split(':')[0];
-      t += `<tr><td>${fmtDT(x.t)}</td><td>${x.lang.toUpperCase()}</td><td>${name}</td><td class="n">${fmt(x.sec)}</td><td class="n">${x.speed.toFixed(2)}</td><td class="n">${x.err}</td><td class="n">${x.acc}%</td></tr>`;
-    });
-    t += '</table>';
-  }
-  $('statsSum').textContent = A.length ? `Всего попыток: ${A.length} · общее время: ${fmt(A.reduce((s, x) => s + x.sec, 0))}` : 'Пока нет пройденных уроков';
-  return A.length ? t : '<p class="stsum">Пройдите урок до конца — результат появится здесь.</p>';
+    t += '</details>';
+  });
+  $('statsSum').textContent = A.length ? `Всего попыток: ${A.length} · пройдено этапов: ${new Set(A.filter(x => x.pass === true).map(x => x.stage)).size} из ${COURSE.length}` : 'Пока нет попыток';
+  return t;
 }
 function openStats() { $('statsBody').innerHTML = '<div class="stwrap">' + statsHtml() + '</div>'; $('stats').hidden = false; }
 $('btnStats').addEventListener('click', () => { document.activeElement.blur(); openStats(); });
 $('statsX').addEventListener('click', () => { $('stats').hidden = true; });
 $('stats').addEventListener('click', e => { if (e.target.id === 'stats') $('stats').hidden = true; });
 $('statsClr').addEventListener('click', () => {
-  if (!confirm('Удалить всю статистику по урокам на этом устройстве?')) return;
+  if (!confirm('Удалить всю статистику по курсу на этом устройстве?')) return;
   statsSave([]); openStats();
 });
 
@@ -449,6 +554,7 @@ if (!trainerOn) {
   buildLegend();
   buildLessons();
   buildKeyboard();
+  $('lessonSel').hidden = true;
   newText();
 }
 </script>
