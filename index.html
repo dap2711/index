@@ -449,6 +449,10 @@ html:not(.touch) .advl{display:inline-flex}
 .lg.skip{background:#D3D1C7;border-color:transparent}
 .tgnotes{margin-top:16px}
 .tgnotes textarea{width:100%;min-height:120px;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.5;padding:10px;border:0.5px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx)}
+.nicon{width:38px;height:38px;border-radius:50%;padding:0;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.nsave{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
+.nbottom{display:flex;gap:14px;justify-content:center;align-items:center;margin:10px 0 12px}
+.nbottom .nicon{width:44px;height:44px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"></head>
 <body>
@@ -826,7 +830,7 @@ sr.onend=()=>{if(srOn){try{sr.start()}catch(x){}}else dictUI()};
 srOn=true;try{sr.start()}catch(x){}dictUI()}
 function dictStop(){srOn=false;if(sr){try{sr.stop()}catch(x){}}sr=null;if(srT)srT.value=srT.value.trim();dictUI()}
 function renderNotes(el,notes,nd,nr){if(!notes.length)notes=[''];nd=nd||[];nr=nr||[];
-el.innerHTML=notes.map((t,i)=>`<div class="nrow" data-d="${nd[i]?1:0}"><span class="nn">${i+1}</span><textarea class="nt" placeholder="${i?'Ещё заметка':'Заметка'}">${esc(t)}</textarea><span class="nmv"><button type="button" class="nup" aria-label="Выше" title="Выше">▲</button><button type="button" class="ndn" aria-label="Ниже" title="Ниже">▼</button></span><button type="button" class="ndict" title="Диктовать" aria-label="Диктовать">🗣</button></div>`).join('')+'<div class="nbar"><button type="button" class="nadd" title="Добавить заметку" aria-label="Добавить заметку">＋ Ещё заметка</button><button type="button" class="nline" title="Линия между подзадачами" aria-label="Линия">➖ Линия</button></div>';
+el.innerHTML=notes.map((t,i)=>`<div class="nrow" data-d="${nd[i]?1:0}"><span class="nn">${i+1}</span><textarea class="nt" placeholder="${i?'Ещё заметка':'Заметка'}">${esc(t)}</textarea><span class="nmv"><button type="button" class="nup" aria-label="Выше" title="Выше">▲</button><button type="button" class="ndn" aria-label="Ниже" title="Ниже">▼</button></span><button type="button" class="ndict" title="Диктовать" aria-label="Диктовать">🗣</button></div>`).join('')+(el.closest&&el.closest('#rs')?'<div class="nbottom"><button type="button" class="nadd nicon" title="Добавить подзадачу" aria-label="Добавить подзадачу">＋</button><button type="button" class="nsave nicon" title="Сохранить напоминание" aria-label="Сохранить напоминание">✓</button></div>':'<div class="nbar"><button type="button" class="nadd" title="Добавить заметку" aria-label="Добавить заметку">＋ Ещё заметка</button><button type="button" class="nline" title="Линия между подзадачами" aria-label="Линия">➖ Линия</button></div>');
 const cur=()=>[...el.querySelectorAll('.nrow')].map(r=>({t:r.querySelector('.nt').value,d:r.dataset.d==='1'?1:0,p:(r.querySelector('.nrp')||{value:'d'}).value})),redo=a=>renderNotes(el,a.map(x=>x.t),a.map(x=>x.d),a.map(x=>x.p));
 el.querySelectorAll('.nrow').forEach((r,i)=>{const b=r.querySelector('.ndict'),t=r.querySelector('.nt');b._t=t;if(!SR)b.style.display='none';b.onclick=()=>{if(srOn&&srT===t)dictStop();else dictStart(t)};
 const mv=d=>{dictStop();const a=cur(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];redo(a)};r.querySelector('.nup').onclick=()=>mv(-1);r.querySelector('.ndn').onclick=()=>mv(1)});
@@ -996,6 +1000,8 @@ function adviceDrop(id){
    return fetch(sc.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pass:sc.p,act:'put',id:'advice-data',type:'application/json',b64:advU8_(JSON.stringify(m))})});
   }).catch(()=>{});
 }
+/* зелёная ✓ внизу формы напоминания — то же, что «Сохранить напоминание» вверху */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#rs .nsave')){e.preventDefault();$('#ad').click()}},true);
 /* линия-разделитель между подзадачами: строка «---» */
 document.addEventListener('click',e=>{
  if(!(e.target.closest&&e.target.closest('.nline')))return;
@@ -1208,7 +1214,7 @@ function menuExtraInit_(f){
 /* кнопки «＋» и «➖» в шапке формы: вызывают те же действия, что были внизу заметок */
 document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('#nadd0');if(!b)return;
- e.preventDefault();const x=document.querySelector('.nbar .nadd');if(x)x.click();
+ e.preventDefault();const x=document.querySelector('.nbar .nadd')||document.querySelector('.nbottom .nadd');if(x)x.click();
 },true);
 /* питание: что съели по дням; ИИ разбирает текст, суммы считает приложение по списку продуктов */
 let nutDate_=loc(new Date()).slice(0,10);
