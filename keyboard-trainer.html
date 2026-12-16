@@ -522,9 +522,9 @@ function statsHtml() {
     t += `<details class="sblk"${open}><summary><b>${esc(c.title)}</b> — попыток: ${R.length}, пройдено: ${ok}</summary>`;
     if (!R.length) t += '<p class="stsum">Попыток пока нет.</p>';
     else {
-      t += '<table class="stt"><tr><th class="n">№</th><th>Дата и время</th><th class="n">Ошибок</th><th class="n">Время печати</th><th class="n">Знаков/сек</th><th class="n">Точность</th><th>Клавиатура</th><th>Результат</th></tr>';
+      t += '<table class="stt"><tr><th class="n">№</th><th>Дата и время</th><th class="n">Ошибок</th><th class="n">Время печати</th><th>Клавиатура</th><th>Результат</th></tr>';
       R.forEach((x, j) => {
-        t += `<tr><td class="n">${j + 1}</td><td>${fmtDT(x.t)}</td><td class="n">${x.err}</td><td class="n">${fmt(x.sec)}</td><td class="n">${x.speed.toFixed(2)}</td><td class="n">${x.acc}%</td><td>${x.kb}${x.mixed ? ' (меняли)' : ''}</td><td>${x.pass ? 'пройдено' : 'не пройдено'}</td></tr>`;
+        t += `<tr><td class="n">${j + 1}</td><td>${fmtDT(x.t)}</td><td class="n">${x.err}</td><td class="n">${fmt(x.sec)}</td><td>${x.kb}${x.mixed ? ' (меняли)' : ''}</td><td>${x.pass ? 'пройдено' : 'не пройдено'}</td></tr>`;
       });
       t += '</table>';
     }

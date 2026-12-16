@@ -453,8 +453,10 @@ html:not(.touch) .advl{display:inline-flex}
 .nsave{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
 .nbottom{display:flex;gap:14px;justify-content:center;align-items:center;margin:10px 0 12px}
 .nbottom .nicon{width:44px;height:44px}
+.md a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
 </style>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"></head>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+</head>
 <body>
 <div class="app">
 <main>
@@ -467,12 +469,12 @@ html:not(.touch) .advl{display:inline-flex}
 <div id="list"></div>
 </div>
 </main>
-<aside id="rs"><div id="rh" class="row" style="justify-content:space-between;padding:6px 10px 8px"><b id="fh">Новое напоминание</b><span class="row"><button class="p" id="ad">Сохранить напоминание</button><button type="button" id="nadd0" class="nbtn" title="Добавить заметку" aria-label="Добавить заметку">＋</button><button type="button" id="nline0" class="nbtn nline" title="Линия между подзадачами" aria-label="Линия">➖</button><button id="cn" style="display:none">Отмена</button><button class="cl" data-close="r" aria-label="Закрыть форму">✕</button></span></div>
+<aside id="rs"><div id="rh" class="row" style="justify-content:space-between;padding:6px 10px 8px"><b id="fh">Новое напоминание</b><span class="row"><button class="p" id="ad" style="display:none">Сохранить напоминание</button><button type="button" id="nadd0" style="display:none" class="nbtn" title="Добавить заметку" aria-label="Добавить заметку">＋</button><button type="button" id="nline0" style="display:none" class="nbtn nline" title="Линия между подзадачами" aria-label="Линия">➖</button><button id="cn" style="display:none">Отмена</button><button class="cl" data-close="r" style="display:none" aria-label="Закрыть форму">✕</button></span></div>
 <div id="vb" class="vbar" style="display:none"><span>🔴 Идёт запись</span><b id="vt">0:00</b><button type="button" class="p" id="vs">⏹ Сохранить</button></div>
 <div class="card g">
 <div class="row" style="flex-wrap:nowrap"><input id="ti" placeholder="О чём напомнить?" style="flex:1;min-width:0"><button type="button" class="ndict" id="tdict" title="Диктовать" aria-label="Диктовать">🗣</button></div>
 <div id="nts"></div>
-<div class="row" id="r3"><button type="button" id="bc" title="Категория" aria-label="Категория">🏷️</button><button type="button" id="bs" title="Раздел дня" aria-label="Раздел дня">🕘</button><button type="button" id="br" title="Повторение" aria-label="Повторение">🔁</button><button type="button" id="db" title="Дата" aria-label="Выбрать дату">📅</button><button type="button" id="bt" title="Письмо в назначенное время" aria-label="Письмо в назначенное время">⏰</button><button type="button" id="ib"></button><span class="vsep"></span><button type="button" id="bl" title="Ссылка на видео или музыку" aria-label="Ссылка на видео или музыку">🔗</button><button type="button" id="bp" title="Место на Яндекс Картах" aria-label="Место на Яндекс Картах">📍</button><button type="button" id="bm" title="Записать аудио" aria-label="Записать аудио">🎙</button><button type="button" id="bf" title="Прикрепить файл" aria-label="Прикрепить файл">📎</button></div>
+<div class="row" id="r3"><button type="button" id="bc" title="Категория" aria-label="Категория">🏷️</button><button type="button" id="bs" title="Раздел дня" aria-label="Раздел дня">🕘</button><button type="button" id="br" style="display:none" title="Повторение" aria-label="Повторение">🔁</button><button type="button" id="db" title="Календарь" aria-label="Календарь"><i class="ti ti-calendar" aria-hidden="true"></i></button><button type="button" id="bt" title="Письмо в назначенное время" aria-label="Письмо в назначенное время">⏰</button><button type="button" id="ib"></button><span class="vsep"></span><button type="button" id="bl" style="display:none" aria-hidden="true" tabindex="-1"></button><button type="button" id="bp" title="Место на Яндекс Картах" aria-label="Место на Яндекс Картах">📍</button><button type="button" id="bm" title="Записать аудио" aria-label="Записать аудио">🎙</button><button type="button" id="bf" title="Прикрепить файл" aria-label="Прикрепить файл">📎</button></div>
 <div id="sum" class="mu"></div>
 <div style="display:none"><select id="ct" aria-label="Категория"></select><select id="sl" aria-label="Раздел дня"></select><select id="rp" aria-label="Повторение"><option value="">Не повторять</option><option value="d">Каждый день</option><option value="wd">По будням</option><option value="we">Каждые выходные</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option><option value="y">Каждый год</option><option value="n">Свой интервал…</option><option value="">Не повторять по дням</option></select><div id="rc" class="row" style="display:none"><span class="mu">Повторять каждые</span><input id="rn" type="number" min="1" max="999" value="1" style="width:80px"><select id="ru" style="width:auto"><option value="d" selected>дней</option><option value="w">недель</option><option value="mo">месяцев</option><option value="y">лет</option></select></div></div>
 <input id="wh" type="hidden">
@@ -829,11 +831,11 @@ const m={'not-allowed':'Нет доступа к микрофону.','service-n
 sr.onend=()=>{if(srOn){try{sr.start()}catch(x){}}else dictUI()};
 srOn=true;try{sr.start()}catch(x){}dictUI()}
 function dictStop(){srOn=false;if(sr){try{sr.stop()}catch(x){}}sr=null;if(srT)srT.value=srT.value.trim();dictUI()}
-function renderNotes(el,notes,nd,nr){if(!notes.length)notes=[''];nd=nd||[];nr=nr||[];
-el.innerHTML=notes.map((t,i)=>`<div class="nrow" data-d="${nd[i]?1:0}"><span class="nn">${i+1}</span><textarea class="nt" placeholder="${i?'Ещё заметка':'Заметка'}">${esc(t)}</textarea><span class="nmv"><button type="button" class="nup" aria-label="Выше" title="Выше">▲</button><button type="button" class="ndn" aria-label="Ниже" title="Ниже">▼</button></span><button type="button" class="ndict" title="Диктовать" aria-label="Диктовать">🗣</button></div>`).join('')+(el.closest&&el.closest('#rs')?'<div class="nbottom"><button type="button" class="nadd nicon" title="Добавить подзадачу" aria-label="Добавить подзадачу">＋</button><button type="button" class="nsave nicon" title="Сохранить напоминание" aria-label="Сохранить напоминание">✓</button></div>':'<div class="nbar"><button type="button" class="nadd" title="Добавить заметку" aria-label="Добавить заметку">＋ Ещё заметка</button><button type="button" class="nline" title="Линия между подзадачами" aria-label="Линия">➖ Линия</button></div>');
+function renderNotes(el,notes,nd,nr){if(!notes.length)notes=[''];nd=nd||[];nr=nr||[];const inRs=!!(el.closest&&el.closest('#rs'));
+el.innerHTML=notes.map((t,i)=>`<div class="nrow" data-d="${nd[i]?1:0}"><span class="nn">${i+1}</span><textarea class="nt" placeholder="${i?'Ещё заметка':'Заметка'}">${esc(t)}</textarea><span class="nmv"><button type="button" class="nup" aria-label="Выше" title="Выше">▲</button><button type="button" class="ndn" aria-label="Ниже" title="Ниже">▼</button></span><button type="button" class="ndict"${inRs?' style="display:none"':''} title="Диктовать" aria-label="Диктовать">🗣</button>${inRs?'<button type="button" class="ndel" title="Удалить подзадачу" aria-label="Удалить подзадачу"><i class="ti ti-trash" aria-hidden="true"></i></button>':''}</div>`).join('')+(el.closest&&el.closest('#rs')?'<div class="nbottom"><button type="button" class="nadd nicon" title="Добавить подзадачу" aria-label="Добавить подзадачу">＋</button><button type="button" class="nline nicon" title="Линия" aria-label="Линия"><i class="ti ti-minus" aria-hidden="true"></i></button><button type="button" class="nsave nicon" title="Сохранить напоминание" aria-label="Сохранить напоминание">✓</button><button type="button" class="nclose nicon" title="Закрыть" aria-label="Закрыть форму"><i class="ti ti-x" aria-hidden="true"></i></button></div>':'<div class="nbar"><button type="button" class="nadd" title="Добавить заметку" aria-label="Добавить заметку">＋ Ещё заметка</button><button type="button" class="nline" title="Линия между подзадачами" aria-label="Линия">➖ Линия</button></div>');
 const cur=()=>[...el.querySelectorAll('.nrow')].map(r=>({t:r.querySelector('.nt').value,d:r.dataset.d==='1'?1:0,p:(r.querySelector('.nrp')||{value:'d'}).value})),redo=a=>renderNotes(el,a.map(x=>x.t),a.map(x=>x.d),a.map(x=>x.p));
 el.querySelectorAll('.nrow').forEach((r,i)=>{const b=r.querySelector('.ndict'),t=r.querySelector('.nt');b._t=t;if(!SR)b.style.display='none';b.onclick=()=>{if(srOn&&srT===t)dictStop();else dictStart(t)};
-const mv=d=>{dictStop();const a=cur(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];redo(a)};r.querySelector('.nup').onclick=()=>mv(-1);r.querySelector('.ndn').onclick=()=>mv(1)});
+const mv=d=>{dictStop();const a=cur(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];redo(a)};r.querySelector('.nup').onclick=()=>mv(-1);r.querySelector('.ndn').onclick=()=>mv(1);const dl=r.querySelector('.ndel');if(dl)dl.onclick=()=>{dictStop();const a=cur();a.splice(i,1);redo(a.length?a:[{t:'',d:0,p:'d'}])}});
 const a=el.querySelector('.nadd');if(a)a.onclick=()=>{dictStop();const c=cur();c.push({t:'',d:0,p:'d'});redo(c);const l=el.querySelectorAll('.nt');l[l.length-1].focus()}}
 const getNR=el=>[...el.querySelectorAll('.nrow')].filter(r=>r.querySelector('.nt').value.trim()).map(r=>{const s=r.querySelector('.nrp');return s?s.value:'d'});
 const getND=el=>[...el.querySelectorAll('.nrow')].filter(r=>r.querySelector('.nt').value.trim()).map(r=>r.dataset.d==='1'?1:0);
@@ -1000,6 +1002,8 @@ function adviceDrop(id){
    return fetch(sc.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pass:sc.p,act:'put',id:'advice-data',type:'application/json',b64:advU8_(JSON.stringify(m))})});
   }).catch(()=>{});
 }
+/* крестик внизу формы напоминания — закрыть */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#rs .nclose');if(!b)return;if(voiceMode)vcancel();tg('r',false)},true);
 /* зелёная ✓ внизу формы напоминания — то же, что «Сохранить напоминание» вверху */
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#rs .nsave')){e.preventDefault();$('#ad').click()}},true);
 /* линия-разделитель между подзадачами: строка «---» */
@@ -2035,6 +2039,16 @@ document.addEventListener('click',e=>{
  const ba=e.target.closest&&e.target.closest('[data-bal-add]');
  if(ba){const m=document.getElementById('balm').value;if(!m){toast('Выберите месяц');return}const d=balData();if(d.months.indexOf(m)<0){d.months.push(m);d.months.sort()}balSave(d);renderMoneyTables();return}
 },true);
+function mSummaryHtml_(){
+  const E=money.exp.rows,I=money.inc.rows,ymOf=r=>r.d.slice(0,7);
+  const big=c=>{const n=(c||'').trim().toLowerCase();return n==='крупные покупки'||n==='одежда'};
+  const months=[...new Set([...E.map(ymOf),...I.map(ymOf),loc(new Date()).slice(0,7)])].sort();
+  const cell=ym=>{const e=E.filter(r=>ymOf(r)===ym),b=e.filter(r=>big(r.c)).reduce((q,r)=>q+r.a,0),o=e.filter(r=>!big(r.c)).reduce((q,r)=>q+r.a,0),inc=I.filter(r=>ymOf(r)===ym).reduce((q,r)=>q+r.a,0);return {b,o,rem:inc-b-o}};
+  const data=months.map(cell);
+  const lab=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
+  const row=(t,f,bold)=>`<tr><td style="padding:8px 6px;border-bottom:0.5px solid var(--bd)${bold?';font-weight:600':''}">${t}</td>${data.map(d=>`<td style="text-align:right;padding:8px 6px;border-bottom:0.5px solid var(--bd)${bold?';font-weight:600':''}">${fmt(f(d))}</td>`).join('')}</tr>`;
+  return `<div class="bt"><div style="font-weight:600;margin:14px 0 6px">Сводка по месяцам</div><div class="btw"><table class="btt"><tr><th></th>${months.map(ym=>`<th style="text-align:right">${esc(lab(ym))}</th>`).join('')}</tr>${row('Крупные расходы',d=>d.b)}${row('Всё остальное',d=>d.o)}${row('Остаток от дохода',d=>d.rem,true)}</table></div></div>`;
+}
 function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();return}renderMoneyTables();const k=mTab,m=money[k],RA=m.rows,R0=RA.filter(r=>r.d.slice(0,7)===loc(new Date()).slice(0,7)),sum=a=>a.reduce((s,r)=>s+r.a,0),mk=r=>r.d.slice(0,7),ml=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4),op=key=>mOpen[k+key]?' open':'';
 const cs=[...m.cats,...[...new Set(RA.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
 let h=`<div class="msum"><span>${k==='exp'?'Всего расходов':'Всего доходов'}</span><b>${fmt(sum(R0))}</b></div>`;
@@ -2045,7 +2059,7 @@ return `<details class="mm" data-k="c:${esc(c)}|${ym}"${op('c:'+c+'|'+ym)}><summ
 const ya=[...new Set(RA.map(mk))].sort().reverse();
 if(ya.length)h+=`<details class="mc" data-k="tot"${op('tot')}><summary><span>Итого по месяцам</span><b></b></summary>${ya.map(ym=>`<div class="mer"><span>${ml(ym)}</span><span class="mea">${fmt(sum(RA.filter(r=>mk(r)===ym)))}</span></div>`).join('')}</details>`;
 h+=`<button type="button" class="mlink" id="mac">＋ Добавить категорию</button>`;
-const L=$('#mls');L.innerHTML=h;
+const L=$('#mls');L.innerHTML=h;if(k==='exp')L.insertAdjacentHTML('beforeend',mSummaryHtml_());
 L.querySelectorAll('details').forEach(d=>{d.open=!!mOpen[k+d.dataset.k];d.ontoggle=()=>{mOpen[k+d.dataset.k]=d.open}});
 L.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>mDel(b.dataset.md));L.querySelectorAll('[data-addsub]').forEach(b=>b.onclick=()=>mSubNew_(b.dataset.addsub));L.querySelectorAll('[data-dsubn]').forEach(b=>b.onclick=()=>mSubDel_(b.dataset.dsubc,b.dataset.dsubn));
 L.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{const c=b.dataset.dc,n=m.rows.filter(r=>r.c===c).length;if(!confirm('Удалить категорию «'+c+'»'+(n?' и все её записи ('+n+')':'')+'?'))return;m.rows.forEach(r=>{if(r.c===c)m.gone[r.id]=Date.now()});m.rows=m.rows.filter(r=>r.c!==c);m.cats=m.cats.filter(x=>x!==c);m.catGone[c]=Date.now();save();mForm();mList()});
@@ -2109,6 +2123,26 @@ document.addEventListener('contextmenu',e=>{
  p.style.top=Math.max(8,Math.min(e.clientY,innerHeight-320))+'px';
  p.hidden=false;
 });
+
+/* форма напоминания: панель значков по макету */
+(function(){
+  const r3=$('#r3'); if(!r3) return;
+  const mk=(cls,label,icon,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<i class="ti '+icon+'" aria-hidden="true"></i>';b.onclick=fn;return b};
+  const rp=v=>{$('#rp').value=v;$('#rp').dispatchEvent(new Event('change'));icons()};
+  const isoDay=d=>loc(d).slice(0,10);
+  const db=$('#db');
+  r3.insertBefore(mk('rep','Повтор: будни','ti-briefcase',()=>rp('wd')),db);
+  r3.insertBefore(mk('rep','Повтор: выходные','ti-beach',()=>rp('we')),db);
+  r3.insertBefore(mk('rep','Повтор: остальное','ti-repeat',()=>$('#br').click()),db);
+  r3.insertBefore(mk('dt','Сегодня','ti-sun',()=>calSet(isoDay(new Date())+'T09:00')),db);
+  r3.insertBefore(mk('dt','Завтра','ti-sunrise',()=>{const t=new Date();t.setDate(t.getDate()+1);calSet(isoDay(t)+'T09:00')}),db);
+  const menu=document.createElement('div');
+  menu.id='rmenu';
+  menu.style.cssText='display:none;flex-wrap:wrap;gap:8px;padding:8px;border:0.5px solid var(--border);border-radius:12px;margin-top:8px';
+  ['bt','ib','bp','bm'].forEach(id=>{const x=$('#'+id);if(x)menu.appendChild(x)});
+  r3.appendChild(mk('rmore','Ещё','ti-dots',()=>{menu.style.display=menu.style.display==='flex'?'none':'flex'}));
+  r3.parentNode.insertBefore(menu,r3.nextSibling);
+})();
 </script>
 </body>
 </html>
