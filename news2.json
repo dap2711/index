@@ -1,6 +1,177 @@
 {
-  "updated_at": "14.12.2026 23:30 МСК",
+  "updated_at": "16.12.2026 03:07 МСК",
   "items": [
+    {
+      "id": "news_ON0xUQ0diVnpKYmx2YXZEoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Релиз DeepSeek-V4.1-Flash-1214: открытая модель сравнялась с GPT-6.2 Sol",
+      "date": "15.12.2026",
+      "intro": "На Хабре 15.12.2026 вышел материал о релизе открытой модели DeepSeek-V4.1-Flash-1214, которая в актуальных агентных бенчмарках сравнялась с проприетарной GPT-6.2 Sol. Выход версии знаменует сокращение разрыва между открытыми и закрытыми архитектурами в сфере автономного выполнения задач. Модель доступна для скачивания и развертывания на собственных мощностях исследовательских команд. Публикация приводит сравнительные метрики производительности в стандартизированных тестах.",
+      "source_name": "Хабр",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JcHAyd1dQejFSbV9OLTAxWmdTTGRualRNcUg0QWFzWklzdXdEaFRIWm5ITGlIX0J2X214dklOWU9MSHlXMUFGRTAta3pIajdGZFozWm5BSkpNLVRXZm93THc2SVlVZE3SAVhBVV95cUxPZXVZdkQwWl9EQlMxck9PaHZrckZhWDNzczBFSkZDSVZZVE1fbFNTLUZtcXZfVjFvRnRVc0Y4ZkdYTElGWE5KVEhON0xUQ0diVnpKYmx2YXZE?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Как получить доступ",
+          "text": "Верифицированные веса модели опубликованы на профильных репозиториях для свободного скачивания под открытой лицензией. Для инференса требуется развертывание совместимых рантаймов с поддержкой оптимизированных ядер вычислений. Инженеры могут запускать её локально или через облачные сервисы-партнеры.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JcHAyd1dQejFSbV9OLTAxWmdTTGRualRNcUg0QWFzWklzdXdEaFRIWm5ITGlIX0J2X214dklOWU9MSHlXMUFGRTAta3pIajdGZFozWm5BSkpNLVRXZm93THc2SVlVZE3SAVhBVV95cUxPZXVZdkQwWl9EQlMxck9PaHZrckZhWDNzczBFSkZDSVZZVE1fbFNTLUZtcXZfVjFvRnRVc0Y4ZkdYTElGWE5KVEhON0xUQ0diVnpKYmx2YXZE?oc=5"
+        },
+        {
+          "title": "Агентные задачи",
+          "text": "Модель оптимизирована под автономное решение комплексных задач, включая работу с терминалом и поиск информации. В бенчмарках она демонстрирует паритет с ведущими коммерческими аналогами при значительно меньшей стоимости вычислений. Это позволяет строить экономически эффективные мультиагентные системы.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JcHAyd1dQejFSbV9OLTAxWmdTTGRualRNcUg0QWFzWklzdXdEaFRIWm5ITGlIX0J2X214dklOWU9MSHlXMUFGRTAta3pIajdGZFozWm5BSkpNLVRXZm93THc2SVlVZE3SAVhBVV95cUxPZXVZdkQwWl9EQlMxck9PaHZrckZhWDNzczBFSkZDSVZZVE1fbFNTLUZtcXZfVjFvRnRVc0Y4ZkdYTElGWE5KVEhON0xUQ0diVnpKYmx2YXZE?oc=5"
+        },
+        {
+          "title": "Аппаратные ограничения",
+          "text": "Высокая скорость работы версии Flash достигается за счет глубокой оптимизации архитектуры внимания и квантования. Тем не менее, для запуска полной версии весов требуются кластеры из нескольких графических ускорителей высокого класса. Разработчики должны учитывать требования к пропускной способности памяти устройств.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JcHAyd1dQejFSbV9OLTAxWmdTTGRualRNcUg0QWFzWklzdXdEaFRIWm5ITGlIX0J2X214dklOWU9MSHlXMUFGRTAta3pIajdGZFozWm5BSkpNLVRXZm93THc2SVlVZE3SAVhBVV95cUxPZXVZdkQwWl9EQlMxck9PaHZrckZhWDNzczBFSkZDSVZZVE1fbFNTLUZtcXZfVjFvRnRVc0Y4ZkdYTElGWE5KVEhON0xUQ0diVnpKYmx2YXZE?oc=5"
+        }
+      ],
+      "model_name": "DeepSeek-V4.1-Flash-1214"
+    },
+    {
+      "id": "news_UZqaHVKY2ZhMXl5V195Uwoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Восстановление электроснабжения в Мурманске после аварии",
+      "date": "15.12.2026",
+      "intro": "СеверПост.ru и Вечерний Мурманск 14.12.2026 и 15.12.2026 сообщили об аварии на электрических сетях в Мурманске и последующем восстановлении энергоснабжения части жилых домов. Инцидент привел к временному отключению потребителей от подачи электроэнергии. Аварийные бригады провели оперативные восстановительные работы на объектах инфраструктуры. К настоящему моменту подача ресурса полностью нормализована.",
+      "source_name": "СеверПост.ru",
+      "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE14YjByZnpFSXFpbHpxcnBwb1dJVVMyQXo2dVVVS2NwNGRjbXU1azVhSko5WW9rLUExTUZqaHVKY2ZhMXl5V195Uw?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Ликвидация последствий",
+          "text": "Ремонтные подразделения провели переключение нагрузки на резервные линии питания после срабатывания защитной автоматики. Были задействованы передвижные дизельные электростанции для поддержания работы критически важных объектов. Ситуация находилась на контроле городских служб.",
+          "source_name": "СеверПост.ru",
+          "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE14YjByZnpFSXFpbHpxcnBwb1dJVVMyQXo2dVVVS2NwNGRjbXU1azVhSko5WW9rLUExTUZqaHVKY2ZhMXl5V195Uw?oc=5"
+        },
+        {
+          "title": "Сроки устранения",
+          "text": "Работы по устранению технологического нарушения заняли несколько часов с момента фиксации сбоя на подстанции. Полное возобновление электроснабжения всех пострадавших домов было зафиксировано к середине дня 14.12.2026. Жители получили перерасчет за непоставленные услуги ЖКХ.",
+          "source_name": "Вечерний Мурманск",
+          "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUzBiTERvbzZ5WWtkQ1k5NXJpMm5zZFBySExRQkJ1VUxCVFphLU40SGt0Vkh2WmwwaEtVR09zWXRsNFJXRENfNU95T1RCaUhTNU12akVtaVQ4OEFWSGg2VHg4S1NqMlhEVW45aFF3YjU3MkF0Vk9PUGJYMXY2ZXRWU1pxczFVUVNKUXZTajhxdG5xMGphaTR0b3ppUjYzeXRDaHBiLUhB?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "lite_78a97d01b24e",
+      "type": "lite",
+      "category": "space",
+      "title": "Тёмная сторона процессов формирования звёзд",
+      "date": "15.12.2026",
+      "intro": "Космический телескоп Hubble помолчал и представил новые данные о рождении новых светил. В материале рассматриваются скрытые и сложные аспекты появления звёзд во Вселенной. Объектом исследования стали процессы, происходящие в космических регионах звездообразования. Полученные наблюдения позволяют лучше понять эволюцию космических объектов. Специалисты NASA поделились свежими снимками и результатами анализа. Эта тема привлекает внимание любителей астрономии своей загадочностью. Данные аппарата помогают учёным раскрывать тайны глубокого космоса.",
+      "bullets": [],
+      "source_url": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
+      "source_name": "space",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/potm2612a.jpg?w=1024&fit=clip"
+    },
+    {
+      "id": "lite_e748f62459fe",
+      "type": "lite",
+      "category": "space",
+      "title": "Новые шаги Европы в освоении космоса",
+      "date": "15.12.2026",
+      "intro": "Европейское космическое агентство приняло важную резолюцию на встрече в Риме. Страны-участницы планируют разработать собственные средства доставки астронавтов на орбиту. Организация намерена усилить свое присутствие на околоземных орбитах и Луне. Отдельное внимание уделяется подготовке к запуску миссии Rosalind Franklin к Марсу. Программа также включает развитие роботизированных систем для исследования дальнего космоса. Все эти шаги направлены на повышение технологической независимости региона. Новые инициативы стимулируют экономический рост и промышленный потенциал. Окончательные решения по финансированию и масштабам проектов примут в 2028 году.",
+      "bullets": [],
+      "source_url": "https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration",
+      "source_name": "space",
+      "image": "https://media.esa.int/global/public/common/image/2026/12/403126/image-thumb__403126__social_share/103171.d8127bef.jpg"
+    },
+    {
+      "id": "lite_bef7501bd47d",
+      "type": "lite",
+      "category": "space",
+      "title": "Новые открытия зонда IMAP на краю Солнечной системы",
+      "date": "15.12.2026",
+      "intro": "Материал рассказывает о недавних достижениях космического аппарата NASA под названием IMAP. Во время стартового периода своей миссии исследовательский зонд зафиксировал неизвестные ранее образования. Также аппарат помог получить новые сведения о конфигурации нашей гелиосферы. Это космическое пространство находится под влиянием солнечного ветра и защищает звездную систему. Подобные наблюдения позволяют лучше понять устройство и границы нашей планетной системы. Ученые продолжают изучать полученные данные для детального анализа космической среды.",
+      "bullets": [],
+      "source_url": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
+      "source_name": "space",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a000000/a005600/a005693/zirnsteinConstant_11-18-2026b_heliosphere.00001_thumb.jpg?w=1024&h=576&fit=clip"
+    },
+    {
+      "id": "lite_eaddfd98d182",
+      "type": "lite",
+      "category": "comfy",
+      "title": "Модель Ideogram 4.6 теперь доступна в ComfyUI",
+      "date": "15.12.2026",
+      "intro": "В интерфейсе появилась поддержка современной модели с открытыми весами для генерации и редактирования графики. Пользователи могут запускать процесс создания и правки изображений прямо на собственном оборудовании. Комплект включает специальные узлы Magic Prompt для автоматического создания текстовых описаний и Snapback для точного сохранения неизмененных участков кадра. Модель работает быстро и поддерживает несколько опорных изображений для многошаговых правок. Для работы потребуется обновить приложение и загрузить необходимые компоненты.",
+      "bullets": [],
+      "source_url": "https://blog.comfy.org/p/ideogram-46-open-weights-are-now",
+      "source_name": "comfy",
+      "image": "https://substackcdn.com/image/fetch/$s_!W8un!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F12abef96-ee57-4e45-bf63-57d358836c84_1920x1080.png"
+    },
+    {
+      "id": "video_NYX5fGn5yBE",
+      "type": "video",
+      "category": "video",
+      "title": "Поздравление от Деда Мороза с ИИ: 2 схемы + промпты",
+      "date": "15.12.2026",
+      "channel": "SYNTX AI — все об ИИ",
+      "video_id": "NYX5fGn5yBE",
+      "thumbnail": "https://i.ytimg.com/vi/NYX5fGn5yBE/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=NYX5fGn5yBE",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_AQplk0c2C54",
+      "type": "video",
+      "category": "video",
+      "title": "Агент в Claude Code сам находит клиентов для бизнеса",
+      "date": "15.12.2026",
+      "channel": "Нейропросвещение",
+      "video_id": "AQplk0c2C54",
+      "thumbnail": "https://i.ytimg.com/vi/AQplk0c2C54/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=AQplk0c2C54",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_Z02XlHEpVdk",
+      "type": "video",
+      "category": "video",
+      "title": "Больше всего звёзд в истории GitHub — и это не React",
+      "date": "15.12.2026",
+      "channel": "Нейропросвещение",
+      "video_id": "Z02XlHEpVdk",
+      "thumbnail": "https://i.ytimg.com/vi/Z02XlHEpVdk/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Z02XlHEpVdk",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_hEu_PVlK-jY",
+      "type": "video",
+      "category": "video",
+      "title": "Claude сделал так, что залететь в Reels теперь просто",
+      "date": "15.12.2026",
+      "channel": "Нейропросвещение",
+      "video_id": "hEu_PVlK-jY",
+      "thumbnail": "https://i.ytimg.com/vi/hEu_PVlK-jY/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=hEu_PVlK-jY",
+      "intro": "",
+      "bullets": []
+    },
+    {
+      "id": "video_87bdxGJkFCU",
+      "type": "video",
+      "category": "video",
+      "title": "Модель без цензуры согласилась, что Apple купила Nokia",
+      "date": "15.12.2026",
+      "channel": "Borodat",
+      "video_id": "87bdxGJkFCU",
+      "thumbnail": "https://i.ytimg.com/vi/87bdxGJkFCU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=87bdxGJkFCU",
+      "intro": "",
+      "bullets": []
+    },
     {
       "id": "news_https3dnewsru1152600",
       "type": "news",
@@ -98,70 +269,6 @@
       "model_name": "DeepSeek V4.1 Flash 1214"
     },
     {
-      "id": "news_psbankinformrunews144102",
-      "type": "news",
-      "category": "misc",
-      "title": "Т-Банк повысил доходность вкладов до 16,5% годовых с 15 декабря 2026 года",
-      "date": "14.12.2026",
-      "intro": "Т-Банк объявил об увеличении ставок по рублевым депозитам с 15 декабря 2026 года. В линейку добавлен новый срочный вклад «ПростоВклад» с максимальной ставкой 16,5% годовых при сроке размещения на 24 месяца с выплатой в конце периода. Одновременно повышены ставки по непополняемым вкладам с ежемесячной капитализацией на сроки от 4 до 24 месяцев, где предельная доходность составила 16,44%. Условия едины для всех клиентов и не зависят от наличия платных подписок.",
-      "source_name": "БанкИнформСервис",
-      "source_url": "https://bankinform.ru/news/144102",
-      "image": "https://bankinform.ru/images/share/news/144102",
-      "bullets": [
-        {
-          "title": "Параметры линейки «ПростоВклад»",
-          "text": "Минимальный порог открытия составляет 50 000 рублей, расходные операции запрещены, а пополнение возможно только в первые 7 дней. Ставки зависят от срока: 2-5 месяцев — 13%, 6-11 месяцев — 13,5%, 12-17 месяцев — 15%, 18-23 месяца — 16%, 24 месяца — 16,5% годовых.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/144102"
-        },
-        {
-          "title": "Вклады с ежемесячной выплатой",
-          "text": "По продукту с ежемесячной выплатой ставка на 24 месяца выросла с 11,5% до 14,3% (с капитализацией доходность до 16,44%). На сроки 12-17 месяцев ставка повышена до 13,5%, а на 18-23 месяца — до 14%; пополнение разрешено в первые 30 дней.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/144101"
-        },
-        {
-          "title": "Ограничения и условия",
-          "text": "При выборе опции постоянного пополнения на протяжении всего срока доходность снижается до 9% годовых независимо от периода размещения. Выплата процентов по «ПростоВкладу» производится строго единовременно в конце срока депозита.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/144102"
-        }
-      ],
-      "model_name": ""
-    },
-    {
-      "id": "news_psbankinformrunews144095",
-      "type": "news",
-      "category": "misc",
-      "title": "Альфа-Банк запустил выбор дополнительной категории кэшбэка до 4% в декабре",
-      "date": "14.12.2026",
-      "intro": "14 декабря 2026 года Альфа-Банк предоставил клиентам возможность подключить одну дополнительную категорию с повышенным кэшбэком до 4% на декабрь. Выбрать категорию можно непосредственно в банковском мобильном приложении. Повышенная ставка действует ограниченный период — до 20 декабря 2026 года. Вознаграждение по акции суммируется с действующими ежемесячными категориями и барабаном суперкэшбэка.",
-      "source_name": "БанкИнформСервис",
-      "source_url": "https://bankinform.ru/news/144095",
-      "image": "https://bankinform.ru/images/share/news/144095",
-      "bullets": [
-        {
-          "title": "Доступные категории",
-          "text": "Для подключения предложены три направления на выбор: «Транспорт», «Фастфуд» и «Аптеки». Начисление до 4% происходит по всем операциям в выбранной категории вплоть до 20 декабря.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/144095"
-        },
-        {
-          "title": "Как запустить",
-          "text": "Для активации необходимо войти в раздел «Выгода» мобильного приложения банка и кликнуть на баннер «+1 категория кэшбэка». Наличие предложения зависит от индивидуального профиля пользователя.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/144095"
-        },
-        {
-          "title": "Ограничения и лимиты",
-          "text": "Начисленные по спецпредложению средства входят в общий установленный лимит кэшбэка по карте за месяц. В случае совпадения с категорией ежемесячного выбора проценты начисляются кумулятивно.",
-          "source_name": "БанкИнформСервис",
-          "source_url": "https://bankinform.ru/news/144095"
-        }
-      ],
-      "model_name": ""
-    },
-    {
       "id": "news_psbankinformrunews144094",
       "type": "news",
       "category": "misc",
@@ -204,30 +311,6 @@
       "source_url": "http://fantlab.ru/blogarticle99440",
       "source_name": "books",
       "image": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/qRKImSjdOElmWoPPrPJeoa69Pk53GblXxain0mRRCCtdvPS6tdsa0hgeZGN7h0GzGh-xjsDUEEv1uLLBidN1USmG.jpg?quality=95&amp;amp;as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1024x1536&amp;amp;from=bu&amp;amp;cs=1024x0"
-    },
-    {
-      "id": "lite_64d011eee21b",
-      "type": "lite",
-      "category": "laws",
-      "title": "Индексация компенсаций за вред здоровью для военнослужащих и добровольцев",
-      "date": "14.12.2026",
-      "intro": "Правительство приняло решение увеличить выплаты гражданам, получившим ущерб здоровью во время службы. Новые правила коснутся военнослужащих и тех, кто был уволен со службы. Изменения также затронут участников военных сборов. Повышение выплат запланировано на следующий год. Документ определяет порядок перерасчета ежемесячных денежных компенсаций. Нововведения распространяются и на бывших добровольцев. Официальный акт был опубликован на портале правовой информации.",
-      "bullets": [],
-      "source_url": "http://publication.pravo.gov.ru/document/0001202612140025",
-      "source_name": "laws",
-      "image": ""
-    },
-    {
-      "id": "lite_14a7bbb9228b",
-      "type": "lite",
-      "category": "space",
-      "title": "Крылья туманности Чайка",
-      "date": "14.12.2026",
-      "intro": "Материал посвящен разделу астрономических снимков дня. Каждый день проект представляет новую фотографию нашей Вселенной. Пользователи могут исследовать различные космические объекты и явления. В публикации упоминается астрономический архив и календарь наблюдений. Это отличный способ познакомиться с красотой космоса. Проект помогает людям узнавать больше о научных открытиях. Страница содержит ссылки на образовательные ресурсы и обсуждения. Навигация позволяет легко находить интересующие архивные кадры.",
-      "bullets": [],
-      "source_url": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/",
-      "source_name": "space",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Seagull_Wan_4718.jpg?w=1024&fit=clip"
     },
     {
       "id": "video_DKGAfvCUFO0",
@@ -364,30 +447,6 @@
         }
       ],
       "model_name": ""
-    },
-    {
-      "id": "lite_3bc3ef7bfd48",
-      "type": "lite",
-      "category": "space",
-      "title": "Космические новости NASA",
-      "date": "13.12.2026",
-      "intro": "Данный материал представляет собой навигационную страницу официального сайта космического агентства. Здесь собраны ссылки на различные тематические разделы, мультимедийные материалы и свежие статьи. Пользователи могут найти информацию о текущих и будущих миссиях, исследованиях Солнечной системы и астрономии. Также на странице представлены образовательные ресурсы для студентов и преподавателей. Материал охватывает широкий спектр тем от изучения дальнего космоса до атмосферных явлений Земли. Это удобный путеводитель по всем ключевым направлениям деятельности агентства. Раздел регулярно обновляется и предлагает доступ к актуальным научным открытиям.",
-      "bullets": [],
-      "source_url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
-      "source_name": "space",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq202612130004.jpg"
-    },
-    {
-      "id": "lite_e23193bc45e8",
-      "type": "lite",
-      "category": "space",
-      "title": "Земные телескопы MAGIC и метеорный поток Геминиды",
-      "date": "13.12.2026",
-      "intro": "Этот материал посвящен астрономическому разделу ежедневной фотографии дня. В центре внимания находится космическое явление, связанное с метеорным потоком. На снимке запечатлены следы космических частиц на фоне специализированных научных установок. Речь идет о телескопах MAGIC, которые используются для изучения Вселенной. Такие изображения позволяют объединить красоту ночного неба и серьезные научные наблюдения. Материал знакомит читателей с удивительными уголками космоса через качественную визуализацию. Каждое подобное фото открывает новые грани для любителей астрономии. Статья помогает лучше понять масштабы происходящих в небе процессов. Подобные наблюдения вдохновляют исследователей по всему миру.",
-      "bullets": [],
-      "source_url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
-      "source_name": "space",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/GeminidsMagic_Rosadzinski_6000.jpg?w=1024&fit=clip"
     },
     {
       "id": "video_6iRCdgZ0tbw",
@@ -564,18 +623,6 @@
       "model_name": ""
     },
     {
-      "id": "lite_bf364733514c",
-      "type": "lite",
-      "category": "space",
-      "title": "Семья Фаэтона",
-      "date": "12.12.2026",
-      "intro": "Этот материал посвящен астрономической тематике и предлагает взглянуть на удивительные уголки нашей вселенной. Страница связана с проектом астрономических снимков дня, которые ежедневно открывают новые виды космоса. В тексте собраны ссылки на различные космические исследования, миссии и мультимедийные материалы агентства. Читатели могут узнать больше о далеких мирах, звездах и галактиках. Подобные публикации помогают лучше понять устройство окружающего нас пространства. Материал ориентирован на всех любителей астрономии и космических открытий.",
-      "bullets": [],
-      "source_url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
-      "source_name": "space",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/MSato_Phaethon-and-Geminids-v1.jpg?w=1024&h=694&fit=clip"
-    },
-    {
       "id": "video_VVrmVyNSi-E",
       "type": "video",
       "category": "video",
@@ -600,6 +647,82 @@
       "url": "https://www.youtube.com/watch?v=e8q6YNh7sMs",
       "intro": "",
       "bullets": []
+    },
+    {
+      "id": "news_B0MmtVVjRxTHpTdUxhdG8oc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Анонс OpenAI GPT-6.3 Astra",
+      "date": "11.12.2026",
+      "intro": "CNBC 11.12.2026 сообщила об анонсе новой языковой модели GPT-6.3 Astra от компании OpenAI, выпущенной на фоне сдержанного приема предыдущей версии рынка. Релиз призван вернуть лидерские позиции компании в сегменте флагманских коммерческих генеративных систем. Новинка получила архитектурные доработки, повышающие точность логических выводов и снижающие латентность. В статье приведены первые оценки аналитиков и сроки развертывания сервиса.",
+      "source_name": "CNBC",
+      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXBnVTFOSndtWnBhc2doWTNNelIzUy1COXRyd1lEeUdONk1kQjY4UzZ3SVdFSENOSVUtbUxDeXNndGhvVUlGSnVaQzRGWmJhQThKcXp6WjBnU1ExYVlDQmtQX1Z6X1JoVHFrRjVrWDkwMmkwdi12RS0tYjk1cG8wWHdKOWdqZjdvZHoxSXF0QXdueE5VVVHSAZsBQVVfeXFMT25oTVdpUW5lR0tlMlFpZ1BVeEZfNXNmN1RlV05ENjNpWDFSVHUzbXVJWjBMWXdyYS1wYWp2T1hwZlRaeVg5VjhUUzd3MFhjclVXQTYtWll0aW5BMjhCczVnWXBFQTllVzR5ajFiMkUzOFJDbEdDMDIySzV5SU1tTXY4SjlOZ2xCM2lManB0MmtVVjRxTHpTdUxhdG8?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Доступ и запуск",
+          "text": "Модель развертывается в облачной инфраструктуре OpenAI с поэтапным открытием доступа для подписчиков корпоративных тарифных планов. Разработчики могут использовать обновленный эндпоинт API для интеграции в свои приложения. Переход со старых версий требует обновления клиентских библиотек.",
+          "source_name": "CNBC",
+          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXBnVTFOSndtWnBhc2doWTNNelIzUy1COXRyd1lEeUdONk1kQjY4UzZ3SVdFSENOSVUtbUxDeXNndGhvVUlGSnVaQzRGWmJhQThKcXp6WjBnU1ExYVlDQmtQX1Z6X1JoVHFrRjVrWDkwMmkwdi12RS0tYjk1cG8wWHdKOWdqZjdvZHoxSXF0QXdueE5VVVHSAZsBQVVfeXFMT25oTVdpUW5lR0tlMlFpZ1BVeEZfNXNmN1RlV05ENjNpWDFSVHUzbXVJWjBMWXdyYS1wYWp2T1hwZlRaeVg5VjhUUzd3MFhjclVXQTYtWll0aW5BMjhCczVnWXBFQTllVzR5ajFiMkUzOFJDbEdDMDIySzV5SU1tTXY4SjlOZ2xCM2lManB0MmtVVjRxTHpTdUxhdG8?oc=5"
+        },
+        {
+          "title": "Что можно поручить",
+          "text": "GPT-6.3 Astra ориентирована на решение комплексных задач программирования, глубокий анализ финансовой отчетности и научные исследования. Модель эффективно координирует работу вспомогательных ИИ-агентов в рамках сложных автоматизированных конвейеров. Улучшена точность следования сложным многоуровневым инструкциям.",
+          "source_name": "CNBC",
+          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXBnVTFOSndtWnBhc2doWTNNelIzUy1COXRyd1lEeUdONk1kQjY4UzZ3SVdFSENOSVUtbUxDeXNndGhvVUlGSnVaQzRGWmJhQThKcXp6WjBnU1ExYVlDQmtQX1Z6X1JoVHFrRjVrWDkwMmkwdi12RS0tYjk1cG8wWHdKOWdqZjdvZHoxSXF0QXdueE5VVVHSAZsBQVVfeXFMT25oTVdpUW5lR0tlMlFpZ1BVeEZfNXNmN1RlV05ENjNpWDFSVHUzbXVJWjBMWXdyYS1wYWp2T1hwZlRaeVg5VjhUUzd3MFhjclVXQTYtWll0aW5BMjhCczVnWXBFQTllVzR5ajFiMkUzOFJDbEdDMDIySzV5SU1tTXY4SjlOZ2xCM2lManB0MmtVVjRxTHpTdUxhdG8?oc=5"
+        },
+        {
+          "title": "Лицензионные условия",
+          "text": "Использование модели регулируется коммерческими соглашениями OpenAI с ограничением на передачу персональных данных третьим лицам. Стоимость запросов рассчитывается по новой тарифной сетке за миллион токенов. Предусмотрены квоты на частоту обращений для различных типов учетных записей.",
+          "source_name": "CNBC",
+          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXBnVTFOSndtWnBhc2doWTNNelIzUy1COXRyd1lEeUdONk1kQjY4UzZ3SVdFSENOSVUtbUxDeXNndGhvVUlGSnVaQzRGWmJhQThKcXp6WjBnU1ExYVlDQmtQX1Z6X1JoVHFrRjVrWDkwMmkwdi12RS0tYjk1cG8wWHdKOWdqZjdvZHoxSXF0QXdueE5VVVHSAZsBQVVfeXFMT25oTVdpUW5lR0tlMlFpZ1BVeEZfNXNmN1RlV05ENjNpWDFSVHUzbXVJWjBMWXdyYS1wYWp2T1hwZlRaeVg5VjhUUzd3MFhjclVXQTYtWll0aW5BMjhCczVnWXBFQTllVzR5ajFiMkUzOFJDbEdDMDIySzV5SU1tTXY4SjlOZ2xCM2lManB0MmtVVjRxTHpTdUxhdG8?oc=5"
+        }
+      ],
+      "model_name": "GPT-6.3 Astra"
+    },
+    {
+      "id": "news_lQ2lRRFNsMFA1UEtsVGxNoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Интеграция ИИ в Unreal Engine 5.9 и отказ от Blueprints в Unreal Engine 6",
+      "date": "11.12.2026",
+      "intro": "Издания PC Gamer, MIXED News и gHacks в период с 23.11.2026 по 11.12.2026 опубликовали материалы о масштабной интеграции ИИ в релиз Unreal Engine 5.9 и планах компании Epic Games полностью отказаться от системы визуального скриптинга Blueprints в Unreal Engine 6 в пользу ИИ-конвертации. Стратегия компании направлена на замену традиционных визуальных графов генеративными текстовыми инструкциями и автоматическим переводом кода. Изменения фундаментально меняют подход к разработке игр и интерактивного контента на движке. Разработчикам предстоит адаптировать свои рабочие процессы под новые инструменты автоматизации.",
+      "source_name": "PC Gamer",
+      "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNLVBjNW1DMEpaSE5SYW9jODhjNm12Q2lIVzVaN2lUQ1ZBSUtKaDNFZmhWejBWRFpELTcxVlhTTS1fa0llTG5xRTZjcG56LUtycnhyaG01Y2lIV0UwcUNsdDF4cHJaeUMzN0lpbjItQzZJRklRWlY1RERxNHB0ODJhQUVORTFycjlsM2QtSHJHTHJDUHZoaGY3Nmc0SVFRWmFkUkM5c2VZdWZEM2J3V2I3NWNNdEhmdGpmckl6d01DNkRDaDNkNG5WSHZvWTUzTlpYdTVlcldCX1BaWW9tdXdNWVNIdVNnUFkyVUtlWmZGaEJXVWlkdXRSOHQtVmRNY2NlQ2lRRFNsMFA1UEtsVGxN?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Сценарий работы в Unreal Engine 5.9",
+          "text": "В версии 5.9 разработчики получают набор ИИ-ассистентов, встроенных непосредственно в редактор для генерации базовой логики сцен и ассетов. Инструменты позволяют создавать протоколы поведения персонажей с помощью текстовых промптов вместо ручной расстановки узлов. Это сокращает время сборки тестовых уровней.",
+          "source_name": "PC Gamer",
+          "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNLVBjNW1DMEpaSE5SYW9jODhjNm12Q2lIVzVaN2lUQ1ZBSUtKaDNFZmhWejBWRFpELTcxVlhTTS1fa0llTG5xRTZjcG56LUtycnhyaG01Y2lIV0UwcUNsdDF4cHJaeUMzN0lpbjItQzZJRklRWlY1RERxNHB0ODJhQUVORTFycjlsM2QtSHJHTHJDUHZoaGY3Nmc0SVFRWmFkUkM5c2VZdWZEM2J3V2I3NWNNdEhmdGpmckl6d01DNkRDaDNkNG5WSHZvWTUzTlpYdTVlcldCX1BaWW9tdXdNWVNIdVNnUFkyVUtlWmZGaEJXVWlkdXRSOHQtVmRNY2NlQ2lRRFNsMFA1UEtsVGxN?oc=5"
+        },
+        {
+          "title": "Отказ от Blueprints в движке версии 6",
+          "text": "В грядущем Unreal Engine 6 классическая система визуального программирования Blueprints будет полностью удалена из состава дистрибутива. Вместо нее Epic Games внедряет движок ИИ-конвертации, преобразующий текстовые описания и старые скрипты в низкоуровневый код C++. Студиям придется перенести накопленные библиотеки проектов через автоматизированные миграторы.",
+          "source_name": "MIXED News",
+          "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNN3lzbF9IZWFwZ2Z3TVNXVTR6N2UzeXRfQUZ1R0RZdXJGY3hyY29ZTmJINGt1MHVWVHVOTDJVc2RKQ3p5a2MtMndsUE4xcGJjMnZaV2NYR0pjdDdkaEEtcGp0Z3ZyVFdCeXBCc1VFNFlqX25xTi1tTTl2N1QwbmpnemllN2RkMDVq?oc=5"
+        },
+        {
+          "title": "Ограничения автоматизации",
+          "text": "Автоматическая конвертация старых проектов с Blueprints на ИИ-интерпретацию может потребовать ручной отладки сгенерированного кода C++. Системы контроля качества должны проверять корректность трансляции сложной логики состояний. Разработчикам необходимо переобучать команды под работу с текстовыми спецификациями.",
+          "source_name": "gHacks",
+          "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUERHQW84UmJjRjM1bWlQTi1UOVVDQ2VzallHb21iTkxSaE5ZX2ppa0ZIODZkZGFzOXZtY3kwanVpQkkxTWlWODJJX3lqOV96UHdxbHQ0dHFWeUhjdDgyUTBGMHNrZXZHM2dVT0VjSzJwcDVYVGs0NHhDLTI1TUVIczRyWkoxWEFVY2JjR181WWpkaEJQYlM1T0pBUDJmdDh0TG5Cb0JZRVVEdw?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
+      "id": "lite_406024e2a4e2",
+      "type": "lite",
+      "category": "books",
+      "title": "Отель, где видят сны",
+      "date": "11.12.2026",
+      "intro": "На российском рынке появилась антиутопия писательницы Лайлы Лалами, переведенная на множество языков. Сюжет разворачивается в грядущем американском обществе, где специальное ведомство вычисляет вероятность преступлений на основе цифрового следа и сновидений граждан. Простая музейная работница и мать семейства внезапно оказывается задержана из-за подобного прогноза. Героиня попадает в закрытое учреждение для потенциальных нарушителей закона, где используют принудительный труд. Женщину разлучают с близкими, после чего она начинает отчаянно искать путь к освобождению. Произведение затрагивает темы выживания человека в тисках цифровизированного тотального контроля. Книга заслужила признание критиков и отмечена несколькими престижными литературными наградами.",
+      "bullets": [],
+      "source_url": "http://fantlab.ru/blogarticle99392",
+      "source_name": "books",
+      "image": "https:/blogfiles/b99392/img/1_sm?r=1796973156"
     },
     {
       "id": "video_hPMvYuOkUkE",
@@ -1367,6 +1490,38 @@
       "bullets": []
     },
     {
+      "id": "news_mt0WDUtNUVQX0tXcFZfQQoc5",
+      "type": "news",
+      "category": "misc",
+      "title": "Планы ЦБ РФ на 2027 год по внедрению цифрового рубля и офлайн-платежей",
+      "date": "03.12.2026",
+      "intro": "Публикации Ведомостей, Consultant.ru и других изданий за ноябрь-декабрь 2026 года раскрывают стратегические планы Центрального банка РФ по развитию платформы цифрового рубля на 2027 год. Инициативы включают начисление процентов на остатки средств, запуск офлайн-платежей без доступа к интернету и интеграцию с картами «Мир». Пилотный режим офлайн-транзакций назначен на ноябрь 2027 года. Пакет мер также описывает механизмы передачи цифровых активов по наследству.",
+      "source_name": "Ведомости",
+      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaG5YMUZBQ2h6dWRWOW1XYjNIc2hHbDhUMmlSY2xmOC1qbVE2ek1nWGY2UDZoM2d4Q2lXWHZuTkhIQ1p5OHM4ZjRLa1ZZU3RuSzRWLW9WNDZuNzktekdWQXhtNzU4ZDVZWExGVU5IQUNaSVZCM181VkNDV3kyOVk0dmt0WDUtNUVQX0tXcFZfQQ?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Запуск офлайн-режима",
+          "text": "Пилотное тестирование расчетов цифровыми рублями без подключения к сети интернет стартует в ноябре 2027 года. Техническая реализация опирается на защищенные модули памяти мобильных устройств и интеграцию с картами «Мир». Пользователи смогут совершать транзакции в условиях отсутствия сотовой связи.",
+          "source_name": "Ведомости",
+          "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWHNUZzZuOWVkRWZ0Qm1rMDF0Z2dsT2VuUHdqcXJHYkNPUGtmZkdtMWJzTmpFOTJKUEdrcS1Zb1NJOUR4eVQ5MHRtenlWNWctR0NWdzhvWkpYejF2NzFMbGtnUWlmLU5zMkJVcFV5WmUxdzlER0FpdFBGeTliWWQ0ZHJ3a3dlMWZTanpZcWt0SWVNMGs?oc=5"
+        },
+        {
+          "title": "Начисление процентов",
+          "text": "Глава Минфина Антон Силуанов допустил возможность начисления процентного дохода на счета граждан в цифровых рублях. Это приблизит инструмент к традиционным банковским депозитам по доходности. Условия начислений будут регламентированы нормативными актами Банка России.",
+          "source_name": "Ведомости",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaG5YMUZBQ2h6dWRWOW1XYjNIc2hHbDhUMmlSY2xmOC1qbVE2ek1nWGY2UDZoM2d4Q2lXWHZuTkhIQ1p5OHM4ZjRLa1ZZU3RuSzRWLW9WNDZuNzktekdWQXhtNzU4ZDVZWExGVU5IQUNaSVZCM181VkNDV3kyOVk0dmt0WDUtNUVQX0tXcFZfQQ?oc=5"
+        },
+        {
+          "title": "Цифровое наследство",
+          "text": "Разрабатываются юридические и технические процедуры оформления цифровых рублей в наследство через нотариусы. Механизм позволит передавать права на кошельки законным наследникам по аналогии с безналичными счетами. Регламент требует прохождения верификации в системе.",
+          "source_name": "Журнал Домклик",
+          "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQUFVxZXJCY2NSSThJU21SUFZtaEN1V2hPcVdNbE5LNHN1MmVUUGZVVzdiYTZjVHhZVkF1N3MydHhpT3dpaU1oeDBIbUdZMlBDbmU1b2RreDhZOXYtRGpyVFluZlk0S0JIc2pVZkY0ZjVBWGswTEhQSjNVamVObHRTclNydnRrd9IBiwFBVV95cUxPdnBSN1FUM2ZFbjVXM2FNRmJXX1pyUHV4NHBsT1BsUjFTZ1hMY1BhMUg5LUVSZG1jN1FwN3VTTTdIQ0dkVFlPNTdOTF92MEpRTHo1ZGcwak1XelRkckZqWFBwcXhYMk4zY1JWSE5WMG1MdHZ1ZzhPZzBfaU90UEY4NzA2OTgyb1VqQXkw?oc=5"
+        }
+      ],
+      "model_name": ""
+    },
+    {
       "id": "lite_045636b3b09e",
       "type": "lite",
       "category": "books",
@@ -1695,6 +1850,38 @@
       "model_name": ""
     },
     {
+      "id": "news_c0RzJ1Rmdyallla3RiLWMoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Релиз GLM-5.4 для продуктов на длинных цепочках рассуждений",
+      "date": "30.11.2026",
+      "intro": "Издание Т—Ж 30.11.2026 опубликовало разбор релиза языковой модели GLM-5.4, ориентированной на построение продуктов с длинными цепочками логических рассуждений. Обновление затрагивает архитектурные подходы к обработке многошаговых задач и снижению вероятности галлюцинаций. Модель предоставляет разработчикам расширенные возможности для создания автономных агентов. Публикация анализирует влияние новых возможностей на архитектуру конечного ПО.",
+      "source_name": "Т—Ж",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5YYnNqX20xZXF5UWlPYVdVbFVlV3RrOEZvVnN4Qm9VSnpQSjNiTE1TbkdyekZIZDJFTVFCdXpSTjNPQkREaml1UjNGVUlTZy1GZGpZQmlSMl9PdGo5OUhObFFHcGJGT1R1SDBuakJJdGc0RzJ1Rmdyallla3RiLWM?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Сценарии применения",
+          "text": "Модель эффективно справляется с декомпозицией сложных инженерных и математических задач на подзадачи. Длинные цепочки рассуждений позволяют использовать её в системах автоматического аудита кода и юридического анализа. Архитектура удерживает контекст на протяжении больших объемов входных данных без деградации логики.",
+          "source_name": "Т—Ж",
+          "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5YYnNqX20xZXF5UWlPYVdVbFVlV3RrOEZvVnN4Qm9VSnpQSjNiTE1TbkdyekZIZDJFTVFCdXpSTjNPQkREaml1UjNGVUlTZy1GZGpZQmlSMl9PdGo5OUhObFFHcGJGT1R1SDBuakJJdGc0RzJ1Rmdyallla3RiLWM?oc=5"
+        },
+        {
+          "title": "Управление вычислениями",
+          "text": "Использование длинного логического вывод требует значительных затрат процессорного времени на каждый токен рассуждения. Разработчикам необходимо закладывать в бюджеты увеличенные задержки ответа API по сравнению с обычными моделями. Системные промпты должны учитывать специфику пошаговой верификации гипотез.",
+          "source_name": "Т—Ж",
+          "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5YYnNqX20xZXF5UWlPYVdVbFVlV3RrOEZvVnN4Qm9VSnpQSjNiTE1TbkdyekZIZDJFTVFCdXpSTjNPQkREaml1UjNGVUlTZy1GZGpZQmlSMl9PdGo5OUhObFFHcGJGT1R1SDBuakJJdGc0RzJ1Rmdyallla3RiLWM?oc=5"
+        },
+        {
+          "title": "Интеграционный подход",
+          "text": "Внедрение GLM-5.4 требует пересмотра логики валидации ответов на стороне клиентского приложения. Продуктам необходимы буферы для приема промежуточных шагов рассуждений ИИ перед выдачей финального результата пользователю. Такой подход повышает прозрачность работы ИИ-ассистента.",
+          "source_name": "Т—Ж",
+          "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5YYnNqX20xZXF5UWlPYVdVbFVlV3RrOEZvVnN4Qm9VSnpQSjNiTE1TbkdyekZIZDJFTVFCdXpSTjNPQkREaml1UjNGVUlTZy1GZGpZQmlSMl9PdGo5OUhObFFHcGJGT1R1SDBuakJJdGc0RzJ1Rmdyallla3RiLWM?oc=5"
+        }
+      ],
+      "model_name": "GLM-5.4"
+    },
+    {
       "id": "video_rIw2VZ9dxRo",
       "type": "video",
       "category": "video",
@@ -1823,6 +2010,38 @@
       "url": "https://www.youtube.com/watch?v=qp4nIBmkGaQ",
       "intro": "",
       "bullets": []
+    },
+    {
+      "id": "news_3RHcxZFplaURweXM2X2pBoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Как обучали GigaChat 4 и на каком железе запустить модель",
+      "date": "26.11.2026",
+      "intro": "В статье издания Tproger от 26.11.2026 рассматриваются технические аспекты обучения и аппаратные требования для запуска модели GigaChat 4. Материал освещает инфраструктурную базу, необходимую для развертывания языковой модели в производственной среде. Публикация дает разработчикам ориентиры по выбору вычислительных ресурсов под конкретные рабочие нагрузки. Рассматриваемая архитектура оптимизирована для интеграции в существующие программные контуры.",
+      "source_name": "Tproger",
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdGdKQWUwZXd0bjFVMkJ2bGdaeWtUYmNHR3BHck1hTDg3d01seDdNV1NDSkFVa3JkNW53anMzbzhfTE1FRHE1TGU2SVUxN0lfRHp5eTdMbkpxRXMzZVhYZFBiLVE4M3VqTkJzWmVWQjllSFc3enBNNkd2VUN3VUs3RHcxZFplaURweXM2X2pB?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Требования к железу",
+          "text": "Для локального запуска и инференса GigaChat 4 требуются специализированные серверные конфигурации с графическими ускорителями. В материале приводятся рекомендации по количеству видеопамяти и пропускной способности шины. Соблюдение этих параметров критично для поддержания приемлемой скорости генерации токенов.",
+          "source_name": "Tproger",
+          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdGdKQWUwZXd0bjFVMkJ2bGdaeWtUYmNHR3BHck1hTDg3d01seDdNV1NDSkFVa3JkNW53anMzbzhfTE1FRHE1TGU2SVUxN0lfRHp5eTdMbkpxRXMzZVhYZFBiLVE4M3VqTkJzWmVWQjllSFc3enBNNkd2VUN3VUs3RHcxZFplaURweXM2X2pB?oc=5"
+        },
+        {
+          "title": "Особенности обучения",
+          "text": "Процесс тренировки модели включал использование распределенных вычислительных кластеров с тысячами GPU. Инженерам пришлось решать задачи оптимизации параллелизма данных и моделей для сокращения времени сходимости. Полученные метрики эффективности демонстрируют масштабируемость обучающего датасета.",
+          "source_name": "Tproger",
+          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdGdKQWUwZXd0bjFVMkJ2bGdaeWtUYmNHR3BHck1hTDg3d01seDdNV1NDSkFVa3JkNW53anMzbzhfTE1FRHE1TGU2SVUxN0lfRHp5eTdMbkpxRXMzZVhYZFBiLVE4M3VqTkJzWmVWQjllSFc3enBNNkd2VUN3VUs3RHcxZFplaURweXM2X2pB?oc=5"
+        },
+        {
+          "title": "Интеграция в инфраструктуру",
+          "text": "Развертывание модели в корпоративных системах осуществляется через стандартизированные API-интерфейсы и контейнеризированные сборки. Поддерживается бесшовная стыковка с микросервисной архитектурой для обработки входящих запросов пользователей. При настройке окружения необходимо учитывать требования к сетевым задержкам.",
+          "source_name": "Tproger",
+          "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdGdKQWUwZXd0bjFVMkJ2bGdaeWtUYmNHR3BHck1hTDg3d01seDdNV1NDSkFVa3JkNW53anMzbzhfTE1FRHE1TGU2SVUxN0lfRHp5eTdMbkpxRXMzZVhYZFBiLVE4M3VqTkJzWmVWQjllSFc3enBNNkd2VUN3VUs3RHcxZFplaURweXM2X2pB?oc=5"
+        }
+      ],
+      "model_name": "GigaChat 4"
     },
     {
       "id": "video_GCw5ojfkd9E",
@@ -2078,6 +2297,38 @@
       "bullets": []
     },
     {
+      "id": "news_VVHFTTm56VUtGNzFDaHdnoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Выход Gemini 4 Neon от Google",
+      "date": "19.11.2026",
+      "intro": "Хабр 19.11.2026 сообщил о выпуске модели Gemini 4 Neon, позиционируемой корпорацией Google как золотая середина между производительностью и ресурсоемкостью. Релиз направлен на удовлетворение спроса разработчиков на сбалансированные решения для повседневных ИИ-задач. Модель сочетает в себе улучшенное понимание контекста и умеренные аппаратные требования. В статье приведены ключевые характеристики и сценарии использования новинки.",
+      "source_name": "Хабр",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE13OWFlbm9SLV84RlFUUkpmQ2JDelo1RXRQU3pyYlY2UHp5cFNFSm5yRGpiM0UzRldGdFVDTGphWE1qUUk0Zjd2Q0lieWw4LXc0ZGRrUUJ6SE5HUGVYOC1VbGQwQjJEaTjSAVhBVV95cUxQVG1QZF8zVjFqVlFVZWRyNG56QUFNS05tZW1KZVZfOU5zSDFHVkJaNjAzbDJDTU1ZWFJ2RlRlTnpnUll1V1FwY3VVVHFTTm56VUtGNzFDaHdn?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Сценарии использования",
+          "text": "Модель применяется для построения чат-ботов поддержки, систем классификации текста и автоматизации рутинных офисных операций. Баланс скорости и точности делает её оптимальной для массовых веб-сервисов с высоким числом одновременных запросов. Поддерживается мультимодальная обработка входящего контента.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE13OWFlbm9SLV84RlFUUkpmQ2JDelo1RXRQU3pyYlY2UHp5cFNFSm5yRGpiM0UzRldGdFVDTGphWE1qUUk0Zjd2Q0lieWw4LXc0ZGRrUUJ6SE5HUGVYOC1VbGQwQjJEaTjSAVhBVV95cUxQVG1QZF8zVjFqVlFVZWRyNG56QUFNS05tZW1KZVZfOU5zSDFHVkJaNjAzbDJDTU1ZWFJ2RlRlTnpnUll1V1FwY3VVVHFTTm56VUtGNzFDaHdn?oc=5"
+        },
+        {
+          "title": "Интеграция через API",
+          "text": "Доступ к Gemini 4 Neon реализован через облачную инфраструктуру Google Cloud с поддержкой стандартных библиотек SDK. Разработчики могут настраивать параметры температуры, штрафы за повторы и ограничения длины ответа. Тарификация привязана к объемам обработанных входных и выходных токенов.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE13OWFlbm9SLV84RlFUUkpmQ2JDelo1RXRQU3pyYlY2UHp5cFNFSm5yRGpiM0UzRldGdFVDTGphWE1qUUk0Zjd2Q0lieWw4LXc0ZGRrUUJ6SE5HUGVYOC1VbGQwQjJEaTjSAVhBVV95cUxQVG1QZF8zVjFqVlFVZWRyNG56QUFNS05tZW1KZVZfOU5zSDFHVkJaNjAzbDJDTU1ZWFJ2RlRlTnpnUll1V1FwY3VVVHFTTm56VUtGNzFDaHdn?oc=5"
+        },
+        {
+          "title": "Ограничения контекста",
+          "text": "Максимальный размер обрабатываемого за раз контекстного окна ограничен установленными инженерами Google лимитами. При превышении этого порога приложение должно самостоятельно разбивать документ на фрагменты. Модель не предназначена для анализа гигантских кодовых баз целиком за один вызов.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE13OWFlbm9SLV84RlFUUkpmQ2JDelo1RXRQU3pyYlY2UHp5cFNFSm5yRGpiM0UzRldGdFVDTGphWE1qUUk0Zjd2Q0lieWw4LXc0ZGRrUUJ6SE5HUGVYOC1VbGQwQjJEaTjSAVhBVV95cUxQVG1QZF8zVjFqVlFVZWRyNG56QUFNS05tZW1KZVZfOU5zSDFHVkJaNjAzbDJDTU1ZWFJ2RlRlTnpnUll1V1FwY3VVVHFTTm56VUtGNzFDaHdn?oc=5"
+        }
+      ],
+      "model_name": "Gemini 4 Neon"
+    },
+    {
       "id": "video_ZOKGZeyOd68",
       "type": "video",
       "category": "video",
@@ -2212,6 +2463,64 @@
         }
       ],
       "model_name": "Qwen"
+    },
+    {
+      "id": "news_RJaEhvRDFoNnhaMGF4UnMoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Обзор Qwen4-Max в России и снижение затрат на задачи",
+      "date": "16.11.2026",
+      "intro": "На Хабре 16.11.2026 опубликован обзор китайской нейросети Qwen4-Max в контексте её применения российскими компаниями для снижения операционных затрат. Модель демонстрирует высокую эффективность в обработке специфических языковых нагрузок и технической документации. Материал оценивает экономический эффект от внедрения архитектуры в бизнес-процессы. Особое внимание уделено вопросам кибербезопасности и соответствия стандартам регуляторов.",
+      "source_name": "Хабр",
+      "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Ud0p6MHZBSTk1SXRBQ2dlNGxCMmRMV01fTDQ1eWEtWWtXZzVBdjZnT0xqRlc4bUtjbnEyei1hZG5iWUlkUU0wSkh4VzFzZFplQ3dZUmNzOHN6cDR4dlExRHRwY9IBWEFVX3lxTE92YWdFVUljcXNGUE1ZQWd3aHRoZTNESE9PUDRkOVR5Z0E3MHd1bHBSLWI2eWpkYXRfSjVBZThJRERDYUFrdGdaTzRJaEhvRDFoNnhaMGF4UnM?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Экономический эффект",
+          "text": "Внедрение Qwen4-Max позволяет сократить расходы на инфраструктуру ИИ за счет высокой производительности на единицу вычислительной мощности. Компании используют модель для автоматизации рутинной генерации отчетов и перевода технической документации. Снижение затрат достигается за счет оптимизации потребления токенов.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Ud0p6MHZBSTk1SXRBQ2dlNGxCMmRMV01fTDQ1eWEtWWtXZzVBdjZnT0xqRlc4bUtjbnEyei1hZG5iWUlkUU0wSkh4VzFzZFplQ3dZUmNzOHN6cDR4dlExRHRwY9IBWEFVX3lxTE92YWdFVUljcXNGUE1ZQWd3aHRoZTNESE9PUDRkOVR5Z0E3MHd1bHBSLWI2eWpkYXRfSjVBZThJRERDYUFrdGdaTzRJaEhvRDFoNnhaMGF4UnM?oc=5"
+        },
+        {
+          "title": "Меры безопасности",
+          "text": "Архитектура модели включает встроенные механизмы кибербезопасности и фильтрации нежелательного контента на уровне ядра. Это снижает риски утечки конфиденциальных данных при обработке корпоративных запросов. Системные гвардрайлы жестко контролируют попытки обхода ограничений.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Ud0p6MHZBSTk1SXRBQ2dlNGxCMmRMV01fTDQ1eWEtWWtXZzVBdjZnT0xqRlc4bUtjbnEyei1hZG5iWUlkUU0wSkh4VzFzZFplQ3dZUmNzOHN6cDR4dlExRHRwY9IBWEFVX3lxTE92YWdFVUljcXNGUE1ZQWd3aHRoZTNESE9PUDRkOVR5Z0E3MHd1bHBSLWI2eWpkYXRfSjVBZThJRERDYUFrdGdaTzRJaEhvRDFoNnhaMGF4UnM?oc=5"
+        },
+        {
+          "title": "Интеграция и запуск",
+          "text": "Запуск модели возможен как через локальные инсталляции, так и посредством внешних API-шлюзов с поддержкой защищенных каналов связи. Разработчики отмечают простоту настройки интеграционных модулей для популярных языков программирования. Требуется предварительное тестирование совместимости форматов данных.",
+          "source_name": "Хабр",
+          "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Ud0p6MHZBSTk1SXRBQ2dlNGxCMmRMV01fTDQ1eWEtWWtXZzVBdjZnT0xqRlc4bUtjbnEyei1hZG5iWUlkUU0wSkh4VzFzZFplQ3dZUmNzOHN6cDR4dlExRHRwY9IBWEFVX3lxTE92YWdFVUljcXNGUE1ZQWd3aHRoZTNESE9PUDRkOVR5Z0E3MHd1bHBSLWI2eWpkYXRfSjVBZThJRERDYUFrdGdaTzRJaEhvRDFoNnhaMGF4UnM?oc=5"
+        }
+      ],
+      "model_name": "Qwen4-Max"
+    },
+    {
+      "id": "news_HRQaTRxUVRFVmE4VmZZdwoc5",
+      "type": "news",
+      "category": "ai",
+      "title": "Alibaba запускает модель Qwen4-Max с защитными механизмами",
+      "date": "16.11.2026",
+      "intro": "South China Morning Post сообщила 16.11.2026 о запуске компанией Alibaba языковой модели Qwen4-Max, оснащенной строгими алгоритмами кибербезопасности. Релиз отвечает требованиям регуляторов по предотвращению генерации вредоносного или уязвимого кода. Модель ориентирована на корпоративных клиентов, предъявляющих высокие требования к защите периметра. Публикация детализирует ограничения использования встроенных защитных барьеров.",
+      "source_name": "South China Morning Post",
+      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQaHl0ZVByMTFnMVVaU2h5UFBhMzFaVmFKQi1pcGhPb3lLeTdjdGh4TkpnU0FPUVAyMU9rYjV2UkhFdjhOUHRDVUFMRm9seUVzWDRzeno1YllqLVpmY3R6WmI5bnJSS1lkeFAzSm1lM1pkWnAtclpOQmxRWFVwMmZaVjE2cy1KYzRJcEw5RUVIbVExdlhveFJYLU1HRTFSVERTV2VzdHFtS1J2SE1PMjBFbVNYMFNRSmZmT3FtV2kxYUd0QmdBSkJMb3pGUWJTUGFzcC1wYtIB1AFBVV95cUxPWS1MdnU4cWMyN3ktNnVyR2Vtcnhqa1hUVHUxeUxTRDhIUVRjRkJsNmlIM1RDWUFGSkgxeHIxR0h2NUU4WUJ5d3h2eFhKVXU2ekdLRkhSbmpVdHVRaDJrOXhOTkpyOW4ya2dpdDVQb0JVd3Y3UXFfU19fLXNHelFNUnhncDMwTS1yQWFkc1F3SFZoM0ZMZGFIRGhwNS1CRzd4UXRXOUtnS21UMHRZLUNUNlp0cmZtMWVvRUhSaE53UFFrbmQ3SHRQaTRxUVRFVmE4VmZZdw?oc=5",
+      "image": "",
+      "bullets": [
+        {
+          "title": "Системы защиты",
+          "text": "Встроенные контуры кибербезопасности блокируют попытки эксплуатации модели для создания вредоносного программного обеспечения. Алгоритмы сканируют запросы на предмет наличия деструктивных намерений до начала генерации ответа. Степень жесткости фильтрации может настраиваться администраторами инсталляции.",
+          "source_name": "South China Morning Post",
+          "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQaHl0ZVByMTFnMVVaU2h5UFBhMzFaVmFKQi1pcGhPb3lLeTdjdGh4TkpnU0FPUVAyMU9rYjV2UkhFdjhOUHRDVUFMRm9seUVzWDRzeno1YllqLVpmY3R6WmI5bnJSS1lkeFAzSm1lM1pkWnAtclpOQmxRWFVwMmZaVjE2cy1KYzRJcEw5RUVIbVExdlhveFJYLU1HRTFSVERTV2VzdHFtS1J2SE1PMjBFbVNYMFNRSmZmT3FtV2kxYUd0QmdBSkJMb3pGUWJTUGFzcC1wYtIB1AFBVV95cUxPWS1MdnU4cWMyN3ktNnVyR2Vtcnhqa1hUVHUxeUxTRDhIUVRjRkJsNmlIM1RDWUFGSkgxeHIxR0h2NUU4WUJ5d3h2eFhKVXU2ekdLRkhSbmpVdHVRaDJrOXhOTkpyOW4ya2dpdDVQb0JVd3Y3UXFfU19fLXNHelFNUnhncDMwTS1yQWFkc1F3SFZoM0ZMZGFIRGhwNS1CRzd4UXRXOUtnS21UMHRZLUNUNlp0cmZtMWVvRUhSaE53UFFrbmQ3SHRQaTRxUVRFVmE4VmZZdw?oc=5"
+        },
+        {
+          "title": "Условия интеграции",
+          "text": "Корпоративные пользователи получают доступ к Qwen4-Max через закрытые облачные контуры с шифрованием трафика. Интеграция требует соблюдения регламентов безопасности компании-разработчика. Нарушение правил использования может повлечь отзыв лицензии на API.",
+          "source_name": "South China Morning Post",
+          "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQaHl0ZVByMTFnMVVaU2h5UFBhMzFaVmFKQi1pcGhPb3lLeTdjdGh4TkpnU0FPUVAyMU9rYjV2UkhFdjhOUHRDVUFMRm9seUVzWDRzeno1YllqLVpmY3R6WmI5bnJSS1lkeFAzSm1lM1pkWnAtclpOQmxRWFVwMmZaVjE2cy1KYzRJcEw5RUVIbVExdlhveFJYLU1HRTFSVERTV2VzdHFtS1J2SE1PMjBFbVNYMFNRSmZmT3FtV2kxYUd0QmdBSkJMb3pGUWJTUGFzcC1wYtIB1AFBVV95cUxPWS1MdnU4cWMyN3ktNnVyR2Vtcnhqa1hUVHUxeUxTRDhIUVRjRkJsNmlIM1RDWUFGSkgxeHIxR0h2NUU4WUJ5d3h2eFhKVXU2ekdLRkhSbmpVdHVRaDJrOXhOTkpyOW4ya2dpdDVQb0JVd3Y3UXFfU19fLXNHelFNUnhncDMwTS1yQWFkc1F3SFZoM0ZMZGFIRGhwNS1CRzd4UXRXOUtnS21UMHRZLUNUNlp0cmZtMWVvRUhSaE53UFFrbmQ3SHRQaTRxUVRFVmE4VmZZdw?oc=5"
+        }
+      ],
+      "model_name": "Qwen4-Max"
     },
     {
       "id": "video_Hr7F-yYreFQ",
@@ -4100,6 +4409,517 @@
     }
   ],
   "run_history": [
+    {
+      "sources": [
+        {
+          "name": "Google News (ИИ и нейросети)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Tech & AI)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Unreal Engine)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Habr (ИИ и разработка)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Мурманск)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News (Цифровой рубль)",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News AI & Tech RU",
+          "kind": "rss",
+          "status": "ok",
+          "got": 11,
+          "err": ""
+        },
+        {
+          "name": "Google News Tech EN",
+          "kind": "rss",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Google News Unreal Engine",
+          "kind": "rss",
+          "status": "ok",
+          "got": 6,
+          "err": ""
+        },
+        {
+          "name": "Habr AI & Dev",
+          "kind": "rss",
+          "status": "ok",
+          "got": 8,
+          "err": ""
+        },
+        {
+          "name": "3DNews",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Google News Мурманск",
+          "kind": "rss",
+          "status": "ok",
+          "got": 14,
+          "err": ""
+        },
+        {
+          "name": "Google News Цифровой рубль",
+          "kind": "rss",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "GitHub: topic:ai",
+          "kind": "dev",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "books: https://lithub.com/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "books: https://fantlab.ru/rss/news",
+          "kind": "lite",
+          "status": "ok",
+          "got": 77,
+          "err": ""
+        },
+        {
+          "name": "books: https://news.google.com/rss/search?q=%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5+%D",
+          "kind": "lite",
+          "status": "ok",
+          "got": 100,
+          "err": ""
+        },
+        {
+          "name": "books: https://news.google.com/rss/search?q=new+book+release+novel+when%3A7d&",
+          "kind": "lite",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "laws: http://publication.pravo.gov.ru/api/rss?pageSize=200",
+          "kind": "lite",
+          "status": "ok",
+          "got": 200,
+          "err": ""
+        },
+        {
+          "name": "laws: https://www.consultant.ru/rss/nw.xml",
+          "kind": "lite",
+          "status": "ok",
+          "got": 3,
+          "err": ""
+        },
+        {
+          "name": "laws: https://rss.garant.ru/hotlaw/federal/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "space: https://www.nasa.gov/news-release/feed/",
+          "kind": "lite",
+          "status": "ok",
+          "got": 10,
+          "err": ""
+        },
+        {
+          "name": "space: https://www.esa.int/rssfeed/TopNews",
+          "kind": "lite",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "comfy: https://blog.comfy.org/feed",
+          "kind": "lite",
+          "status": "ok",
+          "got": 20,
+          "err": ""
+        },
+        {
+          "name": "Википедия: 2026 год в кино",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Википедия: 2027 год в кино",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Википедия: 2026 год в кино",
+          "kind": "wiki",
+          "status": "ok",
+          "got": 0,
+          "err": ""
+        },
+        {
+          "name": "Видео: @geekatplay-ru",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @smartvisionwilliam",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @SmartPoly",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @AyiTheDeer",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @syntxai",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @StableDiff",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @cryptotimurka",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @neuropros",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @psMasterRu",
+          "kind": "video",
+          "status": "ok",
+          "got": 1,
+          "err": ""
+        },
+        {
+          "name": "Видео: @АИшник",
+          "kind": "video",
+          "status": "ok",
+          "got": 14,
+          "err": ""
+        },
+        {
+          "name": "Видео: @ComfyUIworkflows",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @Borodatt",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        },
+        {
+          "name": "Видео: @KirA-ComfyUI",
+          "kind": "video",
+          "status": "ok",
+          "got": 4,
+          "err": ""
+        },
+        {
+          "name": "Видео: @SeTkaProject",
+          "kind": "video",
+          "status": "ok",
+          "got": 15,
+          "err": ""
+        }
+      ],
+      "gemini": {
+        "gemini-3.5-flash-lite": {
+          "calls": 14,
+          "ok": 13,
+          "err": 1,
+          "last_err": "HTTP Error 503: Service Unavailable"
+        },
+        "gemini-3.8-flash": {
+          "calls": 2,
+          "ok": 0,
+          "err": 2,
+          "last_err": "The read operation timed out"
+        },
+        "gemini-3.6-flash": {
+          "calls": 2,
+          "ok": 0,
+          "err": 2,
+          "last_err": "The read operation timed out"
+        }
+      },
+      "reviews": [
+        {
+          "model": "Gemini 4 Live",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen-Audio-3.1-Live",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Gemini 4 Neon",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "GigaChat 4",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Clef-flash",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "MiniMax M4",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen 4–35B–A3B",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Claude",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen4-35B-A3B",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "GLM-5.4",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Мира",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "Qwen 4–35B‑A3B",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "DeepSeek V4.1 Flash 1214",
+          "pending_left": 0,
+          "checks_now": 0
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "pending_left": 0,
+          "checks_now": 0
+        }
+      ],
+      "lite": {
+        "books": {
+          "fresh": 47,
+          "short": 0,
+          "rejected": 0,
+          "ok": 1,
+          "total": 47,
+          "shown": 40,
+          "picked": 2
+        },
+        "laws": {
+          "fresh": 213,
+          "short": 0,
+          "rejected": 0,
+          "ok": 0,
+          "total": 213,
+          "shown": 40,
+          "picked": 0
+        },
+        "space": {
+          "fresh": 14,
+          "short": 0,
+          "rejected": 0,
+          "ok": 3,
+          "total": 14,
+          "shown": 14,
+          "picked": 4
+        },
+        "comfy": {
+          "fresh": 1,
+          "short": 0,
+          "rejected": 0,
+          "ok": 1,
+          "total": 1,
+          "shown": 1,
+          "picked": 1
+        }
+      },
+      "news": {
+        "raw": 181,
+        "new_by_source": {
+          "Content-Review.com": 1,
+          "Государственный университет управления ГУУ": 1,
+          "Sostav.ru": 2,
+          "iXBT.com": 1,
+          "Tproger": 1,
+          "Т—Ж": 1,
+          "OrcaRouter": 4,
+          "Хабр": 4,
+          "Axios": 1,
+          "AppleInsider": 1,
+          "Gizmodo": 1,
+          "Communications of the ACM": 1,
+          "OpenAI": 1,
+          "CNBC": 1,
+          "Rhodium Group": 1,
+          "Fujitsu Global": 1,
+          "PC Gamer": 1,
+          "Game World Observer": 1,
+          "NVIDIA Developer": 1,
+          "Wccftech": 1,
+          "Digital Foundry": 1,
+          "BASENOR": 1,
+          "Not a Tesla App": 1,
+          "MIXED News": 1,
+          "gHacks": 1,
+          "Habr (ИИ и разработка)": 15,
+          "3DNews": 14,
+          "Телекомпания ТВ-21": 7,
+          "СеверПост.ru": 3,
+          "ВФокусе Mail": 1,
+          "Ведомости. Северо-Запад": 1,
+          "Вечерний Мурманск": 4,
+          "Ведомости": 2,
+          "Consultant.ru": 1,
+          "Журнал Домклик": 1,
+          "Телеспутник": 1,
+          "Эксперт": 1,
+          "Sberbank": 1,
+          "Альфа-Банк": 1,
+          "ОДК - Объединённая двигателестроительная корпорация": 1,
+          "App2Top.ru": 1,
+          "Интерфакс Россия": 2,
+          "Реальное время": 1,
+          "Metronews.ru": 1,
+          "AdIndex.ru": 1,
+          "DesignWanted": 1,
+          "The Register": 2,
+          "www.trendingtopics.eu": 1,
+          "SQ Magazine": 1,
+          "TechRepublic": 1,
+          "South China Morning Post": 1,
+          "Bloomberg.com": 1,
+          "Fello AI": 1,
+          "shattered.io": 2,
+          "VentureBeat": 1,
+          "80 Level": 1,
+          "Saiga NAK": 1,
+          "Animation World Network": 1,
+          "TweakTown": 1,
+          "Habr AI & Dev": 8,
+          "Newsroom24": 2,
+          "Генеральная прокуратура": 2,
+          "Национальные проекты России": 1,
+          "ГТРК «Мурман": 1,
+          "БанкИнформСервис": 12
+        },
+        "cards": 10
+      },
+      "finished": "16.12.2026 03:07 МСК",
+      "mode": "news"
+    },
     {
       "sources": [
         {
@@ -12966,847 +13786,486 @@
       },
       "finished": "05.12.2026 15:59 МСК",
       "mode": "news"
-    },
-    {
-      "sources": [
-        {
-          "name": "Google News (ИИ и нейросети)",
-          "kind": "rss",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "Google News (Tech & AI)",
-          "kind": "rss",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "Google News (Unreal Engine)",
-          "kind": "rss",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "Habr (ИИ и разработка)",
-          "kind": "rss",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "3DNews",
-          "kind": "rss",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "Google News (Мурманск)",
-          "kind": "rss",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "Google News (Цифровой рубль)",
-          "kind": "rss",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "Google News AI & Tech RU",
-          "kind": "rss",
-          "status": "ok",
-          "got": 11,
-          "err": ""
-        },
-        {
-          "name": "Google News Tech EN",
-          "kind": "rss",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "Google News Unreal Engine",
-          "kind": "rss",
-          "status": "ok",
-          "got": 5,
-          "err": ""
-        },
-        {
-          "name": "Habr AI & Dev",
-          "kind": "rss",
-          "status": "ok",
-          "got": 11,
-          "err": ""
-        },
-        {
-          "name": "3DNews",
-          "kind": "rss",
-          "status": "ok",
-          "got": 0,
-          "err": ""
-        },
-        {
-          "name": "Google News Мурманск",
-          "kind": "rss",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "Google News Цифровой рубль",
-          "kind": "rss",
-          "status": "ok",
-          "got": 0,
-          "err": ""
-        },
-        {
-          "name": "GitHub: topic:ai",
-          "kind": "dev",
-          "status": "ok",
-          "got": 0,
-          "err": ""
-        },
-        {
-          "name": "books: https://lithub.com/feed/",
-          "kind": "lite",
-          "status": "ok",
-          "got": 10,
-          "err": ""
-        },
-        {
-          "name": "books: https://fantlab.ru/rss/news",
-          "kind": "lite",
-          "status": "ok",
-          "got": 85,
-          "err": ""
-        },
-        {
-          "name": "books: https://news.google.com/rss/search?q=%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5+%D",
-          "kind": "lite",
-          "status": "ok",
-          "got": 100,
-          "err": ""
-        },
-        {
-          "name": "books: https://news.google.com/rss/search?q=new+book+release+novel+when%3A7d&",
-          "kind": "lite",
-          "status": "ok",
-          "got": 0,
-          "err": ""
-        },
-        {
-          "name": "films_world: https://www.rogerebert.com/feed",
-          "kind": "lite",
-          "status": "ok",
-          "got": 10,
-          "err": ""
-        },
-        {
-          "name": "films_world: https://collider.com/feed/",
-          "kind": "lite",
-          "status": "ok",
-          "got": 10,
-          "err": ""
-        },
-        {
-          "name": "films_world: https://screenrant.com/feed/",
-          "kind": "lite",
-          "status": "ok",
-          "got": 10,
-          "err": ""
-        },
-        {
-          "name": "films_world: https://news.google.com/rss/search?q=new+movie+release+OR+new+film+pre",
-          "kind": "lite",
-          "status": "ok",
-          "got": 0,
-          "err": ""
-        },
-        {
-          "name": "films_ru: https://www.kinopoisk.ru/news.rss",
-          "kind": "lite",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "films_ru: https://www.kinometro.ru/index/rss",
-          "kind": "lite",
-          "status": "ok",
-          "got": 20,
-          "err": ""
-        },
-        {
-          "name": "films_ru: https://kg-portal.ru/rss/news.rss",
-          "kind": "lite",
-          "status": "error",
-          "got": 0,
-          "err": "The read operation timed out"
-        },
-        {
-          "name": "films_ru: https://news.google.com/rss/search?q=%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0",
-          "kind": "lite",
-          "status": "ok",
-          "got": 51,
-          "err": ""
-        },
-        {
-          "name": "laws: http://publication.pravo.gov.ru/api/rss?pageSize=200",
-          "kind": "lite",
-          "status": "ok",
-          "got": 911,
-          "err": ""
-        },
-        {
-          "name": "laws: https://www.consultant.ru/rss/nw.xml",
-          "kind": "lite",
-          "status": "ok",
-          "got": 2,
-          "err": ""
-        },
-        {
-          "name": "laws: https://rss.garant.ru/hotlaw/federal/",
-          "kind": "lite",
-          "status": "ok",
-          "got": 10,
-          "err": ""
-        },
-        {
-          "name": "space: https://www.nasa.gov/news-release/feed/",
-          "kind": "lite",
-          "status": "ok",
-          "got": 10,
-          "err": ""
-        },
-        {
-          "name": "space: https://www.esa.int/rssfeed/TopNews",
-          "kind": "lite",
-          "status": "ok",
-          "got": 15,
-          "err": ""
-        },
-        {
-          "name": "comfy: https://blog.comfy.org/feed",
-          "kind": "lite",
-          "status": "ok",
-          "got": 20,
-          "err": ""
-        }
-      ],
-      "gemini": {
-        "gemini-3.5-flash-lite": {
-          "calls": 5,
-          "ok": 5,
-          "err": 0,
-          "last_err": ""
-        },
-        "gemini-3.8-flash": {
-          "calls": 2,
-          "ok": 0,
-          "err": 2,
-          "last_err": "The read operation timed out"
-        },
-        "gemini-3.6-flash": {
-          "calls": 2,
-          "ok": 2,
-          "err": 2,
-          "last_err": "Unterminated string starting at: line 80 column 15 (char 6011)"
-        }
-      },
-      "reviews": [],
-      "lite": {
-        "books": {
-          "fresh": 30,
-          "short": 0,
-          "rejected": 0,
-          "ok": 2
-        },
-        "films_world": {
-          "fresh": 23,
-          "short": 0,
-          "rejected": 0,
-          "ok": 0
-        },
-        "films_ru": {
-          "fresh": 33,
-          "short": 0,
-          "rejected": 0,
-          "ok": 0
-        },
-        "laws": {
-          "fresh": 921,
-          "short": 0,
-          "rejected": 0,
-          "ok": 0
-        },
-        "space": {
-          "fresh": 11,
-          "short": 0,
-          "rejected": 0,
-          "ok": 0
-        }
-      },
-      "news": {
-        "raw": 184,
-        "new_by_source": {
-          "Sostav.ru": 2,
-          "Content-Review.com": 1,
-          "iXBT.com": 2,
-          "Обозреватель.Врн": 1,
-          "OrcaRouter": 2,
-          "Хабр": 2,
-          "Axios": 1,
-          "Fortune": 1,
-          "WSJ": 1,
-          "Fujitsu Global": 1,
-          "shattered.io": 2,
-          "Forbes": 1,
-          "WORLD News Group": 1,
-          "SingularityHub": 1,
-          "The Rundown AI": 1,
-          "NVIDIA Developer": 1,
-          "Game World Observer": 1,
-          "GameDev.net": 1,
-          "VideoCardz.com": 1,
-          "Game Informer": 1,
-          "WN Hub": 1,
-          "Kotaku": 1,
-          "GameGPU": 1,
-          "Digital Production": 1,
-          "Habr (ИИ и разработка)": 15,
-          "3DNews": 14,
-          "Телекомпания ТВ-21": 5,
-          "www.mvestnik.ru": 2,
-          "Вечерний Мурманск": 3,
-          "Портньюс": 1,
-          "ГТРК «Мурман": 2,
-          "Newsroom24": 1,
-          "severpost": 1,
-          "Банки Юга.ру": 1,
-          "Финансы Mail": 1,
-          "Альфа-Банк": 1,
-          "Московская биржа": 1,
-          "ОДК - Объединённая двигателестроительная корпорация": 1,
-          "DGL.RU": 1,
-          "Интерфакс Россия": 1,
-          "App2Top.ru": 1,
-          "Metronews.ru": 1,
-          "South China Morning Post": 1,
-          "PYMNTS.com": 1,
-          "www.trendingtopics.eu": 1,
-          "Reuters": 1,
-          "DesignWanted": 1,
-          "The Register": 1,
-          "MacDailyNews": 1,
-          "The Defiant": 1,
-          "Nacionale": 1,
-          "BigGo Finance": 1,
-          "explainx.ai": 1,
-          "Fello AI": 1,
-          "36Kr": 1,
-          "Saiga NAK": 1,
-          "Mobidictum": 1,
-          "Softonic": 1,
-          "Foro3D": 1,
-          "Habr AI & Dev": 11,
-          "Генеральная прокуратура": 1,
-          "Kn51": 1,
-          "Интерфакс": 1,
-          "Арктический обозреватель": 1,
-          "БанкИнформСервис": 11
-        },
-        "cards": 11
-      },
-      "finished": "05.12.2026 03:55 МСК",
-      "mode": "news"
     }
   ],
   "source_health": [
     {
       "name": "GitHub: topic:ai",
       "kind": "dev",
-      "runs": 10,
-      "ok": 9,
+      "runs": 7,
+      "ok": 6,
       "errors": 1,
-      "zero": 9,
+      "zero": 6,
       "got_total": 0,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "HTTP Error 403: rate limit exceeded",
       "verdict": "пусто"
     },
     {
       "name": "Google News Цифровой рубль",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
-      "zero": 10,
+      "zero": 7,
       "got_total": 0,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "пусто"
     },
     {
       "name": "books: https://news.google.com/rss/search?q=new+book+release+novel+when%3A7d&",
       "kind": "lite",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
-      "zero": 10,
+      "zero": 7,
       "got_total": 0,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "пусто"
     },
     {
       "name": "Википедия: 2026 год в кино",
       "kind": "wiki",
-      "runs": 20,
-      "ok": 20,
+      "runs": 14,
+      "ok": 14,
       "errors": 0,
-      "zero": 20,
+      "zero": 14,
       "got_total": 0,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "пусто"
     },
     {
       "name": "Википедия: 2027 год в кино",
       "kind": "wiki",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
-      "zero": 10,
+      "zero": 7,
       "got_total": 0,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "пусто"
     },
     {
       "name": "3DNews",
       "kind": "rss",
-      "runs": 20,
-      "ok": 19,
-      "errors": 1,
-      "zero": 9,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
-      "last_error": "<urlopen error [Errno -5] No address associated with hostname>",
+      "runs": 14,
+      "ok": 14,
+      "errors": 0,
+      "zero": 7,
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
+      "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News (Tech & AI)",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News (Unreal Engine)",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News (ИИ и нейросети)",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News (Мурманск)",
       "kind": "rss",
-      "runs": 10,
-      "ok": 9,
+      "runs": 7,
+      "ok": 6,
       "errors": 1,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 90,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "HTTP Error 429: Too Many Requests",
       "verdict": "работает"
     },
     {
       "name": "Google News (Цифровой рубль)",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News AI & Tech RU",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 114,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 78,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News Tech EN",
       "kind": "rss",
-      "runs": 10,
-      "ok": 9,
+      "runs": 7,
+      "ok": 6,
       "errors": 1,
       "zero": 0,
-      "got_total": 135,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 90,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "HTTP Error 429: Too Many Requests",
       "verdict": "работает"
     },
     {
       "name": "Google News Unreal Engine",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 75,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 51,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Google News Мурманск",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 145,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 99,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Habr (ИИ и разработка)",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Habr AI & Dev",
       "kind": "rss",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 97,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 64,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "books: https://fantlab.ru/rss/news",
       "kind": "lite",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 783,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 536,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "books: https://lithub.com/feed/",
       "kind": "lite",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 100,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 70,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "books: https://news.google.com/rss/search?q=%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5+%D",
       "kind": "lite",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 1000,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 700,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "comfy: https://blog.comfy.org/feed",
       "kind": "lite",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 200,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 140,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "laws: http://publication.pravo.gov.ru/api/rss?pageSize=200",
       "kind": "lite",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 8126,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 4780,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "laws: https://rss.garant.ru/hotlaw/federal/",
       "kind": "lite",
-      "runs": 10,
-      "ok": 9,
+      "runs": 7,
+      "ok": 6,
       "errors": 1,
       "zero": 0,
-      "got_total": 90,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 60,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "HTTP Error 403: Forbidden",
       "verdict": "работает"
     },
     {
       "name": "laws: https://www.consultant.ru/rss/nw.xml",
       "kind": "lite",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 21,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 15,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "space: https://www.esa.int/rssfeed/TopNews",
       "kind": "lite",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "space: https://www.nasa.gov/news-release/feed/",
       "kind": "lite",
-      "runs": 10,
-      "ok": 9,
+      "runs": 7,
+      "ok": 6,
       "errors": 1,
       "zero": 0,
-      "got_total": 90,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 60,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "HTTP Error 429: Too Many Requests",
       "verdict": "работает"
     },
     {
       "name": "Видео: @AyiTheDeer",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @Borodatt",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @ComfyUIworkflows",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @KirA-ComfyUI",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 36,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 28,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @SeTkaProject",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @SmartPoly",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @StableDiff",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @cryptotimurka",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @geekatplay-ru",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @neuropros",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @psMasterRu",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 108,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 49,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @smartvisionwilliam",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @syntxai",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 150,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 105,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     },
     {
       "name": "Видео: @АИшник",
       "kind": "video",
-      "runs": 10,
-      "ok": 10,
+      "runs": 7,
+      "ok": 7,
       "errors": 0,
       "zero": 0,
-      "got_total": 140,
-      "last_ok": "14.12.2026 23:30 МСК",
+      "got_total": 98,
+      "last_ok": "16.12.2026 03:07 МСК",
       "last_error": "",
       "verdict": "работает"
     }
@@ -13819,7 +14278,7 @@
       "announce_date": "02.12.2026",
       "observe_until": "30.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "checks": [],
       "id": "rev_30f724dade4e",
@@ -13832,7 +14291,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "checks": [],
       "id": "rev_b73317f2239e",
@@ -13859,7 +14318,7 @@
       "announce_date": "21.11.2026",
       "observe_until": "19.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -13872,7 +14331,7 @@
       "announce_date": "26.11.2026",
       "observe_until": "24.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -13884,7 +14343,7 @@
       "announce_title": "Выход моделей Qwen4-Max и Qwen4-Max-Preview",
       "announce_date": "16.11.2026",
       "observe_until": "14.12.2026",
-      "status": "наблюдение",
+      "status": "наблюдение завершено",
       "last_checked": "2026-12-14T23:30:26.377348+03:00",
       "seen_urls": [],
       "pending": [],
@@ -13910,7 +14369,7 @@
       "announce_title": "OpenAI представила новую модель Astra",
       "announce_date": "17.11.2026",
       "observe_until": "15.12.2026",
-      "status": "наблюдение",
+      "status": "наблюдение завершено",
       "last_checked": "2026-12-14T23:30:26.377348+03:00",
       "seen_urls": [],
       "pending": [],
@@ -13950,7 +14409,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -13963,7 +14422,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -13976,7 +14435,7 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -13989,7 +14448,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -14002,7 +14461,7 @@
       "announce_date": "03.12.2026",
       "observe_until": "31.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -14015,12 +14474,12 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [
-        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-        "https://mostlyquantized.com/blog/qwen4-35b-a3b",
         "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-        "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+        "https://mostlyquantized.com/blog/qwen4-35b-a3b",
+        "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
       ],
       "pending": [],
       "checks": []
@@ -14046,7 +14505,7 @@
       "announce_date": "24.11.2026",
       "observe_until": "22.12.2026",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -14059,7 +14518,7 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -14072,7 +14531,7 @@
       "announce_date": "04.12.2026",
       "observe_until": "01.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -14084,7 +14543,7 @@
       "announce_title": "AMD выпустила плагин FSR 4.1.2 для Unreal Engine 5 с поддержкой Radeon RX 6000 и Ryzen Handheld",
       "announce_date": "17.11.2026",
       "observe_until": "15.12.2026",
-      "status": "наблюдение",
+      "status": "наблюдение завершено",
       "last_checked": "2026-12-14T23:30:26.377348+03:00",
       "seen_urls": [],
       "pending": [],
@@ -14098,7 +14557,7 @@
       "announce_date": "12.12.2026",
       "observe_until": "09.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -14111,7 +14570,7 @@
       "announce_date": "14.12.2026",
       "observe_until": "11.01.2027",
       "status": "наблюдение",
-      "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
@@ -14123,19 +14582,33 @@
       "announce_title": "Alibaba представила новую модель серии Qwen для конкуренции с Anthropic",
       "announce_date": "16.11.2026",
       "observe_until": "14.12.2026",
-      "status": "наблюдение",
+      "status": "наблюдение завершено",
       "last_checked": "2026-12-14T23:30:26.377348+03:00",
+      "seen_urls": [],
+      "pending": [],
+      "checks": []
+    },
+    {
+      "id": "rev_56779670a9b1",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "announce_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JcHAyd1dQejFSbV9OLTAxWmdTTGRualRNcUg0QWFzWklzdXdEaFRIWm5ITGlIX0J2X214dklOWU9MSHlXMUFGRTAta3pIajdGZFozWm5BSkpNLVRXZm93THc2SVlVZE3SAVhBVV95cUxPZXVZdkQwWl9EQlMxck9PaHZrckZhWDNzczBFSkZDSVZZVE1fbFNTLUZtcXZfVjFvRnRVc0Y4ZkdYTElGWE5KVEhON0xUQ0diVnpKYmx2YXZE?oc=5",
+      "announce_title": "Релиз DeepSeek-V4.1-Flash-1214: открытая модель сравнялась с GPT-6.2 Sol",
+      "announce_date": "15.12.2026",
+      "observe_until": "12.01.2027",
+      "status": "наблюдение",
+      "last_checked": "2026-12-16T03:07:09.399565+03:00",
       "seen_urls": [],
       "pending": [],
       "checks": []
     }
   ],
   "gemini_budget": {
-    "date": "14.12.2026",
+    "date": "15.12.2026",
     "used": {
-      "gemini-3.5-flash-lite": 13,
-      "gemini-3.8-flash": 1,
-      "lite-categories": 10
+      "gemini-3.5-flash-lite": 14,
+      "gemini-3.8-flash": 2,
+      "gemini-3.6-flash": 2,
+      "lite-categories": 11
     },
     "limits": {
       "gemini-3.8-flash": 20,
