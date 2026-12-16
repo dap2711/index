@@ -454,6 +454,7 @@ html:not(.touch) .advl{display:inline-flex}
 .nbottom{display:flex;gap:14px;justify-content:center;align-items:center;margin:10px 0 12px}
 .nbottom .nicon{width:44px;height:44px}
 .md a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.cnotes a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;word-break:break-all}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-main-192.png"><link rel="apple-touch-icon" href="icon-main-180.png"><meta name="theme-color" content="#2e7d5b"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 </head>
@@ -832,7 +833,7 @@ sr.onend=()=>{if(srOn){try{sr.start()}catch(x){}}else dictUI()};
 srOn=true;try{sr.start()}catch(x){}dictUI()}
 function dictStop(){srOn=false;if(sr){try{sr.stop()}catch(x){}}sr=null;if(srT)srT.value=srT.value.trim();dictUI()}
 function renderNotes(el,notes,nd,nr){if(!notes.length)notes=[''];nd=nd||[];nr=nr||[];const inRs=!!(el.closest&&el.closest('#rs'));
-el.innerHTML=notes.map((t,i)=>`<div class="nrow" data-d="${nd[i]?1:0}"><span class="nn">${i+1}</span><textarea class="nt" placeholder="${i?'Ещё заметка':'Заметка'}">${esc(t)}</textarea><span class="nmv"><button type="button" class="nup" aria-label="Выше" title="Выше">▲</button><button type="button" class="ndn" aria-label="Ниже" title="Ниже">▼</button></span><button type="button" class="ndict"${inRs?' style="display:none"':''} title="Диктовать" aria-label="Диктовать">🗣</button>${inRs?'<button type="button" class="ndel" title="Удалить подзадачу" aria-label="Удалить подзадачу"><i class="ti ti-trash" aria-hidden="true"></i></button>':''}</div>`).join('')+(el.closest&&el.closest('#rs')?'<div class="nbottom"><button type="button" class="nadd nicon" title="Добавить подзадачу" aria-label="Добавить подзадачу">＋</button><button type="button" class="nline nicon" title="Линия" aria-label="Линия"><i class="ti ti-minus" aria-hidden="true"></i></button><button type="button" class="nsave nicon" title="Сохранить напоминание" aria-label="Сохранить напоминание">✓</button><button type="button" class="nclose nicon" title="Закрыть" aria-label="Закрыть форму"><i class="ti ti-x" aria-hidden="true"></i></button></div>':'<div class="nbar"><button type="button" class="nadd" title="Добавить заметку" aria-label="Добавить заметку">＋ Ещё заметка</button><button type="button" class="nline" title="Линия между подзадачами" aria-label="Линия">➖ Линия</button></div>');
+el.innerHTML=notes.map((t,i)=>`<div class="nrow" data-d="${nd[i]?1:0}"><span class="nn">${i+1}</span><textarea class="nt" placeholder="${i?'Ещё заметка':'Заметка'}">${esc(t)}</textarea><span class="nmv"><button type="button" class="nup" aria-label="Выше" title="Выше">▲</button><button type="button" class="ndn" aria-label="Ниже" title="Ниже">▼</button></span><button type="button" class="ndict"${inRs?' style="display:none"':''} title="Диктовать" aria-label="Диктовать">🗣</button>${inRs?'<button type="button" class="ndel" title="Удалить подзадачу" aria-label="Удалить подзадачу"><i class="ti ti-trash" aria-hidden="true"></i></button>':''}</div>`).join('')+(el.closest&&el.closest('#rs')?'<div class="nbottom"><button type="button" class="nadd nicon" title="Добавить подзадачу" aria-label="Добавить подзадачу">＋</button><button type="button" class="nsave nicon" title="Сохранить напоминание" aria-label="Сохранить напоминание">✓</button><button type="button" class="nclose nicon" title="Закрыть" aria-label="Закрыть форму"><i class="ti ti-x" aria-hidden="true"></i></button></div>':'<div class="nbar"><button type="button" class="nadd" title="Добавить заметку" aria-label="Добавить заметку">＋ Ещё заметка</button><button type="button" class="nline" title="Линия между подзадачами" aria-label="Линия">➖ Линия</button></div>');
 const cur=()=>[...el.querySelectorAll('.nrow')].map(r=>({t:r.querySelector('.nt').value,d:r.dataset.d==='1'?1:0,p:(r.querySelector('.nrp')||{value:'d'}).value})),redo=a=>renderNotes(el,a.map(x=>x.t),a.map(x=>x.d),a.map(x=>x.p));
 el.querySelectorAll('.nrow').forEach((r,i)=>{const b=r.querySelector('.ndict'),t=r.querySelector('.nt');b._t=t;if(!SR)b.style.display='none';b.onclick=()=>{if(srOn&&srT===t)dictStop();else dictStart(t)};
 const mv=d=>{dictStop();const a=cur(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];redo(a)};r.querySelector('.nup').onclick=()=>mv(-1);r.querySelector('.ndn').onclick=()=>mv(1);const dl=r.querySelector('.ndel');if(dl)dl.onclick=()=>{dictStop();const a=cur();a.splice(i,1);redo(a.length?a:[{t:'',d:0,p:'d'}])}});
@@ -2127,21 +2128,30 @@ document.addEventListener('contextmenu',e=>{
 /* форма напоминания: панель значков по макету */
 (function(){
   const r3=$('#r3'); if(!r3) return;
-  const mk=(cls,label,icon,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<i class="ti '+icon+'" aria-hidden="true"></i>';b.onclick=fn;return b};
+  const mk=(cls,label,icon,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.title=label;b.setAttribute('aria-label',label);if(icon.indexOf('e:')===0)b.textContent=icon.slice(2);else b.innerHTML='<i class="ti '+icon+'" aria-hidden="true"></i>';b.onclick=fn;return b};
   const rp=v=>{$('#rp').value=v;$('#rp').dispatchEvent(new Event('change'));icons()};
   const isoDay=d=>loc(d).slice(0,10);
   const db=$('#db');
   r3.insertBefore(mk('rep','Повтор: будни','ti-briefcase',()=>rp('wd')),db);
   r3.insertBefore(mk('rep','Повтор: выходные','ti-beach',()=>rp('we')),db);
   r3.insertBefore(mk('rep','Повтор: остальное','ti-repeat',()=>$('#br').click()),db);
-  r3.insertBefore(mk('dt','Сегодня','ti-sun',()=>calSet(isoDay(new Date())+'T09:00')),db);
-  r3.insertBefore(mk('dt','Завтра','ti-sunrise',()=>{const t=new Date();t.setDate(t.getDate()+1);calSet(isoDay(t)+'T09:00')}),db);
+  r3.insertBefore(mk('dt','Сегодня','e:☀️',()=>calSet(isoDay(new Date())+'T09:00')),db);
+  r3.insertBefore(mk('dt','Завтра','e:🌅',()=>{const t=new Date();t.setDate(t.getDate()+1);calSet(isoDay(t)+'T09:00')}),db);
   const menu=document.createElement('div');
   menu.id='rmenu';
   menu.style.cssText='display:none;flex-wrap:wrap;gap:8px;padding:8px;border:0.5px solid var(--border);border-radius:12px;margin-top:8px';
   ['bt','ib','bp','bm'].forEach(id=>{const x=$('#'+id);if(x)menu.appendChild(x)});
   r3.appendChild(mk('rmore','Ещё','ti-dots',()=>{menu.style.display=menu.style.display==='flex'?'none':'flex'}));
   r3.parentNode.insertBefore(menu,r3.nextSibling);
+  // линия — в ряду значков внизу
+  const ln=document.createElement('button');ln.type='button';ln.className='nline';ln.title='Линия';ln.setAttribute('aria-label','Линия');ln.innerHTML='<i class="ti ti-minus" aria-hidden="true"></i>';
+  r3.insertBefore(ln,$('#bf'));
+  // верхний ряд: дубли ＋, ✓ и ✕
+  const hdr=$('#ad').parentElement;
+  const top=[mk('ttop','Добавить подзадачу','ti-plus',()=>{const x=document.querySelector('#rs .nbottom .nadd');if(x)x.click()}),
+    mk('ttop nsave','Сохранить напоминание','ti-check',()=>$('#ad').click()),
+    mk('ttop','Закрыть форму','ti-x',()=>{const x=document.querySelector('#rs .nclose');if(x)x.click()})];
+  top.forEach(b=>hdr.appendChild(b));
 })();
 </script>
 </body>
