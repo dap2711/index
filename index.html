@@ -520,7 +520,7 @@ let pvid=ls.get('pvid',{});
 let wsc=ls.get('nap_sync',null),wst=null,wsBusy=false,wsDirty=false;
 function mInit(){['exp','inc'].forEach(k=>{const m=money[k]=money[k]||{};if(!m.cats)m.cats=MD[k].slice();if(!m.rows)m.rows=[];if(!m.gone)m.gone={};if(!m.catGone)m.catGone={};if(!m.catLive)m.catLive={};if(!m.subs)m.subs={};if(!m.subDel)m.subDel={}})}mInit();
 ['Дивиденты','ХЭК','Садик','Марпи'].forEach(c=>{if(!money.inc.cats.includes(c))money.inc.cats.push(c)});
-function mMerge(rm){if(!rm)return;['exp','inc'].forEach(k=>{const a=money[k],b=rm[k];if(!b)return;a.subs=a.subs||{};Object.entries(b.subs||{}).forEach(([c,L])=>{a.subs[c]=[...new Set([...(a.subs[c]||[]),...L])]});a.subDel=a.subDel||{};Object.entries(b.subDel||{}).forEach(([k2,v])=>{a.subDel[k2]=Math.max(a.subDel[k2]||0,v)});Object.keys(a.subDel).forEach(k2=>{const i2=k2.indexOf('|'),c2=k2.slice(0,i2),n2=k2.slice(i2+1);if(a.subs&&a.subs[c2])a.subs[c2]=a.subs[c2].filter(x=>x!==n2)});Object.entries(b.gone||{}).forEach(([id,ts])=>{a.gone[id]=Math.max(a.gone[id]||0,ts)});const mp={};a.rows.forEach(r=>mp[r.id]=r);(b.rows||[]).forEach(r=>{if(!mp[r.id])mp[r.id]=r});a.rows=Object.values(mp).filter(r=>!a.gone[r.id]);Object.entries(b.catGone||{}).forEach(([k,v])=>{a.catGone[k]=Math.max(a.catGone[k]||0,v)});Object.entries(b.catLive||{}).forEach(([k,v])=>{a.catLive[k]=Math.max(a.catLive[k]||0,v)});a.cats=[...new Set([...a.cats,...(b.cats||[])])].filter(c=>(a.catGone[c]||0)<=(a.catLive[c]||0))})}
+function mMerge(rm){if(!rm)return;['exp','inc'].forEach(k=>{const a=money[k],b=rm[k];if(!b)return;a.subs=a.subs||{};Object.entries(b.subs||{}).forEach(([c,L])=>{a.subs[c]=[...new Set([...(a.subs[c]||[]),...L])]});a.frozen=a.frozen||{};Object.keys(b.frozen||{}).forEach(k2=>{if(a.frozen[k2]==null)a.frozen[k2]=b.frozen[k2]});a.subDel=a.subDel||{};Object.entries(b.subDel||{}).forEach(([k2,v])=>{a.subDel[k2]=Math.max(a.subDel[k2]||0,v)});Object.keys(a.subDel).forEach(k2=>{const i2=k2.indexOf('|'),c2=k2.slice(0,i2),n2=k2.slice(i2+1);if(a.subs&&a.subs[c2])a.subs[c2]=a.subs[c2].filter(x=>x!==n2)});Object.entries(b.gone||{}).forEach(([id,ts])=>{a.gone[id]=Math.max(a.gone[id]||0,ts)});const mp={};a.rows.forEach(r=>mp[r.id]=r);(b.rows||[]).forEach(r=>{if(!mp[r.id])mp[r.id]=r});a.rows=Object.values(mp).filter(r=>!a.gone[r.id]);Object.entries(b.catGone||{}).forEach(([k,v])=>{a.catGone[k]=Math.max(a.catGone[k]||0,v)});Object.entries(b.catLive||{}).forEach(([k,v])=>{a.catLive[k]=Math.max(a.catLive[k]||0,v)});a.cats=[...new Set([...a.cats,...(b.cats||[])])].filter(c=>(a.catGone[c]||0)<=(a.catLive[c]||0))})}
 const nlist=r=>r.notes&&r.notes.length?r.notes:(r.text?[r.text]:[]);
 let view={t:'all',v:''},pend=[],keep=[],drop=[],editId=null,rec=null,tick=null,sdoc=null,dueIds=new Set();
 
@@ -2045,45 +2045,60 @@ document.addEventListener('click',e=>{
 },true);
 function mSummaryHtml_(){
   // план на каждый месяц (можно поменять здесь)
-  const PLAN={big:50000,rest:30000};
-  // месяцы, которые не выводим в сводке (данные сохраняются)
-  const HIDE=['2026-11'];
-  // сводка идёт до конца следующего года
+  const PLAN={food:20000,big:50000,rest:10000};
+  // расчёт начинается с декабря 2026 (ноябрь не считаем)
+  const START='2026-12';
+  // сводка до конца следующего года
   const END_YM='2027-12';
+  // месяцы, которые не выводим в сводке
+  const HIDE=['2026-11'];
   const E=money.exp.rows,ymOf=r=>String(r.d||'').slice(0,7);
-  const isBig=c=>{const n=(c||'').trim().toLowerCase();return n.indexOf('крупные покупки')===0||n==='одежда'};
+  const nm=c=>(c||'').trim().toLowerCase();
+  const sect=c=>{const n=nm(c);if(n.indexOf('крупные покупки')===0||n==='одежда')return 'big';if(n==='еда')return 'food';return 'rest'};
   const cur=loc(new Date()).slice(0,7);
-  const withData=E.map(ymOf).filter(Boolean).sort();
-  const first=withData.length?withData[0]:cur;
+  if(!money.frozen)money.frozen={};
   const all=[];
-  let y=+first.slice(0,4),mo=+first.slice(5,7);const endY=+END_YM.slice(0,4),endM=+END_YM.slice(5,7);
+  let y=+START.slice(0,4),mo=+START.slice(5,7);const endY=+END_YM.slice(0,4),endM=+END_YM.slice(5,7);
   while(y<endY||(y===endY&&mo<=endM)){all.push(y+'-'+String(mo).padStart(2,'0'));mo++;if(mo>12){mo=1;y++}}
+  const rows={};let carry={food:0,big:0,rest:0};let changed=false;
+  all.forEach(ym=>{
+    const spent={food:0,big:0,rest:0};
+    E.forEach(r=>{if(ymOf(r)===ym)spent[sect(r.c)]+=r.a});
+    const budget={food:PLAN.food+carry.food,big:PLAN.big+carry.big,rest:PLAN.rest+carry.rest};
+    const rem={food:budget.food-spent.food,big:budget.big-spent.big,rest:budget.rest-spent.rest};
+    const closed=ym<cur;
+    if(closed){
+      // прошедший месяц фиксируется один раз и больше не меняется
+      if(!money.frozen[ym]){money.frozen[ym]=rem;changed=true}
+      carry=money.frozen[ym];
+    } else {
+      carry=rem;
+    }
+    rows[ym]={spent,budget,rem,carryIn:{food:budget.food-PLAN.food,big:budget.big-PLAN.big,rest:budget.rest-PLAN.rest},closed};
+  });
+  if(changed)save();
   const red=v=>v<0?'color:#dc2626':'';
   const lab=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
-  const rowsOf=ym=>{
-    const sumOf=f=>E.filter(r=>ymOf(r)===ym&&f(r)).reduce((q,r)=>q+r.a,0);
-    const big=sumOf(r=>isBig(r.c));
-    const rest=sumOf(r=>!isBig(r.c));
-    return {big,rest,canB:PLAN.big-big,canR:PLAN.rest-rest,can:(PLAN.big-big)+(PLAN.rest-rest)};
-  };
-  const catBlock=(title,plan,spent,can)=>{const pct=plan?Math.min(100,spent/plan*100):0;const over=spent>plan;const col=over?'#dc2626':'#2563eb';return `<div style="margin:10px 0 0;font-size:13px;font-weight:500">${title}</div>`+
-    `<div style="font-size:13px">План: ${fmt(plan)} · потрачено: ${fmt(spent)}</div>`+
+  const canOf=r=>r.rem.food+r.rem.big+r.rem.rest;
+  const catBlock=(title,plan,carryIn,budget,spent,can)=>{const pct=budget?Math.min(100,spent/budget*100):0;const over=spent>budget;const col=over?'#dc2626':'#2563eb';return `<div style="margin:10px 0 0;font-size:13px;font-weight:500">${title}</div>`+
+    `<div style="font-size:13px">План: ${fmt(plan)}${carryIn?` + перенос ${fmt(carryIn)}`:''} · потрачено: ${fmt(spent)}</div>`+
     `<div style="height:8px;background:#e5e7eb;border-radius:4px;margin:4px 0 6px"><div style="width:${pct.toFixed(0)}%;height:100%;background:${col};border-radius:4px"></div></div>`+
     `<div style="font-size:13px;border-top:0.5px solid var(--bd);padding-top:6px;margin-bottom:6px">Можно потратить: <b style="${red(can)}">${fmt(can)}</b></div>`};
   const shown=all.filter(ym=>HIDE.indexOf(ym)<0);
-  const card=ym=>{const r=rowsOf(ym);
+  const card=ym=>{const r=rows[ym];
     return `<details style="border:0.5px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px">`+
-      `<summary style="cursor:pointer;font-weight:500">${esc(lab(ym))} · можно потратить <span style="${red(r.can)}">${fmt(r.can)}</span></summary>`+
-      catBlock('Крупные покупки и одежда',PLAN.big,r.big,r.canB)+
-      catBlock('Остальное',PLAN.rest,r.rest,r.canR)+
+      `<summary style="cursor:pointer;font-weight:500">${esc(lab(ym))} · можно потратить <span style="${red(canOf(r))}">${fmt(canOf(r))}</span></summary>`+
+      catBlock('Еда',PLAN.food,r.carryIn.food,r.budget.food,r.spent.food,r.rem.food)+
+      catBlock('Крупные покупки и одежда',PLAN.big,r.carryIn.big,r.budget.big,r.spent.big,r.rem.big)+
+      catBlock('Остальное',PLAN.rest,r.carryIn.rest,r.budget.rest,r.spent.rest,r.rem.rest)+
       `</details>`;};
-  // таблица остатков: только прошедшие и текущий месяц (то, что реально не потрачено)
+  // таблица остатков: прошедшие и текущий месяц (зафиксированные остатки)
   const past=all.filter(ym=>ym<=cur&&HIDE.indexOf(ym)<0);
-  const leftRow=ym=>{const r=rowsOf(ym);return `<tr><td style="padding:6px;border-bottom:0.5px solid var(--bd)">${esc(lab(ym))}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);${red(r.canB)}">${fmt(r.canB)}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);${red(r.canR)}">${fmt(r.canR)}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);font-weight:500;${red(r.can)}">${fmt(r.can)}</td></tr>`};
+  const leftRow=ym=>{const r=rows[ym];return `<tr><td style="padding:6px;border-bottom:0.5px solid var(--bd)">${esc(lab(ym))}${r.closed?'':' (текущий)'}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);${red(r.rem.food)}">${fmt(r.rem.food)}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);${red(r.rem.big)}">${fmt(r.rem.big)}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);${red(r.rem.rest)}">${fmt(r.rem.rest)}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);font-weight:500;${red(canOf(r))}">${fmt(canOf(r))}</td></tr>`};
   const leftTable=`<details style="border:0.5px solid var(--bd);border-radius:10px;padding:10px;margin-top:12px">`+
     `<summary style="cursor:pointer;font-weight:500">Остатки по месяцам</summary>`+
     `<div class="btw" style="margin-top:8px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">`+
-    `<tr style="color:var(--text-secondary)"><th style="text-align:left;padding:6px">Месяц</th><th style="text-align:right;padding:6px">Крупные</th><th style="text-align:right;padding:6px">Остальное</th><th style="text-align:right;padding:6px">Всего</th></tr>`+
+    `<tr style="color:var(--text-secondary)"><th style="text-align:left;padding:6px">Месяц</th><th style="text-align:right;padding:6px">Еда</th><th style="text-align:right;padding:6px">Крупные</th><th style="text-align:right;padding:6px">Остальное</th><th style="text-align:right;padding:6px">Всего</th></tr>`+
     past.map(leftRow).join('')+`</table></div></details>`;
   return `<div class="bt"><div style="font-weight:600;margin:14px 0 6px">Сводка по месяцам</div>${shown.map(card).join('')}${leftTable}</div>`;
 }
