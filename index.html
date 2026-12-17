@@ -2215,6 +2215,17 @@ document.addEventListener('contextmenu',e=>{
     mk('ttop nsave','Сохранить напоминание','ti-check',()=>$('#ad').click()),
     mk('ttop','Закрыть форму','ti-x',()=>{const x=document.querySelector('#rs .nclose');if(x)x.click()})];
   top.forEach(b=>hdr.appendChild(b));
+  // картинки кнопок: фон на весь квадрат, текст скрыт (состояние «важное» и «запись» продолжает работать)
+  const setIco=(el,file)=>{if(!el)return;el.innerHTML='';el.style.width='38px';el.style.height='38px';el.style.minWidth='38px';el.style.padding='0';el.style.overflow='hidden';el.style.backgroundImage='url(https://dap2711.github.io/index/icons/'+file+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center';el.style.backgroundRepeat='no-repeat';el.style.fontSize='0';el.style.color='transparent'};
+  setIco($('#bs'),'razdel_dna.png');
+  setIco($('#bf'),'prikrepit_fail.png');
+  setIco($('#db'),'kalendar.png');
+  setIco($('#bt'),'na_vrema.png');
+  setIco($('#ib'),'vazhnoe.png');
+  setIco($('#bp'),'na_karte.png');
+  setIco($('#bm'),'microfon.png');
+  r3.querySelectorAll('.dtb').forEach(b=>setIco(b,b.getAttribute('aria-label')==='Сегодня'?'segodna.png':'zavtra.png'));
+  r3.querySelectorAll('.rep').forEach(b=>{const l=b.getAttribute('aria-label');if(l==='Повтор: будни')setIco(b,'bydni.png');if(l==='Повтор: выходные')setIco(b,'weekend.png')});
 })();
 </script>
 </body>
