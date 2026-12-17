@@ -2044,14 +2044,31 @@ document.addEventListener('click',e=>{
  if(ba){const m=document.getElementById('balm').value;if(!m){toast('Выберите месяц');return}const d=balData();if(d.months.indexOf(m)<0){d.months.push(m);d.months.sort()}balSave(d);renderMoneyTables();return}
 },true);
 function mSummaryHtml_(){
-  const E=money.exp.rows,I=money.inc.rows,ymOf=r=>r.d.slice(0,7);
-  const big=c=>{const n=(c||'').trim().toLowerCase();return n==='крупные покупки'||n==='одежда'};
-  const months=[...new Set([...E.map(ymOf),...I.map(ymOf),loc(new Date()).slice(0,7)])].sort();
-  const cell=ym=>{const e=E.filter(r=>ymOf(r)===ym),b=e.filter(r=>big(r.c)).reduce((q,r)=>q+r.a,0),o=e.filter(r=>!big(r.c)).reduce((q,r)=>q+r.a,0),inc=I.filter(r=>ymOf(r)===ym).reduce((q,r)=>q+r.a,0);return {b,o,rem:inc-b-o}};
-  const data=months.map(cell);
-  const lab=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
-  const row=(t,f,bold)=>`<tr><td style="padding:8px 6px;border-bottom:0.5px solid var(--bd)${bold?';font-weight:600':''}">${t}</td>${data.map(d=>`<td style="text-align:right;padding:8px 6px;border-bottom:0.5px solid var(--bd)${bold?';font-weight:600':''}">${fmt(f(d))}</td>`).join('')}</tr>`;
-  return `<div class="bt"><div style="font-weight:600;margin:14px 0 6px">Сводка по месяцам</div><div class="btw"><table class="btt"><tr><th></th>${months.map(ym=>`<th style="text-align:right">${esc(lab(ym))}</th>`).join('')}</tr>${row('Крупные расходы',d=>d.b)}${row('Всё остальное',d=>d.o)}${row('Остаток от дохода',d=>d.rem,true)}</table></div></div>`;
+  // планы по месяцам (можно поменять здесь)
+  const PLAN={big:50000,rest:30000,exchange:50000};
+  const E=money.exp.rows,I=money.inc.rows,ymOf=r=>String(r.d||'').slice(0,7);
+  const isBig=c=>{const n=(c||'').trim().toLowerCase();return n==='крупные покупки'||n==='одежда'};
+  const isEx=c=>(c||'').trim().toLowerCase()==='биржа';
+  const months=[...new Set([...E.map(ymOf),...I.map(ymOf),loc(new Date()).slice(0,7)])].filter(Boolean).sort().reverse();
+  const bar=(fact,plan,color)=>{const pct=plan?Math.min(100,fact/plan*100):0;const over=plan&&fact>plan;return `<div style="height:8px;background:#e5e7eb;border-radius:4px;margin:4px 0 10px"><div style="width:${pct.toFixed(0)}%;height:100%;background:${over?'#dc2626':color};border-radius:4px"></div></div>`};
+  const line=(label,fact,plan)=>`<div style="font-size:13px">${label}: факт ${fmt(fact)} из плана ${fmt(plan)}</div>`;
+  const card=(ym,open)=>{
+    const sumOf=(arr,f)=>arr.filter(f).reduce((q,r)=>q+r.a,0);
+    const inc=sumOf(I,r=>ymOf(r)===ym);
+    const big=sumOf(E,r=>ymOf(r)===ym&&isBig(r.c));
+    const ex=sumOf(E,r=>ymOf(r)===ym&&isEx(r.c));
+    const rest=sumOf(E,r=>ymOf(r)===ym&&!isBig(r.c)&&!isEx(r.c));
+    const rem=inc-big-rest;
+    return `<details${open?' open':''} style="border:0.5px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px">`+
+      `<summary style="cursor:pointer;font-weight:500">${esc(MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4))} · остаток ${fmt(rem)}</summary>`+
+      `<div style="font-size:13px;margin-top:10px">Доход за месяц: <b>${fmt(inc)}</b></div>`+
+      line('Крупные покупки и одежда',big,PLAN.big)+bar(big,PLAN.big,'#2f855a')+
+      line('Остальное',rest,PLAN.rest)+bar(rest,PLAN.rest,'#d97706')+
+      line('Биржа (резерв)',ex,PLAN.exchange)+bar(ex,PLAN.exchange,'#2563eb')+
+      `<div style="font-size:13px;border-top:0.5px solid var(--bd);padding-top:8px">Остаток: <b>${fmt(rem)}</b> · после биржи: <b>${fmt(rem-ex)}</b></div>`+
+      `</details>`;
+  };
+  return `<div class="bt"><div style="font-weight:600;margin:14px 0 6px">Сводка по месяцам</div>${months.map((ym,k)=>card(ym,k===0)).join('')}</div>`;
 }
 function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();return}renderMoneyTables();const k=mTab,m=money[k],RA=m.rows,R0=RA.filter(r=>r.d.slice(0,7)===loc(new Date()).slice(0,7)),sum=a=>a.reduce((s,r)=>s+r.a,0),mk=r=>r.d.slice(0,7),ml=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4),op=key=>mOpen[k+key]?' open':'';
 const cs=[...m.cats,...[...new Set(RA.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
