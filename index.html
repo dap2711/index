@@ -2070,7 +2070,7 @@ function mSummaryHtml_(){
     `<div style="font-size:13px">План: ${fmt(plan)} · потрачено: ${fmt(spent)}</div>`+
     `<div style="height:8px;background:#e5e7eb;border-radius:4px;margin:4px 0 6px"><div style="width:${pct.toFixed(0)}%;height:100%;background:${col};border-radius:4px"></div></div>`+
     `<div style="font-size:13px;border-top:0.5px solid var(--bd);padding-top:6px;margin-bottom:6px">Можно потратить: <b style="${red(can)}">${fmt(can)}</b></div>`};
-  const shown=all.filter(ym=>HIDE.indexOf(ym)<0).reverse();
+  const shown=all.filter(ym=>HIDE.indexOf(ym)<0);
   const card=ym=>{const r=rowsOf(ym);
     return `<details style="border:0.5px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px">`+
       `<summary style="cursor:pointer;font-weight:500">${esc(lab(ym))} · можно потратить <span style="${red(r.can)}">${fmt(r.can)}</span></summary>`+
@@ -2078,7 +2078,7 @@ function mSummaryHtml_(){
       catBlock('Остальное',PLAN.rest,r.rest,r.canR)+
       `</details>`;};
   // таблица остатков: только прошедшие и текущий месяц (то, что реально не потрачено)
-  const past=all.filter(ym=>ym<=cur&&HIDE.indexOf(ym)<0).reverse();
+  const past=all.filter(ym=>ym<=cur&&HIDE.indexOf(ym)<0);
   const leftRow=ym=>{const r=rowsOf(ym);return `<tr><td style="padding:6px;border-bottom:0.5px solid var(--bd)">${esc(lab(ym))}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);${red(r.canB)}">${fmt(r.canB)}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);${red(r.canR)}">${fmt(r.canR)}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);font-weight:500;${red(r.can)}">${fmt(r.can)}</td></tr>`};
   const leftTable=`<details style="border:0.5px solid var(--bd);border-radius:10px;padding:10px;margin-top:12px">`+
     `<summary style="cursor:pointer;font-weight:500">Остатки по месяцам</summary>`+
