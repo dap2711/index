@@ -2047,7 +2047,7 @@ function mSummaryHtml_(){
   // планы по месяцам (можно поменять здесь)
   const PLAN={big:50000,rest:30000,exchange:50000};
   const E=money.exp.rows,I=money.inc.rows,ymOf=r=>String(r.d||'').slice(0,7);
-  const isBig=c=>{const n=(c||'').trim().toLowerCase();return n==='крупные покупки'||n==='одежда'};
+  const isBig=c=>{const n=(c||'').trim().toLowerCase();return n.indexOf('крупные покупки')===0||n==='одежда'};
   const isEx=c=>(c||'').trim().toLowerCase()==='биржа';
   const months=[...new Set([...E.map(ymOf),...I.map(ymOf),loc(new Date()).slice(0,7)])].filter(Boolean).sort().reverse();
   const bar=(fact,plan,color)=>{const pct=plan?Math.min(100,fact/plan*100):0;const over=plan&&fact>plan;return `<div style="height:8px;background:#e5e7eb;border-radius:4px;margin:4px 0 10px"><div style="width:${pct.toFixed(0)}%;height:100%;background:${over?'#dc2626':color};border-radius:4px"></div></div>`};
