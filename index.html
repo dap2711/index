@@ -2044,23 +2044,19 @@ document.addEventListener('click',e=>{
  if(ba){const m=document.getElementById('balm').value;if(!m){toast('Выберите месяц');return}const d=balData();if(d.months.indexOf(m)<0){d.months.push(m);d.months.sort()}balSave(d);renderMoneyTables();return}
 },true);
 function mSummaryHtml_(){
-  // планы по месяцам (можно поменять здесь)
+  // планы (базовые) по месяцам — можно поменять здесь
   const PLAN={big:50000,rest:30000,exchange:50000};
-  // месяцы, которые не выводим в сводке (данные сохраняются и учитываются в копилке)
+  // копилка и переносы начинаются с этого месяца
+  const START='2026-12';
+  // месяцы, которые не выводим в сводке (данные сохраняются)
   const HIDE=['2026-11'];
   const E=money.exp.rows,I=money.inc.rows,ymOf=r=>String(r.d||'').slice(0,7);
   const isBig=c=>{const n=(c||'').trim().toLowerCase();return n.indexOf('крупные покупки')===0||n==='одежда'};
   const isEx=c=>(c||'').trim().toLowerCase()==='биржа';
   const cur=loc(new Date()).slice(0,7);
-  const withData=[...E.map(ymOf),...I.map(ymOf)].filter(Boolean).sort();
-  const first=withData.length?withData[0]:cur;
-  const last=cur>(withData.length?withData[withData.length-1]:cur)?cur:(withData.length?withData[withData.length-1]:cur);
   const all=[];
-  let y=+first.slice(0,4),mo=+first.slice(5,7);
-  const endY=+last.slice(0,4),endM=+last.slice(5,7);
-  while(y<endY||(y===endY&&mo<=endM)){all.push(y+'-'+String(mo).padStart(2,'0'));mo++;if(mo>12){mo=1;y++}}
-  // копилка: непотраченное за прошедшие месяцы уходит в неё, перерасход покрывается из неё
-  let kop=0;const rows={};
+  if(cur>=START){let y=+START.slice(0,4),mo=+START.slice(5,7);const endY=+cur.slice(0,4),endM=+cur.slice(5,7);while(y<endY||(y===endY&&mo<=endM)){all.push(y+'-'+String(mo).padStart(2,'0'));mo++;if(mo>12){mo=1;y++}}}
+  let kop=0,carryB=0,carryR=0;const rows={};
   all.forEach(ym=>{
     const sumOf=(arr,f)=>arr.filter(f).reduce((q,r)=>q+r.a,0);
     const inc=sumOf(I,r=>ymOf(r)===ym);
@@ -2068,33 +2064,46 @@ function mSummaryHtml_(){
     const ex=sumOf(E,r=>ymOf(r)===ym&&isEx(r.c));
     const rest=sumOf(E,r=>ymOf(r)===ym&&!isBig(r.c)&&!isEx(r.c));
     const done=ym<cur;
-    const kopStart=kop;
-    const lB=PLAN.big-big,lR=PLAN.rest-rest;
-    const cB=lB<0?Math.min(kop,-lB):0;kop-=cB;
-    const cR=lR<0?Math.min(kop,-lR):0;kop-=cR;
-    const sB=lB<0?lB+cB:lB,sR=lR<0?lR+cR:lR;
-    const toKop=done?Math.max(0,sB)+Math.max(0,sR):0;
-    if(done)kop+=toKop;
-    rows[ym]={inc,big,rest,ex,kopStart,cover:cB+cR,sB,sR,can:sB+sR,toKop,kopEnd:kop,done};
+    // доход сверх базового плана (130 000) — в копилку; нехватка — сначала крупные, потом копилка
+    const S=inc-(PLAN.big+PLAN.rest+PLAN.exchange);
+    let toKop=0,reduceBig=0,fromKop=0,short=0;
+    if(S>=0){toKop=S;kop+=S;}
+    else{
+      const need=-S;
+      fromKop=Math.min(kop,need);kop-=fromKop;
+      const rem=need-fromKop;
+      reduceBig=Math.min(rem,PLAN.big);
+      short=rem-reduceBig;
+    }
+    const budB=PLAN.big-reduceBig+carryB,budR=PLAN.rest+carryR;
+    const canB=budB-big,canR=budR-rest;
+    rows[ym]={inc,big,rest,ex,S,toKop,reduceBig,fromKop,short,budB,budR,canB,canR,can:canB+canR,kopEnd:kop,done};
+    if(done){carryB=canB;carryR=canR;}
   });
   const lab=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
   const red=v=>v<0?'color:#dc2626':'';
   const bar=(fact,plan,color)=>{const pct=plan?Math.min(100,fact/plan*100):0;const over=plan&&fact>plan;return `<div style="height:8px;background:#e5e7eb;border-radius:4px;margin:4px 0 10px"><div style="width:${pct.toFixed(0)}%;height:100%;background:${over?'#dc2626':color};border-radius:4px"></div></div>`};
-  const catLine=(label,fact,plan,left)=>`<div style="font-size:13px">${label}: факт ${fmt(fact)} из плана ${fmt(plan)}, осталось <b style="${red(left)}">${fmt(left)}</b></div>`;
+  const catLine=(label,fact,bud,left)=>`<div style="font-size:13px">${label}: факт ${fmt(fact)} из ${fmt(bud)}, осталось <b style="${red(left)}">${fmt(left)}</b></div>`;
   const shown=all.filter(ym=>HIDE.indexOf(ym)<0).reverse();
   const card=(ym,open)=>{const r=rows[ym];
+    const adj=[];
+    if(r.reduceBig)adj.push(`крупные уменьшены на ${fmt(r.reduceBig)}`);
+    if(r.fromKop)adj.push(`из копилки взято ${fmt(r.fromKop)}`);
+    if(r.short)adj.push(`не хватает ${fmt(r.short)}`);
     return `<details${open?' open':''} style="border:0.5px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px">`+
       `<summary style="cursor:pointer;font-weight:500">${esc(lab(ym))} · можно потратить <span style="${red(r.can)}">${fmt(r.can)}</span></summary>`+
       `<div style="font-size:13px;margin-top:10px">Доход за месяц: <b>${fmt(r.inc)}</b></div>`+
-      `<div style="font-size:13px">Копилка на начало месяца: <b>${fmt(r.kopStart)}</b></div>`+
-      catLine('Крупные покупки и одежда',r.big,PLAN.big,r.sB)+bar(r.big,PLAN.big,'#2f855a')+
-      catLine('Остальное',r.rest,PLAN.rest,r.sR)+bar(r.rest,PLAN.rest,'#d97706')+
+      (r.S>=0?`<div style="font-size:13px">В копилку с этого месяца: <b>${fmt(r.toKop)}</b></div>`:`<div style="font-size:13px">Дохода не хватает на базовый план: <b>${fmt(-r.S)}</b></div>`)+
+      (adj.length?`<div style="font-size:13px">${adj.join(' · ')}</div>`:'')+
+      catLine('Крупные покупки и одежда',r.big,r.budB,r.canB)+bar(r.big,r.budB,'#2f855a')+
+      catLine('Остальное',r.rest,r.budR,r.canR)+bar(r.rest,r.budR,'#d97706')+
       `<div style="font-size:13px">Биржа (резерв): факт ${fmt(r.ex)} из плана ${fmt(PLAN.exchange)}</div>`+bar(r.ex,PLAN.exchange,'#2563eb')+
-      (r.cover?`<div style="font-size:13px">Покрыто из копилки: ${fmt(r.cover)}</div>`:'')+
-      (r.done?`<div style="font-size:13px">В копилку в конце месяца: <b>${fmt(r.toKop)}</b> · копилка: <b>${fmt(r.kopEnd)}</b></div>`:'')+
+      (r.done?`<div style="font-size:13px">Переносится в следующий месяц: крупные <b style="${red(r.canB)}">${fmt(r.canB)}</b>, остальное <b style="${red(r.canR)}">${fmt(r.canR)}</b></div>`:'')+
       `<div style="font-size:13px;border-top:0.5px solid var(--bd);padding-top:8px">Можно потратить: <b style="${red(r.can)}">${fmt(r.can)}</b></div>`+
       `</details>`;};
-  return `<div class="bt"><div style="font-weight:600;margin:14px 0 6px">Сводка по месяцам</div><div style="font-size:13px;margin-bottom:8px">Копилка сейчас: <b>${fmt(kop)}</b></div>${shown.map((ym,k)=>card(ym,k===0)).join('')}</div>`;
+  const kopNow=all.length?rows[all[all.length-1]].kopEnd:0;
+  const note=cur<START?'<div style="font-size:13px">Копилка и переносы начинаются с декабря 2026.</div>':'';
+  return `<div class="bt"><div style="font-weight:600;margin:14px 0 6px">Сводка по месяцам</div>${note}<div style="font-size:13px;margin-bottom:8px">Копилка сейчас: <b>${fmt(kopNow)}</b></div>${shown.map((ym,k)=>card(ym,k===0)).join('')}</div>`;
 }
 function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();return}renderMoneyTables();const k=mTab,m=money[k],RA=m.rows,R0=RA.filter(r=>r.d.slice(0,7)===loc(new Date()).slice(0,7)),sum=a=>a.reduce((s,r)=>s+r.a,0),mk=r=>r.d.slice(0,7),ml=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4),op=key=>mOpen[k+key]?' open':'';
 const cs=[...m.cats,...[...new Set(RA.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
