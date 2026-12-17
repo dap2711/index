@@ -2048,14 +2048,16 @@ function mSummaryHtml_(){
   const PLAN={big:50000,rest:30000};
   // месяцы, которые не выводим в сводке (данные сохраняются)
   const HIDE=['2026-11'];
+  // сводка идёт до конца следующего года
+  const END_YM='2027-12';
   const E=money.exp.rows,ymOf=r=>String(r.d||'').slice(0,7);
   const isBig=c=>{const n=(c||'').trim().toLowerCase();return n.indexOf('крупные покупки')===0||n==='одежда'};
   const cur=loc(new Date()).slice(0,7);
-  // месяцы от первого месяца с расходами до текущего
   const withData=E.map(ymOf).filter(Boolean).sort();
   const first=withData.length?withData[0]:cur;
   const all=[];
-  if(first<=cur){let y=+first.slice(0,4),mo=+first.slice(5,7);const endY=+cur.slice(0,4),endM=+cur.slice(5,7);while(y<endY||(y===endY&&mo<=endM)){all.push(y+'-'+String(mo).padStart(2,'0'));mo++;if(mo>12){mo=1;y++}}}
+  let y=+first.slice(0,4),mo=+first.slice(5,7);const endY=+END_YM.slice(0,4),endM=+END_YM.slice(5,7);
+  while(y<endY||(y===endY&&mo<=endM)){all.push(y+'-'+String(mo).padStart(2,'0'));mo++;if(mo>12){mo=1;y++}}
   const red=v=>v<0?'color:#dc2626':'';
   const lab=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
   const rowsOf=ym=>{
@@ -2069,13 +2071,21 @@ function mSummaryHtml_(){
     `<div style="height:8px;background:#e5e7eb;border-radius:4px;margin:4px 0 6px"><div style="width:${pct.toFixed(0)}%;height:100%;background:${col};border-radius:4px"></div></div>`+
     `<div style="font-size:13px;border-top:0.5px solid var(--bd);padding-top:6px;margin-bottom:6px">Можно потратить: <b style="${red(can)}">${fmt(can)}</b></div>`};
   const shown=all.filter(ym=>HIDE.indexOf(ym)<0).reverse();
-  const card=(ym,open)=>{const r=rowsOf(ym);
-    return `<details${open?' open':''} style="border:0.5px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px">`+
+  const card=ym=>{const r=rowsOf(ym);
+    return `<details style="border:0.5px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px">`+
       `<summary style="cursor:pointer;font-weight:500">${esc(lab(ym))} · можно потратить <span style="${red(r.can)}">${fmt(r.can)}</span></summary>`+
       catBlock('Крупные покупки и одежда',PLAN.big,r.big,r.canB)+
       catBlock('Остальное',PLAN.rest,r.rest,r.canR)+
       `</details>`;};
-  return `<div class="bt"><div style="font-weight:600;margin:14px 0 6px">Сводка по месяцам</div>${shown.map((ym,k)=>card(ym,k===0)).join('')}</div>`;
+  // таблица остатков: только прошедшие и текущий месяц (то, что реально не потрачено)
+  const past=all.filter(ym=>ym<=cur&&HIDE.indexOf(ym)<0).reverse();
+  const leftRow=ym=>{const r=rowsOf(ym);return `<tr><td style="padding:6px;border-bottom:0.5px solid var(--bd)">${esc(lab(ym))}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);${red(r.canB)}">${fmt(r.canB)}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);${red(r.canR)}">${fmt(r.canR)}</td><td style="text-align:right;padding:6px;border-bottom:0.5px solid var(--bd);font-weight:500;${red(r.can)}">${fmt(r.can)}</td></tr>`};
+  const leftTable=`<details style="border:0.5px solid var(--bd);border-radius:10px;padding:10px;margin-top:12px">`+
+    `<summary style="cursor:pointer;font-weight:500">Остатки по месяцам</summary>`+
+    `<div class="btw" style="margin-top:8px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">`+
+    `<tr style="color:var(--text-secondary)"><th style="text-align:left;padding:6px">Месяц</th><th style="text-align:right;padding:6px">Крупные</th><th style="text-align:right;padding:6px">Остальное</th><th style="text-align:right;padding:6px">Всего</th></tr>`+
+    past.map(leftRow).join('')+`</table></div></details>`;
+  return `<div class="bt"><div style="font-weight:600;margin:14px 0 6px">Сводка по месяцам</div>${shown.map(card).join('')}${leftTable}</div>`;
 }
 function mList(){if(mTab==='tbl'){$('#mls').innerHTML='';renderMoneyTables();return}renderMoneyTables();const k=mTab,m=money[k],RA=m.rows,R0=RA.filter(r=>r.d.slice(0,7)===loc(new Date()).slice(0,7)),sum=a=>a.reduce((s,r)=>s+r.a,0),mk=r=>r.d.slice(0,7),ml=ym=>MN2[+ym.slice(5,7)-1]+' '+ym.slice(0,4),op=key=>mOpen[k+key]?' open':'';
 const cs=[...m.cats,...[...new Set(RA.map(r=>r.c))].filter(c=>!m.cats.includes(c))];
