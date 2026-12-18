@@ -146,8 +146,8 @@ const LAYOUTS = {
       ['я','ч','с','м','и','т','ь','б','ю',['.',',']]
     ],
     lessons: [
-      {name:'Урок 1: В Ы (левый средний и безымянный), Л Д (правый)', add:'вылд'},
-      {name:'Урок 2: А П (левый указательный), Р О (правый)', add:'апро'},
+      {name:'Урок 1: А П (левый указательный), Р О (правый)', add:'апро'},
+      {name:'Урок 2: В Ы (левый средний и безымянный), Л Д (правый)', add:'вылд'},
       {name:'Урок 3: Ф (левый мизинец), Ж Э (правый мизинец)', add:'фжэ'},
       {name:'Урок 4: Верхний ряд, центр (К Е Н Г)', add:'кенг'},
       {name:'Урок 5: Верхний ряд, края, левая рука (Ё Й Ц У)', add:'ёйцу'},
@@ -361,6 +361,15 @@ const COURSE_KEY = 'kbCourse12', STAT_KEY = 'kbStats12';
   localStorage.setItem('kbStats12',JSON.stringify(st));
   if(localStorage.getItem('kbCourse12')!==null){const c=+localStorage.getItem('kbCourse12')||0;localStorage.setItem('kbCourse12',String(c===0?1:(c===1?0:c)));}
   localStorage.setItem('kbSwapV1','1');
+}catch(e){}})();
+/* порядок: урок 1 — А П Р О (со статистикой), урок 2 — В Ы Л Д; текущий этап — второй урок (один раз) */
+(function(){try{
+  if(localStorage.getItem('kbSwapV2'))return;
+  const st=JSON.parse(localStorage.getItem('kbStats12')||'[]');
+  st.forEach(x=>{if(x.stage===0){x.stage=1;x.title=LAYOUTS.ru.lessons[1].name}else if(x.stage===1){x.stage=0;x.title=LAYOUTS.ru.lessons[0].name}});
+  localStorage.setItem('kbStats12',JSON.stringify(st));
+  localStorage.setItem('kbCourse12','1');
+  localStorage.setItem('kbSwapV2','1');
 }catch(e){}})();
 let stage = (() => { try { return +JSON.parse(localStorage.getItem(COURSE_KEY) || '0') || 0; } catch (e) { return 0; } })();
 function courseSave() { try { localStorage.setItem(COURSE_KEY, JSON.stringify(stage)); } catch (e) {} }
