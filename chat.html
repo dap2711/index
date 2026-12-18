@@ -203,12 +203,12 @@
 <header>
   <div class="nav-bar">
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('chat', this)">💬 Чат ИИ</button>
-      <button class="tab-btn" onclick="switchTab('youtube', this)">▶️ YouTube</button>
-      <button class="tab-btn" onclick="switchTab('telegram', this)">✈️ Telegram</button>
-      <button class="tab-btn" onclick="switchTab('x', this)">𝕏 Лента X</button>
+      <button type="button" class="tab-btn active" data-tab="chat">💬 Чат ИИ</button>
+      <button type="button" class="tab-btn" data-tab="youtube">▶️ YouTube</button>
+      <button type="button" class="tab-btn" data-tab="telegram">✈️ Telegram</button>
+      <button type="button" class="tab-btn" data-tab="x">𝕏 Лента X</button>
     </div>
-    <button class="icon-btn" onclick="toggleSettings()">⚙️ Настройки GAS URL</button>
+    <button type="button" id="settingsBtn" class="icon-btn">⚙️ Настройки GAS URL</button>
   </div>
 </header>
 
@@ -216,7 +216,7 @@
   <div style="font-size: 12.5px; color: var(--text-muted);">Ссылка веб-приложения Google Apps Script (для работы без VPN):</div>
   <div class="settings-row">
     <input type="text" id="gasUrlInput" style="flex:1;" placeholder="https://script.google.com/macros/s/.../exec">
-    <button class="btn-primary" onclick="saveSettings()">Сохранить</button>
+    <button type="button" id="saveSettingsBtn" class="btn-primary">Сохранить</button>
   </div>
 </div>
 
@@ -224,7 +224,7 @@
 <div id="tab-chat" class="tab-content active">
   <div class="chat-controls">
     <div class="model-row">
-      <select id="modelSelect" onchange="updateModelUI()" style="flex:1; max-width: 340px;">
+      <select id="modelSelect" style="flex:1; max-width: 340px;">
         <optgroup label="🟢 Лимит 14.4K запросов в день">
           <option value="gemma-4-31b-it" data-max="14400" data-rpm="30" data-tier="14k" data-desc="Самая крупная открытая модель (31B); по качеству текста близка к старшим моделям Gemini.">Gemma 4 31B</option>
           <option value="gemma-4-26b-a4b-it" data-max="14400" data-rpm="30" data-tier="14k" data-desc="Мощная открытая модель (26B) для повседневного чата и перевода новостей.">Gemma 4 26B</option>
@@ -242,8 +242,8 @@
         </optgroup>
       </select>
       <span id="limitBadge" class="limit-badge limit-14k">Осталось: 14400 / 14400</span>
-      <button class="icon-btn" onclick="resetQuota()" title="Сбросить счетчик вручную">🔄 Сброс</button>
-      <button class="icon-btn" onclick="clearChat()" title="Очистить диалог">🗑️ Очистить</button>
+      <button type="button" id="resetQuotaBtn" class="icon-btn" title="Сбросить счетчик вручную">🔄 Сброс</button>
+      <button type="button" id="clearChatBtn" class="icon-btn" title="Очистить диалог">🗑️ Очистить</button>
     </div>
     <div id="modelDesc" class="meta-line">Самая крупная открытая модель (31B); по качеству текста близка к старшим моделям Gemini.</div>
   </div>
@@ -257,8 +257,8 @@
 
   <div class="input-area">
     <div class="input-box">
-      <textarea id="userInput" rows="1" placeholder="Введите сообщение..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
-      <button class="btn-primary" onclick="sendChat()">Отправить</button>
+      <textarea id="userInput" rows="1" placeholder="Введите сообщение..."></textarea>
+      <button type="button" id="sendChatBtn" class="btn-primary">Отправить</button>
     </div>
   </div>
 </div>
@@ -272,7 +272,7 @@
       <option value="playlist">ID плейлиста (PL...)</option>
     </select>
     <input type="text" id="ytQuery" placeholder="Введите запрос, ID канала или плейлиста...">
-    <button class="btn-primary" onclick="fetchYouTube()">Загрузить</button>
+    <button type="button" id="fetchYtBtn" class="btn-primary">Загрузить</button>
   </div>
   <div class="scroll-area" id="ytFeed"></div>
 </div>
@@ -284,7 +284,7 @@
     <label style="font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer;">
       <input type="checkbox" id="tgTranslate"> Перевести на русский
     </label>
-    <button class="btn-primary" onclick="fetchTelegram()">Загрузить посты</button>
+    <button type="button" id="fetchTgBtn" class="btn-primary">Загрузить посты</button>
   </div>
   <div class="scroll-area" id="tgFeed"></div>
 </div>
@@ -296,43 +296,60 @@
     <label style="font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer;">
       <input type="checkbox" id="xTranslate" checked> Перевести на русский
     </label>
-    <button class="btn-primary" onclick="fetchX()">Загрузить твиты</button>
+    <button type="button" id="fetchXBtn" class="btn-primary">Загрузить твиты</button>
   </div>
   <div class="scroll-area" id="xFeed"></div>
 </div>
 
 <script>
   let chatHistory = [];
+  let memoryStorage = {};
 
-  window.onload = function() {
-    const savedUrl = localStorage.getItem("gas_hub_url") || "";
-    document.getElementById("gasUrlInput").value = savedUrl;
-    updateModelUI();
-  };
+  function safeGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return memoryStorage[key] || null;
+    }
+  }
+
+  function safeSet(key, val) {
+    memoryStorage[key] = val;
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (e) {}
+  }
 
   function switchTab(tabId, btn) {
-    document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
-    document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
-    document.getElementById("tab-" + tabId).classList.add("active");
-    btn.classList.add("active");
+    document.querySelectorAll(".tab-content").forEach(function(el) { el.classList.remove("active"); });
+    document.querySelectorAll(".tab-btn").forEach(function(el) { el.classList.remove("active"); });
+    var target = document.getElementById("tab-" + tabId);
+    if (target) target.classList.add("active");
+    if (btn) btn.classList.add("active");
   }
 
   function toggleSettings() {
-    document.getElementById("settingsPanel").classList.toggle("open");
+    var panel = document.getElementById("settingsPanel");
+    if (panel) panel.classList.toggle("open");
   }
 
   function saveSettings() {
-    const url = document.getElementById("gasUrlInput").value.trim();
-    localStorage.setItem("gas_hub_url", url);
+    var input = document.getElementById("gasUrlInput");
+    var url = input ? input.value.trim() : "";
+    safeSet("gas_hub_url", url);
     toggleSettings();
-    alert("Ссылка Google Apps Script сохранена.");
+    appendMsg("bot", "Система", "Ссылка Google Apps Script сохранена.");
   }
 
   function getGasUrl() {
-    const url = localStorage.getItem("gas_hub_url") || "";
+    var url = safeGet("gas_hub_url") || "";
     if (!url) {
-      alert("Сначала укажите ссылку Google Apps Script в настройках (⚙️).");
-      toggleSettings();
+      var panel = document.getElementById("settingsPanel");
+      if (panel && !panel.classList.contains("open")) {
+        panel.classList.add("open");
+      }
+      var input = document.getElementById("gasUrlInput");
+      if (input) input.focus();
       return null;
     }
     return url;
@@ -343,37 +360,43 @@
   }
 
   function getUsedCount(model) {
-    const store = JSON.parse(localStorage.getItem("quota_" + getTodayKey()) || "{}");
-    return store[model] || 0;
+    try {
+      var store = JSON.parse(safeGet("quota_" + getTodayKey()) || "{}");
+      return store[model] || 0;
+    } catch (e) {
+      return 0;
+    }
   }
 
   function incrementUsedCount(model) {
-    const key = "quota_" + getTodayKey();
-    const store = JSON.parse(localStorage.getItem(key) || "{}");
+    var key = "quota_" + getTodayKey();
+    var store = {};
+    try { store = JSON.parse(safeGet(key) || "{}"); } catch (e) {}
     store[model] = (store[model] || 0) + 1;
-    localStorage.setItem(key, JSON.stringify(store));
+    safeSet(key, JSON.stringify(store));
     updateModelUI();
   }
 
   function resetQuota() {
-    const select = document.getElementById("modelSelect");
-    const model = select.value;
-    const key = "quota_" + getTodayKey();
-    const store = JSON.parse(localStorage.getItem(key) || "{}");
+    var select = document.getElementById("modelSelect");
+    var model = select.value;
+    var key = "quota_" + getTodayKey();
+    var store = {};
+    try { store = JSON.parse(safeGet(key) || "{}"); } catch (e) {}
     store[model] = 0;
-    localStorage.setItem(key, JSON.stringify(store));
+    safeSet(key, JSON.stringify(store));
     updateModelUI();
   }
 
   function updateModelUI() {
-    const select = document.getElementById("modelSelect");
-    const opt = select.options[select.selectedIndex];
-    const max = parseInt(opt.dataset.max, 10);
-    const used = getUsedCount(opt.value);
-    const left = Math.max(0, max - used);
+    var select = document.getElementById("modelSelect");
+    var opt = select.options[select.selectedIndex];
+    var max = parseInt(opt.dataset.max, 10);
+    var used = getUsedCount(opt.value);
+    var left = Math.max(0, max - used);
 
-    const badge = document.getElementById("limitBadge");
-    badge.textContent = `Осталось: ${left} / ${max} (${opt.dataset.rpm}/мин)`;
+    var badge = document.getElementById("limitBadge");
+    badge.textContent = "Осталось: " + left + " / " + max + " (" + opt.dataset.rpm + "/мин)";
     badge.className = "limit-badge limit-" + opt.dataset.tier;
     document.getElementById("modelDesc").textContent = opt.dataset.desc;
   }
@@ -384,11 +407,11 @@
   }
 
   function appendMsg(role, sender, text) {
-    const box = document.getElementById("chatBox");
-    const div = document.createElement("div");
+    var box = document.getElementById("chatBox");
+    var div = document.createElement("div");
     div.className = "message " + role;
     if (role === "bot") {
-      div.innerHTML = `<div class="msg-header">${sender}</div>` + escapeHtml(text);
+      div.innerHTML = "<div class='msg-header'>" + escapeHtml(sender) + "</div>" + escapeHtml(text);
     } else {
       div.textContent = text;
     }
@@ -398,49 +421,52 @@
   }
 
   function escapeHtml(str) {
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
   async function sendChat() {
-    const gasUrl = getGasUrl();
-    if (!gasUrl) return;
+    var gasUrl = getGasUrl();
+    if (!gasUrl) {
+      appendMsg("bot", "Система", "Вставьте ссылку Google Apps Script в открывшееся поле сверху и нажмите «Сохранить».");
+      return;
+    }
 
-    const input = document.getElementById("userInput");
-    const text = input.value.trim();
+    var input = document.getElementById("userInput");
+    var text = input.value.trim();
     if (!text) return;
 
-    const select = document.getElementById("modelSelect");
-    const model = select.value;
-    const modelName = select.options[select.selectedIndex].text;
+    var select = document.getElementById("modelSelect");
+    var model = select.value;
+    var modelName = select.options[select.selectedIndex].text;
 
     appendMsg("user", "Вы", text);
     input.value = "";
     chatHistory.push({ role: "user", parts: [{ text: text }] });
 
-    const waitDiv = appendMsg("bot", modelName, "Думаю...");
+    var waitDiv = appendMsg("bot", modelName, "Думаю...");
 
     try {
-      const resp = await fetch(gasUrl, {
+      var resp = await fetch(gasUrl, {
         method: "POST",
         body: JSON.stringify({ action: "chat", model: model, contents: chatHistory })
       });
-      const data = await resp.json();
+      var data = await resp.json();
       if (data.error) {
-        waitDiv.innerHTML = `<div class="msg-header">${modelName}</div>Ошибка: ` + escapeHtml(data.error);
+        waitDiv.innerHTML = "<div class='msg-header'>" + escapeHtml(modelName) + "</div>Ошибка: " + escapeHtml(data.error);
       } else {
-        waitDiv.innerHTML = `<div class="msg-header">${modelName}</div>` + escapeHtml(data.reply);
+        waitDiv.innerHTML = "<div class='msg-header'>" + escapeHtml(modelName) + "</div>" + escapeHtml(data.reply);
         chatHistory.push({ role: "model", parts: [{ text: data.reply }] });
         incrementUsedCount(model);
       }
     } catch (e) {
-      waitDiv.innerHTML = `<div class="msg-header">${modelName}</div>Ошибка сети: ` + escapeHtml(e.toString());
+      waitDiv.innerHTML = "<div class='msg-header'>" + escapeHtml(modelName) + "</div>Ошибка сети: " + escapeHtml(e.toString());
     }
   }
 
   function sendToChat(text) {
-    const chatTabBtn = document.querySelectorAll(".tab-btn")[0];
+    var chatTabBtn = document.querySelector(".tab-btn[data-tab='chat']");
     switchTab("chat", chatTabBtn);
-    const input = document.getElementById("userInput");
+    var input = document.getElementById("userInput");
     input.value = "Разбери и кратко перескажи суть этого материала:
 
 " + text;
@@ -448,13 +474,13 @@
   }
 
   async function fetchYouTube() {
-    const gasUrl = getGasUrl();
+    var gasUrl = getGasUrl();
     if (!gasUrl) return;
-    const feed = document.getElementById("ytFeed");
+    var feed = document.getElementById("ytFeed");
     feed.innerHTML = "<div class='card'>Загрузка видео...</div>";
 
     try {
-      const resp = await fetch(gasUrl, {
+      var resp = await fetch(gasUrl, {
         method: "POST",
         body: JSON.stringify({
           action: "youtube",
@@ -462,40 +488,43 @@
           query: document.getElementById("ytQuery").value
         })
       });
-      const data = await resp.json();
+      var data = await resp.json();
       if (data.error) {
-        feed.innerHTML = `<div class='card'>Ошибка: ${escapeHtml(data.error)}</div>`;
+        feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(data.error) + "</div>";
         return;
       }
       feed.innerHTML = "";
-      (data.items || []).forEach(item => {
-        const card = document.createElement("div");
+      (data.items || []).forEach(function(item) {
+        var card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `
-          <div class="card-title">${escapeHtml(item.title)}</div>
-          <div class="card-body">${escapeHtml(item.description)}</div>
-          <div class="card-footer">
-            <span>${escapeHtml(item.channelTitle)} • ${escapeHtml(item.publishedAt.slice(0,10))}</span>
-            <div class="card-actions">
-              <a href="${item.url}" target="_blank">Открыть</a>
-              <button class="icon-btn" onclick='sendToChat(${JSON.stringify(item.title + "\n" + item.description)})'>В чат</button>
-            </div>
-          </div>`;
+        var fullText = item.title + "
+" + item.description;
+        card.innerHTML =
+          "<div class='card-title'>" + escapeHtml(item.title) + "</div>" +
+          "<div class='card-body'>" + escapeHtml(item.description) + "</div>" +
+          "<div class='card-footer'>" +
+            "<span>" + escapeHtml(item.channelTitle) + " • " + escapeHtml((item.publishedAt || "").slice(0, 10)) + "</span>" +
+            "<div class='card-actions'>" +
+              "<a href='" + escapeHtml(item.url) + "' target='_blank'>Открыть</a>" +
+              "<button type='button' class='icon-btn to-chat-btn'>В чат</button>" +
+            "</div>" +
+          "</div>";
+        card.querySelector(".to-chat-btn").addEventListener("click", function() { sendToChat(fullText); });
         feed.appendChild(card);
       });
     } catch (e) {
-      feed.innerHTML = `<div class='card'>Ошибка: ${escapeHtml(e.toString())}</div>`;
+      feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(e.toString()) + "</div>";
     }
   }
 
   async function fetchTelegram() {
-    const gasUrl = getGasUrl();
+    var gasUrl = getGasUrl();
     if (!gasUrl) return;
-    const feed = document.getElementById("tgFeed");
+    var feed = document.getElementById("tgFeed");
     feed.innerHTML = "<div class='card'>Загрузка постов...</div>";
 
     try {
-      const resp = await fetch(gasUrl, {
+      var resp = await fetch(gasUrl, {
         method: "POST",
         body: JSON.stringify({
           action: "telegram",
@@ -503,36 +532,37 @@
           translate: document.getElementById("tgTranslate").checked
         })
       });
-      const data = await resp.json();
+      var data = await resp.json();
       if (data.error) {
-        feed.innerHTML = `<div class='card'>Ошибка: ${escapeHtml(data.error)}</div>`;
+        feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(data.error) + "</div>";
         return;
       }
       feed.innerHTML = "";
-      (data.items || []).forEach(item => {
-        const card = document.createElement("div");
+      (data.items || []).forEach(function(item) {
+        var card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `
-          <div class="card-body">${escapeHtml(item.text)}</div>
-          <div class="card-footer">
-            <a href="${item.url}" target="_blank">Оригинал поста</a>
-            <button class="icon-btn" onclick='sendToChat(${JSON.stringify(item.text)})'>В чат</button>
-          </div>`;
+        card.innerHTML =
+          "<div class='card-body'>" + escapeHtml(item.text) + "</div>" +
+          "<div class='card-footer'>" +
+            "<a href='" + escapeHtml(item.url) + "' target='_blank'>Оригинал поста</a>" +
+            "<button type='button' class='icon-btn to-chat-btn'>В чат</button>" +
+          "</div>";
+        card.querySelector(".to-chat-btn").addEventListener("click", function() { sendToChat(item.text); });
         feed.appendChild(card);
       });
     } catch (e) {
-      feed.innerHTML = `<div class='card'>Ошибка: ${escapeHtml(e.toString())}</div>`;
+      feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(e.toString()) + "</div>";
     }
   }
 
   async function fetchX() {
-    const gasUrl = getGasUrl();
+    var gasUrl = getGasUrl();
     if (!gasUrl) return;
-    const feed = document.getElementById("xFeed");
+    var feed = document.getElementById("xFeed");
     feed.innerHTML = "<div class='card'>Загрузка твитов...</div>";
 
     try {
-      const resp = await fetch(gasUrl, {
+      var resp = await fetch(gasUrl, {
         method: "POST",
         body: JSON.stringify({
           action: "x",
@@ -540,30 +570,60 @@
           translate: document.getElementById("xTranslate").checked
         })
       });
-      const data = await resp.json();
+      var data = await resp.json();
       if (data.error) {
-        feed.innerHTML = `<div class='card'>Ошибка: ${escapeHtml(data.error)}</div>`;
+        feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(data.error) + "</div>";
         return;
       }
       feed.innerHTML = "";
-      (data.items || []).forEach(item => {
-        const card = document.createElement("div");
+      (data.items || []).forEach(function(item) {
+        var card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `
-          <div class="card-body">${escapeHtml(item.text)}</div>
-          <div class="card-footer">
-            <span>${escapeHtml(item.date)}</span>
-            <div class="card-actions">
-              <a href="${item.url}" target="_blank">Открыть в X</a>
-              <button class="icon-btn" onclick='sendToChat(${JSON.stringify(item.text)})'>В чат</button>
-            </div>
-          </div>`;
+        card.innerHTML =
+          "<div class='card-body'>" + escapeHtml(item.text) + "</div>" +
+          "<div class='card-footer'>" +
+            "<span>" + escapeHtml(item.date || "") + "</span>" +
+            "<div class='card-actions'>" +
+              "<a href='" + escapeHtml(item.url) + "' target='_blank'>Открыть в X</a>" +
+              "<button type='button' class='icon-btn to-chat-btn'>В чат</button>" +
+            "</div>" +
+          "</div>";
+        card.querySelector(".to-chat-btn").addEventListener("click", function() { sendToChat(item.text); });
         feed.appendChild(card);
       });
     } catch (e) {
-      feed.innerHTML = `<div class='card'>Ошибка: ${escapeHtml(e.toString())}</div>`;
+      feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(e.toString()) + "</div>";
     }
   }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var savedUrl = safeGet("gas_hub_url") || "";
+    document.getElementById("gasUrlInput").value = savedUrl;
+    updateModelUI();
+
+    document.getElementById("settingsBtn").addEventListener("click", toggleSettings);
+    document.getElementById("saveSettingsBtn").addEventListener("click", saveSettings);
+    document.getElementById("modelSelect").addEventListener("change", updateModelUI);
+    document.getElementById("resetQuotaBtn").addEventListener("click", resetQuota);
+    document.getElementById("clearChatBtn").addEventListener("click", clearChat);
+    document.getElementById("sendChatBtn").addEventListener("click", sendChat);
+    document.getElementById("fetchYtBtn").addEventListener("click", fetchYouTube);
+    document.getElementById("fetchTgBtn").addEventListener("click", fetchTelegram);
+    document.getElementById("fetchXBtn").addEventListener("click", fetchX);
+
+    document.querySelectorAll(".tab-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        switchTab(btn.dataset.tab, btn);
+      });
+    });
+
+    document.getElementById("userInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendChat();
+      }
+    });
+  });
 </script>
 </body>
 </html>
