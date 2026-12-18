@@ -1,5 +1,6 @@
-var chatHistory = [];
 var memStore = {};
+var sessions = [];
+var activeSessionId = "";
 
 function getVal(k) {
   try { return localStorage.getItem(k); } catch (e) { return memStore[k] || ""; }
@@ -14,7 +15,86 @@ function escapeHtml(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function addMsg(role, title, text) {
+function saveSessions() {
+  setVal("ai_chat_sessions", JSON.stringify(sessions));
+  setVal("ai_active_session", activeSessionId);
+}
+
+function loadSessions() {
+  try {
+    var raw = getVal("ai_chat_sessions");
+    if (raw) sessions = JSON.parse(raw);
+  } catch (e) { sessions = []; }
+  if (!Array.isArray(sessions) || sessions.length === 0) {
+    var firstId = "chat_" + Date.now();
+    sessions = [{ id: firstId, title: "Чат 1", messages: [] }];
+    activeSessionId = firstId;
+    saveSessions();
+  } else {
+    var savedActive = getVal("ai_active_session");
+    var exists = false;
+    for (var i = 0; i < sessions.length; i++) {
+      if (sessions[i].id === savedActive) { exists = true; break; }
+    }
+    activeSessionId = exists ? savedActive : sessions[0].id;
+  }
+}
+
+function getCurrentSession() {
+  for (var i = 0; i < sessions.length; i++) {
+    if (sessions[i].id === activeSessionId) return sessions[i];
+  }
+  return sessions[0];
+}
+
+function renderSessionSelector() {
+  var sel = document.getElementById("chatSessionSelect");
+  sel.innerHTML = "";
+  for (var i = 0; i < sessions.length; i++) {
+    var opt = document.createElement("option");
+    opt.value = sessions[i].id;
+    opt.textContent = sessions[i].title + " (" + sessions[i].messages.length + ")";
+    if (sessions[i].id === activeSessionId) opt.selected = true;
+    sel.appendChild(opt);
+  }
+}
+
+function renderChatMessages() {
+  var box = document.getElementById("chatBox");
+  box.innerHTML = "";
+  var sess = getCurrentSession();
+  if (!sess || sess.messages.length === 0) {
+    var welcome = document.createElement("div");
+    welcome.className = "message bot";
+    welcome.innerHTML = "<div class='msg-header'>Система</div>Чат «" + escapeHtml(sess.title) + "» пуст. Введите сообщение ниже или создайте новый чат кнопкой «+ Новый чат».";
+    box.appendChild(welcome);
+    return;
+  }
+  for (var i = 0; i < sess.messages.length; i++) {
+    var m = sess.messages[i];
+    var div = document.createElement("div");
+    div.className = "message " + (m.role === "user" ? "user" : "bot");
+    if (m.role === "user") {
+      div.textContent = m.text;
+    } else {
+      div.innerHTML = "<div class='msg-header'>" + escapeHtml(m.sender || "ИИ") + "</div>" + escapeHtml(m.text);
+    }
+    box.appendChild(div);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+
+function createNewChat(customTitle) {
+  var newId = "chat_" + Date.now();
+  var title = customTitle || ("Чат " + (sessions.length + 1));
+  sessions.unshift({ id: newId, title: title, messages: [] });
+  activeSessionId = newId;
+  saveSessions();
+  renderSessionSelector();
+  renderChatMessages();
+}
+
+function addMsgToDOM(role, title, text) {
   var box = document.getElementById("chatBox");
   var div = document.createElement("div");
   div.className = "message " + role;
@@ -72,10 +152,53 @@ document.getElementById("btn-save-settings").onclick = function() {
   setVal("gas_url", v);
   if (v) {
     document.getElementById("settingsPanel").style.display = "none";
-    addMsg("bot", "Система", "Ссылка успешно сохранена.");
+    addMsgToDOM("bot", "Система", "Ссылка успешно сохранена.");
   } else {
-    addMsg("bot", "Система", "Поле пустое — вставьте ссылку на скрипт.");
+    addMsgToDOM("bot", "Система", "Поле пустое — вставьте ссылку на скрипт.");
   }
+};
+
+document.getElementById("btn-new-chat").onclick = function() {
+  createNewChat();
+};
+
+document.getElementById("chatSessionSelect").onchange = function() {
+  activeSessionId = this.value;
+  saveSessions();
+  renderChatMessages();
+};
+
+document.getElementById("btn-rename-chat").onclick = function() {
+  var sess = getCurrentSession();
+  if (!sess) return;
+  var newName = prompt("Введите новое название чата:", sess.title);
+  if (newName && newName.trim()) {
+    sess.title = newName.trim();
+    saveSessions();
+    renderSessionSelector();
+    renderChatMessages();
+  }
+};
+
+document.getElementById("btn-delete-chat").onclick = function() {
+  if (sessions.length <= 1) {
+    var sess = getCurrentSession();
+    sess.messages = [];
+    sess.title = "Чат 1";
+    saveSessions();
+    renderSessionSelector();
+    renderChatMessages();
+    return;
+  }
+  var nextSessions = [];
+  for (var i = 0; i < sessions.length; i++) {
+    if (sessions[i].id !== activeSessionId) nextSessions.push(sessions[i]);
+  }
+  sessions = nextSessions;
+  activeSessionId = sessions[0].id;
+  saveSessions();
+  renderSessionSelector();
+  renderChatMessages();
 };
 
 document.getElementById("modelSelect").onchange = updateQuotaDisplay;
@@ -88,14 +211,19 @@ document.getElementById("btn-reset-quota").onclick = function() {
 };
 
 document.getElementById("btn-clear-chat").onclick = function() {
-  chatHistory = [];
-  document.getElementById("chatBox").innerHTML = "";
+  var sess = getCurrentSession();
+  if (sess) {
+    sess.messages = [];
+    saveSessions();
+    renderSessionSelector();
+    renderChatMessages();
+  }
 };
 
 function sendChatMsg() {
   var url = getGasUrl();
   if (!url) {
-    addMsg("bot", "Система", "Вставьте ссылку Google Apps Script в поле сверху и нажмите «Сохранить».");
+    addMsgToDOM("bot", "Система", "Вставьте ссылку Google Apps Script в поле сверху и нажмите «Сохранить».");
     return;
   }
   var inp = document.getElementById("userInput");
@@ -105,24 +233,42 @@ function sendChatMsg() {
   var sel = document.getElementById("modelSelect");
   var model = sel.value;
   var modelName = sel.options[sel.selectedIndex].text;
+  var sess = getCurrentSession();
 
-  addMsg("user", "Вы", txt);
+  if (sess.messages.length === 0 && sess.title.indexOf("Чат ") === 0) {
+    sess.title = txt.slice(0, 28) + (txt.length > 28 ? "..." : "");
+  }
+
+  sess.messages.push({ role: "user", text: txt });
+  saveSessions();
+  renderSessionSelector();
+  renderChatMessages();
   inp.value = "";
-  chatHistory.push({ role: "user", parts: [{ text: txt }] });
 
-  var wait = addMsg("bot", modelName, "Думаю...");
+  var apiContents = [];
+  for (var i = 0; i < sess.messages.length; i++) {
+    apiContents.push({
+      role: sess.messages[i].role === "user" ? "user" : "model",
+      parts: [{ text: sess.messages[i].text }]
+    });
+  }
+
+  var wait = addMsgToDOM("bot", modelName, "Думаю...");
 
   fetch(url, {
     method: "POST",
-    body: JSON.stringify({ action: "chat", model: model, contents: chatHistory })
+    body: JSON.stringify({ action: "chat", model: model, contents: apiContents })
   })
   .then(function(r) { return r.json(); })
   .then(function(d) {
     if (d.error) {
       wait.innerHTML = "<div class='msg-header'>" + escapeHtml(modelName) + "</div>Ошибка: " + escapeHtml(d.error);
     } else {
-      wait.innerHTML = "<div class='msg-header'>" + escapeHtml(modelName) + "</div>" + escapeHtml(d.reply);
-      chatHistory.push({ role: "model", parts: [{ text: d.reply }] });
+      sess.messages.push({ role: "model", sender: modelName, text: d.reply });
+      saveSessions();
+      renderSessionSelector();
+      renderChatMessages();
+
       var dayKey = "q_" + new Date().toISOString().slice(0, 10) + "_" + model;
       var used = parseInt(getVal(dayKey) || "0", 10) + 1;
       setVal(dayKey, String(used));
@@ -145,6 +291,7 @@ document.getElementById("userInput").onkeydown = function(e) {
 function moveTextToChat(txt) {
   var radio = document.getElementById("r-chat");
   if (radio) radio.checked = true;
+  createNewChat("Разбор: " + txt.slice(0, 20) + "...");
   var inp = document.getElementById("userInput");
   inp.value = "Кратко перескажи и разбери суть:\n\n" + txt;
   inp.focus();
@@ -173,7 +320,7 @@ document.getElementById("btn-fetch-yt").onclick = function() {
       (function(it) {
         var c = document.createElement("div");
         c.className = "card";
-        c.innerHTML = "<div class='card-title'>" + escapeHtml(it.title) + "</div><div class='card-body'>" + escapeHtml(it.description) + "</div><div class='card-footer'><span>" + escapeHtml(it.channelTitle) + "</span><div><a href='" + escapeHtml(it.url) + "' target='_blank'>Открыть</a> <button type='button' class='icon-btn'>В чат</button></div></div>";
+        c.innerHTML = "<div class='card-title'>" + escapeHtml(it.title) + "</div><div class='card-body'>" + escapeHtml(it.description) + "</div><div class='card-footer'><span>" + escapeHtml(it.channelTitle) + "</span><div><a href='" + escapeHtml(it.url) + "' target='_blank'>Открыть</a> <button type='button' class='icon-btn'>В новый чат</button></div></div>";
         c.querySelector("button").onclick = function() { moveTextToChat(it.title + "\n" + it.description); };
         feed.appendChild(c);
       })(items[i]);
@@ -205,7 +352,7 @@ document.getElementById("btn-fetch-tg").onclick = function() {
       (function(it) {
         var c = document.createElement("div");
         c.className = "card";
-        c.innerHTML = "<div class='card-body'>" + escapeHtml(it.text) + "</div><div class='card-footer'><a href='" + escapeHtml(it.url) + "' target='_blank'>Оригинал</a><button type='button' class='icon-btn'>В чат</button></div>";
+        c.innerHTML = "<div class='card-body'>" + escapeHtml(it.text) + "</div><div class='card-footer'><a href='" + escapeHtml(it.url) + "' target='_blank'>Оригинал</a><button type='button' class='icon-btn'>В новый чат</button></div>";
         c.querySelector("button").onclick = function() { moveTextToChat(it.text); };
         feed.appendChild(c);
       })(items[i]);
@@ -237,7 +384,7 @@ document.getElementById("btn-fetch-x").onclick = function() {
       (function(it) {
         var c = document.createElement("div");
         c.className = "card";
-        c.innerHTML = "<div class='card-body'>" + escapeHtml(it.text) + "</div><div class='card-footer'><span>" + escapeHtml(it.date || "") + "</span><div><a href='" + escapeHtml(it.url) + "' target='_blank'>Открыть</a> <button type='button' class='icon-btn'>В чат</button></div></div>";
+        c.innerHTML = "<div class='card-body'>" + escapeHtml(it.text) + "</div><div class='card-footer'><span>" + escapeHtml(it.date || "") + "</span><div><a href='" + escapeHtml(it.url) + "' target='_blank'>Открыть</a> <button type='button' class='icon-btn'>В новый чат</button></div></div>";
         c.querySelector("button").onclick = function() { moveTextToChat(it.text); };
         feed.appendChild(c);
       })(items[i]);
@@ -251,4 +398,7 @@ if (saved) {
   document.getElementById("gasUrlInput").value = saved;
   document.getElementById("settingsPanel").style.display = "none";
 }
+loadSessions();
+renderSessionSelector();
+renderChatMessages();
 updateQuotaDisplay();
