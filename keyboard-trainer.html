@@ -146,18 +146,21 @@ const LAYOUTS = {
       ['я','ч','с','м','и','т','ь','б','ю',['.',',']]
     ],
     lessons: [
-      {name:'Урок 1: А П (левый указательный), Р О (правый)', add:'апро'},
-      {name:'Урок 2: В Ы (левый средний и безымянный), Л Д (правый)', add:'вылд'},
+      {name:'Урок 1: В Ы (левый средний и безымянный), Л Д (правый)', add:'вылд'},
+      {name:'Урок 2: А П (левый указательный), Р О (правый)', add:'апро'},
       {name:'Урок 3: Ф (левый мизинец), Ж Э (правый мизинец)', add:'фжэ'},
-      {name:'Урок 4: Слова и слоги на домашнем ряду', words:['вал','дал','лад','вода','пар','пол','лапа','порода','фарфор','радар','опал','дрова','фара']},
-      {name:'Урок 5: Верхний ряд, центр (К Е Н Г)', add:'кенг'},
-      {name:'Урок 6: Верхний ряд, края (Й Ц У Ш Щ З Х Ъ)', add:'йцушщзхъ'},
+      {name:'Урок 4: Верхний ряд, центр (К Е Н Г)', add:'кенг'},
+      {name:'Урок 5: Верхний ряд, края, левая рука (Ё Й Ц У)', add:'ёйцу'},
+      {name:'Урок 6: Верхний ряд, края, правая рука (Ш Щ З Х Ъ)', add:'шщзхъ'},
       {name:'Урок 7: Нижний ряд, центр (М И Т Ь)', add:'мить'},
-      {name:'Урок 8: Нижний ряд, края (Я Ч С Б Ю Ё)', add:'ячсбюё'},
-      {name:'Урок 9: Заглавные буквы, точка и запятая', add:'', caps:true, extra:'.,'},
-      {name:'Урок 10: Цифры и символы (! ? " :)', pool:'1234567890!?":'},
-      {name:'Урок 11: Приставки, окончания, предлоги', words:['на','по','за','от','до','под','при','про','над','без','из','ко','ста','ние','ает','ого','ый','ая','ова','ени','ств']},
-      {name:'Урок 12: Связные тексты (точность важнее скорости)', texts:[
+      {name:'Урок 8: Нижний ряд, края, левая рука (Я Ч С)', add:'ячс'},
+      {name:'Урок 9: Нижний ряд, края, правая рука (Б Ю , .)', add:'бю', pool:'бю,.'},
+      {name:'Урок 10: Заглавные буквы, точка и запятая', add:'', caps:true, extra:'.,'},
+      {name:'Урок 11: Цифры 1, 2, 3', pool:'123'},
+      {name:'Урок 12: Цифры 4, 5, 6, 7', pool:'4567'},
+      {name:'Урок 13: Цифры 8, 9, 0', pool:'890'},
+      {name:'Урок 14: Приставки, окончания, предлоги', words:['на','по','за','от','до','под','при','про','над','без','из','ко','ста','ние','ает','ого','ый','ая','ова','ени','ств']},
+      {name:'Урок 15: Связные тексты (точность важнее скорости)', texts:[
         'Печать без взгляда на клавиатуру требует терпения. Каждый день по десять минут принесут больше пользы, чем один долгий час.',
         'Пальцы возвращаются на домашний ряд после каждого знака. Левая рука отвечает за буквы слева, правая за буквы справа.',
         'Слепой метод печати помогает сосредоточиться на тексте. Ошибки исправляйте сразу, чтобы привычка закрепилась верно.'
@@ -323,7 +326,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 /* ===== Курс: 12 уроков. После каждого урока (начиная со 2-го) — повторение всех пройденных ===== */
 const PASS_SEC = 60;
 const COURSE = [];
-for (let k = 0; k < 12; k++) {
+for (let k = 0; k < LAYOUTS.ru.lessons.length; k++) {
   COURSE.push({kind: 'lesson', idx: k, title: LAYOUTS.ru.lessons[k].name});
   if (k >= 1) COURSE.push({kind: 'review', idx: k, title: 'Повторение: уроки 1–' + (k + 1)});
 }
@@ -339,6 +342,26 @@ const COURSE_KEY = 'kbCourse12', STAT_KEY = 'kbStats12';
     localStorage.setItem('kbCourse12',localStorage.getItem('kbCourse'));
   }
 }catch(e){}})();
+/* восстановленные попытки первого урока (скриншот, №6–31) */
+(function(){try{
+  if(localStorage.getItem('kbRestoreV1'))return;
+  const R=[[15,22,57,0,4,71,0],[15,22,58,49,2,73,0],[15,23,0,34,4,65,0],[15,23,2,13,4,68,0],[15,23,3,53,1,62,0],[16,13,13,49,15,75,0],[16,21,55,37,6,64,0],[16,21,57,23,2,66,0],[16,21,58,58,9,63,0],[16,22,0,18,2,59,0],[16,22,1,59,4,53,0],[16,22,3,31,4,56,0],[16,22,4,57,7,55,0],[16,22,6,21,1,57,0],[16,22,8,9,5,59,0],[16,22,9,29,11,65,0],[16,22,10,40,12,62,0],[16,22,11,59,12,67,0],[18,2,49,44,10,63,0],[18,2,51,4,4,56,0],[18,2,52,56,10,62,0],[18,2,54,4,11,60,0],[18,2,55,19,3,60,0],[18,2,57,5,0,61,0],[18,2,58,41,3,62,0],[18,2,59,55,0,58,1]];
+  const add=R.map(r=>({t:new Date(2026,11,r[0],r[1],r[2],r[3]).getTime(),stage:0,title:'Урок 1: А П (левый указательный), Р О (правый)',type:'lesson',sec:r[5],speed:0,err:r[4],acc:0,kb:'скрыта',mixed:false,pass:r[6]===1}));
+  const cur=JSON.parse(localStorage.getItem('kbStats12')||'[]');
+  const have=new Set(cur.map(x=>x.t));
+  const merged=cur.concat(add.filter(x=>!have.has(x.t))).sort((a,b)=>a.t-b.t);
+  localStorage.setItem('kbStats12',JSON.stringify(merged));
+  localStorage.setItem('kbRestoreV1','1');
+}catch(e){}})();
+/* уроки 1 и 2 поменялись местами: переносим статистику и прогресс (один раз) */
+(function(){try{
+  if(localStorage.getItem('kbSwapV1'))return;
+  const st=JSON.parse(localStorage.getItem('kbStats12')||'[]');
+  st.forEach(x=>{if(x.stage===0){x.stage=1;x.title=LAYOUTS.ru.lessons[1].name}else if(x.stage===1){x.stage=0;x.title=LAYOUTS.ru.lessons[0].name}});
+  localStorage.setItem('kbStats12',JSON.stringify(st));
+  if(localStorage.getItem('kbCourse12')!==null){const c=+localStorage.getItem('kbCourse12')||0;localStorage.setItem('kbCourse12',String(c===0?1:(c===1?0:c)));}
+  localStorage.setItem('kbSwapV1','1');
+}catch(e){}})();
 let stage = (() => { try { return +JSON.parse(localStorage.getItem(COURSE_KEY) || '0') || 0; } catch (e) { return 0; } })();
 function courseSave() { try { localStorage.setItem(COURSE_KEY, JSON.stringify(stage)); } catch (e) {} }
 function courseDone() { return stage >= COURSE.length; }
@@ -352,7 +375,7 @@ function genReview(k) {
     if (L.add) pool += L.add;
     if (L.pool) pool += L.pool;
   }
-  const caps = k >= 8, extra = k >= 8 ? '.,' : '';
+  const caps = k >= 9, extra = k >= 9 ? '.,' : '';
   const groups = [];
   for (let g = 0; g < 25; g++) {
     let w = '';
@@ -459,7 +482,7 @@ function onResultAction() {
 function renderCourse() {
   const box = $('courseInfo');
   if (lang !== 'ru') { box.innerHTML = '<span class="cnote">Английская раскладка — свободная практика, в курс и статистику не входит.</span>'; return; }
-  if (courseDone()) { box.innerHTML = '<span class="cnote"><b>Все 12 уроков и повторения пройдены.</b></span> <button class="cbtn" id="cReset">Начать курс заново</button>'; return; }
+  if (courseDone()) { box.innerHTML = '<span class="cnote"><b>Все уроки и повторения пройдены.</b></span> <button class="cbtn" id="cReset">Начать курс заново</button>'; return; }
   const c = COURSE[stage];
   box.innerHTML = `<span class="cnote"><b>Этап ${stage + 1} из ${COURSE.length}: ${esc(c.title)}</b><br>` +
     `Пройдено, когда: без ошибок, не дольше ${PASS_SEC} сек, клавиатура скрыта весь этап.</span> ` +
