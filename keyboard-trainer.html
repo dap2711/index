@@ -193,7 +193,7 @@ function genText(l, i) {
   const L = LAYOUTS[l].lessons[i];
   if (L.texts) return rnd(L.texts);
   if (L.words) { const w = []; for (let k = 0; k < 12; k++) w.push(rnd(L.words)); return w.join(' '); }
-  const pool = L.pool || keysForLesson(l, i);
+  const pool = L.pool || (L.caps ? keysForLesson(l, i) : (L.add || keysForLesson(l, i)));
   const groups = [];
   for (let g = 0; g < 25; g++) {
     let w = '';
