@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Media Hub (Без VPN)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-hover: #334155;
+    --border: #334155;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --user-msg: #2563eb;
+    --bot-msg: #1e293b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background-color: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+  header {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+  .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tab-btn:hover:not(.active) { background: var(--surface-hover); color: var(--text); }
+
+  .icon-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+  .settings-panel {
+    display: none;
+    background: #162032;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    gap: 8px;
+    flex-direction: column;
+  }
+  .settings-panel.open { display: flex; }
+  .settings-row { display: flex; gap: 8px; }
+  input[type="text"], select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--accent); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  .tab-content { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+  .tab-content.active { display: flex; }
+
+  .chat-controls {
+    background: rgba(30, 41, 59, 0.6);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .model-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .limit-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .limit-14k { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+  .limit-500 { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+  .limit-20 { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+  .meta-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .message {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .message.user { align-self: flex-end; background: var(--user-msg); color: #fff; border-bottom-right-radius: 4px; }
+  .message.bot { align-self: flex-start; background: var(--bot-msg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+  .msg-header { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+
+  .input-area { background: var(--surface); border-top: 1px solid var(--border); padding: 12px 16px; }
+  .input-box { max-width: 860px; margin: 0 auto; display: flex; gap: 10px; }
+  textarea {
+    flex: 1;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14.5px;
+    resize: none;
+    min-height: 44px;
+    max-height: 140px;
+    outline: none;
+  }
+
+  .feed-toolbar {
+    background: rgba(30, 41, 59, 0.6);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .feed-toolbar input[type="text"] { flex: 1; min-width: 200px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-title { font-weight: 600; font-size: 15px; color: #fff; }
+  .card-body { font-size: 14px; color: #e2e8f0; line-height: 1.5; white-space: pre-wrap; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+  .card-actions { display: flex; gap: 8px; }
+  a { color: #60a5fa; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-bar">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="chat">💬 Чат ИИ</button>
+      <button type="button" class="tab-btn" data-tab="youtube">▶️ YouTube</button>
+      <button type="button" class="tab-btn" data-tab="telegram">✈️ Telegram</button>
+      <button type="button" class="tab-btn" data-tab="x">𝕏 Лента X</button>
+    </div>
+    <button type="button" id="settingsBtn" class="icon-btn">⚙️ Настройки GAS URL</button>
+  </div>
+</header>
+
+<div id="settingsPanel" class="settings-panel">
+  <div style="font-size: 12.5px; color: var(--text-muted);">Ссылка веб-приложения Google Apps Script (для работы без VPN):</div>
+  <div class="settings-row">
+    <input type="text" id="gasUrlInput" style="flex:1;" placeholder="https://script.google.com/macros/s/.../exec">
+    <button type="button" id="saveSettingsBtn" class="btn-primary">Сохранить</button>
+  </div>
+</div>
+
+<!-- ВКЛАДКА 1: ЧАТ ИИ -->
+<div id="tab-chat" class="tab-content active">
+  <div class="chat-controls">
+    <div class="model-row">
+      <select id="modelSelect" style="flex:1; max-width: 340px;">
+        <optgroup label="🟢 Лимит 14.4K запросов в день">
+          <option value="gemma-4-31b-it" data-max="14400" data-rpm="30" data-tier="14k" data-desc="Самая крупная открытая модель (31B); по качеству текста близка к старшим моделям Gemini.">Gemma 4 31B</option>
+          <option value="gemma-4-26b-a4b-it" data-max="14400" data-rpm="30" data-tier="14k" data-desc="Мощная открытая модель (26B) для повседневного чата и перевода новостей.">Gemma 4 26B</option>
+        </optgroup>
+        <optgroup label="🟡 Лимит 500 запросов в день">
+          <option value="gemini-3.5-flash-lite" data-max="500" data-rpm="15" data-tier="500" data-desc="Быстрая и легкая модель для повседневного общения и простых ответов.">Gemini 3.5 Flash Lite</option>
+          <option value="gemini-3.1-flash-lite" data-max="500" data-rpm="15" data-tier="500" data-desc="Облегченная модель для массовой обработки текста.">Gemini 3.1 Flash Lite</option>
+        </optgroup>
+        <optgroup label="🔴 Лимит 20 запросов в день">
+          <option value="gemini-3.8-flash" data-max="20" data-rpm="5" data-tier="20" data-desc="Самая свежая версия Flash для сложной логики, анализа и кода.">Gemini 3.8 Flash</option>
+          <option value="gemini-4-hydrogen" data-max="20" data-rpm="5" data-tier="20" data-desc="Новейшая модель 4-го поколения для глубоких рассуждений.">Gemini 4 Hydrogen</option>
+          <option value="gemini-3.6-flash" data-max="20" data-rpm="5" data-tier="20" data-desc="Универсальная модель для сложных текстовых задач.">Gemini 3.6 Flash</option>
+          <option value="gemini-3-flash" data-max="20" data-rpm="5" data-tier="20" data-desc="Базовая быстрая модель 3-го поколения для текста и документов.">Gemini 3 Flash</option>
+          <option value="gemini-2.5-flash-lite" data-max="20" data-rpm="10" data-tier="20" data-desc="Легкая модель прошлого поколения для простых текстовых запросов.">Gemini 2.5 Flash Lite</option>
+        </optgroup>
+      </select>
+      <span id="limitBadge" class="limit-badge limit-14k">Осталось: 14400 / 14400</span>
+      <button type="button" id="resetQuotaBtn" class="icon-btn" title="Сбросить счетчик вручную">🔄 Сброс</button>
+      <button type="button" id="clearChatBtn" class="icon-btn" title="Очистить диалог">🗑️ Очистить</button>
+    </div>
+    <div id="modelDesc" class="meta-line">Самая крупная открытая модель (31B); по качеству текста близка к старшим моделям Gemini.</div>
+  </div>
+
+  <div class="scroll-area" id="chatBox">
+    <div class="message bot">
+      <div class="msg-header">Система</div>
+      Готов к работе. Укажите ссылку на ваш Google Apps Script в настройках (⚙️) и выберите нужную модель сверху.
+    </div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-box">
+      <textarea id="userInput" rows="1" placeholder="Введите сообщение..."></textarea>
+      <button type="button" id="sendChatBtn" class="btn-primary">Отправить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ВКЛАДКА 2: YOUTUBE -->
+<div id="tab-youtube" class="tab-content">
+  <div class="feed-toolbar">
+    <select id="ytMode">
+      <option value="search">Поиск по словам</option>
+      <option value="channel">ID канала (UC...)</option>
+      <option value="playlist">ID плейлиста (PL...)</option>
+    </select>
+    <input type="text" id="ytQuery" placeholder="Введите запрос, ID канала или плейлиста...">
+    <button type="button" id="fetchYtBtn" class="btn-primary">Загрузить</button>
+  </div>
+  <div class="scroll-area" id="ytFeed"></div>
+</div>
+
+<!-- ВКЛАДКА 3: TELEGRAM -->
+<div id="tab-telegram" class="tab-content">
+  <div class="feed-toolbar">
+    <input type="text" id="tgChannel" placeholder="Имя публичного канала (например, durov)">
+    <label style="font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer;">
+      <input type="checkbox" id="tgTranslate"> Перевести на русский
+    </label>
+    <button type="button" id="fetchTgBtn" class="btn-primary">Загрузить посты</button>
+  </div>
+  <div class="scroll-area" id="tgFeed"></div>
+</div>
+
+<!-- ВКЛАДКА 4: X (TWITTER) -->
+<div id="tab-x" class="tab-content">
+  <div class="feed-toolbar">
+    <input type="text" id="xUser" placeholder="Логин аккаунта без @ (например, OpenAI)">
+    <label style="font-size:13px; display:flex; align-items:center; gap:5px; cursor:pointer;">
+      <input type="checkbox" id="xTranslate" checked> Перевести на русский
+    </label>
+    <button type="button" id="fetchXBtn" class="btn-primary">Загрузить твиты</button>
+  </div>
+  <div class="scroll-area" id="xFeed"></div>
+</div>
+
+<script>
+  let chatHistory = [];
+  let memoryStorage = {};
+
+  function safeGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return memoryStorage[key] || null;
+    }
+  }
+
+  function safeSet(key, val) {
+    memoryStorage[key] = val;
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (e) {}
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".tab-content").forEach(function(el) { el.classList.remove("active"); });
+    document.querySelectorAll(".tab-btn").forEach(function(el) { el.classList.remove("active"); });
+    var target = document.getElementById("tab-" + tabId);
+    if (target) target.classList.add("active");
+    if (btn) btn.classList.add("active");
+  }
+
+  function toggleSettings() {
+    var panel = document.getElementById("settingsPanel");
+    if (panel) panel.classList.toggle("open");
+  }
+
+  function saveSettings() {
+    var input = document.getElementById("gasUrlInput");
+    var url = input ? input.value.trim() : "";
+    safeSet("gas_hub_url", url);
+    toggleSettings();
+    appendMsg("bot", "Система", "Ссылка Google Apps Script сохранена.");
+  }
+
+  function getGasUrl() {
+    var url = safeGet("gas_hub_url") || "";
+    if (!url) {
+      var panel = document.getElementById("settingsPanel");
+      if (panel && !panel.classList.contains("open")) {
+        panel.classList.add("open");
+      }
+      var input = document.getElementById("gasUrlInput");
+      if (input) input.focus();
+      return null;
+    }
+    return url;
+  }
+
+  function getTodayKey() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function getUsedCount(model) {
+    try {
+      var store = JSON.parse(safeGet("quota_" + getTodayKey()) || "{}");
+      return store[model] || 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function incrementUsedCount(model) {
+    var key = "quota_" + getTodayKey();
+    var store = {};
+    try { store = JSON.parse(safeGet(key) || "{}"); } catch (e) {}
+    store[model] = (store[model] || 0) + 1;
+    safeSet(key, JSON.stringify(store));
+    updateModelUI();
+  }
+
+  function resetQuota() {
+    var select = document.getElementById("modelSelect");
+    var model = select.value;
+    var key = "quota_" + getTodayKey();
+    var store = {};
+    try { store = JSON.parse(safeGet(key) || "{}"); } catch (e) {}
+    store[model] = 0;
+    safeSet(key, JSON.stringify(store));
+    updateModelUI();
+  }
+
+  function updateModelUI() {
+    var select = document.getElementById("modelSelect");
+    var opt = select.options[select.selectedIndex];
+    var max = parseInt(opt.dataset.max, 10);
+    var used = getUsedCount(opt.value);
+    var left = Math.max(0, max - used);
+
+    var badge = document.getElementById("limitBadge");
+    badge.textContent = "Осталось: " + left + " / " + max + " (" + opt.dataset.rpm + "/мин)";
+    badge.className = "limit-badge limit-" + opt.dataset.tier;
+    document.getElementById("modelDesc").textContent = opt.dataset.desc;
+  }
+
+  function clearChat() {
+    chatHistory = [];
+    document.getElementById("chatBox").innerHTML = "";
+  }
+
+  function appendMsg(role, sender, text) {
+    var box = document.getElementById("chatBox");
+    var div = document.createElement("div");
+    div.className = "message " + role;
+    if (role === "bot") {
+      div.innerHTML = "<div class='msg-header'>" + escapeHtml(sender) + "</div>" + escapeHtml(text);
+    } else {
+      div.textContent = text;
+    }
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  async function sendChat() {
+    var gasUrl = getGasUrl();
+    if (!gasUrl) {
+      appendMsg("bot", "Система", "Вставьте ссылку Google Apps Script в открывшееся поле сверху и нажмите «Сохранить».");
+      return;
+    }
+
+    var input = document.getElementById("userInput");
+    var text = input.value.trim();
+    if (!text) return;
+
+    var select = document.getElementById("modelSelect");
+    var model = select.value;
+    var modelName = select.options[select.selectedIndex].text;
+
+    appendMsg("user", "Вы", text);
+    input.value = "";
+    chatHistory.push({ role: "user", parts: [{ text: text }] });
+
+    var waitDiv = appendMsg("bot", modelName, "Думаю...");
+
+    try {
+      var resp = await fetch(gasUrl, {
+        method: "POST",
+        body: JSON.stringify({ action: "chat", model: model, contents: chatHistory })
+      });
+      var data = await resp.json();
+      if (data.error) {
+        waitDiv.innerHTML = "<div class='msg-header'>" + escapeHtml(modelName) + "</div>Ошибка: " + escapeHtml(data.error);
+      } else {
+        waitDiv.innerHTML = "<div class='msg-header'>" + escapeHtml(modelName) + "</div>" + escapeHtml(data.reply);
+        chatHistory.push({ role: "model", parts: [{ text: data.reply }] });
+        incrementUsedCount(model);
+      }
+    } catch (e) {
+      waitDiv.innerHTML = "<div class='msg-header'>" + escapeHtml(modelName) + "</div>Ошибка сети: " + escapeHtml(e.toString());
+    }
+  }
+
+  function sendToChat(text) {
+    var chatTabBtn = document.querySelector(".tab-btn[data-tab='chat']");
+    switchTab("chat", chatTabBtn);
+    var input = document.getElementById("userInput");
+    input.value = "Разбери и кратко перескажи суть этого материала:
+
+" + text;
+    input.focus();
+  }
+
+  async function fetchYouTube() {
+    var gasUrl = getGasUrl();
+    if (!gasUrl) return;
+    var feed = document.getElementById("ytFeed");
+    feed.innerHTML = "<div class='card'>Загрузка видео...</div>";
+
+    try {
+      var resp = await fetch(gasUrl, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "youtube",
+          mode: document.getElementById("ytMode").value,
+          query: document.getElementById("ytQuery").value
+        })
+      });
+      var data = await resp.json();
+      if (data.error) {
+        feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(data.error) + "</div>";
+        return;
+      }
+      feed.innerHTML = "";
+      (data.items || []).forEach(function(item) {
+        var card = document.createElement("div");
+        card.className = "card";
+        var fullText = item.title + "
+" + item.description;
+        card.innerHTML =
+          "<div class='card-title'>" + escapeHtml(item.title) + "</div>" +
+          "<div class='card-body'>" + escapeHtml(item.description) + "</div>" +
+          "<div class='card-footer'>" +
+            "<span>" + escapeHtml(item.channelTitle) + " • " + escapeHtml((item.publishedAt || "").slice(0, 10)) + "</span>" +
+            "<div class='card-actions'>" +
+              "<a href='" + escapeHtml(item.url) + "' target='_blank'>Открыть</a>" +
+              "<button type='button' class='icon-btn to-chat-btn'>В чат</button>" +
+            "</div>" +
+          "</div>";
+        card.querySelector(".to-chat-btn").addEventListener("click", function() { sendToChat(fullText); });
+        feed.appendChild(card);
+      });
+    } catch (e) {
+      feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(e.toString()) + "</div>";
+    }
+  }
+
+  async function fetchTelegram() {
+    var gasUrl = getGasUrl();
+    if (!gasUrl) return;
+    var feed = document.getElementById("tgFeed");
+    feed.innerHTML = "<div class='card'>Загрузка постов...</div>";
+
+    try {
+      var resp = await fetch(gasUrl, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "telegram",
+          channel: document.getElementById("tgChannel").value,
+          translate: document.getElementById("tgTranslate").checked
+        })
+      });
+      var data = await resp.json();
+      if (data.error) {
+        feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(data.error) + "</div>";
+        return;
+      }
+      feed.innerHTML = "";
+      (data.items || []).forEach(function(item) {
+        var card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML =
+          "<div class='card-body'>" + escapeHtml(item.text) + "</div>" +
+          "<div class='card-footer'>" +
+            "<a href='" + escapeHtml(item.url) + "' target='_blank'>Оригинал поста</a>" +
+            "<button type='button' class='icon-btn to-chat-btn'>В чат</button>" +
+          "</div>";
+        card.querySelector(".to-chat-btn").addEventListener("click", function() { sendToChat(item.text); });
+        feed.appendChild(card);
+      });
+    } catch (e) {
+      feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(e.toString()) + "</div>";
+    }
+  }
+
+  async function fetchX() {
+    var gasUrl = getGasUrl();
+    if (!gasUrl) return;
+    var feed = document.getElementById("xFeed");
+    feed.innerHTML = "<div class='card'>Загрузка твитов...</div>";
+
+    try {
+      var resp = await fetch(gasUrl, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "x",
+          user: document.getElementById("xUser").value,
+          translate: document.getElementById("xTranslate").checked
+        })
+      });
+      var data = await resp.json();
+      if (data.error) {
+        feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(data.error) + "</div>";
+        return;
+      }
+      feed.innerHTML = "";
+      (data.items || []).forEach(function(item) {
+        var card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML =
+          "<div class='card-body'>" + escapeHtml(item.text) + "</div>" +
+          "<div class='card-footer'>" +
+            "<span>" + escapeHtml(item.date || "") + "</span>" +
+            "<div class='card-actions'>" +
+              "<a href='" + escapeHtml(item.url) + "' target='_blank'>Открыть в X</a>" +
+              "<button type='button' class='icon-btn to-chat-btn'>В чат</button>" +
+            "</div>" +
+          "</div>";
+        card.querySelector(".to-chat-btn").addEventListener("click", function() { sendToChat(item.text); });
+        feed.appendChild(card);
+      });
+    } catch (e) {
+      feed.innerHTML = "<div class='card'>Ошибка: " + escapeHtml(e.toString()) + "</div>";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var savedUrl = safeGet("gas_hub_url") || "";
+    document.getElementById("gasUrlInput").value = savedUrl;
+    updateModelUI();
+
+    document.getElementById("settingsBtn").addEventListener("click", toggleSettings);
+    document.getElementById("saveSettingsBtn").addEventListener("click", saveSettings);
+    document.getElementById("modelSelect").addEventListener("change", updateModelUI);
+    document.getElementById("resetQuotaBtn").addEventListener("click", resetQuota);
+    document.getElementById("clearChatBtn").addEventListener("click", clearChat);
+    document.getElementById("sendChatBtn").addEventListener("click", sendChat);
+    document.getElementById("fetchYtBtn").addEventListener("click", fetchYouTube);
+    document.getElementById("fetchTgBtn").addEventListener("click", fetchTelegram);
+    document.getElementById("fetchXBtn").addEventListener("click", fetchX);
+
+    document.querySelectorAll(".tab-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        switchTab(btn.dataset.tab, btn);
+      });
+    });
+
+    document.getElementById("userInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendChat();
+      }
+    });
+  });
+</script>
+</body>
+</html>
