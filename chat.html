@@ -7,6 +7,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background-color: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  #jsWarning { background: #dc2626; color: #fff; padding: 12px 16px; font-size: 13.5px; line-height: 1.4; font-weight: 500; border-bottom: 1px solid #991b1b; }
   header { background-color: #1e293b; border-bottom: 1px solid #334155; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
   .tab-btn { background: #0f172a; color: #94a3b8; border: 1px solid #334155; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13.5px; font-weight: 500; }
@@ -42,6 +43,10 @@
 </style>
 </head>
 <body>
+
+<div id="jsWarning">
+  ⚠️ Ваш браузер заблокировал работу кнопок, потому что файл открыт напрямую из памяти устройства (локально). Загрузите файл chat.html в ваш репозиторий на GitHub и откройте как обычный сайт — тогда все кнопки заработают.
+</div>
 
 <header>
   <div class="tabs">
@@ -136,16 +141,8 @@
 </div>
 
 <script>
-window.onerror = function(msg, url, line) {
-  var box = document.getElementById("chatBox");
-  if (box) {
-    var err = document.createElement("div");
-    err.className = "message bot";
-    err.style.borderColor = "#ef4444";
-    err.textContent = "Ошибка скрипта (строка " + line + "): " + msg;
-    box.appendChild(err);
-  }
-};
+var warn = document.getElementById("jsWarning");
+if (warn) warn.style.display = "none";
 
 var chatHistory = [];
 var memStore = {};
