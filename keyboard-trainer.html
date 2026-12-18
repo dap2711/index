@@ -328,6 +328,17 @@ for (let k = 0; k < 12; k++) {
   if (k >= 1) COURSE.push({kind: 'review', idx: k, title: 'Повторение: уроки 1–' + (k + 1)});
 }
 const COURSE_KEY = 'kbCourse12', STAT_KEY = 'kbStats12';
+/* перенос старой статистики и прогресса (5-этапная версия): номера этапов 0–4 совпадают */
+(function(){try{
+  if(!localStorage.getItem('kbStats12')){
+    const old=JSON.parse(localStorage.getItem('kbStats')||'[]');
+    const keep=old.filter(x=>(x.lang===undefined||x.lang==='ru')&&typeof x.stage==='number'&&x.stage>=0&&x.stage<5);
+    if(keep.length)localStorage.setItem('kbStats12',JSON.stringify(keep));
+  }
+  if(!localStorage.getItem('kbCourse12')&&localStorage.getItem('kbCourse')!==null){
+    localStorage.setItem('kbCourse12',localStorage.getItem('kbCourse'));
+  }
+}catch(e){}})();
 let stage = (() => { try { return +JSON.parse(localStorage.getItem(COURSE_KEY) || '0') || 0; } catch (e) { return 0; } })();
 function courseSave() { try { localStorage.setItem(COURSE_KEY, JSON.stringify(stage)); } catch (e) {} }
 function courseDone() { return stage >= COURSE.length; }
